@@ -1,52 +1,69 @@
-# badheizkörper-ir (atopile)
+# badheizkörper-ir
 
-ESP32 D1 mini (WROOM-32) als Steckmodul, 2 IR-LEDs (in Reihe), DS18B20-Anschluss,
-grüne LED, Taster, 230 V -> 5 V per Hi-Link, USB-A + USB-C zum Laden.
+IR-Steuerung für den Badheizkörper: Trägerplatine für einen ESP32 D1 mini
+(WROOM-32) mit zwei IR-Sendedioden, DS18B20-Anschluss, Status-LED, Taster,
+230-V-Netzteil (Hi-Link HLK-10M05) und USB-A/USB-C-Ladeausgängen, für eine
+Strapubox mit Eurostecker.
 
-Stand: Schaltung kompiliert und das Constraint-Solving läuft durch
-(getestet mit atopile 0.15.9 bis einschließlich Bauteil-Suche).
-Layout und Gehäusekontur fehlen noch.
+Die Schaltung ist Code (`badheizkoerper_ir.py`, [SKiDL](https://github.com/devbisme/skidl)),
+das Layout entsteht in KiCad. Alles läuft lokal, ohne Konto oder Cloud-Dienst.
 
-## Einrichten
+## Voraussetzungen
 
-    uv tool install --python 3.14 atopile
-    ato auth login            # Bauteilsuche braucht seit 0.15.8 ein Konto
-    ato sync                  # Pakete laden
-    ato build
+- [uv](https://docs.astral.sh/uv/)
+- KiCad 9 oder 10 (liefert die Symbol- und Footprint-Bibliotheken)
 
-## Noch offen, bevor der erste Build komplett durchläuft
+Das Skript findet die KiCad-Symbole einer Standardinstallation unter macOS
+automatisch. Sonst `KICAD_SYMBOL_DIR` auf den `symbols`-Ordner von KiCad setzen.
 
-1. Platzhalter in `custom_parts.ato` durch echte Teile ersetzen
-   (`ato create part`), Pinbelegung gegen Datenblatt prüfen:
-   - HLK-10M05 (oder HLK-20M05 für mehr Ladeleistung)
-   - Anschluss der Eurostecker-Stifte
-   - Varistor 275 V AC
-   - USB-A-Buchse
-   - 2x IR-LED 5 mm bedrahtet (z. B. TSAL6200)
+## Workflow
 
-2. Für diese Bauteile hat atopile keinen automatischen Picker,
-   konkretes Teil per `ato create part` wählen und im Modul einsetzen:
-   - `ir.fet`            Logic-Level-N-MOSFET SMD (SOT-23), z. B. AO3400A
-   - `backfeed_diode`    Schottky SMD (SMA), z. B. SS34 / SS14
-   - `psu.fuse`          Feinsicherung träge 500 mA, z. B. TR5-Bauform
-   - `psu.bulk_cap`      Elko 220 µF / 16 V
-   - `charging.ptc_a/c`  PTC SMD (1206/1812), Haltestrom ca. 1,5 A
+1. Netzliste erzeugen (inkl. Electrical Rules Check):
 
-3. GPIO-Belegung in `main.ato` gegen den Aufdruck deines D1 mini prüfen.
+       uv run badheizkoerper_ir.py
+
+   Ergebnis: `badheizkoerper_ir.net`, ERC-Bericht in `badheizkoerper_ir.erc`.
+
+2. Einmalig in KiCad ein Projekt im Ordner `kicad/` anlegen
+   (Name: `badheizkoerper-ir`), den PCB-Editor öffnen.
+
+3. **Datei → Importieren → Netzliste…** → `badheizkoerper_ir.net` wählen
+   → „Leiterplatte aktualisieren“. Alle Bauteile erscheinen mit Footprint
+   und Verbindungen (Ratsnest).
+
+4. Platinenkontur zeichnen, Bauteile platzieren, routen.
+
+5. Nach Schaltungsänderungen: Schritt 1 und 3 wiederholen. Da jedes Bauteil
+   einen festen `tag` hat, bleiben Platzierung und Leiterbahnen erhalten.
+
+## GPIO-Belegung
+
+| Funktion  | GPIO | D1-mini-Pin |
+|-----------|------|-------------|
+| IR-LEDs   | 22   | D1          |
+| 1-Wire    | 21   | D2          |
+| LED grün  | 18   | D5          |
+| Taster    | 19   | D6          |
+
+ESPHome-Konfiguration: siehe `esphome-snippet.yaml`.
+
+## Bauteile
+
+SMD (von JLCPCB bestückbar): alle Widerstände, Kondensatoren, Status-LED,
+MOSFET AO3400A (SOT-23), Schottky SS34 (SMA), PTCs (1812), Taster (TL3342).
+
+Bedrahtet: IR-LEDs TSAL6200 (5 mm, liegend), Buchsenleisten für den D1 mini,
+USB-A, USB-C, HLK-10M05, Sicherungshalter TR5, Varistor, Netzklemme.
+
+Für die JLCPCB-Bestückung später die LCSC-Nummern ergänzen
+(z. B. mit dem KiCad-Plugin „Fabrication Toolkit“ oder „JLCPCB Tools“).
 
 ## Layout-Regeln (Netzseite!)
 
-- Eurostecker = Schutzklasse II -> verstärkte Isolierung.
-- Kriechstrecke primär <-> sekundär mindestens 6 mm, besser 8 mm,
-  plus Frässchlitz unter dem Modul.
-- Netzseite in einer Ecke, nichts von der 5-V-Seite in diese Zone.
+- Eurostecker = Schutzklasse II → verstärkte Isolierung.
+- Kriechstrecke Primär ↔ Sekundär mindestens 6 mm, besser 8 mm,
+  plus Frässchlitz unter dem HLK-Modul.
+- Netzseite (J1, F1, RV1, PS1-Eingang) in einer Ecke, keine
+  5-V-Leiterbahnen oder -Flächen in dieser Zone.
 - Flashen/Debuggen nie bei eingestecktem Netzstecker.
 - DS18B20 am Kabel aus dem Gehäuse führen, nicht neben das Netzteil.
-
-## Bauformen
-
-- SMD: alle Widerstände (0402/0603/1206), Kondensatoren, Status-LED (0603),
-  MOSFET (SOT-23), Schottky-Diode, PTCs -> von JLCPCB bestückbar.
-- Bedrahtet (THT): IR-LEDs, Buchsenleisten, USB-A, HLK-Modul,
-  Netzanschluss.
-- Taster: aus dem atopile-Paket `buttons` (Alps SKTDLDE010, seitlich betätigt).
