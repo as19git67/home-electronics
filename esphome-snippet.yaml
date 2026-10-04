@@ -1,0 +1,36 @@
+# Passend zur GPIO-Belegung in main.ato (ESP32 D1 mini / WROOM-32)
+esp32:
+  board: wemos_d1_mini32
+
+remote_transmitter:   # 2 IR-LEDs in Reihe
+  pin: GPIO22            # IR-LED über MOSFET (high = LED an)
+  carrier_duty_percent: 50%
+
+one_wire:
+  - platform: gpio
+    pin: GPIO21          # 4,7k Pull-up ist auf der Platine
+
+sensor:
+  - platform: dallas_temp
+    name: "Temperatur"
+    update_interval: 30s
+
+output:
+  - platform: gpio
+    pin: GPIO18
+    id: led_gruen
+
+light:
+  - platform: binary
+    name: "Status-LED"
+    output: led_gruen
+
+binary_sensor:
+  - platform: gpio
+    name: "Taster"
+    pin:
+      number: GPIO19
+      mode: INPUT_PULLUP
+      inverted: true
+    filters:
+      - delayed_on_off: 30ms

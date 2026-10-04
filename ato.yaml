@@ -1,0 +1,17 @@
+requires-atopile: "^0.15.0"
+paths:
+  src: ./
+  layout: ./layouts
+builds:
+  default:
+    entry: main.ato:BadheizkoerperIR
+dependencies:
+- type: file
+  identifier: atopile/buttons
+  path: ../ato-pkgs/packages/buttons
+- type: file
+  identifier: atopile/usb-connectors
+  path: ../ato-pkgs/packages/usb-connectors
+- type: file
+  identifier: atopile/pin-headers
+  path: ../ato-pkgs/packages/pin-headers

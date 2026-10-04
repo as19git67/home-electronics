@@ -1,0 +1,284 @@
+#pragma experiment("BRIDGE_CONNECT")
+#pragma experiment("FOR_LOOP")
+
+"""
+badheizkörper-ir – IR-Steuerung für den Badheizkörper
+====================================================
+- ESP32 D1 mini (WROOM-32) aufgesteckt über 2x Buchsenleiste 1x8 (äußere Reihen)
+- zwei IR-Sendedioden in Reihe mit MOSFET-Treiber
+- Anschluss für DS18B20 (1-Wire) am Kabel
+- grüne Status-LED, Taster
+- 230 V AC -> 5 V DC per Hi-Link-Modul
+- USB-A und USB-C als Ladeausgänge (nur Strom, keine Daten)
+
+GPIO-Belegung (nur Pins der äußeren, D1-mini-kompatiblen Reihen,
+keine Strapping-Pins). Bitte gegen den Aufdruck DEINES Boards prüfen:
+    IR-LEDs    GPIO22  (D1)
+    1-Wire     GPIO21  (D2)
+    LED grün   GPIO18  (D5)
+    Taster     GPIO19  (D6)
+"""
+
+import ElectricPower
+import ElectricLogic
+import Electrical
+import Resistor
+import Capacitor
+import CapacitorPolarized
+import Diode
+import Fuse
+import LED
+import MOSFET
+
+from "atopile/pin-headers/pin-headers.ato" import Female_2_54mm_1x8P_TH
+from "atopile/pin-headers/pin-headers.ato" import Male_2_54mm_1x3P_TH
+from "atopile/buttons/buttons.ato" import HorizontalButton
+from "atopile/usb-connectors/usb-connectors.ato" import HorizontalUSBTypeCConnector_model
+
+from "custom_parts.ato" import HLK_10M05
+from "custom_parts.ato" import MainsInput
+from "custom_parts.ato" import Varistor_275VAC
+from "custom_parts.ato" import USB_A_Receptacle
+from "custom_parts.ato" import IR_LED_5mm_THT
+
+
+# --------------------------------------------------------------------------
+# ESP32 D1 mini (WROOM-32) als Steckmodul
+# --------------------------------------------------------------------------
+module ESP32D1MiniSocket:
+    """
+    Zwei 1x8-Buchsenleisten im D1-mini-Raster (Reihenabstand 22,86 mm).
+    Belegung laut Silkscreen des vorhandenen Boards (MH-ET-LIVE-MiniKit-Layout),
+    bestückt sind nur die inneren, D1-mini-kompatiblen Reihen.
+    Draufsicht auf die Trägerplatine, USB des Moduls zeigt nach unten:
+    links die RST-Reihe, rechts die TXD-Reihe (gespiegelt zur Unterseite).
+    Auf den äußeren, unbestückten Reihen lägen noch IO0/2/4/25/27/32/33/34/35.
+    """
+    left = new Female_2_54mm_1x8P_TH
+    right = new Female_2_54mm_1x8P_TH
+
+    power_5v = new ElectricPower    # Einspeisung in den 5V-Pin
+    power_3v3 = new ElectricPower   # Ausgang des Onboard-LDO
+    io18 = new ElectricLogic
+    io19 = new ElectricLogic
+    io21 = new ElectricLogic
+    io22 = new ElectricLogic
+
+    # linke Reihe: RST, A0(IO36), D0(IO26), D5(IO18), D6(IO19), D7(IO23), D8(IO5), 3V3
+    left.pins[3] ~ io18.line
+    left.pins[4] ~ io19.line
+    left.pins[7] ~ power_3v3.hv
+
+    # rechte Reihe: TX, RX, D1(IO22), D2(IO21), D3(IO17), D4(IO16), GND, 5V
+    right.pins[2] ~ io22.line
+    right.pins[3] ~ io21.line
+    right.pins[6] ~ power_5v.lv
+    right.pins[7] ~ power_5v.hv
+
+    power_3v3.lv ~ power_5v.lv
+    power_5v.voltage = 5V +/- 10%
+    power_3v3.voltage = 3.3V +/- 5%
+
+    for io in [io18, io19, io21, io22]:
+        io.reference ~ power_3v3
+
+
+# --------------------------------------------------------------------------
+# Netzteil 230 V AC -> 5 V DC
+# --------------------------------------------------------------------------
+module MainsPSU:
+    """
+    !!! NETZSPANNUNG !!!
+    Eurostecker = Schutzklasse II -> verstärkte Isolierung zwischen
+    Primär- und Sekundärseite: Kriechstrecke >= 6 mm (besser 8 mm),
+    Frässchlitz unter dem Modul, keine Leiterbahnen/Kupfer der
+    Sekundärseite in der Primärzone.
+    """
+    power_out = new ElectricPower
+
+    mains = new MainsInput
+    fuse = new Fuse
+    varistor = new Varistor_275VAC
+    module_acdc = new HLK_10M05
+    bulk_cap = new CapacitorPolarized
+    hf_cap = new Capacitor
+
+    # Träge Feinsicherung in L, danach Varistor über L/N
+    fuse.fuse_type = "NON_RESETTABLE"
+    fuse.response_type = "SLOW"
+    fuse.trip_current = 500mA +/- 20%
+    mains.L ~> fuse ~> module_acdc.AC_L
+    mains.N ~ module_acdc.AC_N
+    varistor.A ~ module_acdc.AC_L
+    varistor.B ~ module_acdc.AC_N
+
+    # Sekundärseite
+    module_acdc.VOUT_P ~ power_out.hv
+    module_acdc.VOUT_N ~ power_out.lv
+    power_out.voltage = 5V +/- 5%
+
+    bulk_cap.capacitance = 220uF +/- 20%
+    bulk_cap.max_voltage = 10V to 25V
+    power_out.hv ~> bulk_cap ~> power_out.lv
+
+    hf_cap.capacitance = 100nF +/- 20%
+    hf_cap.package = "0603"
+    power_out.hv ~> hf_cap ~> power_out.lv
+
+
+# --------------------------------------------------------------------------
+# IR-Sender
+# --------------------------------------------------------------------------
+module IRTransmitter:
+    """
+    Zwei IR-LEDs in Reihe, Low-Side-MOSFET schaltet aus 5 V.
+    Pulsstrom ca. 70–110 mA: (5 V - 2 x 1,35..1,6 V) / 22 Ohm.
+    Doppelte Lichtleistung bei gleichem Strom; LEDs leicht
+    unterschiedlich ausrichten für größeren Abstrahlwinkel.
+    """
+    power = new ElectricPower
+    control = new ElectricLogic
+
+    ir_leds = new IR_LED_5mm_THT[2]   # bedrahtet (THT), siehe custom_parts.ato
+    r_led = new Resistor
+    fet = new MOSFET
+    r_gate = new Resistor
+    r_pulldown = new Resistor
+
+    r_led.resistance = 22ohm +/- 5%
+    r_led.package = "1206"   # Pulsleistung ~0,25 W -> großes Gehäuse
+
+    fet.channel_type = "N_CHANNEL"
+    fet.saturation_type = "ENHANCEMENT"
+    fet.gate_source_threshold_voltage = 0.5V to 1.5V   # sicher mit 3,3-V-Logik
+    fet.max_drain_source_voltage = 20V to 100V
+    fet.max_continuous_drain_current = 1A to 10A
+    # SMD SOT-23, z. B. AO3400A -> per `ato create part` festlegen
+
+    r_gate.resistance = 100ohm +/- 5%
+    r_gate.package = "0603"
+    r_pulldown.resistance = 100kohm +/- 5%
+    r_pulldown.package = "0603"
+
+    power.hv ~> r_led ~> ir_leds[0].anode
+    ir_leds[0].cathode ~ ir_leds[1].anode
+    ir_leds[1].cathode ~ fet.drain
+    fet.source ~ power.lv
+    control.line ~> r_gate ~> fet.gate
+    fet.gate ~> r_pulldown ~> power.lv
+
+
+# --------------------------------------------------------------------------
+# 1-Wire-Anschluss für DS18B20 (Sensor am Kabel, nicht auf der Platine,
+# sonst misst er die Abwärme des Netzteils)
+# --------------------------------------------------------------------------
+module OneWirePort:
+    power = new ElectricPower     # 3,3 V
+    data = new ElectricLogic
+
+    connector = new Male_2_54mm_1x3P_TH   # GND | DQ | VDD
+    r_pullup = new Resistor
+    r_pullup.resistance = 4.7kohm +/- 5%
+    r_pullup.package = "0603"
+
+    connector.pins[0] ~ power.lv
+    connector.pins[1] ~ data.line
+    connector.pins[2] ~ power.hv
+    power.hv ~> r_pullup ~> data.line
+    data.reference ~ power
+
+
+# --------------------------------------------------------------------------
+# Ladeausgänge USB-A und USB-C (nur Versorgung)
+# --------------------------------------------------------------------------
+module ChargePorts:
+    """
+    Jeder Port hat eine eigene rückstellbare Sicherung (PTC), damit ein
+    Kurzschluss oder ein stromhungriges Gerät nicht den ESP32 resettet.
+
+    USB-C: Rp-Pull-ups an CC1/CC2 auf 5 V signalisieren die
+    Stromfähigkeit an das Gerät:
+        56 kOhm = Default USB (~0,5–0,9 A)
+        22 kOhm = 1,5 A
+        10 kOhm = 3 A
+    Mit HLK-10M05 (2 A gesamt) -> 56k. Bei HLK-20M05 -> 22k.
+    Hinweis: VBUS liegt hier dauerhaft an. Spec-konform wäre ein
+    Source-Controller, der VBUS erst bei erkanntem Gerät zuschaltet.
+
+    USB-A: D+ und D- gebrückt = BC1.2 'Dedicated Charging Port'.
+    Android lädt damit schnell, iPhones nur mit 500 mA–1 A.
+    """
+    power = new ElectricPower
+
+    usb_c = new HorizontalUSBTypeCConnector_model
+    usb_a = new USB_A_Receptacle
+    ptc_c = new Fuse
+    ptc_a = new Fuse
+    rp_cc = new Resistor[2]
+
+    # USB-C
+    power.hv ~> ptc_c ~> usb_c.power_vbus.hv
+    usb_c.power_vbus.lv ~ power.lv
+    for r in rp_cc:
+        r.resistance = 56kohm +/- 5%
+        r.package = "0402"
+    usb_c.power_vbus.hv ~> rp_cc[0] ~> usb_c.cc[0].line
+    usb_c.power_vbus.hv ~> rp_cc[1] ~> usb_c.cc[1].line
+    usb_c.shield ~ power.lv
+
+    # USB-A
+    power.hv ~> ptc_a ~> usb_a.VBUS
+    usb_a.GND ~ power.lv
+    usb_a.SHIELD ~ power.lv
+    usb_a.DP ~ usb_a.DN
+
+    for ptc in [ptc_a, ptc_c]:
+        ptc.fuse_type = "RESETTABLE"
+        ptc.trip_current = 1.5A to 2.5A
+
+
+# --------------------------------------------------------------------------
+# Gesamtsystem
+# --------------------------------------------------------------------------
+module BadheizkoerperIR:
+    psu = new MainsPSU
+    esp = new ESP32D1MiniSocket
+    ir = new IRTransmitter
+    onewire = new OneWirePort
+    status_led = new LED
+    status_led_r = new Resistor
+    button = new HorizontalButton
+    charging = new ChargePorts
+
+    # Rückspeiseschutz: Steckt am D1 mini USB (Flashen), soll dessen
+    # 5 V nicht in das Netzteil und die Ladeports zurückfließen.
+    backfeed_diode = new Diode
+    backfeed_diode.reverse_working_voltage = 20V to 60V
+    backfeed_diode.max_current = 1A to 5A
+    backfeed_diode.forward_voltage = 0.2V to 0.45V   # Schottky
+
+    rail_5v = new ElectricPower
+    psu.power_out ~ rail_5v
+    rail_5v.hv ~> backfeed_diode ~> esp.power_5v.hv
+    rail_5v.lv ~ esp.power_5v.lv
+
+    # Verbraucher am 5-V-Netz
+    rail_5v ~ ir.power
+    rail_5v ~ charging.power
+
+    # Verbraucher am 3,3-V-LDO des D1 mini
+    esp.power_3v3 ~ onewire.power
+
+    # Signale
+    esp.io22 ~ ir.control
+    esp.io21 ~ onewire.data
+
+    # LED: GPIO18 -> R -> LED -> GND (high = an), ca. 1–2 mA reicht als Statusanzeige
+    status_led.color = "GREEN"
+    status_led.package = "0603"
+    status_led_r.resistance = 330ohm +/- 5%
+    status_led_r.package = "0603"
+    esp.io18.line ~> status_led_r ~> status_led ~> esp.power_3v3.lv
+
+    # Taster: GPIO19 gegen GND, interner Pull-up im ESP32
+    esp.io19.line ~> button ~> esp.power_3v3.lv
