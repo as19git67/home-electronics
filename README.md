@@ -341,3 +341,8 @@ Boden ↔ Platine am Gehäuse genau vermessen werden.
   Programmierleiste J3/J4 mit 5 V an J4).
 - Platinenkontur: 43 × 93 mm mit Eckausschnitten 9,5 × 9,5 mm für die
   Deckeldome und der Sensorzunge unten rechts (siehe Platzstudie).
+
+## Weitere Unterlagen
+
+- `docs/` – Platzstudien, Layout-Bilder, Footprint-Vorschauen, Links zu Datenblättern
+- `fertigung/` – Stückliste für JLCPCB
