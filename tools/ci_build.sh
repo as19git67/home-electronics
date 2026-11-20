@@ -37,6 +37,8 @@ for t in fp-lib-table sym-lib-table; do
   [ -f "$CFG/$t" ] || cp "/usr/share/kicad/template/$t" "$CFG/$t"
 done
 
+git rev-parse --git-dir >/dev/null || { echo "::error::Kein nutzbares git-Repository (safe.directory?)"; exit 2; }
+
 echo "## $NAME" >> "$SUMMARY"
 STALE=0
 if [ -n "$GENERATE" ]; then
