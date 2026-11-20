@@ -247,7 +247,8 @@ Rückseite zum Netzteil, EITS-Seite nach unten. Die Tastenachse liegt bei
 x = 0, y = −4,2 mm, also knapp über der Gehäusemitte. Der EITS hängt in
 14–24 mm Höhe frei über den flachen Bauteilen darunter.
 
-Höhen (aus dem BOPLA-DXF und dem EITS-Datenblatt):
+Höhen (aus den BOPLA-Zeichnungen `43420209_SE-420-EU---9016.dxf` / `-G.dxf`
+und dem EITS-Datenblatt):
 - Oberseite Hauptplatine → Innenseite Deckel 27,4 mm (SE 420 EU; beim
   SE 430 wären es 27,9 mm), Deckel 3 mm
 - Kragen (Ø 7,5) endet 0,3 mm unter dem Deckel, Taste (Ø 4,6) steht ca.
