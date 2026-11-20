@@ -1,0 +1,63 @@
+# KiCad-Dateien aller Projekte unter projects/ aus dem Code erzeugen, gegen den
+# eingecheckten Stand prüfen und Fertigungsdaten (Schaltplan-PDF, Gerber,
+# Bohrdaten, JLCPCB-Stückliste/Bestückdaten, ERC/DRC, Vorschaubilder) als
+# Artefakt ablegen. Ablauf je Projekt: tools/ci_build.sh, Einstellungen in
+# projects/<name>/ci.conf.
+name: KiCad
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kicad-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  projekte:
+    runs-on: ubuntu-latest
+    outputs:
+      liste: ${{ steps.finden.outputs.liste }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: finden
+        run: |
+          liste=$(find projects -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | sort \
+                  | python3 -c 'import json,sys; print(json.dumps(sys.stdin.read().split()))')
+          echo "liste=$liste" >> "$GITHUB_OUTPUT"
+          echo "Projekte: $liste"
+
+  bauen:
+    needs: projekte
+    runs-on: ubuntu-latest
+    container:
+      image: kicad/kicad:10.0
+      options: --user root
+    strategy:
+      fail-fast: false
+      matrix:
+        projekt: ${{ fromJSON(needs.projekte.outputs.liste) }}
+    env:
+      KICAD_SYMBOL_DIR: /usr/share/kicad/symbols
+      KICAD_FOOTPRINT_DIR: /usr/share/kicad/footprints
+      UV_PYTHON: /usr/bin/python3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - name: Erzeugen, prüfen, exportieren
+        run: sh tools/ci_build.sh "projects/${{ matrix.projekt }}" "out/${{ matrix.projekt }}"
+      - name: Ergebnisse hochladen
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.projekt }}
+          path: out/${{ matrix.projekt }}/
+          if-no-files-found: warn
+          retention-days: 30
