@@ -92,7 +92,7 @@
 			(outputdirectory "")
 		)
 	)
-	(footprint "badheizkoerper:Fuse_Littelfuse_443"
+	(footprint "esp-hardware:Fuse_Littelfuse_443"
 		(layer "F.Cu")
 		(uuid "0562edf0-36bd-4152-aa3c-6542ae651bd4")
 		(at 100 56.35)
@@ -2532,7 +2532,7 @@
 			)
 		)
 	)
-	(footprint "badheizkoerper:Tasterplatine_Sockel"
+	(footprint "esp-hardware:Tasterplatine_Sockel"
 		(layer "F.Cu")
 		(uuid "3685683a-4405-4df4-a750-d73e09674c12")
 		(at 100 91.5)
@@ -3843,7 +3843,7 @@
 			)
 		)
 	)
-	(footprint "badheizkoerper:ESP32-WROOM-32E_Antenne_kompakt"
+	(footprint "esp-hardware:ESP32-WROOM-32E_Antenne_kompakt"
 		(layer "F.Cu")
 		(uuid "63f97d30-bf8d-4aa0-ab9d-ae77c34cc5ae")
 		(at 111.7 109.81 180)
@@ -7082,7 +7082,7 @@
 			)
 		)
 	)
-	(footprint "badheizkoerper:EnOcean_TCM3xx"
+	(footprint "esp-hardware:EnOcean_TCM3xx"
 		(layer "F.Cu")
 		(uuid "a1066de2-5249-44e0-98ec-ad6701dc64ad")
 		(at 89.65 112.2 -90)
@@ -8968,7 +8968,7 @@
 			)
 		)
 	)
-	(footprint "badheizkoerper:Netz_Litze_Zugentlastung"
+	(footprint "esp-hardware:Netz_Litze_Zugentlastung"
 		(layer "F.Cu")
 		(uuid "c7a31d9d-4660-45b0-b2b6-b4744120e032")
 		(at 100 57.75)

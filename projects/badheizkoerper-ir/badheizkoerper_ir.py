@@ -29,7 +29,12 @@ nicht in KiCad editieren, sondern hier ändern und neu erzeugen.
 """
 
 import os
+import sys
 from pathlib import Path
+
+# Gemeinsame Werkzeuge (kicad_schematic.py) liegen in tools/ im Wurzelverzeichnis
+REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO / "tools"))
 
 # ---------------------------------------------------------------------------
 # KiCad-Bibliotheken finden (macOS-Standardinstallation als Fallback)
@@ -83,7 +88,7 @@ def mains_psu(v5, gnd):
     mains = Part(
         "Connector", "Screw_Terminal_01x02", tag="mains_in",
         value="230 V AC",
-        footprint="badheizkoerper:Netz_Litze_Zugentlastung",
+        footprint="esp-hardware:Netz_Litze_Zugentlastung",
     )
     # SMD-Sicherung 250 VAC (Littelfuse 0443001.DR) ganz oben über dem Netzteil.
     # Schützt die Leiterbahnen vor dem Modul. Ein Varistor entfällt: RAC05-K ist
@@ -91,7 +96,7 @@ def mains_psu(v5, gnd):
     # eine interne Sicherung T1A.
     fuse = Part(
         "Device", "Fuse", tag="fuse", value="T1A 250VAC",
-        footprint="badheizkoerper:Fuse_Littelfuse_443",
+        footprint="esp-hardware:Fuse_Littelfuse_443",
     )
     # RECOM RAC05-05SK (RAC05-K): 5 V / 1 A, 85-264 VAC, 25,4 x 25,4 x 16,5 mm,
     # Schutzklasse II, verstärkte Isolierung, interne Sicherung T1A.
@@ -146,7 +151,7 @@ _ESP_PINS = [
 ]
 ESP32_WROOM = Part(
     name="ESP32-WROOM-32E", tool=SKIDL, dest=TEMPLATE, ref_prefix="U",
-    footprint="badheizkoerper:ESP32-WROOM-32E_Antenne_kompakt",
+    footprint="esp-hardware:ESP32-WROOM-32E_Antenne_kompakt",
     pins=[Pin(num=n, name=nm, func=getattr(Pin.types, f)) for n, nm, f in _ESP_PINS],
 )
 ESP32_WROOM.sym_sides = {
@@ -249,11 +254,11 @@ def esp32_module(v5, v3v3, gnd, io18, io19, io21, io22, io23, io27, io16, io17, 
 # Kein KiCad-Symbol -> eigenes Bauteil. Pins laut TCM 310 User Manual v1.8
 # (Mai 2022), Kap. 3.2. Die n.c.-Pads (3, 9-14, 19-22, 29, 30, 32-34) existieren
 # nur im Footprint und dürfen nicht angeschlossen werden.
-# Footprint: kicad/badheizkoerper.pretty/EnOcean_TCM3xx.kicad_mod, konvertiert aus dem
+# Footprint: lib/kicad/esp-hardware.pretty/EnOcean_TCM3xx.kicad_mod, konvertiert aus dem
 # EnOcean-Eagle-Footprint mit tools/eagle_tcm3xx_to_kicad.py.
 TCM310 = Part(
     name="TCM310", tool=SKIDL, dest=TEMPLATE, ref_prefix="U",
-    footprint="badheizkoerper:EnOcean_TCM3xx",
+    footprint="esp-hardware:EnOcean_TCM3xx",
     pins=[
         Pin(num="2", name="VDD", func=Pin.types.PWRIN),
         Pin(num="23", name="IOVDD", func=Pin.types.PWRIN),
@@ -391,7 +396,7 @@ def humidity_sensor(v3v3, gnd, sda, scl):
 # verbunden, Taster schließt zwischen beiden Paaren; LED 5 = Kathode, 6 = Anode.
 EITS = Part(
     name="EITS", tool=SKIDL, dest=TEMPLATE, ref_prefix="SW",
-    footprint="badheizkoerper:CK_EITS_THT_RightAngle",
+    footprint="esp-hardware:CK_EITS_THT_RightAngle",
     pins=[
         Pin(num="1", name="A", func=Pin.types.PASSIVE),
         Pin(num="2", name="A", func=Pin.types.PASSIVE),
@@ -419,7 +424,7 @@ def button_with_led(btn_gpio, led_a_gpio, led_k_gpio, gnd):
     """
     led_a = Net("LED_A")
     j = Part("Connector_Generic", "Conn_01x04", tag="j_taster", value="Tasterplatine",
-             footprint="badheizkoerper:Tasterplatine_Sockel")
+             footprint="esp-hardware:Tasterplatine_Sockel")
     j[1, 2, 3, 4] += led_a, gnd, btn_gpio, led_k_gpio     # = Zungen A G B K
 
     r = resistor("r_status", "100R")
@@ -440,7 +445,7 @@ def build_tasterplatine():
     sw[6] += led_a
     sw[5] += led_k
     j = Part("Connector_Generic", "Conn_01x04", tag="j_kante", value="Zungen",
-             footprint="badheizkoerper:Tasterplatine_Kante")
+             footprint="esp-hardware:Tasterplatine_Kante")
     j[1, 2, 3, 4] += led_a, gnd, btn, led_k
 
 
@@ -510,7 +515,7 @@ LCSC = {
     ("AO3400A", "Package_TO_SOT_SMD:SOT-23"): "C20917",           # Basic
     ("AP2112K-3.3", "Package_TO_SOT_SMD:SOT-23-5"): "C51118",     # Extended
     ("AP7361C-33E", "Package_TO_SOT_SMD:SOT-223-3_TabPin2"): "C500795",  # Extended
-    ("T1A 250VAC", "badheizkoerper:Fuse_Littelfuse_443"): "C95352",      # Extended, 0443001.DR
+    ("T1A 250VAC", "esp-hardware:Fuse_Littelfuse_443"): "C95352",      # Extended, 0443001.DR
 }
 
 
@@ -522,7 +527,7 @@ def assign_lcsc():
             part.fields["LCSC"] = nr
 
 
-KICAD_DIR = Path(__file__).parent / "kicad"
+KICAD_DIR = Path(__file__).resolve().parent / "kicad"
 PROJECT = "badheizkoerper-ir"   # = Name der .kicad_pro in kicad/
 
 # ---------------------------------------------------------------------------

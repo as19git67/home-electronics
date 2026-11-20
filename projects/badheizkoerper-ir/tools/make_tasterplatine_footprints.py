@@ -28,7 +28,7 @@ SLOT = (2.4, 1.9)               # Langloch (x, y): Zunge 2,0 x 1,6 + Spiel
 SLOT_PAD = (2.9, 3.4)
 LABELS = ["A", "G", "B", "K"]   # LED_A, GND, BTN, LED_K
 
-OUT = Path(__file__).resolve().parent.parent / "kicad" / "badheizkoerper.pretty"
+OUT = Path(__file__).resolve().parents[3] / "lib" / "kicad" / "esp-hardware.pretty"
 
 
 def f(v):

@@ -13,10 +13,13 @@ __pycache__/
 _autosave-*
 fp-info-cache
 .history/
-kicad/production/
+**/kicad/production/
+
+# CI-Ausgaben (tools/ci_build.sh)
+out/
 
 # OS
 .DS_Store
 
 # Netzliste für tools/make_main_board.py (wird erzeugt)
-kicad/*.net
+projects/*/kicad/*.net
