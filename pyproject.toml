@@ -1,7 +1,7 @@
 [project]
-name = "badheizkoerper-ir"
+name = "esp-hardware"
 version = "0.1.0"
-description = "IR-Steuerung für den Badheizkörper – Schaltung in SKiDL"
+description = "Kleine ESP-Hardwareprojekte: Schaltungen in SKiDL, KiCad-Dateien aus Code"
 requires-python = ">=3.10"
 dependencies = ["skidl==2.3.0", "sexpdata>=1.0"]
 

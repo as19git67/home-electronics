@@ -2744,7 +2744,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "badheizkoerper:AP7361C-33E"
+		(symbol "esp-hardware:AP7361C-33E"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -2874,7 +2874,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "badheizkoerper:ESP32-WROOM-32E"
+		(symbol "esp-hardware:ESP32-WROOM-32E"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -3652,7 +3652,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "badheizkoerper:TCM310"
+		(symbol "esp-hardware:TCM310"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -7940,7 +7940,7 @@
 		)
 	)
 	(symbol
-		(lib_id "badheizkoerper:AP7361C-33E")
+		(lib_id "esp-hardware:AP7361C-33E")
 		(at 63.5 190.5 0)
 		(unit 1)
 		(body_style 1)
@@ -8470,7 +8470,7 @@
 		)
 	)
 	(symbol
-		(lib_id "badheizkoerper:ESP32-WROOM-32E")
+		(lib_id "esp-hardware:ESP32-WROOM-32E")
 		(at 205.74 220.98 0)
 		(unit 1)
 		(body_style 1)
@@ -8500,7 +8500,7 @@
 				)
 			)
 		)
-		(property "Footprint" "badheizkoerper:ESP32-WROOM-32E_Antenne_kompakt"
+		(property "Footprint" "esp-hardware:ESP32-WROOM-32E_Antenne_kompakt"
 			(at 205.74 220.98 0)
 			(hide yes)
 			(show_name no)
@@ -10499,7 +10499,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "badheizkoerper:Tasterplatine_Sockel"
+		(property "Footprint" "esp-hardware:Tasterplatine_Sockel"
 			(at 246.38 109.22 0)
 			(hide yes)
 			(show_name no)
@@ -12117,7 +12117,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "47uF 10V X5R"
+		(property "Value" "47uF 16V X5R"
 			(at 130.302 49.53 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12160,7 +12160,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C20011"
+		(property "LCSC" "C2961286"
 			(at 127 48.26 0)
 			(hide yes)
 			(show_name no)
@@ -12703,7 +12703,7 @@
 				)
 			)
 		)
-		(property "Footprint" "badheizkoerper:Fuse_Littelfuse_443"
+		(property "Footprint" "esp-hardware:Fuse_Littelfuse_443"
 			(at 55.88 40.64 90)
 			(hide yes)
 			(show_name no)
@@ -13320,7 +13320,7 @@
 		)
 	)
 	(symbol
-		(lib_id "badheizkoerper:TCM310")
+		(lib_id "esp-hardware:TCM310")
 		(at 381 60.96 0)
 		(unit 1)
 		(body_style 1)
@@ -13350,7 +13350,7 @@
 				)
 			)
 		)
-		(property "Footprint" "badheizkoerper:EnOcean_TCM3xx"
+		(property "Footprint" "esp-hardware:EnOcean_TCM3xx"
 			(at 381 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -13744,7 +13744,7 @@
 				)
 			)
 		)
-		(property "Footprint" "badheizkoerper:Netz_Litze_Zugentlastung"
+		(property "Footprint" "esp-hardware:Netz_Litze_Zugentlastung"
 			(at 25.4 40.64 0)
 			(hide yes)
 			(show_name no)
@@ -13872,5 +13872,4 @@
 			(page "1")
 		)
 	)
-	(embedded_fonts no)
 )

@@ -225,7 +225,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "badheizkoerper:EITS"
+		(symbol "esp-hardware:EITS"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -537,7 +537,7 @@
 		)
 		(uuid "6a0763d3-b1d6-5252-b861-c1200410f778")
 	)
-	(text "Steht senkrecht auf der Hauptplatine: 4 Zungen (A G B K) in den durchkontaktierten\nLanglöchern von Tasterplatine_Sockel, von unten und in der Kehle oben verlöten.\nLED rot/grün antiparallel, Vorwiderstand auf der Hauptplatine (GPIO18/GPIO27)."
+	(text "Steht senkrecht auf der Hauptplatine: 4 Zungen (A G B K) in den durchkontaktierten\nLanglöchern von Tasterplatine_Sockel, von unten und in der Kehle oben verlöten.\nLED gelb/grün antiparallel, Vorwiderstand auf der Hauptplatine (GPIO18/GPIO27)."
 		(exclude_from_sim no)
 		(at 40 130 0)
 		(effects
@@ -546,7 +546,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "fd768e81-8363-5a25-a9c1-4f8fcf432690")
+		(uuid "9b740878-7153-56a8-b763-190f49c35361")
 	)
 	(wire
 		(pts
@@ -885,7 +885,7 @@
 		)
 	)
 	(symbol
-		(lib_id "badheizkoerper:EITS")
+		(lib_id "esp-hardware:EITS")
 		(at 132.08 99.06 0)
 		(unit 1)
 		(body_style 1)
@@ -917,7 +917,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "badheizkoerper:CK_EITS_THT_RightAngle"
+		(property "Footprint" "esp-hardware:CK_EITS_THT_RightAngle"
 			(at 132.08 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -1010,7 +1010,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "badheizkoerper:Tasterplatine_Kante"
+		(property "Footprint" "esp-hardware:Tasterplatine_Kante"
 			(at 78.74 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -1068,5 +1068,4 @@
 			(page "1")
 		)
 	)
-	(embedded_fonts no)
 )

@@ -27,6 +27,7 @@ import sexpdata
 
 ROOT = Path(__file__).resolve().parent.parent
 KICAD = ROOT / "kicad"
+LIB = ROOT.parent.parent / "lib" / "kicad"   # gemeinsame Footprints
 PROJECT = "badheizkoerper-ir"
 FP_SYS = Path(os.environ.get("KICAD_FOOTPRINT_DIR", "/usr/share/kicad/footprints"))
 OX, OY = 100.0, 100.0          # Gehäusemitte auf dem Blatt
@@ -162,7 +163,7 @@ def parse_netlist(path):
 
 def load_fp(fpid):
     lib, name = fpid.split(":", 1)
-    libdir = KICAD / f"{lib}.pretty" if lib == "badheizkoerper" else FP_SYS / f"{lib}.pretty"
+    libdir = LIB / f"{lib}.pretty" if lib == "esp-hardware" else FP_SYS / f"{lib}.pretty"
     fp = pcbnew.FootprintLoad(str(libdir), name)
     if fp is None:
         raise SystemExit(f"Footprint nicht gefunden: {fpid} ({libdir})")

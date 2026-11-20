@@ -23,7 +23,8 @@ GRID = 2.54
 STUB = 2.54
 POWER_NETS = {"GND": "power:GND", "+5V": "power:+5V", "+3V3": "power:+3V3"}
 NC_NET = "__NOCONNECT"
-CUSTOM_LIB = "badheizkoerper"
+CUSTOM_LIB = "esp-hardware"   # gemeinsame Bibliothek aller Projekte in lib/kicad/
+LIB_DIR = Path(__file__).resolve().parent.parent / "lib" / "kicad"
 
 _PIN_TYPES = {
     "PWRIN": "power_in", "PWROUT": "power_out", "INPUT": "input", "OUTPUT": "output",
@@ -175,7 +176,7 @@ def _step(x, y, ang, dist):
 # Generator
 # ---------------------------------------------------------------------------
 def write_schematic(circuit, layout, notes, out_path: Path, project: str,
-                    title: str, paper: str = "A4", merge_library: bool = False,
+                    title: str, paper: str = "A4", merge_library: bool = True,
                     source: str = "badheizkoerper_ir.py", label_nets=()):
     sym_dir = Path(os.environ["KICAD_SYMBOL_DIR"])
     custom_syms = {}
@@ -372,7 +373,7 @@ def write_schematic(circuit, layout, notes, out_path: Path, project: str,
         + '\n  (sheet_instances (path "/" (page "1")))\n)\n'
     )
     out_path.write_text(out)
-    write_symbol_library(out_path.parent / f"{CUSTOM_LIB}.kicad_sym", custom_syms, merge_library)
+    write_symbol_library(LIB_DIR / f"{CUSTOM_LIB}.kicad_sym", custom_syms, merge_library)
 
 
 # ---------------------------------------------------------------------------
@@ -569,25 +570,27 @@ def write_project_file(kicad_dir: Path, project: str) -> bool:
 
 
 def write_lib_tables(kicad_dir: Path):
-    """Projekt-Bibliothekstabellen anlegen (nur falls noch nicht vorhanden)."""
+    """Projekt-Bibliothekstabellen anlegen (nur falls noch nicht vorhanden).
+    Sie verweisen relativ auf die gemeinsame Bibliothek in lib/kicad/."""
+    rel = Path(os.path.relpath(LIB_DIR, kicad_dir)).as_posix()
     fp = kicad_dir / "fp-lib-table"
     if not fp.exists():
         fp.write_text(
             '(fp_lib_table\n  (version 7)\n'
-            f'  (lib (name "{CUSTOM_LIB}")(type "KiCad")(uri "${{KIPRJMOD}}/{CUSTOM_LIB}.pretty")'
-            '(options "")(descr "Projekt-Footprints"))\n)\n')
+            f'  (lib (name "{CUSTOM_LIB}")(type "KiCad")(uri "${{KIPRJMOD}}/{rel}/{CUSTOM_LIB}.pretty")'
+            '(options "")(descr "Gemeinsame Footprints (lib/kicad)"))\n)\n')
     sym = kicad_dir / "sym-lib-table"
     if not sym.exists():
         sym.write_text(
             '(sym_lib_table\n  (version 7)\n'
-            f'  (lib (name "{CUSTOM_LIB}")(type "KiCad")(uri "${{KIPRJMOD}}/{CUSTOM_LIB}.kicad_sym")'
-            '(options "")(descr "Projekt-Symbole (erzeugt)"))\n)\n')
+            f'  (lib (name "{CUSTOM_LIB}")(type "KiCad")(uri "${{KIPRJMOD}}/{rel}/{CUSTOM_LIB}.kicad_sym")'
+            '(options "")(descr "Gemeinsame Symbole (lib/kicad, erzeugt)"))\n)\n')
 
 
 def write_symbol_library(path: Path, custom_syms: dict, merge: bool = False):
     """
     Selbst gezeichnete Symbole zusätzlich als Bibliothek ablegen.
-    merge=True behält vorhandene Symbole (für ein zweites Projekt im selben Ordner).
+    merge=True behält vorhandene Symbole (die Bibliothek teilen sich alle Projekte).
     """
     by_name = {}
     if merge and path.exists():
@@ -599,7 +602,7 @@ def write_symbol_library(path: Path, custom_syms: dict, merge: bool = False):
         s[1] = lid.split(":", 1)[1]
         by_name[s[1]] = sexpdata.dumps(s)
     syms = ["  " + by_name[n] for n in sorted(by_name)]
-    path.write_text("(kicad_symbol_lib (version 20220914) (generator badheizkoerper_ir)\n"
+    path.write_text("(kicad_symbol_lib (version 20220914) (generator esp-hardware)\n"
                     + "\n".join(syms) + "\n)\n")
 
 

@@ -39,7 +39,7 @@ HALF_W = 8.75             # Platinenbreite 17,5 mm; Auflage nur außen (je 1,0 m
 TRACK = 0.4
 
 ORIGIN = (100.0, 100.0)   # Lage auf dem Blatt
-FP_DIR = Path(__file__).parent / "kicad" / "badheizkoerper.pretty"
+FP_DIR = Path(__file__).resolve().parents[2] / "lib" / "kicad" / "esp-hardware.pretty"
 
 
 def outline():
@@ -164,9 +164,9 @@ def write_tasterplatine_pcb(circuit, out_path: Path, project: str = "tasterplati
 
     sw, j = parts["button"], parts["j_kante"]
     items = []
-    items.append(_footprint("badheizkoerper:CK_EITS_THT_RightAngle", sw.ref, sw.value,
+    items.append(_footprint("esp-hardware:CK_EITS_THT_RightAngle", sw.ref, sw.value,
                             0, EITS_Y, EITS_ROT, pad_nets(sw), _uid("sym", project, "button")))
-    items.append(_footprint("badheizkoerper:Tasterplatine_Kante", j.ref, j.value,
+    items.append(_footprint("esp-hardware:Tasterplatine_Kante", j.ref, j.value,
                             0, 0, 0, pad_nets(j), _uid("sym", project, "j_kante")))
 
     pts = outline()

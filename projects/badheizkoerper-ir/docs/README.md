@@ -27,4 +27,4 @@ Nicht im Repository (Urheberrecht des Herstellers), nur verlinkt:
 
 - RECOM RAC05-K: https://recom-power.com/pdf/Powerline_AC-DC/RAC05-K.pdf
 - C&K / Littelfuse EITS: https://www.littelfuse.com/assetdocs/littelfuse-ck-tactile-eits-series-datasheet?assetguid=e51357b1-0001-483a-a083-8385239a496b
-- BOPLA SE 420 EU (Zeichnung): liegt im Wurzelverzeichnis
+- BOPLA SE 420 EU (Zeichnungen PDF/DXF): `../../../datasheets/bopla/`
