@@ -55,8 +55,10 @@ mit `tools/ci_build.sh`:
 1. KiCad-Dateien aus dem Code erzeugen (`GENERATE` in `ci.conf`) und mit dem
    eingecheckten Stand vergleichen. Weichen sie ab, schlägt der Job fehl und
    `abweichungen.diff` zeigt, was fehlt: dann lokal neu erzeugen und einchecken.
-2. Je Platine exportieren: Schaltplan-PDF, ERC- und DRC-Bericht, Gerber und
-   Bohrdaten (`<board>-gerber.zip`), Platinen-PDF, Vorschaubilder oben/unten,
+2. Je Platine exportieren: Schaltplan-PDF (`<board>-schaltplan.pdf`), ERC- und DRC-Bericht, Gerber und
+   Bohrdaten (`<board>-gerber.zip`), Platinen-PDFs (`<board>-platine-uebersicht.pdf`
+   mit allen Lagen übereinander, `<board>-platine-lagen.pdf` mit einer Seite je
+   Lage: Kupfer, Bestückungsdruck, Fab), Vorschaubilder oben/unten,
    Stückliste und Bestückdaten im JLCPCB-Format (`tools/export_jlcpcb.py`).
 3. Eingecheckte Stückliste (`BOM_CHECK`) mit der erzeugten vergleichen
    (nur Warnung, `bom-abweichungen.diff`).

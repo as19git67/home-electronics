@@ -83,8 +83,14 @@ for b in $BOARDS; do
   kicad-cli pcb export drill --format excellon --excellon-separate-th --generate-map --map-format pdf \
     -o "$d/gerber/" "kicad/$b.kicad_pcb" >/dev/null
   (cd "$d/gerber" && python3 -m zipfile -c "../$b-gerber.zip" ./*)
-  kicad-cli pcb export pdf --mode-single --layers F.Cu,B.Cu,F.SilkS,B.SilkS,F.Fab,Edge.Cuts \
-    -o "$d/$b-platine.pdf" "kicad/$b.kicad_pcb" >/dev/null
+  # Platinen-PDF: Übersicht (alle Lagen übereinander) und je Lage eine Seite,
+  # auf A4 mit Schriftfeld skaliert
+  kicad-cli pcb export pdf --mode-single --scale 0 --include-border-title \
+    --layers F.Cu,B.Cu,F.SilkS,B.SilkS,Edge.Cuts \
+    -o "$d/$b-platine-uebersicht.pdf" "kicad/$b.kicad_pcb" >/dev/null
+  kicad-cli pcb export pdf --mode-multipage --scale 0 --include-border-title --sketch-pads-on-fab-layers \
+    --layers F.Cu,B.Cu,F.SilkS,B.SilkS,F.Fab,B.Fab --common-layers Edge.Cuts \
+    -o "$d/$b-platine-lagen.pdf" "kicad/$b.kicad_pcb" >/dev/null
   kicad-cli pcb render --side top --quality basic -w 1600 -h 1000 -o "$d/$b-oben.png" "kicad/$b.kicad_pcb" >/dev/null || true
   kicad-cli pcb render --side bottom --quality basic -w 1600 -h 1000 -o "$d/$b-unten.png" "kicad/$b.kicad_pcb" >/dev/null || true
   python3 "$REPO/tools/export_jlcpcb.py" "kicad/$b.kicad_pcb" "$d"
