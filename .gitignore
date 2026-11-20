@@ -12,7 +12,11 @@ __pycache__/
 *.lck
 _autosave-*
 fp-info-cache
+.history/
 kicad/production/
 
 # OS
 .DS_Store
+
+# Netzliste für tools/make_main_board.py (wird erzeugt)
+kicad/*.net

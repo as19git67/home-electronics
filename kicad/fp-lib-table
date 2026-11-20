@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "badheizkoerper")(type "KiCad")(uri "${KIPRJMOD}/badheizkoerper.pretty")(options "")(descr "Projekt-Footprints"))
+)

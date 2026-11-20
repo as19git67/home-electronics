@@ -1,0 +1,22 @@
+(version 1)
+
+# Netzspannung (/AC_L, /AC_L_FUSED, /AC_N) zu allem mit Kleinspannung:
+# 8 mm Luft- und Kriechstrecke (verstärkte Isolierung, Schutzklasse II).
+# Teile ohne Netz (Befestigungslöcher) zählen nicht – die Schrauben sitzen im
+# geschlossenen Gehäuse und sind nicht berührbar.
+(rule "Netz zu Kleinspannung 8 mm"
+  (condition "A.NetName == '/AC*' && B.NetName != '/AC*' && B.NetName != ''")
+  (constraint clearance (min 8mm)))
+
+# L und N untereinander (Funktionsisolierung vor dem Netzteil). Die
+# Eingangspins des RAC05 liegen selbst nur 3,9 mm auseinander (1,9 mm Luft).
+(rule "Netz L zu N 1,5 mm"
+  (condition "A.NetName == '/AC*' && B.NetName == '/AC*' && A.NetName != B.NetName")
+  (constraint clearance (min 1.5mm)))
+
+
+# Kupfer zur Platinenkante: 0,2 mm
+# (Fertigungsgrenze z. B. bei JLCPCB). Die ESP32-Pads liegen bewusst 0,3 mm
+# vom Rand, damit die Antenne über die Kante ragt.
+(rule "Kupfer zur Kante 0,2 mm"
+  (constraint edge_clearance (min 0.2mm)))
