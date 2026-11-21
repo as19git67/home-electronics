@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "esp-hardware")(type "KiCad")(uri "${KIPRJMOD}/../../../lib/kicad/esp-hardware.kicad_sym")(options "")(descr "Gemeinsame Symbole (lib/kicad, erzeugt)"))
+)

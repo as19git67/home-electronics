@@ -1,0 +1,704 @@
+"""
+wetterstation – ESP32-Wetterstation mit ESPHome (SKiDL)
+=======================================================
+
+Drei Platinen, alle aus diesem Skript:
+
+1. Hauptplatine (kicad/wetterstation.*) im Außengehäuse am Mast
+   - ESP32-WROOM-32E direkt aufgelötet, eigener 3,3-V-LDO, Programmierleiste
+   - Versorgung 5 V vom Hutschienen-Netzteil: Sicherung, TVS, Verpolschutz,
+     3,3-V-LDO AP7361C
+   - zwei Reed-Eingänge (Windmesser, Regenwippe): Pull-up, RC-Entprellung,
+     Schmitt-Trigger 74LVC2G17, ESD-Schutz
+   - I²C-Bus A (kurz): Luftdruck BMP390 auf der Platine, Anschluss für den
+     abgesetzten Sensorkopf (SHT45 im Strahlungsschutz)
+   - I²C-Bus B (eigener Bus, Kabel bis 2–3 m) zum Windkopf
+   - 16-bit-ADC ADS1115 für den Bodenfeuchtesensor SMT50 (Feuchte und
+     Temperatur, je 0–3 V) und die Versorgungsspannung
+   - Stecker: Molex Micro-Fit 3.0 (rechtwinklig), Sensoren oben, 5 V unten
+2. Windkopf (kicad/windkopf.*) im Gehäuse des Windmessers
+   - Helligkeitssensor VEML7700 (3,3 V kommen über das Kabel)
+3. Sensorkopf (kicad/sensorkopf.*) im Strahlungsschutz
+   - SHT45 (Temperatur/Feuchte), abgesetzt vom Gehäuse
+
+GPIO-Belegung:
+    I²C A (BMP390, ADS1115, Sensorkopf)  GPIO21 (SDA), GPIO22 (SCL)
+    I²C B (Windkopf, VEML7700)           GPIO32 (SDA), GPIO33 (SCL)
+    Windmesser (Reed)                    GPIO34
+    Regenwippe (Reed)                    GPIO35
+    Status-LED                           GPIO4
+
+Aufruf:
+    uv run wetterstation.py
+        -> ERC und KiCad-Schaltpläne kicad/wetterstation.kicad_sch,
+           kicad/windkopf.kicad_sch, kicad/sensorkopf.kicad_sch
+
+Die Schaltpläne werden aus diesem Code erzeugt und sind Dokumentation:
+nicht in KiCad editieren, sondern hier ändern und neu erzeugen.
+"""
+
+import os
+import sys
+from pathlib import Path
+
+# Gemeinsame Werkzeuge (kicad_schematic.py, esp_parts.py) liegen in tools/
+REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO / "tools"))
+
+# ---------------------------------------------------------------------------
+# KiCad-Bibliotheken finden (macOS-Standardinstallation als Fallback)
+# ---------------------------------------------------------------------------
+_MAC_KICAD = Path("/Applications/KiCad/KiCad.app/Contents/SharedSupport")
+if "KICAD_SYMBOL_DIR" not in os.environ and (_MAC_KICAD / "symbols").exists():
+    os.environ["KICAD_SYMBOL_DIR"] = str(_MAC_KICAD / "symbols")
+for _v in ("KICAD10_SYMBOL_DIR", "KICAD9_SYMBOL_DIR", "KICAD8_SYMBOL_DIR",
+           "KICAD7_SYMBOL_DIR", "KICAD6_SYMBOL_DIR"):
+    if "KICAD_SYMBOL_DIR" in os.environ:
+        os.environ.setdefault(_v, os.environ["KICAD_SYMBOL_DIR"])
+
+from skidl import ERC, POWER, SKIDL, TEMPLATE, Net, Part, Pin  # noqa: E402
+
+from esp_parts import AP7361C, ESP32_WROOM  # noqa: E402
+
+# ---------------------------------------------------------------------------
+# Bauteil-Vorlagen
+# ---------------------------------------------------------------------------
+FP_R0603 = "Resistor_SMD:R_0603_1608Metric"
+FP_C0603 = "Capacitor_SMD:C_0603_1608Metric"
+FP_C0805 = "Capacitor_SMD:C_0805_2012Metric"
+FP_C1210 = "Capacitor_SMD:C_1210_3225Metric"
+FP_1206_FUSE = "Fuse:Fuse_1206_3216Metric"
+
+R = Part("Device", "R", dest=TEMPLATE, footprint=FP_R0603)
+C = Part("Device", "C", dest=TEMPLATE, footprint=FP_C0603)
+
+
+def resistor(tag, value, footprint=FP_R0603):
+    return R(value=value, footprint=footprint, tag=tag)
+
+
+def cap(tag, value, footprint=FP_C0603):
+    return C(value=value, footprint=footprint, tag=tag)
+
+
+def terminal(tag, n, value):
+    """Schraubklemme im Raster 3,5 mm (z. B. Phoenix PT 1,5/n-3,5-H oder Nachbau)."""
+    return Part("Connector_Generic", f"Conn_01x{n:02d}", tag=tag, value=value,
+                footprint=f"TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-{n}-3.5-H"
+                          f"_1x{n:02d}_P3.50mm_Horizontal")
+
+
+# Molex Micro-Fit 3.0 (Raster 3 mm), rechtwinklig, Steckseite zur Platinenkante
+MICROFIT = {
+    # Art: (Pins, Footprint, Steckergehäuse fürs Kabel)
+    "1x2": (2, "Connector_Molex:Molex_Micro-Fit_3.0_43650-0200_1x02_P3.00mm_Horizontal", "43650-0272"),
+    "2x1": (2, "Connector_Molex:Molex_Micro-Fit_3.0_43045-0200_2x01_P3.00mm_Horizontal", "43045-0202"),
+    "2x2": (4, "Connector_Molex:Molex_Micro-Fit_3.0_43045-0400_2x02_P3.00mm_Horizontal", "43045-0402"),
+}
+
+
+def microfit(tag, kind, value):
+    """
+    Molex Micro-Fit 3.0 Stiftleiste. Pinbelegung der 2x2-Leisten (Draufsicht,
+    Steckseite oben): links Pin 1 (VCC) und Pin 3 (GND), rechts Pin 2 und 4
+    (SDA/SCL bzw. ADC1/ADC2). 2x1: Pin 1 Signal, Pin 2 GND.
+    """
+    n, fp, mpn = MICROFIT[kind]
+    p = Part("Connector_Generic", f"Conn_01x{n:02d}", tag=tag, value=value, footprint=fp)
+    p.fields["MPN"] = f"Molex {mpn}"
+    return p
+
+
+def solder_pads(tag, n, value):
+    """Lötaugen im Raster 2,54 mm für die Kabeladern der kleinen Sensorplatinen."""
+    return Part("Connector_Generic", f"Conn_01x{n:02d}", tag=tag, value=value,
+                footprint=f"Connector_PinHeader_2.54mm:PinHeader_1x{n:02d}_P2.54mm_Vertical")
+
+
+def esd(tag, io1, io2, vcc, gnd):
+    """Nexperia PRTR5V0U2X: zwei Leitungen gegen ESD/Überspannung auf die Versorgung klemmen."""
+    u = Part("Power_Protection", "PRTR5V0U2X", tag=tag, value="PRTR5V0U2X")
+    u["VCC"] += vcc
+    u["GND"] += gnd
+    u["I/O1"] += io1
+    u["I/O2"] += io2
+    return u
+
+
+# 74LVC2G17 (zwei Schmitt-Trigger-Puffer, SOT-363): eigenes einteiliges Symbol,
+# das KiCad-Symbol hat drei Teile (der Generator zeichnet nur einteilige).
+# Pinbelegung laut Datenblatt (Nexperia/TI, Gehäuse SOT-363/SC-70-6):
+# 1 = 1A, 2 = GND, 3 = 2A, 4 = 2Y, 5 = VCC, 6 = 1Y.
+LVC2G17 = Part(
+    name="74LVC2G17", tool=SKIDL, dest=TEMPLATE, ref_prefix="U",
+    footprint="Package_TO_SOT_SMD:SOT-363_SC-70-6",
+    pins=[Pin(num="1", name="1A", func=Pin.types.INPUT),
+          Pin(num="2", name="GND", func=Pin.types.PWRIN),
+          Pin(num="3", name="2A", func=Pin.types.INPUT),
+          Pin(num="4", name="2Y", func=Pin.types.OUTPUT),
+          Pin(num="5", name="VCC", func=Pin.types.PWRIN),
+          Pin(num="6", name="1Y", func=Pin.types.OUTPUT)],
+)
+LVC2G17.sym_sides = {"left": ["5", "1", "3", "2"], "right": ["6", "4"]}
+
+# Vishay VEML7700-TT (Umgebungslicht, I²C 0x10, VDD 2,5–3,6 V): kein KiCad-Symbol.
+# Pins laut Datenblatt: 1 = SCL, 2 = VDD, 3 = GND, 4 = SDA.
+VEML7700 = Part(
+    name="VEML7700", tool=SKIDL, dest=TEMPLATE, ref_prefix="U",
+    footprint="esp-hardware:Vishay_VEML7700-TT",
+    pins=[Pin(num="1", name="SCL", func=Pin.types.INPUT),
+          Pin(num="2", name="VDD", func=Pin.types.PWRIN),
+          Pin(num="3", name="GND", func=Pin.types.PWRIN),
+          Pin(num="4", name="SDA", func=Pin.types.BIDIR)],
+)
+VEML7700.sym_sides = {"left": ["4", "1"], "right": ["2", "3"]}
+
+# Bosch BMP390 (Luftdruck, LGA-10 2 x 2 mm, VDD/VDDIO 1,65–3,6 V): kein KiCad-Symbol.
+# Pins laut Datenblatt: 1 VDDIO, 2 SCK, 3 VSS, 4 SDI, 5 SDO, 6 CSB, 7 INT,
+# 8 VSS, 9 VSS, 10 VDD. I²C-Adresse 0x76 (SDO an GND) bzw. 0x77 (SDO an VDDIO).
+BMP390 = Part(
+    name="BMP390", tool=SKIDL, dest=TEMPLATE, ref_prefix="U",
+    footprint="esp-hardware:Bosch_BMP390_LGA-10_2x2mm",
+    pins=[Pin(num="1", name="VDDIO", func=Pin.types.PWRIN),
+          Pin(num="2", name="SCK", func=Pin.types.INPUT),
+          Pin(num="3", name="VSS", func=Pin.types.PWRIN),
+          Pin(num="4", name="SDI", func=Pin.types.BIDIR),
+          Pin(num="5", name="SDO", func=Pin.types.INPUT),
+          Pin(num="6", name="CSB", func=Pin.types.INPUT),
+          Pin(num="7", name="INT", func=Pin.types.OUTPUT),
+          Pin(num="8", name="VSS", func=Pin.types.PWRIN),
+          Pin(num="9", name="VSS", func=Pin.types.PWRIN),
+          Pin(num="10", name="VDD", func=Pin.types.PWRIN)],
+)
+BMP390.sym_sides = {"left": ["4", "2", "5", "6"], "right": ["10", "1", "7"],
+                    "bottom": ["3", "8", "9"]}
+
+
+# ---------------------------------------------------------------------------
+# Hauptplatine
+# ---------------------------------------------------------------------------
+def power_input(v5, v3v3, gnd):
+    """
+    5 V vom Hutschienen-Netzteil (z. B. im Verteiler), zweiadrig an J1.
+    Sicherung -> TVS (Spitzen vom Kabel) ->
+    Schottky SS34 gegen Verpolung (~0,35 V Abfall) -> 47 µF Puffer ->
+    AP7361C-33E (3,3 V / 1 A, Dropout ~0,36 V bei 1 A).
+    Kabel kurz halten bzw. >= 0,75 mm², sonst sackt die Spannung bei den
+    WLAN-Stromspitzen (bis ~0,5 A) zu weit ab.
+    """
+    j = microfit("j_dc", "1x2", "5V DC")
+    v_raw, v_fused = Net("V_IN"), Net("V_IN_FUSED")
+    v_raw.drive = POWER
+    j[1] += v_raw
+    j[2] += gnd
+    fuse = Part("Device", "Fuse", tag="f_in", value="1A", footprint=FP_1206_FUSE)
+    fuse[1, 2] += v_raw, v_fused
+    tvs = Part("Device", "D_TVS", tag="tvs_in", value="SMBJ5.0CA",
+               footprint="Diode_SMD:D_SMB")
+    tvs[1, 2] += v_fused, gnd
+    d = Part("Diode", "SS34", tag="d_rev", value="SS34", footprint="Diode_SMD:D_SMA")
+    d["A"] += v_fused
+    d["K"] += v5
+
+    c_bulk = cap("c_5v_bulk", "47uF 16V X5R", FP_C1210)
+    c_bulk[1, 2] += v5, gnd
+    c_hf = cap("c_5v_hf", "100nF")
+    c_hf[1, 2] += v5, gnd
+
+    ldo = AP7361C(tag="ldo_3v3", value="AP7361C-33E")
+    ldo["VI"] += v5
+    ldo["VO"] += v3v3
+    ldo["GND"] += gnd
+    c_li = cap("c_ldo_in", "10uF", FP_C0805)
+    c_li[1, 2] += v5, gnd
+    c_lo = cap("c_ldo_out", "22uF", FP_C0805)
+    c_lo[1, 2] += v3v3, gnd
+
+
+def esp32_module(v5, v3v3, gnd, gpio):
+    """
+    ESP32-WROOM-32E wie beim Badheizkörper: EN 10k + 1 µF, IO0 10k Pull-up,
+    Programmierleiste 1:1 zum Waveshare-FT232-Modul, Zusatzanschluss
+    5 V / frei / GND / IO0 zum Flashen ohne Netzteil. Strapping-Pins
+    IO2, IO5, IO12, IO15 bleiben frei. Antenne an die Platinenkante.
+    gpio: dict ESP-Pinname -> Netz
+    """
+    esp = ESP32_WROOM(tag="esp", value="ESP32-WROOM-32E-N4")
+    esp["VDD"] += v3v3
+    for n in ("1", "15", "38", "39"):
+        esp[n] += gnd
+    en, io0 = Net("ESP_EN"), Net("ESP_IO0")
+    txd0, rxd0 = Net("ESP_TXD0"), Net("ESP_RXD0")
+    esp["EN"] += en
+    esp["IO0"] += io0
+    esp["TXD0/IO1"] += txd0
+    esp["RXD0/IO3"] += rxd0
+    for name, net in gpio.items():
+        esp[name] += net
+    used = {"1", "2", "3", "15", "25", "34", "35", "38", "39"} | {
+        str(esp[name].num) for name in gpio}
+    for pin in esp.pins:
+        if str(pin.num) not in used:
+            pin += NC  # noqa: F821
+
+    c_vdd = cap("c_esp_vdd", "100nF")
+    c_vdd[1, 2] += v3v3, gnd
+    c_bulk = cap("c_esp_bulk", "10uF", FP_C0805)
+    c_bulk[1, 2] += v3v3, gnd
+    r_en = resistor("r_en", "10k")
+    r_en[1, 2] += v3v3, en
+    c_en = cap("c_en", "1uF")
+    c_en[1, 2] += en, gnd
+    r_io0 = resistor("r_io0", "10k")
+    r_io0[1, 2] += v3v3, io0
+
+    prog = Part("Connector_Generic", "Conn_01x06", tag="j_prog", value="FT232 1:1",
+                footprint="Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical")
+    prog[1] += NC  # noqa: F821   VCCIO (Modul) – nicht anschließen
+    prog[2, 3, 4, 5] += gnd, rxd0, txd0, en
+    prog[6] += NC  # noqa: F821   CTS# (Modul)
+    boot = Part("Connector_Generic", "Conn_01x04", tag="j_boot", value="5V/-/GND/IO0",
+                footprint="Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical")
+    boot[1] += v5
+    boot[2] += NC  # noqa: F821
+    boot[3, 4] += gnd, io0
+
+
+def status_led(gpio, gnd):
+    """Grüne LED an GPIO4 (high = an), ca. 1 mA – reicht im Gehäuse zur Kontrolle."""
+    r = resistor("r_led", "1k")
+    led = Part("Device", "LED", tag="led", value="grün",
+               footprint="LED_SMD:LED_0603_1608Metric")
+    gpio & r & led["A K"] & gnd
+    r[2].net.name = "LED_A"
+
+
+def reed_inputs(v3v3, gnd, wind_line, out_wind, out_rain):
+    """
+    Reed-Kontakte schalten nach GND. Je Eingang:
+      10k Pull-up an der Leitung (Kontaktstrom ~0,3 mA), 1k in Reihe,
+      100 nF nach GND -> Anstieg ~1,1 ms, Abfall ~0,1 ms. Prellen (< 1 ms)
+      wird geschluckt; Windrad bis > 100 Hz (bei 2,4 km/h je Hz > 240 km/h).
+      74LVC2G17 macht daraus saubere Flanken für den Pulszähler (PCNT).
+      PRTR5V0U2X klemmt Störungen vom Kabel auf 3,3 V/GND.
+    Windmesser und Regenwippe haben je eine eigene 2-polige Micro-Fit-Leiste
+    (Pin 1 Kontakt, Pin 2 GND).
+    """
+    jw = microfit("j_wind", "2x1", "Windmesser")
+    jw[1, 2] += wind_line, gnd
+    j = microfit("j_rain", "2x1", "Regenwippe")
+    rain_line = Net("RAIN_REED")
+    j[1, 2] += rain_line, gnd
+    esd("esd_reed", wind_line, rain_line, v3v3, gnd)
+
+    u = LVC2G17(tag="schmitt", value="74LVC2G17")
+    u["VCC"] += v3v3
+    u["GND"] += gnd
+    c_u = cap("c_schmitt", "100nF")
+    c_u[1, 2] += v3v3, gnd
+    for name, line, inp, out in (("wind", wind_line, "1A", "1Y"), ("rain", rain_line, "2A", "2Y")):
+        r_pu = resistor(f"r_pu_{name}", "10k")
+        r_pu[1, 2] += v3v3, line
+        node = Net(f"{name.upper()}_RC")
+        r_s = resistor(f"r_s_{name}", "1k")
+        r_s[1, 2] += line, node
+        c = cap(f"c_{name}", "100nF")
+        c[1, 2] += node, gnd
+        u[inp] += node
+    u["1Y"] += out_wind
+    u["2Y"] += out_rain
+
+
+def i2c_local(v3v3, gnd, sda, scl):
+    """
+    I²C-Bus A (100 kHz): BMP390 und ADS1115 auf der Platine, Sensorkopf über
+    ein kurzes Kabel (bis ca. 2 m, 4 Adern). 4,7k Pull-ups, ESD am Stecker.
+    Stecker J6 (Micro-Fit 2x2): 1 +3,3 V, 3 GND, 2 SDA, 4 SCL.
+    """
+    for tag, net in (("r_sda_a", sda), ("r_scl_a", scl)):
+        r = resistor(tag, "4k7")
+        r[1, 2] += v3v3, net
+
+    # Luftdruck: im Gehäuse unkritisch (Druck hängt nicht von der Gehäusewärme ab),
+    # Gehäuse braucht aber einen Druckausgleich (Membranventil).
+    bmp = BMP390(tag="bmp", value="BMP390")
+    bmp["VDD"] += v3v3
+    bmp["VDDIO"] += v3v3
+    bmp["CSB"] += v3v3          # CSB high = I²C
+    bmp["SDO"] += gnd           # Adresse 0x76
+    for gp in bmp["VSS"]:
+        gp += gnd
+    bmp["SDI"] += sda
+    bmp["SCK"] += scl
+    bmp["INT"] += NC  # noqa: F821
+    for tag in ("c_bmp", "c_bmp_io"):   # je 100 nF an VDD und VDDIO (Datenblatt)
+        c = cap(tag, "100nF")
+        c[1, 2] += v3v3, gnd
+
+    j = microfit("j_th", "2x2", "Sensorkopf")
+    j[1, 2, 3, 4] += v3v3, sda, gnd, scl
+    esd("esd_th", sda, scl, v3v3, gnd)
+
+
+def adc_smt50(v5, v3v3, gnd, sda, scl):
+    """
+    TRUEBNER SMT50: Versorgung 3,3–30 V (~3 mA), Ausgänge 0–3 V,
+    Ausgangswiderstand 10 kΩ, nach 300 ms stabil.
+      Feuchte  VWC [%] = U × 50 / 3      Temperatur T [°C] = (U − 0,5) × 100
+    Aderfarben: braun +V, weiß GND, grün Temperatur, gelb Feuchte.
+    ADS1115 (16 bit, ±4,096 V, Eingangswiderstand MΩ) belastet die 10-kΩ-
+    Ausgänge nicht – der ESP32-ADC wäre dafür zu ungenau.
+      AIN0 SMT50 Feuchte, AIN1 SMT50 Temperatur,
+      AIN2 Versorgung (10k/10k: 5 V -> 2,5 V), AIN3 frei (auf GND)
+    Stecker J7 (Micro-Fit 2x2): 1 +5 V (über PTC), 3 GND, 2 Feuchte (ADC1),
+    4 Temperatur (ADC2).
+    Eingänge: ESD-Klemme, 1k + 100 nF (Tiefpass, begrenzt den Strom in die
+    Schutzdioden).
+    """
+    smt_v = Net("SMT50_V")
+    ptc = Part("Device", "Polyfuse", tag="ptc_smt", value="PTC 100mA", footprint=FP_1206_FUSE)
+    ptc[1, 2] += v5, smt_v
+    j = microfit("j_smt", "2x2", "SMT50")
+    moist, temp = Net("SMT50_FEUCHTE"), Net("SMT50_TEMP")
+    j[1, 2, 3, 4] += smt_v, moist, gnd, temp      # braun, gelb, weiß, grün
+    esd("esd_smt", moist, temp, v3v3, gnd)
+
+    ads = Part("Analog_ADC", "ADS1115IDGS", tag="ads", value="ADS1115")
+    ads["VDD"] += v3v3
+    ads["GND"] += gnd
+    ads["ADDR"] += gnd            # Adresse 0x48
+    ads["SDA"] += sda
+    ads["SCL"] += scl
+    ads[2] += NC  # noqa: F821   ALERT/RDY
+    c = cap("c_ads", "100nF")
+    c[1, 2] += v3v3, gnd
+
+    def rc(tag, src, dst):
+        r = resistor(f"r_{tag}", "1k")
+        r[1, 2] += src, dst
+        cc = cap(f"c_{tag}", "100nF")
+        cc[1, 2] += dst, gnd
+
+    ain = [Net(f"ADC_AIN{i}") for i in range(3)]
+    for i, a in enumerate(ain[:3]):
+        ads[f"AIN{i}"] += a
+    rc("ain0", moist, ain[0])
+    rc("ain1", temp, ain[1])
+
+    r1 = resistor("r_vmon_hi", "10k")
+    r2 = resistor("r_vmon_lo", "10k")
+    r1[1, 2] += v5, ain[2]
+    r2[1, 2] += ain[2], gnd
+    c_vm = cap("c_vmon", "100nF")
+    c_vm[1, 2] += ain[2], gnd
+
+    ads["AIN3"] += gnd            # frei
+
+
+def windkopf_link(v3v3, gnd, sda, scl):
+    """
+    I²C-Bus B direkt zum Windkopf (Kabel höchstens 2–3 m), getrennt von Bus A:
+    Ein Fehler am Außenkabel stört BMP390, ADS1115 und SHT45 nicht.
+    - 2,2k Pull-ups (Kabelkapazität ~50–100 pF/m), Takt 50 kHz
+    - PRTR5V0U2X an der Klemme gegen ESD/Einstreuungen vom Kabel
+    - +3,3 V zum Windkopf über PTC (Kurzschluss im Kabel legt die Station nicht lahm)
+    Stecker J8 (Micro-Fit 2x2): 1 +3,3 V, 3 GND, 2 SDA, 4 SCL.
+    Kabel am besten verdrillte Paare (SDA mit GND, SCL mit +3,3 V).
+    Der Reed-Kontakt des Windrads hat einen eigenen Stecker (J4).
+    """
+    for tag, net in (("r_sda_b", sda), ("r_scl_b", scl)):
+        r = resistor(tag, "2k2")
+        r[1, 2] += v3v3, net
+    esd("esd_wk", sda, scl, v3v3, gnd)
+
+    v_wk = Net("+3V3_WK")
+    ptc = Part("Device", "Polyfuse", tag="ptc_wk", value="PTC 100mA", footprint=FP_1206_FUSE)
+    ptc[1, 2] += v3v3, v_wk
+    j = microfit("j_wk", "2x2", "Windkopf")
+    j[1, 2, 3, 4] += v_wk, sda, gnd, scl
+
+
+def mounting_holes():
+    # Zwei Schraubdome im Hutschienengehäuse (diagonal, Ø 3 mm, außen Ø 4,8 mm)
+    for i in range(1, 3):
+        Part("Mechanical", "MountingHole", tag=f"hole{i}", value="Befestigung",
+             footprint="MountingHole:MountingHole_3.2mm_M3")
+
+
+def build_main():
+    gnd = Net("GND")
+    v5 = Net("+5V")
+    v3v3 = Net("+3V3")
+    for n in (gnd, v5, v3v3):
+        n.drive = POWER
+    sda_a, scl_a = Net("IO21_SDA_A"), Net("IO22_SCL_A")
+    sda_b, scl_b = Net("IO32_SDA_B"), Net("IO33_SCL_B")
+    wind, rain = Net("IO34_WIND"), Net("IO35_RAIN")
+    led = Net("IO4_LED")
+    wind_line = Net("WIND_REED")
+
+    power_input(v5, v3v3, gnd)
+    esp32_module(v5, v3v3, gnd, {
+        "IO21": sda_a, "IO22": scl_a, "IO32": sda_b, "IO33": scl_b,
+        "IO34": wind, "IO35": rain, "IO4": led,
+    })
+    status_led(led, gnd)
+    reed_inputs(v3v3, gnd, wind_line, wind, rain)
+    i2c_local(v3v3, gnd, sda_a, scl_a)
+    adc_smt50(v5, v3v3, gnd, sda_a, scl_a)
+    windkopf_link(v3v3, gnd, sda_b, scl_b)
+    mounting_holes()
+    assign_lcsc()
+
+
+# ---------------------------------------------------------------------------
+# Windkopf
+# ---------------------------------------------------------------------------
+def build_windkopf():
+    """
+    Kleine Platine im Gehäuse des Windmessers: VEML7700 (Lichtfenster nach
+    oben, unter einer klaren, UV-beständigen Abdeckung) mit 100 nF + 1 µF.
+    Versorgung 3,3 V und Pull-ups kommen von der Hauptplatine. Klemme J1
+    1:1 wie J8 der Hauptplatine (1 +3,3 V, 2 SDA, 3 GND, 4 SCL). Der
+    Reed-Kontakt des Windrads geht mit eigenem Kabel direkt zur Hauptplatine (J4).
+    """
+    gnd = Net("GND")
+    v3v3 = Net("+3V3")
+    for n in (gnd, v3v3):
+        n.drive = POWER
+    sda, scl = Net("SDA"), Net("SCL")
+
+    j = terminal("j_kabel", 4, "zur Station")
+    j[1, 2, 3, 4] += v3v3, sda, gnd, scl
+
+    u = VEML7700(tag="veml", value="VEML7700-TT")
+    u["VDD"] += v3v3
+    u["GND"] += gnd
+    u["SDA"] += sda
+    u["SCL"] += scl
+    for tag, val in (("c_veml", "100nF"), ("c_veml2", "1uF")):
+        c = cap(tag, val)
+        c[1, 2] += v3v3, gnd
+    assign_lcsc()
+
+# ---------------------------------------------------------------------------
+# Sensorkopf
+# ---------------------------------------------------------------------------
+def build_sensorkopf():
+    """
+    SHT45-AD1F auf einer kleinen Platine im Strahlungsschutz (Lamellenhütte),
+    mindestens 10–20 cm unter/neben dem Stationsgehäuse. Unter dem Sensor kein
+    Kupfer außer den Pads, Platine schmal und ohne Kupferflächen, damit kaum
+    Wärme vom Kabel zum Sensor kommt. Pull-ups sitzen auf der Hauptplatine.
+    """
+    gnd = Net("GND")
+    v3v3 = Net("+3V3")
+    for n in (gnd, v3v3):
+        n.drive = POWER
+    sda, scl = Net("SDA"), Net("SCL")
+    j = solder_pads("j_kabel", 4, "zur Station")
+    j[1, 2, 3, 4] += v3v3, sda, gnd, scl          # 1:1 wie J6 der Hauptplatine
+    sht = Part("Sensor_Humidity", "SHT4x", tag="sht", value="SHT45-AD1F")
+    sht["VDD"] += v3v3
+    sht["VSS"] += gnd
+    sht["SDA"] += sda
+    sht["SCL"] += scl
+    c = cap("c_sht", "100nF")
+    c[1, 2] += v3v3, gnd
+
+
+# ---------------------------------------------------------------------------
+# LCSC-Teilenummern (JLCPCB), nur sicher zugeordnete; Rest siehe README
+# ---------------------------------------------------------------------------
+_SOT23_5 = "Package_TO_SOT_SMD:SOT-23-5"
+LCSC = {
+    ("100R", FP_R0603): "C22775",
+    ("390R", FP_R0603): "C23151",
+    ("1k", FP_R0603): "C21190",
+    ("4k7", FP_R0603): "C23162",
+    ("10k", FP_R0603): "C25804",
+    ("100k", FP_R0603): "C25803",
+    ("100nF", FP_C0603): "C14663",
+    ("1uF", FP_C0603): "C15849",
+    ("47uF 16V X5R", FP_C1210): "C2961286",
+    ("2k2", FP_R0603): "C4190",
+    ("10uF", FP_C0805): "C15850",
+    ("22uF", FP_C0805): "C45783",
+    ("AP7361C-33E", "Package_TO_SOT_SMD:SOT-223-3_TabPin2"): "C500795",
+    ("AP2112K-3.3", _SOT23_5): "C51118",
+    ("ESP32-WROOM-32E-N4", "esp-hardware:ESP32-WROOM-32E_Antenne_kompakt"): "C701341",
+    ("SS34", "Diode_SMD:D_SMA"): "C8678",
+    ("ADS1115", "Package_SO:TSSOP-10_3x3mm_P0.5mm"): "C37593",
+    ("PRTR5V0U2X", "Package_TO_SOT_SMD:SOT-143"): "C12333",
+}
+
+
+def assign_lcsc():
+    import builtins
+    for part in builtins.default_circuit.parts:
+        nr = LCSC.get((part.value, part.footprint))
+        if nr and not part.fields.get("LCSC"):
+            part.fields["LCSC"] = nr
+
+
+KICAD_DIR = Path(__file__).resolve().parent / "kicad"
+
+# ---------------------------------------------------------------------------
+# Schaltplan-Anordnung: tag -> (x, y, Drehung[, gespiegelt][, Beschriftung])
+# ---------------------------------------------------------------------------
+G = 2.54
+
+
+def g(x, y, *rest):
+    """Position im 2,54-mm-Raster (Angabe in Rastern)."""
+    return (round(x * G, 2), round(y * G, 2), *rest)
+
+
+MAIN_LAYOUT = {
+    # Versorgung (oben links)
+    "j_dc":      g(8, 18, 0, True, "A"),
+    "f_in":      g(18, 18, 90, "A"),
+    "tvs_in":    g(25, 23, 270),
+    "d_rev":     g(32, 18, 180, "A"),
+    "c_5v_bulk": g(42, 21, 0),
+    "c_5v_hf":   g(48, 21, 0),
+    "ldo_3v3":   g(66, 18, 0, "A"),
+    "c_ldo_in":  g(57, 21, 0),
+    "c_ldo_out": g(76, 21, 0),
+    "hole1":     g(96, 16, 0, "R"),
+    "hole2":     g(101, 16, 0, "R"),
+    # Reed-Eingänge (links Mitte)
+    "j_wind":     g(8, 41, 0, True, "A"),
+    "j_rain":     g(8, 47, 0, True, "A"),
+    "esd_reed":   g(16, 54, 0, "A"),
+    "r_pu_wind":  g(24, 40, 0),
+    "r_pu_rain":  g(28, 40, 0),
+    "r_s_wind":   g(38, 46, 90, "A"),
+    "r_s_rain":   g(38, 52, 90, "A"),
+    "c_wind":     g(46, 50, 0),
+    "c_rain":     g(50, 56, 0),
+    "schmitt":    g(60, 49, 0, "A"),
+    "c_schmitt":  g(66, 42, 0),
+    # SMT50 + ADC (links unten)
+    "j_smt":      g(8, 72, 0, True, "A"),
+    "ptc_smt":    g(18, 67, 90, "A"),
+    "esd_smt":    g(16, 84, 0, "A"),
+    "r_ain0":     g(31, 74, 90, "A"),
+    "c_ain0":     g(37, 78, 0),
+    "r_ain1":     g(31, 70, 90, "A"),
+    "c_ain1":     g(41, 78, 0),
+    "ads":        g(54, 76, 0, "A"),
+    "c_ads":      g(64, 68, 0),
+    "r_vmon_hi":  g(44, 86, 0),
+    "r_vmon_lo":  g(48, 92, 0),
+    "c_vmon":     g(52, 92, 0),
+    # ESP32 (Mitte)
+    "esp":        g(88, 64, 0, "A"),
+    "c_esp_vdd":  g(62, 58, 0),
+    "c_esp_bulk": g(66, 58, 0),
+    "r_en":       g(74, 50, 0),
+    "c_en":       g(70, 60, 0),
+    "r_io0":      g(78, 50, 0),
+    "j_prog":     g(74, 90, 0, True, "L"),
+    "j_boot":     g(74, 100, 0, True, "L"),
+    "r_led":      g(104, 86, 0),
+    "led":        g(104, 92, 90),
+    # I²C A: BMP390 + Sensorkopf (rechts oben)
+    "r_sda_a":    g(116, 30, 0),
+    "r_scl_a":    g(120, 30, 0),
+    "bmp":        g(132, 34, 0, "A"),
+    "c_bmp":      g(142, 34, 0),
+    "c_bmp_io":   g(146, 34, 0),
+    "j_th":       g(156, 32, 0, False, "R"),
+    "esd_th":     g(150, 44, 0, "A"),
+    # I²C B: direkt zum Windkopf (rechts unten)
+    "r_sda_b":    g(118, 62, 0),
+    "r_scl_b":    g(122, 62, 0),
+    "esd_wk":     g(134, 72, 0, "A"),
+    "ptc_wk":     g(136, 86, 90, "A"),
+    "j_wk":       g(156, 72, 0, False, "R"),
+}
+
+MAIN_NOTES = [
+    (g(4, 9)[0], g(4, 9)[1], "Versorgung 5 V DC (Hutschienen-Netzteil) -> 3,3 V", 2),
+    (g(4, 31)[0], g(4, 31)[1], "Kabel vom Hutschienen-Netzteil: >= 0,75 mm², Ausgang ggf. auf 5,2-5,3 V stellen.\nTVS fängt Spitzen ab, "
+                               "SS34 schützt gegen Verpolung.", 1.27),
+    (g(4, 35)[0], g(4, 35)[1], "Reed-Eingänge: Windmesser und Regenwippe", 2),
+    (g(4, 62)[0], g(4, 62)[1], "Bodenfeuchte SMT50 + ADC ADS1115 (I²C A, 0x48)", 2),
+    (g(40, 102)[0], g(40, 102)[1],
+     "SMT50: braun +V (1), gelb Feuchte (2), weiß GND (3), grün Temperatur (4).\n"
+     "Feuchte = U x 50/3 %, Temperatur = (U - 0,5) x 100 °C.\n"
+     "AIN2 = +5V/2, AIN3 frei.", 1.27),
+    (g(60, 35)[0], g(60, 35)[1], "ESP32-WROOM-32E mit Programmierleiste", 2),
+    (g(112, 24)[0], g(112, 24)[1], "I²C A: Luftdruck BMP390 (0x76) + Sensorkopf SHT45 (0x44)", 2),
+    (g(112, 55)[0], g(112, 55)[1], "I²C B: direkt zum Windkopf mit VEML7700 (0x10), Kabel bis 2-3 m", 2),
+    (g(112, 96)[0], g(112, 96)[1],
+     "Kabel bis 2-3 m, verdrillte Paare SDA/GND und SCL/+3,3 V.\n"
+     "2,2k Pull-ups nur hier, Bus B mit 50 kHz.\n"
+     "Stecker Micro-Fit 3.0: 2x2 Pin 1 VCC, 3 GND, 2 SDA/ADC1, 4 SCL/ADC2;\n"
+     "2x1 Pin 1 Signal, 2 GND; J1 Pin 1 +5 V, 2 GND.", 1.27),
+]
+
+WINDKOPF_LAYOUT = {
+    "j_kabel":    g(20, 40, 0, True, "A"),
+    "veml":       g(50, 42, 0, "A"),
+    "c_veml":     g(62, 42, 0),
+    "c_veml2":    g(66, 42, 0),
+}
+WINDKOPF_NOTES = [
+    (g(6, 30)[0], g(6, 30)[1], "Windkopf – VEML7700 im Gehäuse des Windmessers", 2),
+    (g(6, 70)[0], g(6, 70)[1],
+     "Klemme J1 1:1 wie J8 auf der Hauptplatine: 1 +3,3 V, 2 SDA, 3 GND, 4 SCL\n"
+     "(Kabel bis 2-3 m, verdrillte Paare). 3,3 V und Pull-ups von der Hauptplatine.\n"
+     "Reed-Kontakt des Windrads mit eigenem Kabel direkt an J4 der Hauptplatine.\n"
+     "VEML7700: Lichtfenster nach oben unter eine klare, UV-beständige Abdeckung.", 1.27),
+]
+
+SENSORKOPF_LAYOUT = {
+    "j_kabel": g(30, 40, 0, True, "A"),
+    "sht":     g(50, 40, 0, "A"),
+    "c_sht":   g(40, 40, 0),
+}
+SENSORKOPF_NOTES = [
+    (g(20, 26)[0], g(20, 26)[1], "Sensorkopf – SHT45 im Strahlungsschutz", 2),
+    (g(20, 52)[0], g(20, 52)[1],
+     "Abgesetzt vom Stationsgehäuse (mind. 10-20 cm), in einer belüfteten Lamellenhütte.\n"
+     "Unter dem Sensor kein Kupfer außer den Pads, Platine ohne Kupferflächen.\n"
+     "Pull-ups (4,7 kΩ) auf der Hauptplatine. Kabel bis ca. 2 m.", 1.27),
+]
+
+BOARDS = [
+    # (Projektname, Aufbau, Layout, Hinweise, Titel, Papier)
+    ("wetterstation", build_main, MAIN_LAYOUT, MAIN_NOTES, "Wetterstation – Hauptplatine", "A3"),
+    ("windkopf", build_windkopf, WINDKOPF_LAYOUT, WINDKOPF_NOTES, "Wetterstation – Windkopf", "A4"),
+    ("sensorkopf", build_sensorkopf, SENSORKOPF_LAYOUT, SENSORKOPF_NOTES,
+     "Wetterstation – Sensorkopf", "A4"),
+]
+
+
+if __name__ == "__main__":
+    import builtins
+
+    from kicad_schematic import (verify_with_kicad, write_lib_tables, write_project_file,
+                                 write_schematic)
+
+    KICAD_DIR.mkdir(exist_ok=True)
+    write_lib_tables(KICAD_DIR)
+    for project, build, layout, notes, title, paper in BOARDS:
+        builtins.default_circuit.reset()
+        build()
+        ERC()
+        if write_project_file(KICAD_DIR, project):
+            print(f"KiCad-Projekt angelegt: kicad/{project}.kicad_pro")
+        sch = KICAD_DIR / f"{project}.kicad_sch"
+        write_schematic(builtins.default_circuit, layout, notes, sch, project,
+                        title=title, paper=paper, source="wetterstation.py",
+                        )
+        print(f"Schaltplan: kicad/{project}.kicad_sch")
+        result = verify_with_kicad(builtins.default_circuit, sch)
+        if result is None:
+            print("Hinweis: Gegenprobe mit KiCad übersprungen (kicad-cli nicht gefunden)")
+        elif result:
+            print(f"Gegenprobe mit KiCad: {project} stimmt")
+        else:
+            raise SystemExit(f"FEHLER: {project} – Schaltplan weicht von der Schaltung ab!")
