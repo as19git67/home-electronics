@@ -14,8 +14,8 @@ KiCad-Schaltpläne. Gemeinsam genutzt (siehe [README im Wurzelverzeichnis](../..
 
 **Stand:** Schaltpläne aller drei Platinen (ERC und Gegenprobe mit KiCad ohne
 Fehler), ESPHome-Konfiguration und eine erste, vollständig geroutete
-Hauptplatine für das Hutschienengehäuse (siehe „Platine“). Windkopf und
-Sensorkopf haben noch kein Layout.
+Hauptplatine für das Hutschienengehäuse (siehe „Platine“) und das fertige
+Layout des Sensorkopfs. Der Windkopf hat noch kein Layout.
 
 ## Aufbau
 
@@ -78,6 +78,20 @@ Nacharbeiten** in KiCad.
 
 Vor der Bestellung im PCB-Editor: Leitungen glätten, Bestückungsdruck
 aufräumen, Lage der Stecker und Dome am echten Gehäuse nachmessen.
+
+## Platine (Sensorkopf)
+
+12 × 42 mm, komplett aus Code (`tools/make_sensorkopf.py`, Python von KiCad 10)
+– dort ändern und neu erzeugen, nicht in KiCad:
+
+- SHT45 an der Spitze, 100 nF daneben, keine Kupferflächen.
+- Zwei gefräste Längsschlitze (1,2 × 18 mm) hinter dem Sensor: Die vier
+  Leitungen laufen auf dem Mittelsteg, über die Platine kommt kaum Wärme vom
+  Kabel zum Sensor.
+- Vier Lötaugen (2,54 mm) für das Kabel: 1 +3,3 V, 2 SDA, 3 GND, 4 SCL, 1:1 wie
+  J6 der Hauptplatine. Darunter zwei Löcher (Ø 2,2 mm) für einen Kabelbinder.
+- Einbau senkrecht in der Mitte der Lamellenhütte, Sensor nach unten; alles
+  außer dem Sensor lackieren.
 
 ## Stecker (Molex Micro-Fit 3.0, rechtwinklig)
 
@@ -225,6 +239,6 @@ Bedrahtet bzw. von Hand: Micro-Fit-Leisten (Hauptplatine), Schraubklemmen
 ## Offene Punkte
 
 - Lage der Schraubdome (nicht gespiegelt?) und Bauhöhe am Gehäuse prüfen.
-- Layouts von Windkopf und Sensorkopf.
+- Layout des Windkopfs.
 - Footprints VEML7700-TT (Windkopf) und BMP390 gegen die Herstellerzeichnungen prüfen.
 - Umrechnungsfaktoren von Windmesser und Regenwippe der konkreten Geber.
