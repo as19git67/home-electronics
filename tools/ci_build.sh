@@ -12,6 +12,10 @@
 #   BOM_CHECK  "datei:board" – eingecheckte JLCPCB-Stückliste gegen die erzeugte prüfen
 #   GERBER_LAYERS  Lagen für die Gerber (Standard: 2 Lagen, siehe unten)
 #
+# Umgebung: FT_DIR = Checkout des Plugins „Fabrication Toolkit“ (in der CI
+# gesetzt). Dann läuft es für jede Platine über seine Kommandozeile, mit den
+# Optionen aus kicad/fabrication-toolkit-options.json (wie in KiCad gespeichert).
+#
 # Exit-Code 1, wenn die erzeugten Dateien nicht zum eingecheckten Stand passen
 # (Exporte werden trotzdem vollständig erzeugt).
 set -eu
@@ -73,6 +77,26 @@ for b in $BOARDS; do
   d="$OUT/$b"
   mkdir -p "$d/gerber"
   echo "== $NAME: Exporte für $b"
+  # Mit der KiCad-Version im Container öffnen und im aktuellen Format speichern
+  # (Kopie in kicad-aktuell/). Meldet, wenn sich das Dateiformat dadurch ändert.
+  mkdir -p "$d/kicad-aktuell"
+  for f in "kicad/$b.kicad_sch" "kicad/$b.kicad_pcb"; do
+    [ -f "$f" ] || continue
+    cp "$f" "$d/kicad-aktuell/"
+    c="$d/kicad-aktuell/$(basename "$f")"
+    case $f in
+      *.kicad_sch) kicad-cli sch upgrade --force "$c" >/dev/null ;;
+      *.kicad_pcb) kicad-cli pcb upgrade --force "$c" >/dev/null ;;
+    esac
+    alt=$(grep -m1 -o '(version [0-9]*)' "$f" || true)
+    neu=$(grep -m1 -o '(version [0-9]*)' "$c" || true)
+    if [ "$alt" != "$neu" ]; then
+      echo "::warning::$NAME: $f ist im Format $alt, KiCad $(kicad-cli version) speichert $neu (neu gespeichert in kicad-aktuell/)."
+      echo ":warning: \`$f\`: Dateiformat $alt, aktuelles KiCad speichert $neu (siehe \`kicad-aktuell/\`)." >> "$SUMMARY"
+    fi
+  done
+  if [ -f "kicad/$b.kicad_pro" ]; then cp "kicad/$b.kicad_pro" "$d/kicad-aktuell/"; fi
+
   if [ -f "kicad/$b.kicad_sch" ]; then
     kicad-cli sch export pdf -o "$d/$b-schaltplan.pdf" "kicad/$b.kicad_sch"
     kicad-cli sch erc --format report --severity-all -o "$d/$b-erc.rpt" "kicad/$b.kicad_sch" || true
@@ -94,6 +118,38 @@ for b in $BOARDS; do
   kicad-cli pcb render --side top --quality basic -w 1600 -h 1000 -o "$d/$b-oben.png" "kicad/$b.kicad_pcb" >/dev/null || true
   kicad-cli pcb render --side bottom --quality basic -w 1600 -h 1000 -o "$d/$b-unten.png" "kicad/$b.kicad_pcb" >/dev/null || true
   python3 "$REPO/tools/export_jlcpcb.py" "kicad/$b.kicad_pcb" "$d"
+
+  # Plugin „Fabrication Toolkit“ (JLCPCB-Fertigungsdaten mit Drehkorrekturen)
+  # auf einer Kopie des kicad-Ordners, damit nichts im Repo entsteht
+  if [ -n "${FT_DIR:-}" ]; then
+    tmp=$(mktemp -d)
+    cp -r kicad/. "$tmp/"
+    rm -rf "$tmp/production"
+    ft_args=$(python3 - "kicad/fabrication-toolkit-options.json" <<'PY'
+import json, sys
+try:
+    o = json.load(open(sys.argv[1]))
+except FileNotFoundError:
+    o = {"AUTO TRANSLATE": True, "AUTO FILL": True, "EXCLUDE DNP": True}
+flags = {"AUTO TRANSLATE": "-t", "AUTO FILL": "-f", "EXCLUDE DNP": "-e",
+         "EXTEND_EDGE_CUT": "-u1", "ALTERNATIVE_EDGE_CUT": "-u2", "ALL_ACTIVE_LAYERS": "-aaL"}
+args = [f for k, f in flags.items() if o.get(k)]
+if o.get("EXTRA_LAYERS"):
+    args += ["-aL", o["EXTRA_LAYERS"]]
+print(" ".join(args))
+PY
+)
+    echo "== $NAME: Fabrication Toolkit für $b ($ft_args)"
+    # shellcheck disable=SC2086
+    (cd "$FT_DIR" && python3 -m plugins.cli -p "$tmp/$b.kicad_pcb" $ft_args -nI -nB 2>&1 | grep -v "^[0-9:]*: Debug:" || true)
+    if [ -d "$tmp/production" ]; then
+      mkdir -p "$d/fabrication-toolkit"
+      cp -r "$tmp/production/." "$d/fabrication-toolkit/"
+    else
+      echo "::warning::$NAME: Fabrication Toolkit hat für $b nichts erzeugt."
+    fi
+    rm -rf "$tmp"
+  fi
   {
     echo "<details><summary>$b: ERC/DRC</summary>"
     echo
