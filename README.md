@@ -60,8 +60,25 @@ mit `tools/ci_build.sh`:
    mit allen Lagen übereinander, `<board>-platine-lagen.pdf` mit einer Seite je
    Lage: Kupfer, Bestückungsdruck, Fab), Vorschaubilder oben/unten,
    Stückliste und Bestückdaten im JLCPCB-Format (`tools/export_jlcpcb.py`).
-3. Eingecheckte Stückliste (`BOM_CHECK`) mit der erzeugten vergleichen
+3. Je Platine Schaltplan und Board mit dem KiCad aus dem Container öffnen und
+   im aktuellen Format speichern (`<board>/kicad-aktuell/`). Ändert sich dabei
+   das Dateiformat (neue KiCad-Version), gibt es eine Warnung; dann die Dateien
+   lokal mit dem neuen KiCad öffnen und speichern.
+4. Plugin **Fabrication Toolkit** über seine Kommandozeile laufen lassen, mit
+   den Optionen aus `kicad/fabrication-toolkit-options.json` (wie in KiCad
+   eingestellt). Ergebnis wie im Plugin unter `<board>/fabrication-toolkit/`:
+   Gerber-zip, `bom.csv`, `positions.csv` (mit den Drehkorrekturen des Plugins),
+   `designators.csv`, `netlist.ipc`. Version fest in `.github/workflows/kicad.yml`
+   (`FT_VERSION`).
+5. Eingecheckte Stückliste (`BOM_CHECK`) mit der erzeugten vergleichen
    (nur Warnung, `bom-abweichungen.diff`).
+
+Für die Bestellung bei JLCPCB die Dateien aus `fabrication-toolkit/` nehmen;
+`<board>-bom-jlcpcb.csv`/`-cpl-jlcpcb.csv` sind eine einfache Gegenprobe ohne
+Drehkorrekturen.
+
+Das Image `kicad/kicad:10.0` bringt immer die neueste 10.0.x-Version mit. Für
+KiCad 11 dort die Versionsnummer ändern.
 
 Die Ergebnisse liegen als Artefakt (Name = Projekt) 30 Tage am Workflow-Lauf,
 eine Kurzfassung von ERC/DRC steht in der Zusammenfassung des Laufs.
@@ -74,5 +91,6 @@ Lokal geht dasselbe mit
 (Ausgabe nach `out/badheizkoerper-ir/`, nicht eingecheckt). Achtung: das
 Skript speichert die erzeugten Dateien einmal mit `kicad-cli` neu.
 
-Die Drehungen in den Bestückdaten sind die KiCad-Werte; vor der Bestellung in
-der Bestückungsvorschau von JLCPCB prüfen.
+Lokal läuft das Fabrication Toolkit mit, wenn `FT_DIR` auf einen Checkout des
+Plugins zeigt. Drehungen vor der Bestellung in der Bestückungsvorschau von
+JLCPCB prüfen.

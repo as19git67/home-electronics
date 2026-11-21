@@ -46,11 +46,16 @@ jobs:
       KICAD_SYMBOL_DIR: /usr/share/kicad/symbols
       KICAD_FOOTPRINT_DIR: /usr/share/kicad/footprints
       UV_PYTHON: /usr/bin/python3
+      # Fabrication Toolkit (JLCPCB-Plugin), feste Version für reproduzierbare Ausgaben
+      FT_VERSION: 5.3.1
+      FT_DIR: /tmp/fabrication-toolkit
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
         with:
           enable-cache: true
+      - name: Plugin Fabrication Toolkit holen
+        run: git clone --quiet --depth 1 --branch "$FT_VERSION" https://github.com/bennymeg/Fabrication-Toolkit "$FT_DIR"
       - name: Erzeugen, prüfen, exportieren
         run: |
           # Repo gehört im Container einem anderen Benutzer, sonst verweigert git
