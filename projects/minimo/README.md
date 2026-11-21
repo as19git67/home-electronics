@@ -13,12 +13,14 @@ Strommessung und Akku-Anbindung.
 - [`docs/erkenntnisse.md`](docs/erkenntnisse.md) – alles, was über den Mäher
   bekannt ist: Steckerbelegungen der Motoren und des Akkus, Messwerte,
   Bauteile der Originalplatine, Architekturentscheidungen, offene Punkte
+- [`docs/testplatine.md`](docs/testplatine.md) – Konzept der Testplatine:
+  Entscheidungen, Beschaltung, Pinbelegung, offene Punkte
 
 ## Geplante Platinen
 
 | Platine | Zweck | Stand |
 |---|---|---|
-| `testplatine` | Tischaufbau: STM32G474, drei BLDC-Stufen mit Strommessung, Hall-Eingänge, Akkueingang mit NTC/Kennung, USB und SWD; ohne Lader | geplant |
+| `testplatine` | Tischaufbau: STM32G474, 3× DRV8316CT (FOC, Strommessung integriert), Hall-Eingänge, Akkueingang mit NTC/Kennung, Not-Aus, UART und SWD; ohne Lader | Schaltung als Code ([`testplatine.py`](testplatine.py)), Stecker und Layout offen |
 | `hauptplatine` | Kontur der Originalplatine: zusätzlich 5S-Lader, Pi-Header, Sensoren an den Originalpositionen | später |
 | `nav` | ZED-F9P und IMU, steckbar auf die Hauptplatine, feste Schnittstelle | später |
 

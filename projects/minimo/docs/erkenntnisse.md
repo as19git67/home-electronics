@@ -266,3 +266,5 @@ Offen: freie Höhe. Pi 3 kopfüber auf der Hauptplatine ≈ 20 mm (Buchsen nach 
 - [ ] Stoß- und Anhebesensoren lokalisieren (Hall-Sensor oder Schalter?)
 - [x] Architektur: Hauptplatine mit Pi-Header + steckbare Nav-Platine (F9P, IMU); Pi↔STM32 per UART, zusätzlich USB am STM32 für Desktop-Entwicklung; Ethernet erst bei Bedarf (OpenMower v2)
 - [ ] Prüfen, ob das OpenMower-v2-Core-Board einzeln erhältlich ist (Discord) – Alternative: nur ein Minimo-Carrier-Board entwerfen
+- [x] Motorströme nicht messbar (Originalmäher fährt ohne Begrenzungsdraht nicht) → stattdessen Testplatine mit Strommessung, siehe [testplatine.md](testplatine.md)
+- [ ] Rastermaß der Motor- und Akkustecker messen (für die Testplatine)
