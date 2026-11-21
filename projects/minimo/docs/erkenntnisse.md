@@ -1,0 +1,270 @@
+# Minimo-Umbau – Erkenntnisse
+
+Stand: 21.11.2026
+
+## Ziel
+
+Gardena SILENO minimo 250 komplett entkernen und auf OpenMower (ROS, RTK-GNSS, ohne Begrenzungsdraht) umbauen. Die Platinen werden neu entworfen. Als Grundlage dienen die alten tmow-Boards.
+
+---
+
+## 1. Befund am geöffneten Mäher
+
+### Öffnen
+- Äußere Schale: Den grauen Rahmen neben der Stopptaste nach oben ziehen, dann die Schale an den vier Aufnahmen aushaken. Gardena verwendet dafür ein Gabelwerkzeug (Art. 59-32.156.01), das es auch als Nachbau gibt.
+- Elektronikwanne: Torx-Schrauben, Dichtungsstreifen zwischen den Chassishälften (Ersatzteil 574874717). Das HMI-Oberteil (Tastatur) hängt am Flachbandkabel.
+
+### Aufbau der geöffneten Wanne
+- **Hälfte A:** beide Hinterräder mit den Radmotoren (quer, nebeneinander hinter der Achse), dahinter der Akku im Halter, davor die Hauptplatine mit den vier Säulen der Schale. Dazu die USB-Service-Platine neben dem Akku.
+- **Hälfte B:** Mähmotor senkrecht auf dem Mähwerk (10-poliger Stecker am Kabelende, Steckverbindung über die Trennfuge), **Ballastgewicht** (Stahlblock, laut Ersatzteilliste 507,8 g), runde Aufnahme vorne (vermutlich Vorderrad) und viel Freiraum über der Wabenstruktur.
+- Mit Torx-Schrauben verschraubt, umlaufender Dichtungsstreifen.
+- Folgen für das Design: Kabel zum Mähmotor bleibt steckbar. Der Ballast trimmt den Schwerpunkt; wenn er für Elektronik weichen soll, muss das Gewicht an gleicher Stelle ersetzt werden.
+
+### Hauptplatine
+- Etikett: **Main Board Type 15**, 598 91 31-01 **Rev G**, FCC ID ZASHQ-BLE-1J (Bluetooth)
+- Leiterplatte: **MAINBOARD TYPE 15**, 598 91 35-01E
+- Die Bauteile sitzen auf der **Unterseite**. Oben sind nur Vias und Testpunkte zu sehen, dazu Steckverbinder und ein radiales Bauteil mit Aufdruck „104“.
+- Mit Schutzlack überzogen. Testpunkte teilweise ausgespart.
+- **Bauteilseite (Foto 20.11.2026):**
+  - Hauptprozessor: **ST STM32 …ZGT6** (LQFP144, 1 MB Flash), Familie unter orangem Lackstrich verdeckt (Kandidaten z. B. STM32F103ZG, STM32F413ZG)
+  - 5-Pad-Reihe neben dem Prozessor, unbestückt → vermutlich SWD
+  - Macronix-Chip (MXIC) daneben → vermutlich externer SPI-Flash
+  - Bluetooth-Modul HQ-BLE-1 (590 54 13-01) mit Leiterplattenantenne
+  - Links unten mehrere SO-14/SO-8 → vermutlich Auswertung Begrenzungsdraht
+  - Spule 10 µH + 2× 150 µF/10 V → Logik-Schaltregler
+  - Rechts: 3× TO-252-5 + 2× 3× SO-8 → vermutlich Endstufen der drei Motoren; LQFP-48 + SOICs → Motor-MCU oder Gate-Treiber (Aufdrucke noch offen); 3× 330 µF Puffer
+  - Mitte unten: DPAKs, große Diode, 4 Shunt-Widerstände, 10 MΩ → vermutlich Ladepfad
+- **Vorderer Zapfen der Platine (Fotos 20.11.2026):**
+  - Stehende Spule **„104“** (Code in µH → 100 mH), vermutlich **Empfangsspule für den Begrenzungsdraht** → entfällt im Neudesign
+  - Zwei längliche THT-Lötstellen links/rechts neben den Säulenhaltern = **Ladekontakte** (bestätigt). Einer läuft am Platinenrand direkt zur **ES3B** (Eingangsdiode, Rückstromsperre Akku → Kontakte).
+  - Rundes Loch, darunter graue strukturierte Kunststofffläche → Funktion offen (Stopptaste? Lichtleiter?)
+  - Unterseite: schwarzer Gummirahmen mit zwei Bechern (fluchten mit den Säulenhaltern) und grün oxidierter Metallplatte in der Mitte → Funktion offen; Grünspan deutet auf Feuchtigkeit an dieser Stelle hin
+- **Nahaufnahmen (20.11.2026):**
+  - LQFP-48: **ST STM8S105…** (vermutlich STM8S105C6, 8-Bit) → Zweit-MCU im Motorbereich
+  - Mähmotor-Stufe (am 8/10-poligen Stecker): **3 onsemi-Leistungsbausteine** mit großer Lasche und 7–8 Pins (Aufdruck „…42AN“, Typ nicht sicher lesbar; vermutlich je eine Halbbrücke pro Phase), Shunts **2× R100** (0,1 Ω)
+  - Radmotor-Stufen: je **3× onsemi NTMD5838NL** (Aufdruck „D5838N PM19“, bestätigt; insgesamt 6 Stück, je 3 am Stecker eines Radmotors): Doppel-N-Kanal-MOSFET, 40 V, ca. 20 mΩ, Logic Level, SO-8 → je ein SO-8 = eine Halbbrücke pro Phase. Shunt **R047** (47 mΩ) pro Radmotor.
+  - Ladepfad: **onsemi ES3B** (3 A / 100 V, ultraschnell), DPAK „4P04L“ (vermutlich P-Kanal-FET als Ladeschalter), **4× R200** (0,2 Ω) als Strommessung, 1R00, 10 MΩ
+  - Elkos: 3× 330 µF/35 V (Motorpuffer), 220 µF/35 V, 100 µF/35 V, 2× 150 µF/10 V (Logik)
+  - 2× SOIC-14 neben dem STM8: Funktion offen (Gate-Treiber oder Komparatoren)
+  - Folgerung: Ströme im einstelligen Amperebereich; ES3B legt einen Ladestrom deutlich unter 3 A nahe. Vor der FET-Auswahl trotzdem im Betrieb messen.
+- Größe grob geschätzt: **ca. 21 cm lang, ca. 9–10 cm breit**. Muss noch genau gemessen werden.
+- Vier schwarze Halter mit Schrauben an den Ecken, sehr wahrscheinlich die Säulen für die äußere Schale. Darunter vermutlich Hall-Sensoren für Stoß- und Anhebeerkennung. **Die Positionen müssen auf der neuen Platine exakt übernommen werden.**
+- Großes rundes Loch im vorderen Bereich, vermutlich für die Mechanik der Stopptaste.
+
+### Steckverbinder an der Hauptplatine
+| Stecker | Beschreibung | Vermutete Funktion |
+|---|---|---|
+| 2 × weiß, 2-reihig, 8-polig | je 8 Adern | Radmotoren links/rechts |
+| weiß, 2-reihig, 10-polig | 8 Adern, 2 Kammern leer | Mähmotor |
+| schwarz, Adern rot/gelb, Kabeletikett 293270-04 Rev B | dickere Adern | Akku und/oder Ladekontakte |
+| schwarze Buchse mit grauem Kabel | – | unklar (Schleifensensor-Platine?) |
+| Flachbandkabel (FFC) | – | HMI / Tastatur im Oberteil |
+
+### Weitere Komponenten
+- **Akku** in schwarzem Halter (PC/ABS) neben den Radmotoren. **4 Adern** am Pack: **rot, schwarz, 2× gelb** (vermutlich Plus, Minus und NTC-Paar; gleiche Farbe spricht gegen eine Datenleitung). Kabeletikett 293270-04 Rev B gehört vermutlich zu diesem Kabel → schwarzer Stecker auf der Hauptplatine = Akkuanschluss. Etikett noch nicht fotografiert.
+  - Recherche: Gardena-Ersatzteil 529807401 „Batterie Li-Ion 18 V“, Nachbauten 18–18,5 V / 2500 mAh, Husqvarna-Verwandter 584 85 28-01 mit 18,25 V → **5S** (Ladeschluss 21 V). Schutzelektronik (BMS) gegen Überladung/Kurzschluss dokumentiert → kein Balancer nötig, Lader muss 5S können und ein abgeschaltetes BMS (0 V am Stecker) wecken.
+  - Nachbau-Packs ab ca. 30 €, als Testobjekt für die Ladeschaltung brauchbar.
+  - **Messung 20.11.2026** (Stecker abgezogen):
+    - rot–schwarz: **19,6 V** → **5S bestätigt** (≈ 3,92 V/Zelle), BMS-Ausgang eingeschaltet
+    - gelb–gelb: 14,7 kΩ · schwarz–gelb A: **3,9 kΩ** · schwarz–gelb B: **10,7 kΩ**
+    - 3,9 + 10,7 ≈ 14,7 kΩ → beide Gelben gehen einzeln über je einen Widerstand an Minus, keine direkte Verbindung untereinander
+    - Messspitzen getauscht: gleiche Werte → **reine Widerstände**, keine Halbleiter/Datenleitung
+    - Lage im Stecker: **rot – gelb A (3,9 kΩ) – gelb B (10,7 kΩ) – schwarz** (gelb A neben rot, gelb B neben schwarz)
+    - Erwärmungstest: gelb B (10,7 kΩ) sinkt → **gelb B = NTC (≈10 kΩ bei 25 °C)** gegen Minus. Gelb A (3,9 kΩ) = **Festwiderstand**, vermutlich Akku-Kennung (Typ/Kapazität).
+
+  **Akkustecker, fertig:**
+  | Pos. | Farbe | Funktion |
+  |---|---|---|
+  | 1 | rot | Plus (5S, 15–21 V) |
+  | 2 | gelb A | Kennwiderstand 3,9 kΩ gegen Minus |
+  | 3 | gelb B | NTC ≈10 kΩ gegen Minus |
+  | 4 | schwarz | Minus |
+
+  Für das Design: gelb A und gelb B je mit Pull-up auf 3,3 V an einen ADC des STM32. NTC-Wert für die Ladefreigabe (typisch 0–45 °C), Kennwiderstand zur Plausibilitätsprüfung (Akku gesteckt?).
+- **Kleine Service-Platine mit USB-B-Buchse** neben dem Akku. Meldet sich am PC als „Husqvarna Automower FS USB ACM“.
+- Laut Ersatzteilliste außerdem: separate Platine für den Schleifensensor (Antriebsseite, 597181601), Kabelsatz Hauptplatine (589351003), Ballastgewicht 507,8 g.
+
+### Motoren
+Alle drei Motoren haben **8 Adern**, sind also fast sicher **BLDC mit Hall-Sensoren**: 3 Phasen plus 5 Adern Hall (5 V, GND, H1, H2, H3). Durch Messung noch zu bestätigen.
+
+**Mähmotor**
+- Aufdruck: Husqvarna **5992677-01C**, **1999-1E70059-18VDC**, S/N 310851J1000313
+- Gehört zur Familie des Ersatzteils 599 26 77-04 (Messermotor)
+- 18 V DC Nennspannung
+- Kein Datenblatt gefunden
+
+**Radmotoren**
+- Ersatzteil: Antriebsmotor Hinterrad 529343201
+- Je 8 Adern, 8-poliger Stecker
+- Aufdruck noch nicht erfasst
+
+### Steckerbelegung
+
+Konvention: Blick auf die Kabelseite, Rastnase oben. Reihe A ist oben, Reihe B unten, Position 1 jeweils links.
+
+**Mähmotor (10-polig)**
+| Pos. | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| A (oben) | leer | leer | grau | grün | lila |
+| B (unten) | rot | gelb | weiß | blau | schwarz |
+
+Widerstandsmessung (Motor abgesteckt, 27.10.2026):
+- blau–weiß, blau–gelb, weiß–gelb: je **2,5 Ω** (inkl. Messleitungen)
+- schwarz–grau, schwarz–grün, schwarz–lila: je **8,5 MΩ**
+- alle anderen Kombinationen: offen, auch rot–schwarz
+
+Vorläufige Zuordnung:
+| Ader | Funktion |
+|---|---|
+| blau, weiß, gelb | **Phasen U/V/W** (Reihenfolge offen) |
+| schwarz | **GND Hall** |
+| grau, grün, lila | **Hall-Signale H1–H3** (vermutlich Open-Collector, Pull-ups auf der Hauptplatine) |
+| rot | **Hall-Versorgung** (Spannung offen) |
+
+Diodentest:
+- Plus rot, Minus schwarz: **0,86 V** · Plus schwarz, Minus rot: **sperrt**
+  → Versorgung bestätigt; offenbar Verpolschutz in den Hall-ICs (keine Diode GND→VCC)
+- Plus schwarz, Minus grau/grün/lila: je **0,62 V** · umgekehrt: **sperrt**
+  → Hall-Ausgänge **Open-Collector/Open-Drain**, Diode GND→Ausgang. **Pull-ups auf eigener Platine nötig** (auf MCU-Logikpegel, z. B. 3,3 V)
+
+Am laufenden Originalboard (Motor gesteckt):
+- rot–schwarz: **5 V** → Hall-Versorgung 5 V
+- grau/grün/lila–schwarz: **0 V oder 5 V** je nach Stellung → Pull-ups auf dem Originalboard nach 5 V
+
+Für das eigene Design: Hall mit 5 V versorgen, Pull-ups auf 3,3 V (Open-Collector, daher ohne Pegelwandler), RC-Filter pro Eingang.
+
+Noch offen: Kommutierungsreihenfolge, Hall-Zyklen pro Umdrehung (Polpaarzahl).
+
+**Radmotor links (8-polig)**
+| Pos. | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|
+| A (oben) | schwarz | blau | weiß | gelb |
+| B (unten) | rot | grün | lila | grau |
+
+(Ursprünglich mit Rastnase unten abgelesen und um 180° gedreht umgerechnet.)
+
+Gleiche Farben wie am Mähmotor, aber andere Anordnung.
+
+Messung (20.11.2026, Motor abgesteckt):
+- gelb–weiß, gelb–blau, weiß–blau: je **4,2 Ω** (inkl. Messleitungen; Mähmotor 2,5 Ω)
+- schwarz–grau/lila/grün: je **8 MΩ**
+- gelb–rot, gelb–schwarz: offen
+
+| Ader | Funktion |
+|---|---|
+| gelb, weiß, blau | **Phasen U/V/W** (Reihenfolge offen) |
+| rot | Hall-Versorgung (vermutlich 5 V wie Mähmotor) |
+| schwarz | GND Hall |
+| grau, lila, grün | Hall-Signale H1–H3 (Open-Collector) |
+
+Gleicher Aufbau wie der Mähmotor, höherer Wicklungswiderstand (mehr Windungen, weniger Strom, mehr Drehmoment pro Ampere). Die gleiche Treiberstufe passt für alle drei Motoren.
+**Radmotor rechts (8-polig):** identisch belegt wie links.
+
+---
+
+## 2. Alte tmow-Boards (Eagle 9.6.2)
+
+### tmow_nav – Pi-3-HAT
+- u-blox **ZED-F9P** an Pi-UART (33-Ω-Serienwiderstände) und I²C (2k2 Pull-ups, Qwiic-Buchse). UART2 auf Stiftleiste für RTCM.
+- Aktive Antenne über SMA mit Bias-T. Backup-Akku ML414H.
+- **LSM9DS1** (IMU) und **MCP2515** (CAN) an SPI1. Die Chip-Selects liegen auf GPIO18/17/16, der CAN-Interrupt auf GPIO25. Dafür ist ein eigenes Device-Tree-Overlay nötig.
+- Schwachstellen:
+  - CAN-Abschluss 120 Ω fest bestückt
+  - 3V3 des Pi wird auf den CAN-Stecker geführt und versorgt externe Boards
+  - Pi wird über GPIO-5V gespeist, ohne Rückspeiseschutz
+  - V_USB des ZED-F9P offen (Integration Manual prüfen)
+  - LSM9DS1 abgekündigt
+
+### tmow_mow – Mähwerk-Antrieb
+- ATmega32A + MCP2515 + SN65HVD230, Treiber **DRV10987** (sensorlos, integrierte FETs, ca. 2 A dauerhaft).
+- Schwachstellen:
+  - ATmega bei 3,3 V mit 16 MHz vom MCP2515-CLKOUT, außerhalb der Spezifikation
+  - sensorlos, für Radantriebe ungeeignet
+  - Stromreserve knapp
+  - kein Verpolschutz, keine TVS-Diode, CAN-Abschluss fest
+
+### tmow_power
+- Nur ein Buck-Regler **LM43602** auf 5 V/2 A. EN fest an VIN, kein Eingangsstecker im Plan, keine Ladeschaltung. Die Spule ist überdimensioniert.
+
+### tmow_energy_gustl – vollständigere Version des Energy-Boards
+- Lader **BQ25703A** (NVDC Buck-Boost), 10-mΩ-Shunts, 5 V/6 A über **TPS56637** (schaltbar), 3,3 V über **TPS54308** mit Dioden-ODER aus VIN, VSYS und VBATT.
+- Zwei schaltbare Ausgänge über **TPS2HB16** mit Strommessung, angesteuert per MCP23S08.
+- ATmega32A + CAN, RTC DS3231, OLED, 3 Taster, 4S-Balancer. Platine 144 × 90 mm, 2 Lagen.
+- Schwachstellen:
+  - **für 4S ausgelegt** (CELL_BATPRESZ ≈ 80 % VDDA). Der Minimo-Akku hat 18 V Nennspannung, das spricht für 5S. Dafür wäre ein Lader aus der BQ25730/BQ25731-Familie nötig.
+  - Teiler zur Zellspannungsmessung entladen den Akku dauerhaft, auch bei ausgeschaltetem Schalter (ca. 2,6 mA oberste, ca. 7 mA unterste Zelle). Zusätzlich laufen die Zellen auseinander.
+  - Balancer-Widerstände 47 Ω in 0603: ca. 0,37 W pro Widerstand, Bauform zu klein.
+  - Gate-Source-Spannung am obersten Balancer-FET bei 5S ca. 21 V
+  - am Ladeeingang kein Verpolschutz und keine TVS-Diode
+  - CAN-Abschluss fest; ATmega-Takt wie bei tmow_mow
+- Gut gelöst:
+  - Lader startet im Hi-Z-Zustand
+  - VCC auf dem CAN-Stecker über Lötbrücke SJ2 wählbar (offen lassen)
+  - schaltbare Versorgung der Motor-Boards
+  - RTC für zeitgesteuertes Aufwachen
+
+---
+
+## 3. Architektur (Stand 28.10.2026, Vorschlag)
+
+Leitgedanke: Der ZED-F9P wird einmal gekauft und wandert nie mehr. Er sitzt auf einer eigenen kleinen Platine mit fest definierter Steckschnittstelle. Die Hauptplatine (Lader, Motortreiber, MCU) darf beliebig oft neu.
+
+**Zwei Platinen plus Pi:**
+
+1. **Hauptplatine** (Kontur der Originalplatine): 5S-Lader (BQ2573x-Klasse) mit Verpolschutz und TVS am Dock-Eingang, 3,3-V-Dauerversorgung für den MCU, schaltbare 5-V-Schiene für Pi und Nav-Platine, drei gleiche BLDC-Stufen (Gate-Treiber mit Strommessung, DRV8323-Klasse, plus 6 FETs), **STM32G474** (3 Advanced-Timer, OpAmps, RTC), Hall-Eingänge mit Pull-ups auf 3,3 V und RC-Filter, Stop/Anheben/Stoß hart auf die Gate-Treiber-Enables verdrahtet. **40-polige Buchse für den Pi** (kopfüber, Platz für die Buchsen am Rand). **Steckverbinder für die Nav-Platine.** Kein CAN. Keine ATmega-Firmware wiederverwendbar.
+2. **Nav-Platine** (ca. 40 × 30 mm, auf Abstandshaltern am vorderen Ende, weit weg von den Motorbrücken): neuer **ZED-F9P** mit Antennenbuchse, Bias-T, Backup-Zelle; **IMU** (ICM-42688 oder BMI088). Kein Regler, kein Controller.
+3. **Pi 3/4** auf dem Header der Hauptplatine. Das alte tmow_nav-HAT bleibt als Testaufbau (RTK-Test im Garten).
+
+**Schnittstelle Nav-Platine ↔ Hauptplatine** (feste Belegung, als gemeinsame SKiDL-Teilschaltung; ca. 2×10, 2,54 mm):
+- 3,3 V, GND
+- F9P UART1 TX/RX → Pi PL011 (GPIO14/15, Bluetooth per Overlay aus); UBX raus, RTCM rein
+- F9P I²C (Reserve), TIMEPULSE, RESET, SAFEBOOT
+- IMU SPI (SCK, MISO, MOSI, CS, INT) → STM32
+- 3–4 Reservepins
+
+**Pi ↔ STM32:** UART. Pi 3: Mini-UART (fester Core-Takt). Pi 4: UART2 (GPIO0/1). Beide Wege verdrahten, per Lötbrücke wählbar.
+
+Verworfen: ein einzelnes Board mit CM4 (F9P nicht wiederverwendbar, Respin trifft alles); Pi+HAT-Stapel am CAN-Kabel; drei separate Motorboards; Balancer (Pack hat BMS); OLED/Taster; MCP2515; DS3231.
+
+Sensorik: RTK-GNSS bleibt gesetzt (OpenMower, F9P vorhanden). Vorher Fix-Qualität an den kritischen Stellen des Gartens einen Tag loggen. Kamera später per USB für Hinderniserkennung möglich; LiDAR nur mit anderem Rechner, daher Rechner als austauschbares Modul.
+
+Offen: freie Höhe. Pi 3 kopfüber auf der Hauptplatine ≈ 20 mm (Buchsen nach unten), ohne USB/Ethernet-Buchsen ≈ 10 mm. Pi Zero 2 W ≈ 10 mm, aber nur 512 MB RAM.
+
+---
+
+## 4. Tooling (wie Projekt badheizkoerper-ir)
+
+- **SKiDL + uv** (`uv.lock`), feste Bauteil-Tags, Werte und Footprints im Code
+- Eigener Schaltplan-Generator `kicad_schematic.py`, Netzlistenvergleich mit `kicad-cli`
+- Platzierung per `pcbnew`-Skript (`LAYOUT`-Dict), kritische Leiterbahnen von Hand vorgelegt und gesperrt
+- **Freerouting** headless über DSN/SES, danach DRC mit `kicad-cli`
+- BOM mit LCSC-Nummern für JLCPCB
+- Ein Repo für alle Boards mit gemeinsamer Bibliothek (CAN-Knoten, Regler, Stecker)
+- Leistungspfade (Lader, Motorbrücken) nicht automatisch routen; vermutlich 4 Lagen
+- Keine persönlichen Daten im Repo
+
+---
+
+## 5. Offene Punkte / nächste Schritte
+
+- [x] Mähmotor: Widerstandsmessung aller Aderpaare → Phasen blau/weiß/gelb, Hall rot/schwarz/grau/grün/lila
+- [x] Mähmotor: Diodentest → Versorgung mit Verpolschutz, Ausgänge Open-Collector
+- [x] Radmotoren: Belegung (beide identisch), Phasen 4,2 Ω, Hall wie Mähmotor
+- [ ] Radmotoren: Aufdruck fotografieren (optional), Hall-Spannung am laufenden Board gegenprüfen (optional)
+- [x] Hall-Versorgung Mähmotor: 5 V
+- [ ] Hall-Versorgung Radmotoren messen
+- [ ] Motorströme im Betrieb messen, besonders den Anlaufstrom des Mähmotors
+- [ ] Unterseite der Hauptplatine fotografieren (Mikrocontroller, Motortreiber, Ladeschaltung)
+- [x] Akku: Spannung 19,6 V (5S), gelbe Adern 3,9 kΩ und 10,7 kΩ gegen Minus
+- [x] Akku: Belegung komplett (rot +, gelb A Kennwiderstand 3,9 kΩ, gelb B NTC, schwarz −)
+- [ ] Akku: Etikett fotografieren (optional)
+- [x] Ladekontakte gefunden: Lötlaschen am vorderen Zapfen, ein Kontakt → ES3B
+- [ ] Ladestation: Leerlaufspannung und Polarität an den Kontakten der Station messen; prüfen, ob die Spannung dauerhaft anliegt oder nur bei angedocktem Mäher
+- [ ] Funktion des grauen Kabels klären
+- [ ] Hauptplatine vermessen: Kontur, Schraubpunkte, Halterpositionen, Steckerpositionen, Loch für die Stopptaste
+- [ ] Freie Höhe über der Platine bei geschlossenem Oberteil messen (Platz für Pi und HAT?)
+- [ ] Stoß- und Anhebesensoren lokalisieren (Hall-Sensor oder Schalter?)
+- [x] Architektur: Hauptplatine mit Pi-Header + steckbare Nav-Platine (F9P, IMU); Pi↔STM32 per UART, zusätzlich USB am STM32 für Desktop-Entwicklung; Ethernet erst bei Bedarf (OpenMower v2)
+- [ ] Prüfen, ob das OpenMower-v2-Core-Board einzeln erhältlich ist (Discord) – Alternative: nur ein Minimo-Carrier-Board entwerfen
+- [x] Motorströme nicht messbar (Originalmäher fährt ohne Begrenzungsdraht nicht) → stattdessen Testplatine mit Strommessung, siehe [testplatine.md](testplatine.md)
+- [ ] Rastermaß der Motor- und Akkustecker messen (für die Testplatine)

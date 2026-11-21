@@ -30,7 +30,13 @@ GENERATE="" GENERATED="" BOARDS="" BOM_CHECK=""
 GERBER_LAYERS="F.Cu,B.Cu,F.Paste,B.Paste,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts"
 [ -f "$PROJ/ci.conf" ] && . "$PROJ/ci.conf"
 cd "$PROJ"
-[ -n "$BOARDS" ] || BOARDS=$(for p in kicad/*.kicad_pro; do basename "$p" .kicad_pro; done)
+[ -n "$BOARDS" ] || BOARDS=$(for p in kicad/*.kicad_pro; do if [ -f "$p" ]; then basename "$p" .kicad_pro; fi; done)
+if [ -z "$GENERATE" ] && [ -z "$BOARDS" ]; then
+  echo "== $NAME: keine KiCad-Dateien, nichts zu bauen"
+  echo "## $NAME" >> "$SUMMARY"
+  echo "Noch keine Platine (nur Dokumentation)." >> "$SUMMARY"
+  exit 0
+fi
 
 # Globale KiCad-Bibliothekstabellen anlegen, falls es noch keine gibt (frischer
 # Container), sonst meldet der DRC jede Standardbibliothek als fehlend.
