@@ -141,16 +141,8 @@ sensor:
     filters:
       - multiply: 2.0          # Teiler 10k / 10k an +5 V
 
-  - platform: ads1115
-    ads1115_id: adc
-    multiplexer: A3_GND
-    gain: 4.096
-    name: "Reserve analog"
-    disabled_by_default: true
-    update_interval: 60s
-
   # -------------------------------------------------------------------------
-  # Wind: Reed-Kontakt, entprellt und über Schmitt-Trigger an GPIO34
+  # Wind: Reed-Kontakt (Stecker J4), entprellt und über Schmitt-Trigger an GPIO34
   # -------------------------------------------------------------------------
   - platform: pulse_counter
     id: wind_speed
@@ -188,7 +180,7 @@ sensor:
           send_every: 6
 
   # -------------------------------------------------------------------------
-  # Regen: Reed-Kontakt der Wippe an GPIO35
+  # Regen: Reed-Kontakt der Wippe (Stecker J5) an GPIO35
   # Tages-/Monatssummen am besten in Home Assistant mit "utility_meter"
   # aus "Regen gesamt" bilden.
   # -------------------------------------------------------------------------
@@ -222,12 +214,3 @@ sensor:
 
   - platform: uptime
     name: "Laufzeit"
-
-# Reserve-Eingang an J7 (z. B. ein weiterer Kontakt), bei Bedarf aktivieren:
-# binary_sensor:
-#   - platform: gpio
-#     name: "Reserve"
-#     pin:
-#       number: GPIO27
-#       mode: INPUT_PULLUP
-#       inverted: true

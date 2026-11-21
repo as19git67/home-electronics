@@ -1,0 +1,334 @@
+"""
+Erzeugt die Hauptplatine kicad/wetterstation.kicad_pcb als Startpunkt fürs
+Layout: Kontur für das Hutschienengehäuse (innen 82 × 99 mm), Befestigungslöcher,
+alle Bauteile platziert. Danach routet Freerouting (siehe route_board.sh) und
+finish_board.py legt die GND-Flächen an.
+
+Ab hier wird das Board in KiCad weiterbearbeitet – das Skript überschreibt eine
+vorhandene Datei nur mit --force.
+
+Läuft mit dem Python von KiCad (Modul pcbnew), getestet mit KiCad 10:
+    python3 tools/make_board.py kicad/wetterstation.net [--force]
+Die Netzliste vorher erzeugen:
+    kicad-cli sch export netlist -o kicad/wetterstation.net kicad/wetterstation.kicad_sch
+
+Koordinaten: mm, Ursprung = Platinenmitte, +y nach unten (KiCad).
+Oben (−y) liegen die Stecker (Molex Micro-Fit 3.0) für die Sensoren, unten (+y)
+die 5-V-Einspeisung, rechts die ESP32-Antenne.
+"""
+import os
+import re
+import sys
+import uuid
+from pathlib import Path
+
+import pcbnew
+import sexpdata
+
+ROOT = Path(__file__).resolve().parent.parent
+KICAD = ROOT / "kicad"
+LIB = ROOT.parent.parent / "lib" / "kicad"   # gemeinsame Footprints
+PROJECT = "wetterstation"
+FP_SYS = Path(os.environ.get("KICAD_FOOTPRINT_DIR", "/usr/share/kicad/footprints"))
+OX, OY = 100.0, 100.0          # Platinenmitte auf dem Blatt
+
+# Gehäuse innen 99 × 82 mm (99 mm entlang der Hutschiene angenommen),
+# Platine rundum 0,5 mm kleiner, Ecken mit 2 mm Radius
+BOARD_W, BOARD_H, CORNER_R = 98.0, 81.0, 2.0
+
+# --------------------------------------------------------------------------
+# Feste Positionen: tag -> (x, y, Drehung in Grad)  (Footprint-Ursprung = Pin 1)
+# Molex Micro-Fit 3.0 rechtwinklig: bei 0° zeigt die Steckseite nach −y. Die
+# Vorderkante des Steckers schließt mit der Platinenkante ab.
+# --------------------------------------------------------------------------
+MF_Y = -BOARD_H / 2 + 9.2          # Pin-1-Reihe der oberen Stecker
+PLACE = {
+    "j_wk":   (-40.0, MF_Y, 0),       # Windkopf, I²C B (2x2)
+    "j_wind": (-27.0, MF_Y, 0),       # Windmesser (2x1)
+    "j_rain": (-17.0, MF_Y, 0),       # Regenwippe (2x1)
+    "j_th":   (-3.0, MF_Y, 0),        # Sensorkopf, I²C A (2x2)
+    "j_smt":  (20.0, MF_Y, 0),        # SMT50 (2x2)
+    "j_dc":   (-40.0, -MF_Y, 180),    # 5 V vom Hutschienen-Netzteil, Steckseite unten
+    "esp":    (32.6, 8.0, 270),       # Antenne nach rechts an die Platinenkante
+    "j_prog": (12.0, 36.5, 90),       # Programmierleiste waagerecht unten (FT232 1:1)
+    "j_boot": (30.0, 36.5, 90),       # 5V / frei / GND / IO0
+    # Schraubdome laut Gehäuse (Innenmaß 99 × 82, Blick auf die Bestückungsseite):
+    # 7 mm von links / 16 mm von unten und 7 mm von rechts / 16 mm von oben
+    "hole1":  (-49.5 + 7.0, 41.0 - 16.0, 0),
+    "hole2":  (49.5 - 7.0, -41.0 + 16.0, 0),
+}
+
+# Kleinteile werden in diese Bereiche gepackt (x0, y0, x1, y1), der Reihe nach
+GROUPS = [
+    # Windkopf-Bus B (unter J8)
+    (["ptc_wk", "esd_wk", "r_sda_b", "r_scl_b"], [(-44.0, -25.5, -33.0, -12.0)]),
+    # Reed-Eingänge (unter Windmesser/Regenwippe)
+    (["esd_reed", "schmitt", "c_schmitt", "r_pu_wind", "r_s_wind", "c_wind",
+      "r_pu_rain", "r_s_rain", "c_rain"],
+     [(-31.0, -25.5, -10.0, -14.0)]),
+    # Bus A, BMP390 (weit weg von Regler und ESP32), Sensorkopf
+    (["esd_th", "r_sda_a", "r_scl_a", "bmp", "c_bmp", "c_bmp_io"],
+     [(-8.0, -25.5, 10.0, -16.0)]),
+    # ADS1115, SMT50
+    (["ptc_smt", "esd_smt", "ads", "c_ads", "r_ain0", "c_ain0", "r_ain1", "c_ain1",
+      "r_vmon_hi", "r_vmon_lo", "c_vmon"],
+     [(13.0, -25.5, 38.0, -12.0)]),
+    # ESP32: VDD/EN-Pins liegen oben rechts am Modul
+    (["c_esp_vdd", "c_esp_bulk", "r_en", "c_en"], [(26.0, -9.0, 41.0, -2.6)]),
+    (["r_io0", "led", "r_led"], [(16.0, 19.5, 40.0, 24.0)]),
+    # Einspeisung und 3,3-V-Regler unten links
+    (["f_in", "tvs_in", "d_rev", "c_5v_bulk", "c_5v_hf", "ldo_3v3", "c_ldo_in", "c_ldo_out"],
+     [(-31.0, 14.0, -6.0, 30.0)]),
+]
+
+# Vorverlegte GND-Anbindungen (gesperrt): (tag, Pad, dx, dy) -> kurze Leitung
+# vom Pad nach außen und Via zur GND-Fläche der Unterseite. Freerouting lässt
+# sonst beim BMP390 (LGA, 0,5 mm Raster) ein VSS-Pad offen.
+GND_VIAS = [("bmp", "3", -0.9, 0.0)]
+
+# GND-Flächen auf beiden Lagen: ganze Platine, 0,5 mm vom Rand
+ZONE_INSET = 0.5
+
+# Breitere Leitungen für die Versorgung (Freerouting übernimmt die Netzklasse)
+# Nur die 5-V-Einspeisung breit; +3V3 führt an Pads mit 0,5 mm Raster (BMP390,
+# ADS1115), SMT50 und Windkopf brauchen nur wenige mA.
+POWER_NETS = ["+5V", "Net-(J1-Pin_1)", "Net-(D1-A1)"]
+POWER_WIDTH = 0.5
+SIGNAL_WIDTH = 0.25
+
+
+def mm(v):
+    return pcbnew.FromMM(v)
+
+
+def pt(x, y):
+    return pcbnew.VECTOR2I(mm(OX + x), mm(OY + y))
+
+
+def sym_uuid(tag):
+    return str(uuid.uuid5(uuid.NAMESPACE_URL, "/".join(["sym", PROJECT, tag])))
+
+
+def layout_tags():
+    src = (ROOT / "wetterstation.py").read_text()
+    block = src[src.index("MAIN_LAYOUT = {"):src.index("MAIN_NOTES = [")]
+    return re.findall(r'^\s*"(\w+)":\s*g\(', block, re.M)
+
+
+def parse_netlist(path):
+    data = sexpdata.loads(Path(path).read_text())
+    S = lambda x: x.value() if isinstance(x, sexpdata.Symbol) else x  # noqa: E731
+    kid = lambda n, name: next((c for c in n if isinstance(c, list) and S(c[0]) == name), None)  # noqa: E731
+    comps, nets = {}, {}
+    for c in kid(data, "components")[1:]:
+        ref = kid(c, "ref")[1]
+        comps[ref] = {
+            "value": kid(c, "value")[1],
+            "footprint": kid(c, "footprint")[1] if kid(c, "footprint") else "",
+            "tstamp": kid(c, "tstamps")[1] if kid(c, "tstamps") else kid(c, "tstamp")[1],
+            "fields": {S(f[1][1]): f[2] for f in (kid(c, "fields") or [])[1:]
+                       if isinstance(f, list) and S(f[0]) == "field" and len(f) > 2
+                       and S(f[1][1]) == "LCSC"},
+        }
+    for n in kid(data, "nets")[1:]:
+        name = kid(n, "name")[1]
+        for node in n:
+            if isinstance(node, list) and S(node[0]) == "node":
+                nets[(kid(node, "ref")[1], kid(node, "pin")[1])] = name
+    return comps, nets
+
+
+def load_fp(fpid):
+    lib, name = fpid.split(":", 1)
+    libdir = LIB / f"{lib}.pretty" if lib == "esp-hardware" else FP_SYS / f"{lib}.pretty"
+    fp = pcbnew.FootprintLoad(str(libdir), name)
+    if fp is None:
+        raise SystemExit(f"Footprint nicht gefunden: {fpid} ({libdir})")
+    fp.SetFPID(pcbnew.LIB_ID(lib, name))
+    return fp
+
+
+def outline_points(inset=0.0):
+    """Rechteck mit abgerundeten Ecken als Polygon (für Zonen)."""
+    import math
+    w, h, r = BOARD_W / 2 - inset, BOARD_H / 2 - inset, max(CORNER_R - inset, 0.1)
+    pts = []
+    for cx, cy, a0 in ((w - r, -h + r, -90), (w - r, h - r, 0), (-w + r, h - r, 90), (-w + r, -h + r, 180)):
+        for k in range(7):
+            a = math.radians(a0 + k * 15)
+            pts.append((cx + r * math.cos(a), cy + r * math.sin(a)))
+    return pts
+
+
+def add_outline(board):
+    w, h, r = BOARD_W / 2, BOARD_H / 2, CORNER_R
+    lines = [((-w + r, -h), (w - r, -h)), ((w, -h + r), (w, h - r)),
+             ((w - r, h), (-w + r, h)), ((-w, h - r), (-w, -h + r))]
+    for a, b in lines:
+        seg = pcbnew.PCB_SHAPE(board)
+        seg.SetShape(pcbnew.SHAPE_T_SEGMENT)
+        seg.SetStart(pt(*a))
+        seg.SetEnd(pt(*b))
+        seg.SetLayer(pcbnew.Edge_Cuts)
+        seg.SetWidth(mm(0.1))
+        board.Add(seg)
+    for cx, cy, sx, sy in ((w - r, -h + r, w - r, -h), (w - r, h - r, w, h - r),
+                           (-w + r, h - r, -w + r, h), (-w + r, -h + r, -w, -h + r)):
+        arc = pcbnew.PCB_SHAPE(board)
+        arc.SetShape(pcbnew.SHAPE_T_ARC)
+        arc.SetCenter(pt(cx, cy))
+        arc.SetStart(pt(sx, sy))
+        arc.SetArcAngleAndEnd(pcbnew.EDA_ANGLE(90, pcbnew.DEGREES_T))
+        arc.SetLayer(pcbnew.Edge_Cuts)
+        arc.SetWidth(mm(0.1))
+        board.Add(arc)
+
+
+def courtyard(fp):
+    cy = fp.GetCourtyard(pcbnew.F_CrtYd)
+    return cy.BBox() if cy.OutlineCount() else fp.GetBoundingBox(False)
+
+
+def pack(fps, regions, gap=0.8):
+    """Einfaches Regal-Packen: links nach rechts, Zeile für Zeile."""
+    queue = list(fps)
+    for (x0, y0, x1, y1) in regions:
+        cx, cy, row_h = x0, y0, 0.0
+        rest = []
+        for fp in queue:
+            fp.SetPosition(pt(0, 0))
+            bb = courtyard(fp)
+            w, h = pcbnew.ToMM(bb.GetWidth()), pcbnew.ToMM(bb.GetHeight())
+            offx = OX - pcbnew.ToMM(bb.GetX())   # Ursprung relativ zur linken oberen Ecke
+            offy = OY - pcbnew.ToMM(bb.GetY())
+            if cx + w > x1:
+                cx, cy, row_h = x0, cy + row_h + gap, 0.0
+            if cy + h > y1 or w > x1 - x0:
+                rest.append(fp)
+                continue
+            fp.SetPosition(pt(cx + offx, cy + offy))
+            cx += w + gap
+            row_h = max(row_h, h)
+        queue = rest
+        if not queue:
+            return []
+    return queue
+
+
+def write_netclasses():
+    """Netzklassen in die .kicad_pro schreiben (KiCad liest sie beim Laden des
+    Boards, der DSN-Export für Freerouting übernimmt sie)."""
+    import json
+    pro = KICAD / f"{PROJECT}.kicad_pro"
+    data = json.loads(pro.read_text())
+
+    def cls(name, width, via, drill, prio):
+        return {"name": name, "clearance": 0.2, "track_width": width,
+                "via_diameter": via, "via_drill": drill,
+                "microvia_diameter": 0.3, "microvia_drill": 0.1,
+                "diff_pair_width": 0.2, "diff_pair_gap": 0.25, "diff_pair_via_gap": 0.25,
+                "wire_width": 6, "bus_width": 12, "line_style": 0,
+                "pcb_color": "rgba(0, 0, 0, 0.000)", "schematic_color": "rgba(0, 0, 0, 0.000)",
+                "priority": prio}
+    data["net_settings"] = {
+        "classes": [cls("Default", SIGNAL_WIDTH, 0.6, 0.3, 2147483647),
+                    cls("Versorgung", POWER_WIDTH, 0.8, 0.4, 0)],
+        "meta": {"version": 4},
+        "netclass_patterns": [{"netclass": "Versorgung", "pattern": n} for n in POWER_NETS],
+    }
+    pro.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
+
+
+def main():
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    force = "--force" in sys.argv
+    out = Path(args[1]) if len(args) > 1 else KICAD / f"{PROJECT}.kicad_pcb"
+    if out.exists() and not force:
+        raise SystemExit(f"{out} existiert schon – wird nicht überschrieben (--force).")
+    comps, pin_net = parse_netlist(args[0] if args else KICAD / f"{PROJECT}.net")
+
+    tag_of = {sym_uuid(t): t for t in layout_tags()}
+    board = pcbnew.BOARD()
+    board.SetCopperLayerCount(2)
+    nets = {}
+    for name in sorted(set(pin_net.values())):
+        ni = pcbnew.NETINFO_ITEM(board, name)
+        board.Add(ni)
+        nets[name] = ni
+
+    by_tag = {}
+    for ref, c in sorted(comps.items()):
+        tag = tag_of.get(c["tstamp"].strip("/"))
+        if not tag:
+            raise SystemExit(f"Kein Tag für {ref} ({c['tstamp']})")
+        fp = load_fp(c["footprint"])
+        fp.SetReference(ref)
+        fp.SetValue(c["value"])
+        for fname, fval in c["fields"].items():
+            fp.SetField(fname, fval)          # z. B. LCSC für die JLCPCB-Stückliste
+            fp.GetField(fname).SetVisible(False)
+        # Befestigungslöcher: Stücklisten-Attribut wie im Schaltplan (sonst DRC-Warnung)
+        fp.SetAttributes(fp.GetAttributes() & ~pcbnew.FP_EXCLUDE_FROM_BOM)
+        fp.SetPath(pcbnew.KIID_PATH(f"/{c['tstamp'].strip('/')}"))
+        board.Add(fp)
+        for pad in fp.Pads():
+            name = pin_net.get((ref, pad.GetNumber()))
+            if name:
+                pad.SetNet(nets[name])
+        by_tag[tag] = fp
+
+    for tag, (x, y, rot) in PLACE.items():
+        fp = by_tag[tag]
+        fp.SetPosition(pt(x, y))
+        fp.SetOrientationDegrees(rot)
+
+    placed = set(PLACE)
+    for tags, regions in GROUPS:
+        fps = [by_tag[t] for t in tags]
+        placed |= set(tags)
+        left = pack(fps, regions)
+        if left:
+            raise SystemExit("Kein Platz für: " + ", ".join(f.GetReference() for f in left))
+    missing = set(by_tag) - placed
+    if missing:
+        raise SystemExit(f"Ohne Position: {sorted(missing)}")
+
+    add_outline(board)
+
+    gnd = nets["GND"]
+    for tag, padnum, dx, dy in GND_VIAS:
+        pad = next(p for p in by_tag[tag].Pads() if p.GetNumber() == padnum)
+        a = pad.GetPosition()
+        b = pcbnew.VECTOR2I(a.x + mm(dx), a.y + mm(dy))
+        t = pcbnew.PCB_TRACK(board)
+        t.SetStart(a)
+        t.SetEnd(b)
+        t.SetWidth(mm(0.25))
+        t.SetLayer(pcbnew.F_Cu)
+        t.SetNet(gnd)
+        t.SetLocked(True)
+        board.Add(t)
+        v = pcbnew.PCB_VIA(board)
+        v.SetPosition(b)
+        v.SetWidth(mm(0.6))
+        v.SetDrill(mm(0.3))
+        v.SetNet(gnd)
+        v.SetLocked(True)
+        board.Add(v)
+
+    # Text auf der Unterseite
+    txt = pcbnew.PCB_TEXT(board)
+    txt.SetText("Wetterstation Hauptplatine")
+    txt.SetLayer(pcbnew.B_SilkS)
+    txt.SetMirrored(True)
+    txt.SetPosition(pt(-20.0, 0.0))
+    txt.SetTextSize(pcbnew.VECTOR2I(mm(1.5), mm(1.5)))
+    board.Add(txt)
+
+    board.Save(str(out))
+    write_netclasses()
+    print("Board geschrieben:", out)
+
+
+if __name__ == "__main__":
+    main()

@@ -9,7 +9,7 @@
 		(comment 1 "Erzeugt aus wetterstation.py - Änderungen im Code machen, nicht hier")
 	)
 	(lib_symbols
-		(symbol "Connector_Generic:Conn_01x02"
+		(symbol "Connector_Generic:Conn_01x04"
 			(pin_names
 				(offset 1.016)
 				(hide yes)
@@ -20,7 +20,7 @@
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "J"
-				(at 0 2.54 0)
+				(at 0 5.08 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -29,8 +29,8 @@
 					)
 				)
 			)
-			(property "Value" "Conn_01x02"
-				(at 0 -5.08 0)
+			(property "Value" "Conn_01x04"
+				(at 0 -7.62 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -61,7 +61,7 @@
 					)
 				)
 			)
-			(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(property "Description" "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -94,196 +94,16 @@
 					)
 				)
 			)
-			(symbol "Conn_01x02_1_1"
+			(symbol "Conn_01x04_1_1"
 				(rectangle
-					(start -1.27 1.27)
-					(end 1.27 -3.81)
+					(start -1.27 3.81)
+					(end 1.27 -6.35)
 					(stroke
 						(width 0.254)
 						(type default)
 					)
 					(fill
 						(type background)
-					)
-				)
-				(rectangle
-					(start -1.27 0.127)
-					(end 0 -0.127)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 -2.413)
-					(end 0 -2.667)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(pin passive line
-					(at -5.08 0 0)
-					(length 3.81)
-					(name "Pin_1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -2.54 0)
-					(length 3.81)
-					(name "Pin_2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-		(symbol "Connector_Generic:Conn_01x08"
-			(pin_names
-				(offset 1.016)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "J"
-				(at 0 10.16 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "Conn_01x08"
-				(at 0 -12.7 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Generic connector, single row, 01x08, script generated (kicad-library-utils/schlib/autogen/connector/)"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "connector"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "Connector*:*_1x??_*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "Conn_01x08_1_1"
-				(rectangle
-					(start -1.27 8.89)
-					(end 1.27 -11.43)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(rectangle
-					(start -1.27 7.747)
-					(end 0 7.493)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 5.207)
-					(end 0 4.953)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
 					)
 				)
 				(rectangle
@@ -330,30 +150,8 @@
 						(type none)
 					)
 				)
-				(rectangle
-					(start -1.27 -7.493)
-					(end 0 -7.747)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 -10.033)
-					(end 0 -10.287)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
 				(pin passive line
-					(at -5.08 7.62 0)
+					(at -5.08 2.54 0)
 					(length 3.81)
 					(name "Pin_1"
 						(effects
@@ -371,7 +169,7 @@
 					)
 				)
 				(pin passive line
-					(at -5.08 5.08 0)
+					(at -5.08 0 0)
 					(length 3.81)
 					(name "Pin_2"
 						(effects
@@ -389,7 +187,7 @@
 					)
 				)
 				(pin passive line
-					(at -5.08 2.54 0)
+					(at -5.08 -2.54 0)
 					(length 3.81)
 					(name "Pin_3"
 						(effects
@@ -407,7 +205,7 @@
 					)
 				)
 				(pin passive line
-					(at -5.08 0 0)
+					(at -5.08 -5.08 0)
 					(length 3.81)
 					(name "Pin_4"
 						(effects
@@ -417,78 +215,6 @@
 						)
 					)
 					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -2.54 0)
-					(length 3.81)
-					(name "Pin_5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -5.08 0)
-					(length 3.81)
-					(name "Pin_6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -7.62 0)
-					(length 3.81)
-					(name "Pin_7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -10.16 0)
-					(length 3.81)
-					(name "Pin_8"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "8"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1057,6 +783,17 @@
 			(embedded_fonts no)
 		)
 	)
+	(text "Klemme J1 1:1 wie J8 auf der Hauptplatine: 1 +3,3 V, 2 SDA, 3 GND, 4 SCL\n(Kabel bis 2-3 m, verdrillte Paare). 3,3 V und Pull-ups von der Hauptplatine.\nReed-Kontakt des Windrads mit eigenem Kabel direkt an J2 der Hauptplatine.\nVEML7700: Lichtfenster nach oben unter eine klare, UV-beständige Abdeckung."
+		(exclude_from_sim no)
+		(at 15.24 177.8 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "22af8ef1-ff64-5cc7-8838-d1e5b63a72ad")
+	)
 	(text "Windkopf – VEML7700 im Gehäuse des Windmessers"
 		(exclude_from_sim no)
 		(at 15.24 76.2 0)
@@ -1068,37 +805,6 @@
 			(justify left bottom)
 		)
 		(uuid "39173311-f04a-5a5a-983a-48cae2290e8a")
-	)
-	(text "Klemme J1 1:1 wie J8 auf der Hauptplatine (Kabel bis 2-3 m, verdrillte Paare).\n3,3 V und I²C-Pull-ups kommen von der Hauptplatine.\nReed-Kontakt des Windrads an J2, wird nur ans Kabel durchgereicht.\nVEML7700: Lichtfenster nach oben unter eine klare, UV-beständige Abdeckung."
-		(exclude_from_sim no)
-		(at 15.24 177.8 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "a301ae0e-9b87-597a-bdb6-9a4f615bb9fb")
-	)
-	(wire
-		(pts
-			(xy 58.42 106.68) (xy 58.42 109.22)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "10a790bb-b688-5905-91f1-8216f3e5dfda")
-	)
-	(wire
-		(pts
-			(xy 55.88 149.86) (xy 58.42 149.86)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1520049a-c8bd-5460-9c27-8ea984527d1b")
 	)
 	(wire
 		(pts
@@ -1119,46 +825,6 @@
 			(type default)
 		)
 		(uuid "326d3f1d-4e79-5073-a0a4-2cdab8280e07")
-	)
-	(wire
-		(pts
-			(xy 55.88 106.68) (xy 58.42 106.68)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3cc064cf-44a9-58c2-9641-f2c8b4b5c67a")
-	)
-	(wire
-		(pts
-			(xy 116.84 106.68) (xy 114.3 106.68)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "42d0109a-3de0-58e5-86b5-db026ccae604")
-	)
-	(wire
-		(pts
-			(xy 55.88 111.76) (xy 58.42 111.76)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4ca2f3f9-c221-5662-93f9-6bf797a0d447")
-	)
-	(wire
-		(pts
-			(xy 55.88 147.32) (xy 58.42 147.32)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4ca84db0-d013-56c7-90af-69deaa84eb53")
 	)
 	(wire
 		(pts
@@ -1192,16 +858,6 @@
 	)
 	(wire
 		(pts
-			(xy 55.88 93.98) (xy 58.42 93.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "71565075-3bba-5420-8921-6ca90340410c")
-	)
-	(wire
-		(pts
 			(xy 167.64 102.87) (xy 167.64 100.33)
 		)
 		(stroke
@@ -1212,16 +868,6 @@
 	)
 	(wire
 		(pts
-			(xy 58.42 96.52) (xy 58.42 99.06)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "87b85424-b4b8-5e7c-abea-9a818103287a")
-	)
-	(wire
-		(pts
 			(xy 157.48 110.49) (xy 157.48 113.03)
 		)
 		(stroke
@@ -1229,26 +875,6 @@
 			(type default)
 		)
 		(uuid "96d39e63-5b11-531c-8b2e-38e5dad167ed")
-	)
-	(wire
-		(pts
-			(xy 55.88 109.22) (xy 58.42 109.22)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9839fd31-5364-5350-9bc8-76c7f36b4c37")
-	)
-	(wire
-		(pts
-			(xy 55.88 96.52) (xy 58.42 96.52)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a1b5bb9b-d228-5c67-8cc1-4f51e756eadd")
 	)
 	(wire
 		(pts
@@ -1280,25 +906,25 @@
 		)
 		(uuid "ef7c8888-1f58-5250-ba85-1aabae9435c2")
 	)
-	(label "SCL"
-		(at 114.3 106.68 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
+	(wire
+		(pts
+			(xy 55.88 106.68) (xy 116.84 106.68)
 		)
-		(uuid "32c7d0d5-17d4-5a85-9355-6fbbd671f034")
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f419bad3-c5dc-52f3-83b9-7dba7b4dcc12")
 	)
-	(label "WIND_REED"
-		(at 58.42 147.32 0)
+	(label "SDA"
+		(at 58.42 101.6 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "3fa4aef7-71c7-5e6b-a106-77cd3e8085fd")
+		(uuid "40ec8370-7e4a-5154-90cf-a592f41a0acd")
 	)
 	(label "SDA"
 		(at 114.3 104.14 180)
@@ -1309,36 +935,6 @@
 			(justify right bottom)
 		)
 		(uuid "50e99ee1-68ac-57cd-a96f-69d59715e7ee")
-	)
-	(label "SDA"
-		(at 58.42 93.98 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "79bcd95c-9f47-5d20-8a16-46a70261dd28")
-	)
-	(label "WIND_REED"
-		(at 58.42 111.76 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "b483052d-1cc0-5978-8092-76ac53f657cf")
-	)
-	(label "SCL"
-		(at 58.42 101.6 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "be2d497a-db76-52e5-857d-5a856d297739")
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -1587,7 +1183,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "582c2f03-9088-5010-880e-6e676c0e6c31")
-		(property "Reference" "#PWR10"
+		(property "Reference" "#PWR08"
 			(at 167.64 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -1646,7 +1242,7 @@
 		(instances
 			(project "windkopf"
 				(path "/516b02b3-13b6-557e-a4a2-898e9e762dc8"
-					(reference "#PWR10")
+					(reference "#PWR08")
 					(unit 1)
 				)
 			)
@@ -1663,7 +1259,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "583182c7-6eda-5856-b83b-78dcb708a6af")
-		(property "Reference" "#PWR09"
+		(property "Reference" "#PWR07"
 			(at 157.48 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -1722,14 +1318,92 @@
 		(instances
 			(project "windkopf"
 				(path "/516b02b3-13b6-557e-a4a2-898e9e762dc8"
-					(reference "#PWR09")
+					(reference "#PWR07")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "Connector_Generic:Conn_01x08")
+		(lib_id "power:GND")
+		(at 58.42 104.14 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "73217b24-30c9-5b10-bd37-5997974627cf")
+		(property "Reference" "#PWR05"
+			(at 58.42 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 62.23 104.14 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 58.42 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 58.42 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 58.42 104.14 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f024acc6-d1be-59c2-83ab-1f23966fa004")
+		)
+		(instances
+			(project "windkopf"
+				(path "/516b02b3-13b6-557e-a4a2-898e9e762dc8"
+					(reference "#PWR05")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x04")
 		(at 50.8 101.6 0)
 		(mirror y)
 		(unit 1)
@@ -1741,7 +1415,7 @@
 		(dnp no)
 		(uuid "86da0879-b14b-5e90-ad2e-75218beac1af")
 		(property "Reference" "J1"
-			(at 52.705 88.9 0)
+			(at 52.705 93.98 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1751,7 +1425,7 @@
 			)
 		)
 		(property "Value" "zur Station"
-			(at 52.705 91.44 0)
+			(at 52.705 96.52 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1760,7 +1434,7 @@
 				)
 			)
 		)
-		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-8-3.5-H_1x08_P3.50mm_Horizontal"
+		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-4-3.5-H_1x04_P3.50mm_Horizontal"
 			(at 50.8 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -1804,177 +1478,10 @@
 		(pin "4"
 			(uuid "88115660-988a-5e0e-aac6-596638956d92")
 		)
-		(pin "5"
-			(uuid "333f8516-7322-59a4-9baa-6644db9bc85a")
-		)
-		(pin "6"
-			(uuid "56ee1b76-f291-5fad-83cd-0f8750eb75a4")
-		)
-		(pin "7"
-			(uuid "02bcace4-4f20-50f1-bcdc-a8b5417fb259")
-		)
-		(pin "8"
-			(uuid "62bcaac1-49c8-5284-90b5-0a20017d47fa")
-		)
 		(instances
 			(project "windkopf"
 				(path "/516b02b3-13b6-557e-a4a2-898e9e762dc8"
 					(reference "J1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 58.42 104.14 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "903348fe-e16c-5e9e-9070-0bf2785228ce")
-		(property "Reference" "#PWR01"
-			(at 58.42 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 62.23 104.14 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 58.42 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 58.42 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 58.42 104.14 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "2130b297-56e6-5369-9331-06ff71896178")
-		)
-		(instances
-			(project "windkopf"
-				(path "/516b02b3-13b6-557e-a4a2-898e9e762dc8"
-					(reference "#PWR01")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 58.42 109.22 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "968403a7-f833-5e4b-b26a-c64b6fdc5975")
-		(property "Reference" "#PWR06"
-			(at 58.42 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 62.23 109.22 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 58.42 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 58.42 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 58.42 109.22 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "50d692f4-abf5-575c-9989-ec117a074783")
-		)
-		(instances
-			(project "windkopf"
-				(path "/516b02b3-13b6-557e-a4a2-898e9e762dc8"
-					(reference "#PWR06")
 					(unit 1)
 				)
 			)
@@ -1991,7 +1498,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "9e771ff1-b96a-5d8a-bc86-f66ec1c611bc")
-		(property "Reference" "#PWR08"
+		(property "Reference" "#PWR06"
 			(at 139.7 106.68 0)
 			(hide yes)
 			(show_name no)
@@ -2052,16 +1559,15 @@
 		(instances
 			(project "windkopf"
 				(path "/516b02b3-13b6-557e-a4a2-898e9e762dc8"
-					(reference "#PWR08")
+					(reference "#PWR06")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "Connector_Generic:Conn_01x02")
-		(at 50.8 147.32 0)
-		(mirror y)
+		(lib_id "power:+3V3")
+		(at 58.42 99.06 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2069,164 +1575,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "abd98c3a-1257-5763-a531-b6bf5130ef35")
-		(property "Reference" "J2"
-			(at 52.705 142.24 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "Reed Windrad"
-			(at 52.705 144.78 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-2-3.5-H_1x02_P3.50mm_Horizontal"
-			(at 50.8 147.32 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 50.8 147.32 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 50.8 147.32 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "40040d5d-bab8-5b26-9e77-9769d24c9d5e")
-		)
-		(pin "2"
-			(uuid "36051d57-6cac-5ba9-b5c6-efc20108f687")
-		)
-		(instances
-			(project "windkopf"
-				(path "/516b02b3-13b6-557e-a4a2-898e9e762dc8"
-					(reference "J2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 58.42 149.86 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "b32eb1da-5328-5cef-9622-7d2291bd80bc")
-		(property "Reference" "#PWR07"
-			(at 58.42 149.86 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 62.23 149.86 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 58.42 149.86 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 58.42 149.86 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 58.42 149.86 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "d1edf54d-5fa0-5803-8095-b551a2f0cf2c")
-		)
-		(instances
-			(project "windkopf"
-				(path "/516b02b3-13b6-557e-a4a2-898e9e762dc8"
-					(reference "#PWR07")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 58.42 99.06 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "cc90854b-4767-5884-8cd4-92e2b0cb4c11")
-		(property "Reference" "#PWR05"
+		(uuid "c4f8138a-5f3b-5444-970a-68259b746a25")
+		(property "Reference" "#PWR01"
 			(at 58.42 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -2237,9 +1587,8 @@
 				)
 			)
 		)
-		(property "Value" "GND"
+		(property "Value" "+3V3"
 			(at 62.23 99.06 90)
-			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2282,12 +1631,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "26284d56-444f-5201-8b71-35392c5591e4")
+			(uuid "d543132e-0e3b-5279-9681-dc928b5adcb9")
 		)
 		(instances
 			(project "windkopf"
 				(path "/516b02b3-13b6-557e-a4a2-898e9e762dc8"
-					(reference "#PWR05")
+					(reference "#PWR01")
 					(unit 1)
 				)
 			)

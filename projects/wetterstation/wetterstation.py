@@ -14,10 +14,10 @@ Drei Platinen, alle aus diesem Skript:
      abgesetzten Sensorkopf (SHT45 im Strahlungsschutz)
    - I²C-Bus B (eigener Bus, Kabel bis 2–3 m) zum Windkopf
    - 16-bit-ADC ADS1115 für den Bodenfeuchtesensor SMT50 (Feuchte und
-     Temperatur, je 0–3 V), Versorgungsspannung und einen Reserveeingang
+     Temperatur, je 0–3 V) und die Versorgungsspannung
+   - Stecker: Molex Micro-Fit 3.0 (rechtwinklig), Sensoren oben, 5 V unten
 2. Windkopf (kicad/windkopf.*) im Gehäuse des Windmessers
    - Helligkeitssensor VEML7700 (3,3 V kommen über das Kabel)
-   - Reed-Kontakt des Windrads wird nur durchgereicht
 3. Sensorkopf (kicad/sensorkopf.*) im Strahlungsschutz
    - SHT45 (Temperatur/Feuchte), abgesetzt vom Gehäuse
 
@@ -27,7 +27,6 @@ GPIO-Belegung:
     Windmesser (Reed)                    GPIO34
     Regenwippe (Reed)                    GPIO35
     Status-LED                           GPIO4
-    Reserve (digital, an J7)             GPIO27
 
 Aufruf:
     uv run wetterstation.py
@@ -87,6 +86,27 @@ def terminal(tag, n, value):
     return Part("Connector_Generic", f"Conn_01x{n:02d}", tag=tag, value=value,
                 footprint=f"TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-{n}-3.5-H"
                           f"_1x{n:02d}_P3.50mm_Horizontal")
+
+
+# Molex Micro-Fit 3.0 (Raster 3 mm), rechtwinklig, Steckseite zur Platinenkante
+MICROFIT = {
+    # Art: (Pins, Footprint, Steckergehäuse fürs Kabel)
+    "1x2": (2, "Connector_Molex:Molex_Micro-Fit_3.0_43650-0200_1x02_P3.00mm_Horizontal", "43650-0272"),
+    "2x1": (2, "Connector_Molex:Molex_Micro-Fit_3.0_43045-0200_2x01_P3.00mm_Horizontal", "43045-0202"),
+    "2x2": (4, "Connector_Molex:Molex_Micro-Fit_3.0_43045-0400_2x02_P3.00mm_Horizontal", "43045-0402"),
+}
+
+
+def microfit(tag, kind, value):
+    """
+    Molex Micro-Fit 3.0 Stiftleiste. Pinbelegung der 2x2-Leisten (Draufsicht,
+    Steckseite oben): links Pin 1 (VCC) und Pin 3 (GND), rechts Pin 2 und 4
+    (SDA/SCL bzw. ADC1/ADC2). 2x1: Pin 1 Signal, Pin 2 GND.
+    """
+    n, fp, mpn = MICROFIT[kind]
+    p = Part("Connector_Generic", f"Conn_01x{n:02d}", tag=tag, value=value, footprint=fp)
+    p.fields["MPN"] = f"Molex {mpn}"
+    return p
 
 
 def solder_pads(tag, n, value):
@@ -166,7 +186,7 @@ def power_input(v5, v3v3, gnd):
     Kabel kurz halten bzw. >= 0,75 mm², sonst sackt die Spannung bei den
     WLAN-Stromspitzen (bis ~0,5 A) zu weit ab.
     """
-    j = terminal("j_dc", 2, "5V DC")
+    j = microfit("j_dc", "1x2", "5V DC")
     v_raw, v_fused = Net("V_IN"), Net("V_IN_FUSED")
     v_raw.drive = POWER
     j[1] += v_raw
@@ -261,10 +281,12 @@ def reed_inputs(v3v3, gnd, wind_line, out_wind, out_rain):
       wird geschluckt; Windrad bis > 100 Hz (bei 2,4 km/h je Hz > 240 km/h).
       74LVC2G17 macht daraus saubere Flanken für den Pulszähler (PCNT).
       PRTR5V0U2X klemmt Störungen vom Kabel auf 3,3 V/GND.
-    Der Windmesser kommt über das Windkopf-Kabel (wind_line), die
-    Regenwippe über eine eigene Klemme.
+    Windmesser und Regenwippe haben je eine eigene 2-polige Micro-Fit-Leiste
+    (Pin 1 Kontakt, Pin 2 GND).
     """
-    j = terminal("j_rain", 2, "Regenwippe")
+    jw = microfit("j_wind", "2x1", "Windmesser")
+    jw[1, 2] += wind_line, gnd
+    j = microfit("j_rain", "2x1", "Regenwippe")
     rain_line = Net("RAIN_REED")
     j[1, 2] += rain_line, gnd
     esd("esd_reed", wind_line, rain_line, v3v3, gnd)
@@ -290,7 +312,8 @@ def reed_inputs(v3v3, gnd, wind_line, out_wind, out_rain):
 def i2c_local(v3v3, gnd, sda, scl):
     """
     I²C-Bus A (100 kHz): BMP390 und ADS1115 auf der Platine, Sensorkopf über
-    ein kurzes Kabel (bis ca. 2 m, 4 Adern). 4,7k Pull-ups, ESD an der Klemme.
+    ein kurzes Kabel (bis ca. 2 m, 4 Adern). 4,7k Pull-ups, ESD am Stecker.
+    Stecker J6 (Micro-Fit 2x2): 1 +3,3 V, 3 GND, 2 SDA, 4 SCL.
     """
     for tag, net in (("r_sda_a", sda), ("r_scl_a", scl)):
         r = resistor(tag, "4k7")
@@ -312,12 +335,12 @@ def i2c_local(v3v3, gnd, sda, scl):
         c = cap(tag, "100nF")
         c[1, 2] += v3v3, gnd
 
-    j = terminal("j_th", 4, "Sensorkopf")
-    j[1, 2, 3, 4] += v3v3, sda, scl, gnd
+    j = microfit("j_th", "2x2", "Sensorkopf")
+    j[1, 2, 3, 4] += v3v3, sda, gnd, scl
     esd("esd_th", sda, scl, v3v3, gnd)
 
 
-def adc_smt50(v5, v3v3, gnd, sda, scl, aux_io):
+def adc_smt50(v5, v3v3, gnd, sda, scl):
     """
     TRUEBNER SMT50: Versorgung 3,3–30 V (~3 mA), Ausgänge 0–3 V,
     Ausgangswiderstand 10 kΩ, nach 300 ms stabil.
@@ -326,16 +349,18 @@ def adc_smt50(v5, v3v3, gnd, sda, scl, aux_io):
     ADS1115 (16 bit, ±4,096 V, Eingangswiderstand MΩ) belastet die 10-kΩ-
     Ausgänge nicht – der ESP32-ADC wäre dafür zu ungenau.
       AIN0 SMT50 Feuchte, AIN1 SMT50 Temperatur,
-      AIN2 Versorgung (10k/10k: 5 V -> 2,5 V), AIN3 Reserve an J7
+      AIN2 Versorgung (10k/10k: 5 V -> 2,5 V), AIN3 frei (auf GND)
+    Stecker J7 (Micro-Fit 2x2): 1 +5 V (über PTC), 3 GND, 2 Feuchte (ADC1),
+    4 Temperatur (ADC2).
     Eingänge: ESD-Klemme, 1k + 100 nF (Tiefpass, begrenzt den Strom in die
     Schutzdioden).
     """
     smt_v = Net("SMT50_V")
     ptc = Part("Device", "Polyfuse", tag="ptc_smt", value="PTC 100mA", footprint=FP_1206_FUSE)
     ptc[1, 2] += v5, smt_v
-    j = terminal("j_smt", 4, "SMT50")
+    j = microfit("j_smt", "2x2", "SMT50")
     moist, temp = Net("SMT50_FEUCHTE"), Net("SMT50_TEMP")
-    j[1, 2, 3, 4] += smt_v, gnd, temp, moist      # braun, weiß, grün, gelb
+    j[1, 2, 3, 4] += smt_v, moist, gnd, temp      # braun, gelb, weiß, grün
     esd("esd_smt", moist, temp, v3v3, gnd)
 
     ads = Part("Analog_ADC", "ADS1115IDGS", tag="ads", value="ADS1115")
@@ -354,8 +379,8 @@ def adc_smt50(v5, v3v3, gnd, sda, scl, aux_io):
         cc = cap(f"c_{tag}", "100nF")
         cc[1, 2] += dst, gnd
 
-    ain = [Net(f"ADC_AIN{i}") for i in range(4)]
-    for i, a in enumerate(ain):
+    ain = [Net(f"ADC_AIN{i}") for i in range(3)]
+    for i, a in enumerate(ain[:3]):
         ads[f"AIN{i}"] += a
     rc("ain0", moist, ain[0])
     rc("ain1", temp, ain[1])
@@ -367,25 +392,19 @@ def adc_smt50(v5, v3v3, gnd, sda, scl, aux_io):
     c_vm = cap("c_vmon", "100nF")
     c_vm[1, 2] += ain[2], gnd
 
-    # Reserve: z. B. Windfahne (Widerstandsteiler) oder ein weiterer Kontakt
-    j5 = terminal("j_aux", 4, "Reserve")
-    aux_an, aux_dig = Net("AUX_ANALOG"), Net("AUX_DIGITAL")
-    j5[1, 2, 3, 4] += v3v3, aux_an, aux_dig, gnd
-    esd("esd_aux", aux_an, aux_dig, v3v3, gnd)
-    rc("ain3", aux_an, ain[3])
-    r_io = resistor("r_aux_io", "1k")
-    r_io[1, 2] += aux_dig, aux_io
+    ads["AIN3"] += gnd            # frei
 
 
-def windkopf_link(v3v3, gnd, sda, scl, wind_line):
+def windkopf_link(v3v3, gnd, sda, scl):
     """
     I²C-Bus B direkt zum Windkopf (Kabel höchstens 2–3 m), getrennt von Bus A:
     Ein Fehler am Außenkabel stört BMP390, ADS1115 und SHT45 nicht.
     - 2,2k Pull-ups (Kabelkapazität ~50–100 pF/m), Takt 50 kHz
     - PRTR5V0U2X an der Klemme gegen ESD/Einstreuungen vom Kabel
     - +3,3 V zum Windkopf über PTC (Kurzschluss im Kabel legt die Station nicht lahm)
-    Klemme J8, am besten Netzwerkkabel (jede Signalader mit GND verdrillt):
-      1/2 SDA/GND  3/4 GND/SCL  5/6 +3,3 V/GND  7/8 GND/Reed Windrad
+    Stecker J8 (Micro-Fit 2x2): 1 +3,3 V, 3 GND, 2 SDA, 4 SCL.
+    Kabel am besten verdrillte Paare (SDA mit GND, SCL mit +3,3 V).
+    Der Reed-Kontakt des Windrads hat einen eigenen Stecker (J4).
     """
     for tag, net in (("r_sda_b", sda), ("r_scl_b", scl)):
         r = resistor(tag, "2k2")
@@ -395,13 +414,13 @@ def windkopf_link(v3v3, gnd, sda, scl, wind_line):
     v_wk = Net("+3V3_WK")
     ptc = Part("Device", "Polyfuse", tag="ptc_wk", value="PTC 100mA", footprint=FP_1206_FUSE)
     ptc[1, 2] += v3v3, v_wk
-    j = terminal("j_wk", 8, "Windkopf")
-    j[1, 2, 3, 4] += sda, gnd, gnd, scl
-    j[5, 6, 7, 8] += v_wk, gnd, gnd, wind_line
+    j = microfit("j_wk", "2x2", "Windkopf")
+    j[1, 2, 3, 4] += v_wk, sda, gnd, scl
 
 
 def mounting_holes():
-    for i in range(1, 5):
+    # Zwei Schraubdome im Hutschienengehäuse (diagonal, Ø 3 mm, außen Ø 4,8 mm)
+    for i in range(1, 3):
         Part("Mechanical", "MountingHole", tag=f"hole{i}", value="Befestigung",
              footprint="MountingHole:MountingHole_3.2mm_M3")
 
@@ -415,19 +434,19 @@ def build_main():
     sda_a, scl_a = Net("IO21_SDA_A"), Net("IO22_SCL_A")
     sda_b, scl_b = Net("IO32_SDA_B"), Net("IO33_SCL_B")
     wind, rain = Net("IO34_WIND"), Net("IO35_RAIN")
-    led, aux = Net("IO4_LED"), Net("IO27_AUX")
+    led = Net("IO4_LED")
     wind_line = Net("WIND_REED")
 
     power_input(v5, v3v3, gnd)
     esp32_module(v5, v3v3, gnd, {
         "IO21": sda_a, "IO22": scl_a, "IO32": sda_b, "IO33": scl_b,
-        "IO34": wind, "IO35": rain, "IO4": led, "IO27": aux,
+        "IO34": wind, "IO35": rain, "IO4": led,
     })
     status_led(led, gnd)
     reed_inputs(v3v3, gnd, wind_line, wind, rain)
     i2c_local(v3v3, gnd, sda_a, scl_a)
-    adc_smt50(v5, v3v3, gnd, sda_a, scl_a, aux)
-    windkopf_link(v3v3, gnd, sda_b, scl_b, wind_line)
+    adc_smt50(v5, v3v3, gnd, sda_a, scl_a)
+    windkopf_link(v3v3, gnd, sda_b, scl_b)
     mounting_holes()
     assign_lcsc()
 
@@ -439,22 +458,18 @@ def build_windkopf():
     """
     Kleine Platine im Gehäuse des Windmessers: VEML7700 (Lichtfenster nach
     oben, unter einer klaren, UV-beständigen Abdeckung) mit 100 nF + 1 µF.
-    Versorgung 3,3 V und Pull-ups kommen von der Hauptplatine. Der
-    Reed-Kontakt des Windrads wird an Klemme J2 angeschlossen und nur ans
-    Kabel durchgereicht. Klemme J1 1:1 wie J8 der Hauptplatine.
+    Versorgung 3,3 V und Pull-ups kommen von der Hauptplatine. Klemme J1
+    1:1 wie J8 der Hauptplatine (1 +3,3 V, 2 SDA, 3 GND, 4 SCL). Der
+    Reed-Kontakt des Windrads geht mit eigenem Kabel direkt zur Hauptplatine (J4).
     """
     gnd = Net("GND")
     v3v3 = Net("+3V3")
     for n in (gnd, v3v3):
         n.drive = POWER
     sda, scl = Net("SDA"), Net("SCL")
-    wind = Net("WIND_REED")
 
-    j = terminal("j_kabel", 8, "zur Station")
-    j[1, 2, 3, 4] += sda, gnd, gnd, scl
-    j[5, 6, 7, 8] += v3v3, gnd, gnd, wind
-    jr = terminal("j_reed", 2, "Reed Windrad")
-    jr[1, 2] += wind, gnd
+    j = terminal("j_kabel", 4, "zur Station")
+    j[1, 2, 3, 4] += v3v3, sda, gnd, scl
 
     u = VEML7700(tag="veml", value="VEML7700-TT")
     u["VDD"] += v3v3
@@ -482,7 +497,7 @@ def build_sensorkopf():
         n.drive = POWER
     sda, scl = Net("SDA"), Net("SCL")
     j = solder_pads("j_kabel", 4, "zur Station")
-    j[1, 2, 3, 4] += v3v3, sda, scl, gnd
+    j[1, 2, 3, 4] += v3v3, sda, gnd, scl          # 1:1 wie J6 der Hauptplatine
     sht = Part("Sensor_Humidity", "SHT4x", tag="sht", value="SHT45-AD1F")
     sht["VDD"] += v3v3
     sht["VSS"] += gnd
@@ -552,10 +567,9 @@ MAIN_LAYOUT = {
     "c_ldo_out": g(76, 21, 0),
     "hole1":     g(96, 16, 0, "R"),
     "hole2":     g(101, 16, 0, "R"),
-    "hole3":     g(106, 16, 0, "R"),
-    "hole4":     g(111, 16, 0, "R"),
     # Reed-Eingänge (links Mitte)
-    "j_rain":     g(8, 46, 0, True, "A"),
+    "j_wind":     g(8, 41, 0, True, "A"),
+    "j_rain":     g(8, 47, 0, True, "A"),
     "esd_reed":   g(16, 54, 0, "A"),
     "r_pu_wind":  g(24, 40, 0),
     "r_pu_rain":  g(28, 40, 0),
@@ -578,11 +592,6 @@ MAIN_LAYOUT = {
     "r_vmon_hi":  g(44, 86, 0),
     "r_vmon_lo":  g(48, 92, 0),
     "c_vmon":     g(52, 92, 0),
-    "j_aux":      g(8, 94, 0, True, "A"),
-    "esd_aux":    g(16, 103, 0, "A"),
-    "r_ain3":     g(31, 94, 90, "A"),
-    "c_ain3":     g(37, 98, 0),
-    "r_aux_io":   g(31, 90, 90, "A"),
     # ESP32 (Mitte)
     "esp":        g(88, 64, 0, "A"),
     "c_esp_vdd":  g(62, 58, 0),
@@ -614,23 +623,24 @@ MAIN_NOTES = [
     (g(4, 9)[0], g(4, 9)[1], "Versorgung 5 V DC (Hutschienen-Netzteil) -> 3,3 V", 2),
     (g(4, 31)[0], g(4, 31)[1], "Kabel vom Hutschienen-Netzteil: >= 0,75 mm², Ausgang ggf. auf 5,2-5,3 V stellen.\nTVS fängt Spitzen ab, "
                                "SS34 schützt gegen Verpolung.", 1.27),
-    (g(4, 35)[0], g(4, 35)[1], "Reed-Eingänge: Windmesser (über Windkopf-Kabel) und Regenwippe", 2),
+    (g(4, 35)[0], g(4, 35)[1], "Reed-Eingänge: Windmesser und Regenwippe", 2),
     (g(4, 62)[0], g(4, 62)[1], "Bodenfeuchte SMT50 + ADC ADS1115 (I²C A, 0x48)", 2),
     (g(40, 102)[0], g(40, 102)[1],
-     "SMT50: braun +V, weiß GND, grün Temperatur, gelb Feuchte (je 0-3 V, Ri 10 kΩ).\n"
+     "SMT50: braun +V (1), gelb Feuchte (2), weiß GND (3), grün Temperatur (4).\n"
      "Feuchte = U x 50/3 %, Temperatur = (U - 0,5) x 100 °C.\n"
-     "AIN2 = +5V/2, AIN3 = Reserve (J7).", 1.27),
+     "AIN2 = +5V/2, AIN3 frei.", 1.27),
     (g(60, 35)[0], g(60, 35)[1], "ESP32-WROOM-32E mit Programmierleiste", 2),
     (g(112, 24)[0], g(112, 24)[1], "I²C A: Luftdruck BMP390 (0x76) + Sensorkopf SHT45 (0x44)", 2),
     (g(112, 55)[0], g(112, 55)[1], "I²C B: direkt zum Windkopf mit VEML7700 (0x10), Kabel bis 2-3 m", 2),
     (g(112, 96)[0], g(112, 96)[1],
-     "Kabel bis 2-3 m, am besten Netzwerkkabel: Paare 1/2 SDA/GND, 3/4 GND/SCL,\n"
-     "5/6 +3,3 V/GND, 7/8 GND/Reed. 2,2k Pull-ups nur hier, Bus B mit 50 kHz.", 1.27),
+     "Kabel bis 2-3 m, verdrillte Paare SDA/GND und SCL/+3,3 V.\n"
+     "2,2k Pull-ups nur hier, Bus B mit 50 kHz.\n"
+     "Stecker Micro-Fit 3.0: 2x2 Pin 1 VCC, 3 GND, 2 SDA/ADC1, 4 SCL/ADC2;\n"
+     "2x1 Pin 1 Signal, 2 GND; J1 Pin 1 +5 V, 2 GND.", 1.27),
 ]
 
 WINDKOPF_LAYOUT = {
     "j_kabel":    g(20, 40, 0, True, "A"),
-    "j_reed":     g(20, 58, 0, True, "A"),
     "veml":       g(50, 42, 0, "A"),
     "c_veml":     g(62, 42, 0),
     "c_veml2":    g(66, 42, 0),
@@ -638,9 +648,9 @@ WINDKOPF_LAYOUT = {
 WINDKOPF_NOTES = [
     (g(6, 30)[0], g(6, 30)[1], "Windkopf – VEML7700 im Gehäuse des Windmessers", 2),
     (g(6, 70)[0], g(6, 70)[1],
-     "Klemme J1 1:1 wie J8 auf der Hauptplatine (Kabel bis 2-3 m, verdrillte Paare).\n"
-     "3,3 V und I²C-Pull-ups kommen von der Hauptplatine.\n"
-     "Reed-Kontakt des Windrads an J2, wird nur ans Kabel durchgereicht.\n"
+     "Klemme J1 1:1 wie J8 auf der Hauptplatine: 1 +3,3 V, 2 SDA, 3 GND, 4 SCL\n"
+     "(Kabel bis 2-3 m, verdrillte Paare). 3,3 V und Pull-ups von der Hauptplatine.\n"
+     "Reed-Kontakt des Windrads mit eigenem Kabel direkt an J4 der Hauptplatine.\n"
      "VEML7700: Lichtfenster nach oben unter eine klare, UV-beständige Abdeckung.", 1.27),
 ]
 

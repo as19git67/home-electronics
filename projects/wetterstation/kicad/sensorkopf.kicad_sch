@@ -931,14 +931,14 @@
 		(uuid "efde3c2e-d3b6-580f-8e13-992d12c4a97d")
 	)
 	(label "SCL"
-		(at 83.82 104.14 0)
+		(at 83.82 106.68 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "01ec4851-f52f-52fc-976c-4a6a6949ad69")
+		(uuid "1fa41de2-c384-584c-b668-8550118ecd04")
 	)
 	(label "SCL"
 		(at 116.84 99.06 180)
@@ -969,6 +969,84 @@
 			(justify left bottom)
 		)
 		(uuid "d8f1599d-05de-578a-a51b-fce32776d33b")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 83.82 104.14 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "01400ad7-5767-5a16-b2f4-f05b88f7ae37")
+		(property "Reference" "#PWR04"
+			(at 83.82 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 87.63 104.14 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 83.82 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 83.82 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 83.82 104.14 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d5a2d4c4-028e-5126-b1a9-5b7ff885b82a")
+		)
+		(instances
+			(project "sensorkopf"
+				(path "/dd2bf2db-74d8-5fda-9c3c-8ba5e64391d6"
+					(reference "#PWR04")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -1431,84 +1509,6 @@
 			(project "sensorkopf"
 				(path "/dd2bf2db-74d8-5fda-9c3c-8ba5e64391d6"
 					(reference "J1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 83.82 106.68 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "df51d1df-e56d-5cb2-8977-778c3e8f8949")
-		(property "Reference" "#PWR04"
-			(at 83.82 106.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 87.63 106.68 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 83.82 106.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 83.82 106.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 83.82 106.68 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "8ec51189-4cb5-5eb7-9240-233e1b4da2dd")
-		)
-		(instances
-			(project "sensorkopf"
-				(path "/dd2bf2db-74d8-5fda-9c3c-8ba5e64391d6"
-					(reference "#PWR04")
 					(unit 1)
 				)
 			)

@@ -13,8 +13,9 @@ KiCad-Schaltpläne. Gemeinsam genutzt (siehe [README im Wurzelverzeichnis](../..
 3,3-V-Regler), Bibliothek `esp-hardware` in `../../lib/kicad/`.
 
 **Stand:** Schaltpläne aller drei Platinen (ERC und Gegenprobe mit KiCad ohne
-Fehler) und ESPHome-Konfiguration. Die Layouts folgen, sobald Gehäuse und
-Steckverbinder feststehen (siehe „Offene Punkte“).
+Fehler), ESPHome-Konfiguration und eine erste, vollständig geroutete
+Hauptplatine für das Hutschienengehäuse (siehe „Platine“). Windkopf und
+Sensorkopf haben noch kein Layout.
 
 ## Aufbau
 
@@ -22,15 +23,16 @@ Drei Platinen:
 
 | Platine | Ort | Inhalt |
 |---|---|---|
-| Hauptplatine `kicad/wetterstation.*` | Außengehäuse am Mast | ESP32, Versorgung, Reed-Eingänge, ADC für SMT50, Luftdruck, I²C-Bus zum Windkopf |
-| Windkopf `kicad/windkopf.*` | im Gehäuse des Windmessers | VEML7700, Klemme für den Reed-Kontakt (3,3 V und Pull-ups von der Hauptplatine) |
+| Hauptplatine `kicad/wetterstation.*` | Hutschienengehäuse im Verteiler (ELS RK) | ESP32, Versorgung, Reed-Eingänge, ADC für SMT50, Luftdruck, I²C-Bus zum Windkopf |
+| Windkopf `kicad/windkopf.*` | im Gehäuse des Windmessers | VEML7700 (3,3 V und Pull-ups von der Hauptplatine) |
 | Sensorkopf `kicad/sensorkopf.*` | im Strahlungsschutz | SHT45 mit 100 nF, vier Lötaugen fürs Kabel |
 
 ```
-Hutschienen-Netzteil 5 V ──Kabel── Hauptplatine ──Kabel ≤ 3 m── Windkopf (VEML7700, Reed Windrad)
-                                     │  │  └─ 4-adrig ─ Sensorkopf (SHT45) im Strahlungsschutz
-                                     │  └──── SMT50 (eigenes Kabel, 10 m)
-                                     └─────── Regenwippe (2-adrig)
+Hutschienen-Netzteil 5 V ── J1 Hauptplatine J8 ──Kabel ≤ 3 m── Windkopf (VEML7700)
+                                   │ J4 ─────────── Reed Windmesser (2-adrig)
+                                   │ J5 ─────────── Regenwippe (2-adrig)
+                                   │ J6 ─ 4-adrig ─ Sensorkopf (SHT45) im Strahlungsschutz
+                                   └ J7 ─────────── SMT50 (eigenes Kabel, 10 m)
 ```
 
 ## Workflow
@@ -45,8 +47,58 @@ wie im Code). Positionen der Symbole stehen in `MAIN_LAYOUT`,
 `WINDKOPF_LAYOUT`, `SENSORKOPF_LAYOUT`. Änderungen immer im Code, nicht in
 KiCad.
 
-Die CI baut das Projekt wie alle anderen (`ci.conf`): Schaltplan-PDFs und
-ERC-Berichte liegen als Artefakt am Workflow-Lauf.
+Die CI baut das Projekt wie alle anderen (`ci.conf`): Schaltplan-PDFs,
+ERC/DRC-Berichte, Gerber, Bilder und JLCPCB-Listen der Hauptplatine liegen
+als Artefakt am Workflow-Lauf.
+
+## Platine (Hauptplatine)
+
+98 × 81 mm für ein Hutschienengehäuse mit 99 × 82 mm Innenmaß (105 mm
+außen), Ecken mit 2 mm Radius, 2 Lagen. Die erste Fassung wurde aus Code
+erzeugt und automatisch geroutet; sie ist ein **Startpunkt zum Prüfen und
+Nacharbeiten** in KiCad.
+
+- Annahme zur Lage: Blick auf die Bestückungsseite, 99 mm waagerecht.
+  Oben die Sensorstecker, unten links die 5-V-Einspeisung, rechts das
+  ESP32-Modul mit der Antenne an der Platinenkante (Kunststoffgehäuse,
+  daher reicht die Leiterplattenantenne).
+- Zwei M3-Löcher für die Schraubdome (Ø 3 mm, außen Ø 4,8 mm): 7 mm vom
+  linken / 16 mm vom unteren und 7 mm vom rechten / 16 mm vom oberen Rand
+  der Innenwand. Sind die Dome spiegelverkehrt, in `tools/make_board.py`
+  (`PLACE`, `hole1`/`hole2`) tauschen.
+- `tools/make_board.py` – Kontur, Löcher, Platzierung, Netzklassen
+  (5-V-Zweig 0,5 mm, sonst 0,25 mm). Läuft mit dem Python von KiCad 10
+  (Modul `pcbnew`) und überschreibt ein Board nur mit `--force`.
+- `tools/route_board.sh` – alles neu erzeugen und mit Freerouting 1.9
+  routen, Übernahme mit `../../tools/import_ses.py`, danach
+  `tools/finish_board.py` (GND-Flächen auf beiden Lagen, Inseln mit Vias
+  angebunden). Überschreibt das Board.
+- Stand: alle Verbindungen geroutet, DRC ohne Fehler (nur Hinweise zum
+  Bestückungsdruck und zu Wärmefallen mit einem Steg).
+
+Vor der Bestellung im PCB-Editor: Leitungen glätten, Bestückungsdruck
+aufräumen, Lage der Stecker und Dome am echten Gehäuse nachmessen.
+
+## Stecker (Molex Micro-Fit 3.0, rechtwinklig)
+
+Steckseite jeweils zur Platinenkante. Pinbelegung in Draufsicht auf die
+Platine, Steckseite oben; bei den 2×2-Leisten links Pin 1 (VCC, hinten an der Kante)
+und Pin 3 (GND), rechts Pin 2 und Pin 4:
+
+| Stecker | Leiste | Pin 1 | Pin 2 | Pin 3 | Pin 4 |
+|---|---|---|---|---|---|
+| J1 5 V DC (unten) | 43650-0272 (1×2) | +5 V | GND | | |
+| J4 Windmesser | 43045-0202 (2×1) | Reed | GND | | |
+| J5 Regenwippe | 43045-0202 (2×1) | Reed | GND | | |
+| J6 Sensorkopf (I²C A) | 43045-0402 (2×2) | +3,3 V | SDA | GND | SCL |
+| J7 SMT50 | 43045-0402 (2×2) | +5 V (PTC) | ADC1 Feuchte | GND | ADC2 Temperatur |
+| J8 Windkopf (I²C B) | 43045-0402 (2×2) | +3,3 V (PTC) | SDA | GND | SCL |
+
+Footprints aus der KiCad-Bibliothek `Connector_Molex` (43650-0200, 43045-0200,
+43045-0400; die bestellten Varianten unterscheiden sich nur in der
+Oberfläche bzw. sind laut Bibliothek kompatibel – vor der Bestellung im
+Molex-Datenblatt gegenprüfen). Gegenstücke fürs Kabel: Steckergehäuse
+Micro-Fit 43645 (1-reihig) bzw. 43025 (2-reihig) mit Crimpkontakten 43030.
 
 ## GPIO-Belegung
 
@@ -57,7 +109,6 @@ ERC-Berichte liegen als Artefakt am Workflow-Lauf.
 | Windmesser (Reed) | 34 |
 | Regenwippe (Reed) | 35 |
 | Status-LED | 4 |
-| Reserve digital (J7) | 27 |
 | Flashen: TXD0 / RXD0 / IO0 / EN | 1 / 3 / 0 / – |
 
 Strapping-Pins IO2, IO5, IO12, IO15 bleiben frei. ESPHome: [`wetterstation.yaml`](wetterstation.yaml)
@@ -65,8 +116,8 @@ Strapping-Pins IO2, IO5, IO12, IO15 bleiben frei. ESPHome: [`wetterstation.yaml`
 
 ## Versorgung
 
-5 V DC von einem Hutschienen-Netzteil (z. B. im Verteiler) über ein
-zweiadriges Kabel an J1. Kein 230 V im Außengehäuse.
+5 V DC vom Hutschienen-Netzteil im selben Verteiler an J1. Kein 230 V auf der
+Platine.
 
 - J1 → Sicherung 1 A (1206) → TVS SMBJ5.0CA → Schottky SS34 (Verpolschutz,
   ca. 0,35 V Abfall) → 47 µF → AP7361C-33E (3,3 V / 1 A, Dropout ca. 0,36 V
@@ -80,8 +131,8 @@ zweiadriges Kabel an J1. Kein 230 V im Außengehäuse.
 - Bedarf: ESP32 im Mittel ca. 0,1 A, WLAN-Spitzen bis ca. 0,5 A; alle
   Sensoren zusammen < 10 mA. Unter 1 W im Mittel.
 
-Flashen wie beim Badheizkörper über J2 (FT232-Modul 1:1) und J3
-(5 V / frei / GND / IO0), danach OTA.
+Flashen wie beim Badheizkörper über die Stiftleisten „FT232 1:1“ und
+„5V/-/GND/IO0“ unten auf der Platine, danach OTA.
 
 ## Reed-Eingänge (Wind, Regen)
 
@@ -98,23 +149,18 @@ auslitern.
 
 ## Helligkeit (VEML7700) im Windkopf
 
-Der VEML7700 sitzt mit dem Reed-Kontakt im Gehäuse des Windmessers, das
+Der VEML7700 sitzt im Gehäuse des Windmessers, das
 Kabel dorthin ist höchstens 2–3 m lang. I²C läuft deshalb direkt, aber auf
 einem **eigenen Bus B** (GPIO32/33): Ein Fehler am Außenkabel stört
 BMP390, ADS1115 und SHT45 auf Bus A nicht.
 
-- Kabel: am besten Netzwerkkabel (Außenkabel), jede Signalader mit einer
-  GND-Ader verdrillt. Klemme J8 auf der Hauptplatine und J1 im Windkopf 1:1:
-
-  | Klemme | Signal | Paar |
-  |---|---|---|
-  | 1 / 2 | SDA / GND | 1 |
-  | 3 / 4 | GND / SCL | 2 |
-  | 5 / 6 | +3,3 V / GND | 3 |
-  | 7 / 8 | GND / Reed Windrad | 4 |
+- Kabel 4-adrig, am besten verdrillte Paare (SDA mit GND, SCL mit +3,3 V).
+  Stecker J8 auf der Hauptplatine und Klemme J1 im Windkopf 1:1:
+  1 +3,3 V, 2 SDA, 3 GND, 4 SCL.
+- Der Reed-Kontakt des Windrads hat ein eigenes 2-adriges Kabel zu J4.
 
 - Pull-ups 2,2 kΩ nur auf der Hauptplatine (Kabelkapazität ca. 50–100 pF/m),
-  Takt 50 kHz. PRTR5V0U2X an der Klemme gegen ESD und Einstreuungen.
+  Takt 50 kHz. PRTR5V0U2X am Stecker gegen ESD und Einstreuungen.
 - +3,3 V zum Windkopf über PTC 100 mA: Ein Kurzschluss im Kabel legt nicht
   die ganze Station lahm. Der VEML7700 braucht nur µA, ein eigener Regler im
   Windkopf ist nicht nötig.
@@ -140,16 +186,17 @@ kleinen **Sensorkopf** in einem belüfteten Strahlungsschutz
   sehr sparsam eingestellt (`heater_max_duty: 0.01`).
 - Sensorkopf schmal, ohne Kupferflächen, Sensor am Platinenende: kaum Wärme
   über Kabel und Kupfer. Kabel 4-adrig bis ca. 2 m (Pull-ups 4,7 kΩ auf der
-  Hauptplatine), Belegung J5 bzw. Sensorkopf: 1 +3,3 V, 2 SDA, 3 SCL, 4 GND.
+  Hauptplatine), Belegung J6 bzw. Sensorkopf: 1 +3,3 V, 2 SDA, 3 GND, 4 SCL.
 - Sensorkopf mit Schutzlack überziehen, **nur den Sensor aussparen**.
 
 Luftdruck misst der **BMP390** auf der Hauptplatine (I²C 0x76, relativ
-±0,03 hPa): Druck hängt nicht von der Gehäusewärme ab. Eigener Footprint
+±0,03 hPa): Druck hängt nicht von der Gehäusewärme ab, der Sensor misst also
+auch im Verteiler richtig. Eigener Footprint
 `esp-hardware:Bosch_BMP390_LGA-10_2x2mm` (Padmaße wie in mehreren
 übereinstimmenden offenen KiCad-Bibliotheken; **vor der Bestellung mit dem
 Landing Pattern im Bosch-Datenblatt abgleichen**). Die Öffnung im Deckel
-frei lassen, beim Lackieren abdecken. Das Gehäuse braucht dafür ein
-Druckausgleichselement (Membranventil, verhindert auch Kondenswasser).
+frei lassen, beim Lackieren abdecken. Der Verteiler darf nicht luftdicht
+sein (Druckausgleichselement, verhindert auch Kondenswasser).
 
 ## Bodenfeuchte (SMT50)
 
@@ -159,18 +206,12 @@ stabil, Kabel 10 m (Verlängerung bis 20 m).
 
 - Feuchte (volumetrisch) = U × 50 / 3 %, Temperatur = (U − 0,5) × 100 °C
 - Adern: braun +V, weiß GND, grün Temperatur, gelb Feuchte →
-  Klemme J6: 1 braun, 2 weiß, 3 grün, 4 gelb
+  Stecker J7: 1 braun, 2 gelb, 3 weiß, 4 grün
 - Versorgung aus 5 V über PTC 100 mA.
 - Messung mit **ADS1115** (16 bit, I²C 0x48, ±4,096 V): Der hohe
   Eingangswiderstand belastet die 10-kΩ-Ausgänge nicht; der ESP32-ADC wäre
   dafür zu ungenau und nichtlinear. Vor jedem Eingang PRTR5V0U2X und
   1 kΩ / 100 nF.
-
-## Reserve (J7)
-
-4-polige Klemme: 1 +3,3 V, 2 analog (ADS1115 AIN3), 3 digital (GPIO27),
-4 GND, beide Leitungen geschützt wie oben. Gedacht z. B. für eine Windfahne
-(Widerstandsnetzwerk + Teiler) oder einen weiteren Kontakt.
 
 ## Bauteile
 
@@ -178,15 +219,12 @@ LCSC-Nummern stehen im Code (`LCSC = {...}`) nur, wo sie sicher sind
 (Widerstände/Kondensatoren aus der Basic-Liste, AP7361C, AP2112K, ESP32,
 SS34, ADS1115, PRTR5V0U2X). Noch zu ergänzen: BMP390, 74LVC2G17GW,
 SHT45-AD1F, SMBJ5.0CA, Sicherung und PTCs (1206), VEML7700-TT.
-Bedrahtet bzw. von Hand: Schraubklemmen (Raster 3,5 mm), Stiftleisten.
+Bedrahtet bzw. von Hand: Micro-Fit-Leisten (Hauptplatine), Schraubklemmen
+(Windkopf), Stiftleisten. ADS1115-Eingang AIN3 und GPIO27 sind frei.
 
 ## Offene Punkte
 
-- **Gehäuse** der Hauptplatine: Vorschlag IP65/IP66-Kunststoffgehäuse mit
-  Kabelverschraubungen (M12/M16) unten, Druckausgleichselement, Montage am
-  Mast mit Abstand zum Strahlungsschutz. Erst danach Platinenkontur und Layout.
-- **Steckverbinder**: Vorschlag Schraubklemmen (Raster 3,5 mm) innen,
-  Kabel über Kabelverschraubungen. Alternativ M8/M12-Rundsteckverbinder
-  außen, dann sind Sensoren ohne Öffnen tauschbar.
+- Lage der Schraubdome (nicht gespiegelt?) und Bauhöhe am Gehäuse prüfen.
+- Layouts von Windkopf und Sensorkopf.
 - Footprints VEML7700-TT (Windkopf) und BMP390 gegen die Herstellerzeichnungen prüfen.
 - Umrechnungsfaktoren von Windmesser und Regenwippe der konkreten Geber.
