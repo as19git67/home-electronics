@@ -783,17 +783,6 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "Klemme J1 1:1 wie J8 auf der Hauptplatine: 1 +3,3 V, 2 SDA, 3 GND, 4 SCL\n(Kabel bis 2-3 m, verdrillte Paare). 3,3 V und Pull-ups von der Hauptplatine.\nReed-Kontakt des Windrads mit eigenem Kabel direkt an J2 der Hauptplatine.\nVEML7700: Lichtfenster nach oben unter eine klare, UV-beständige Abdeckung."
-		(exclude_from_sim no)
-		(at 15.24 177.8 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "22af8ef1-ff64-5cc7-8838-d1e5b63a72ad")
-	)
 	(text "Windkopf – VEML7700 im Gehäuse des Windmessers"
 		(exclude_from_sim no)
 		(at 15.24 76.2 0)
@@ -805,6 +794,17 @@
 			(justify left bottom)
 		)
 		(uuid "39173311-f04a-5a5a-983a-48cae2290e8a")
+	)
+	(text "Klemme J1 1:1 wie J8 auf der Hauptplatine: 1 +3,3 V, 2 SDA, 3 GND, 4 SCL\n(Kabel bis 2-3 m, verdrillte Paare). 3,3 V und Pull-ups von der Hauptplatine.\nReed-Kontakt des Windrads mit eigenem Kabel direkt an J4 der Hauptplatine.\nVEML7700: Lichtfenster nach oben unter eine klare, UV-beständige Abdeckung."
+		(exclude_from_sim no)
+		(at 15.24 177.8 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "af944288-3201-5adc-af42-deb2ae1dcce3")
 	)
 	(wire
 		(pts
