@@ -13,13 +13,14 @@ liegen einmal im Repo und werden von allen Projekten genutzt.
 | `lib/kicad/esp-hardware.pretty/` | gemeinsame Footprints (Bibliothek `esp-hardware`) |
 | `lib/kicad/esp-hardware.kicad_sym` | gemeinsame selbst gezeichnete Symbole (von den Projektskripten erzeugt/ergänzt) |
 | `lib/vendor/` | Herstellerdaten, aus denen Footprints konvertiert wurden |
-| `tools/` | gemeinsame Werkzeuge: Schaltplan-Generator `kicad_schematic.py`, Freerouting-Import, Footprint-Konverter, JLCPCB-Export, CI-Skript |
+| `tools/` | gemeinsame Werkzeuge: Schaltplan-Generator `kicad_schematic.py`, Bauteilvorlagen `esp_parts.py` (ESP32-Modul, 3,3-V-Regler), Freerouting-Import, Footprint-Konverter, JLCPCB-Export, CI-Skript |
 | `datasheets/` | Gehäusezeichnungen u. Ä.; Datenblätter von Bauteilen nur als Link (Urheberrecht) |
 | `pyproject.toml`, `uv.lock` | eine Python-Umgebung für alle Projekte |
 
 Projekte:
 
 - [`projects/badheizkoerper-ir/`](projects/badheizkoerper-ir/README.md) – IR-Steuerung für den Badheizkörper (ESP32, SHT41, EnOcean TCM 310, BOPLA SE 420 EU)
+- [`projects/wetterstation/`](projects/wetterstation/README.md) – Wetterstation mit ESPHome (Wind, Regen, Helligkeit, Bodenfeuchte SMT50, Temperatur/Feuchte im Strahlungsschutz, Luftdruck)
 
 ## Voraussetzungen
 
