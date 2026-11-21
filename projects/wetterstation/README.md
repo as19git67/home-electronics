@@ -4,7 +4,7 @@ Wetterstation mit ESP32 und ESPHome: Windgeschwindigkeit (Reed-Kontakt),
 Regenmenge (Regenwippe mit Reed-Kontakt), Helligkeit (VEML7700 im Gehäuse
 des Windmessers), Bodenfeuchte und Bodentemperatur (TRUEBNER SMT50),
 Lufttemperatur und Luftfeuchte (SHT45 abgesetzt im Strahlungsschutz) und
-Luftdruck (BMP280).
+Luftdruck (BMP390).
 
 Wie beim Badheizkörper ist die Schaltung Code (`wetterstation.py`,
 [SKiDL](https://github.com/devbisme/skidl)), daraus entstehen die
@@ -22,15 +22,15 @@ Drei Platinen:
 
 | Platine | Ort | Inhalt |
 |---|---|---|
-| Hauptplatine `kicad/wetterstation.*` | Außengehäuse am Mast | ESP32, Versorgung, Reed-Eingänge, ADC für SMT50, Luftdruck, PCA9615 |
-| Windkopf `kicad/windkopf.*` | im Gehäuse des Windmessers | PCA9615-Gegenstelle, VEML7700, 3,3-V-LDO, Klemme für den Reed-Kontakt |
+| Hauptplatine `kicad/wetterstation.*` | Außengehäuse am Mast | ESP32, Versorgung, Reed-Eingänge, ADC für SMT50, Luftdruck, I²C-Bus zum Windkopf |
+| Windkopf `kicad/windkopf.*` | im Gehäuse des Windmessers | VEML7700, Klemme für den Reed-Kontakt (3,3 V und Pull-ups von der Hauptplatine) |
 | Sensorkopf `kicad/sensorkopf.*` | im Strahlungsschutz | SHT45 mit 100 nF, vier Lötaugen fürs Kabel |
 
 ```
-Steckernetzteil 12 V ──Kabel── Hauptplatine ──Netzwerkkabel── Windkopf (VEML7700, Reed Windrad)
-                                  │  │  └─ 4-adrig ─ Sensorkopf (SHT45) im Strahlungsschutz
-                                  │  └──── SMT50 (eigenes Kabel, 10 m)
-                                  └─────── Regenwippe (2-adrig)
+Hutschienen-Netzteil 5 V ──Kabel── Hauptplatine ──Kabel ≤ 3 m── Windkopf (VEML7700, Reed Windrad)
+                                     │  │  └─ 4-adrig ─ Sensorkopf (SHT45) im Strahlungsschutz
+                                     │  └──── SMT50 (eigenes Kabel, 10 m)
+                                     └─────── Regenwippe (2-adrig)
 ```
 
 ## Workflow
@@ -52,9 +52,8 @@ ERC-Berichte liegen als Artefakt am Workflow-Lauf.
 
 | Funktion | GPIO |
 |---|---|
-| I²C A SDA / SCL (BMP280, ADS1115, Sensorkopf) | 21 / 22 |
-| I²C B SDA / SCL (PCA9615 → Windkopf) | 32 / 33 |
-| PCA9615 EN (Bus B ein/aus) | 26 |
+| I²C A SDA / SCL (BMP390, ADS1115, Sensorkopf) | 21 / 22 |
+| I²C B SDA / SCL (Windkopf, VEML7700) | 32 / 33 |
 | Windmesser (Reed) | 34 |
 | Regenwippe (Reed) | 35 |
 | Status-LED | 4 |
@@ -66,15 +65,20 @@ Strapping-Pins IO2, IO5, IO12, IO15 bleiben frei. ESPHome: [`wetterstation.yaml`
 
 ## Versorgung
 
-9–24 V DC über ein zweiadriges Kabel vom Steckernetzteil im Haus (z. B. 12 V,
-mind. 0,5 A). Kein 230 V im Außengehäuse, lange Kabel sind unkritisch.
+5 V DC von einem Hutschienen-Netzteil (z. B. im Verteiler) über ein
+zweiadriges Kabel an J1. Kein 230 V im Außengehäuse.
 
-- J1 → Sicherung 1 A (1206) → TVS SMBJ24CA → Schottky SS34 (Verpolschutz) →
-  **RECOM R-78E5.0-1.0** (Schaltregler 7–28 V → 5 V / 1 A, THT, ohne Kühlkörper)
-  → AP7361C-33E (3,3 V / 1 A, wie beim Badheizkörper).
-- Die Eingangsspannung wird über 100k/10k am ADS1115 (AIN2) gemessen.
-- Bedarf: ESP32 im Mittel ca. 0,1 A bei 3,3 V, WLAN-Spitzen bis ca. 0,5 A;
-  alle Sensoren zusammen < 10 mA. Aus 12 V also unter 1 W.
+- J1 → Sicherung 1 A (1206) → TVS SMBJ5.0CA → Schottky SS34 (Verpolschutz,
+  ca. 0,35 V Abfall) → 47 µF → AP7361C-33E (3,3 V / 1 A, Dropout ca. 0,36 V
+  bei 1 A, wie beim Badheizkörper).
+- **Kabel**: Die WLAN-Spitzen (bis ca. 0,5 A) dürfen die 5 V nicht unter
+  etwa 4,2 V ziehen. Also Querschnitt mindestens 0,75 mm² (bei 10 m Kabel
+  fallen dann ca. 0,25 V ab) und, falls das Netzteil einen Einstellregler
+  hat, den Ausgang auf etwa 5,2 V stellen.
+- Die 5 V nach dem Verpolschutz werden über 10k/10k am ADS1115 (AIN2)
+  gemessen, so sieht man in Home Assistant, ob das Kabel zu dünn ist.
+- Bedarf: ESP32 im Mittel ca. 0,1 A, WLAN-Spitzen bis ca. 0,5 A; alle
+  Sensoren zusammen < 10 mA. Unter 1 W im Mittel.
 
 Flashen wie beim Badheizkörper über J2 (FT232-Modul 1:1) und J3
 (5 V / frei / GND / IO0), danach OTA.
@@ -94,31 +98,28 @@ auslitern.
 
 ## Helligkeit (VEML7700) im Windkopf
 
-Der VEML7700 sitzt mit dem Reed-Kontakt im Gehäuse des Windmessers. Das
-Kabel dorthin ist lang und liegt draußen, darum läuft I²C dort
-**differentiell** über zwei **NXP PCA9615** (auf der Hauptplatine und im
-Windkopf).
+Der VEML7700 sitzt mit dem Reed-Kontakt im Gehäuse des Windmessers, das
+Kabel dorthin ist höchstens 2–3 m lang. I²C läuft deshalb direkt, aber auf
+einem **eigenen Bus B** (GPIO32/33): Ein Fehler am Außenkabel stört
+BMP390, ADS1115 und SHT45 auf Bus A nicht.
 
-- Kabel: Netzwerkkabel (Außenkabel, verdrillte Paare). Klemme J8 auf der
-  Hauptplatine und J1 im Windkopf 1:1:
+- Kabel: am besten Netzwerkkabel (Außenkabel), jede Signalader mit einer
+  GND-Ader verdrillt. Klemme J8 auf der Hauptplatine und J1 im Windkopf 1:1:
 
   | Klemme | Signal | Paar |
   |---|---|---|
-  | 1 / 2 | DSCL+ / DSCL− | 1 |
-  | 3 / 4 | DSDA+ / DSDA− | 2 |
-  | 5 / 6 | +5 V / GND | 3 |
+  | 1 / 2 | SDA / GND | 1 |
+  | 3 / 4 | GND / SCL | 2 |
+  | 5 / 6 | +3,3 V / GND | 3 |
   | 7 / 8 | GND / Reed Windrad | 4 |
 
-- Abschluss an **beiden** Enden je Paar wie im Datenblatt (R1–R2–R1):
-  P über 390 Ω an VDD(B), M über 390 Ω an GND, 100 Ω zwischen P und M
-  (dieselben Werte wie auf den SparkFun-QwiicBus-Platinen).
-- VDD(B) = 5 V („best operation“ laut Datenblatt), VDD(A) = 3,3 V.
-- Das Datenblatt nennt 3 m Kabel bei 1 MHz und „länger bei kleinerem Takt“;
-  Bus B läuft deshalb mit 50 kHz. Bis etwa 20 m ist das in der Praxis
-  üblich, längere Strecken vorher testen.
-- +5 V zum Windkopf über PTC 100 mA: ein Kurzschluss im Kabel legt nicht die
-  ganze Station lahm. GPIO26 schaltet den PCA9615 der Hauptplatine ab
-  (Bus-Reset, falls der Windkopf hängt).
+- Pull-ups 2,2 kΩ nur auf der Hauptplatine (Kabelkapazität ca. 50–100 pF/m),
+  Takt 50 kHz. PRTR5V0U2X an der Klemme gegen ESD und Einstreuungen.
+- +3,3 V zum Windkopf über PTC 100 mA: Ein Kurzschluss im Kabel legt nicht
+  die ganze Station lahm. Der VEML7700 braucht nur µA, ein eigener Regler im
+  Windkopf ist nicht nötig.
+- Längere Kabel gehen so nicht zuverlässig; dafür wäre ein differentieller
+  Treiber (z. B. PCA9615 an beiden Enden) nötig.
 - VEML7700-TT: eigener Footprint `esp-hardware:Vishay_VEML7700-TT`
   (Padmaße wie im SparkFun-Footprint; **vor der Bestellung mit der
   Maßzeichnung im Vishay-Datenblatt abgleichen**). Lichtfenster nach oben
@@ -142,9 +143,13 @@ kleinen **Sensorkopf** in einem belüfteten Strahlungsschutz
   Hauptplatine), Belegung J5 bzw. Sensorkopf: 1 +3,3 V, 2 SDA, 3 SCL, 4 GND.
 - Sensorkopf mit Schutzlack überziehen, **nur den Sensor aussparen**.
 
-Luftdruck misst der **BMP280** auf der Hauptplatine: Druck hängt nicht von
-der Gehäusewärme ab. Das Gehäuse braucht dafür ein Druckausgleichselement
-(Membranventil, verhindert auch Kondenswasser).
+Luftdruck misst der **BMP390** auf der Hauptplatine (I²C 0x76, relativ
+±0,03 hPa): Druck hängt nicht von der Gehäusewärme ab. Eigener Footprint
+`esp-hardware:Bosch_BMP390_LGA-10_2x2mm` (Padmaße wie in mehreren
+übereinstimmenden offenen KiCad-Bibliotheken; **vor der Bestellung mit dem
+Landing Pattern im Bosch-Datenblatt abgleichen**). Die Öffnung im Deckel
+frei lassen, beim Lackieren abdecken. Das Gehäuse braucht dafür ein
+Druckausgleichselement (Membranventil, verhindert auch Kondenswasser).
 
 ## Bodenfeuchte (SMT50)
 
@@ -171,10 +176,9 @@ stabil, Kabel 10 m (Verlängerung bis 20 m).
 
 LCSC-Nummern stehen im Code (`LCSC = {...}`) nur, wo sie sicher sind
 (Widerstände/Kondensatoren aus der Basic-Liste, AP7361C, AP2112K, ESP32,
-SS34, ADS1115, PRTR5V0U2X, BMP280). Noch zu ergänzen: PCA9615DP,
-74LVC2G17GW, SHT45-AD1F, SMBJ24CA, Sicherung und PTCs (1206), VEML7700-TT.
-Bedrahtet bzw. von Hand: R-78E5.0-1.0, Schraubklemmen (Raster 3,5 mm),
-Stiftleisten.
+SS34, ADS1115, PRTR5V0U2X). Noch zu ergänzen: BMP390, 74LVC2G17GW,
+SHT45-AD1F, SMBJ5.0CA, Sicherung und PTCs (1206), VEML7700-TT.
+Bedrahtet bzw. von Hand: Schraubklemmen (Raster 3,5 mm), Stiftleisten.
 
 ## Offene Punkte
 
@@ -184,5 +188,5 @@ Stiftleisten.
 - **Steckverbinder**: Vorschlag Schraubklemmen (Raster 3,5 mm) innen,
   Kabel über Kabelverschraubungen. Alternativ M8/M12-Rundsteckverbinder
   außen, dann sind Sensoren ohne Öffnen tauschbar.
-- Footprints VEML7700-TT (Windkopf) gegen die Herstellerzeichnung prüfen.
+- Footprints VEML7700-TT (Windkopf) und BMP390 gegen die Herstellerzeichnungen prüfen.
 - Umrechnungsfaktoren von Windmesser und Regenwippe der konkreten Geber.

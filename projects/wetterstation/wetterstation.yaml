@@ -44,14 +44,14 @@ status_led:
 # I²C
 # ---------------------------------------------------------------------------
 i2c:
-  # Bus A: auf der Platine (BMP280, ADS1115) und Sensorkopf (SHT45, Kabel bis ca. 2 m)
+  # Bus A: auf der Platine (BMP390, ADS1115) und Sensorkopf (SHT45, Kabel bis ca. 2 m)
   - id: bus_a
     sda: GPIO21
     scl: GPIO22
     frequency: 100kHz
     scan: true
-  # Bus B: über PCA9615 (differentiell) zum Windkopf mit dem VEML7700.
-  # Langsamer Takt, damit auch längere Kabel sicher laufen.
+  # Bus B: eigener Bus zum Windkopf mit dem VEML7700 (Kabel bis 2–3 m,
+  # 2,2k Pull-ups auf der Hauptplatine). Langsamer Takt wegen der Kabelkapazität.
   - id: bus_b
     sda: GPIO32
     scl: GPIO33
@@ -62,16 +62,6 @@ ads1115:
   - id: adc
     i2c_id: bus_a
     address: 0x48
-
-# PCA9615 EN (high = Bus B verbunden). Hat einen 10k-Pull-up, ist also auch
-# ohne Firmware aktiv. Abschalten/Einschalten setzt den Windkopf-Bus zurück.
-switch:
-  - platform: gpio
-    pin: GPIO26
-    id: bus_b_enable
-    name: "Windkopf-Bus"
-    restore_mode: ALWAYS_ON
-    entity_category: config
 
 sensor:
   # -------------------------------------------------------------------------
@@ -90,9 +80,10 @@ sensor:
     heater_power: Low
     heater_time: Short
 
-  - platform: bmp280_i2c
+  - platform: bmp3xx_i2c      # BMP390
     i2c_id: bus_a
     address: 0x76
+    iir_filter: 2X
     pressure:
       name: "Luftdruck"
     temperature:
@@ -145,10 +136,10 @@ sensor:
     unit_of_measurement: "V"
     device_class: voltage
     entity_category: diagnostic
-    accuracy_decimals: 1
+    accuracy_decimals: 2
     update_interval: 300s
     filters:
-      - multiply: 11.0         # Teiler 100k / 10k
+      - multiply: 2.0          # Teiler 10k / 10k an +5 V
 
   - platform: ads1115
     ads1115_id: adc

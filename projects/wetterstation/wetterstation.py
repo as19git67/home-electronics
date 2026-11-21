@@ -6,24 +6,24 @@ Drei Platinen, alle aus diesem Skript:
 
 1. Hauptplatine (kicad/wetterstation.*) im Außengehäuse am Mast
    - ESP32-WROOM-32E direkt aufgelötet, eigener 3,3-V-LDO, Programmierleiste
-   - Versorgung 9–24 V DC über Kabel: Sicherung, TVS, Verpolschutz,
-     Schaltregler RECOM R-78E5.0-1.0 auf 5 V
+   - Versorgung 5 V vom Hutschienen-Netzteil: Sicherung, TVS, Verpolschutz,
+     3,3-V-LDO AP7361C
    - zwei Reed-Eingänge (Windmesser, Regenwippe): Pull-up, RC-Entprellung,
      Schmitt-Trigger 74LVC2G17, ESD-Schutz
-   - I²C-Bus A (kurz): Luftdruck BMP280 auf der Platine, Anschluss für den
+   - I²C-Bus A (kurz): Luftdruck BMP390 auf der Platine, Anschluss für den
      abgesetzten Sensorkopf (SHT45 im Strahlungsschutz)
-   - I²C-Bus B (lang): PCA9615 (differentielles I²C) zum Windkopf
+   - I²C-Bus B (eigener Bus, Kabel bis 2–3 m) zum Windkopf
    - 16-bit-ADC ADS1115 für den Bodenfeuchtesensor SMT50 (Feuchte und
      Temperatur, je 0–3 V), Versorgungsspannung und einen Reserveeingang
 2. Windkopf (kicad/windkopf.*) im Gehäuse des Windmessers
-   - PCA9615 (Gegenstelle), 3,3-V-LDO, Helligkeitssensor VEML7700
+   - Helligkeitssensor VEML7700 (3,3 V kommen über das Kabel)
    - Reed-Kontakt des Windrads wird nur durchgereicht
 3. Sensorkopf (kicad/sensorkopf.*) im Strahlungsschutz
    - SHT45 (Temperatur/Feuchte), abgesetzt vom Gehäuse
 
 GPIO-Belegung:
-    I²C A (BMP280, ADS1115, Sensorkopf)  GPIO21 (SDA), GPIO22 (SCL)
-    I²C B (PCA9615 -> Windkopf)          GPIO32 (SDA), GPIO33 (SCL), GPIO26 (EN)
+    I²C A (BMP390, ADS1115, Sensorkopf)  GPIO21 (SDA), GPIO22 (SCL)
+    I²C B (Windkopf, VEML7700)           GPIO32 (SDA), GPIO33 (SCL)
     Windmesser (Reed)                    GPIO34
     Regenwippe (Reed)                    GPIO35
     Status-LED                           GPIO4
@@ -133,41 +133,57 @@ VEML7700 = Part(
 )
 VEML7700.sym_sides = {"left": ["4", "1"], "right": ["2", "3"]}
 
+# Bosch BMP390 (Luftdruck, LGA-10 2 x 2 mm, VDD/VDDIO 1,65–3,6 V): kein KiCad-Symbol.
+# Pins laut Datenblatt: 1 VDDIO, 2 SCK, 3 VSS, 4 SDI, 5 SDO, 6 CSB, 7 INT,
+# 8 VSS, 9 VSS, 10 VDD. I²C-Adresse 0x76 (SDO an GND) bzw. 0x77 (SDO an VDDIO).
+BMP390 = Part(
+    name="BMP390", tool=SKIDL, dest=TEMPLATE, ref_prefix="U",
+    footprint="esp-hardware:Bosch_BMP390_LGA-10_2x2mm",
+    pins=[Pin(num="1", name="VDDIO", func=Pin.types.PWRIN),
+          Pin(num="2", name="SCK", func=Pin.types.INPUT),
+          Pin(num="3", name="VSS", func=Pin.types.PWRIN),
+          Pin(num="4", name="SDI", func=Pin.types.BIDIR),
+          Pin(num="5", name="SDO", func=Pin.types.INPUT),
+          Pin(num="6", name="CSB", func=Pin.types.INPUT),
+          Pin(num="7", name="INT", func=Pin.types.OUTPUT),
+          Pin(num="8", name="VSS", func=Pin.types.PWRIN),
+          Pin(num="9", name="VSS", func=Pin.types.PWRIN),
+          Pin(num="10", name="VDD", func=Pin.types.PWRIN)],
+)
+BMP390.sym_sides = {"left": ["4", "2", "5", "6"], "right": ["10", "1", "7"],
+                    "bottom": ["3", "8", "9"]}
+
 
 # ---------------------------------------------------------------------------
 # Hauptplatine
 # ---------------------------------------------------------------------------
-def power_input(vin, v5, v3v3, gnd):
+def power_input(v5, v3v3, gnd):
     """
-    9–24 V DC über das Kabel vom Steckernetzteil im Haus.
-    Sicherung -> TVS (fängt Spitzen vom langen Kabel ab) -> Schottky gegen
-    Verpolung -> RECOM R-78E5.0-1.0 (Schaltregler 5 V / 1 A, 7–28 V, kein
-    Kühlkörper) -> AP7361C-33E (3,3 V / 1 A für die WLAN-Stromspitzen).
+    5 V vom Hutschienen-Netzteil (z. B. im Verteiler), zweiadrig an J1.
+    Sicherung -> TVS (Spitzen vom Kabel) ->
+    Schottky SS34 gegen Verpolung (~0,35 V Abfall) -> 47 µF Puffer ->
+    AP7361C-33E (3,3 V / 1 A, Dropout ~0,36 V bei 1 A).
+    Kabel kurz halten bzw. >= 0,75 mm², sonst sackt die Spannung bei den
+    WLAN-Stromspitzen (bis ~0,5 A) zu weit ab.
     """
-    j = terminal("j_dc", 2, "9-24V DC")
-    v_raw, v_fused = Net("VIN_RAW"), Net("VIN_FUSED")
+    j = terminal("j_dc", 2, "5V DC")
+    v_raw, v_fused = Net("V_IN"), Net("V_IN_FUSED")
     v_raw.drive = POWER
     j[1] += v_raw
     j[2] += gnd
     fuse = Part("Device", "Fuse", tag="f_in", value="1A", footprint=FP_1206_FUSE)
     fuse[1, 2] += v_raw, v_fused
-    tvs = Part("Device", "D_TVS", tag="tvs_in", value="SMBJ24CA",
+    tvs = Part("Device", "D_TVS", tag="tvs_in", value="SMBJ5.0CA",
                footprint="Diode_SMD:D_SMB")
     tvs[1, 2] += v_fused, gnd
     d = Part("Diode", "SS34", tag="d_rev", value="SS34", footprint="Diode_SMD:D_SMA")
     d["A"] += v_fused
-    d["K"] += vin
+    d["K"] += v5
 
-    c_in = cap("c_vin", "10uF 50V", FP_C1210)
-    c_in[1, 2] += vin, gnd
-    c_in_hf = cap("c_vin_hf", "100nF")
-    c_in_hf[1, 2] += vin, gnd
-    buck = Part("Converter_DCDC", "R-78E5.0-1.0", tag="buck", value="R-78E5.0-1.0")
-    buck["IN"] += vin
-    buck["GND"] += gnd
-    buck["OUT"] += v5
-    c5 = cap("c_5v", "22uF", FP_C0805)
-    c5[1, 2] += v5, gnd
+    c_bulk = cap("c_5v_bulk", "47uF 16V X5R", FP_C1210)
+    c_bulk[1, 2] += v5, gnd
+    c_hf = cap("c_5v_hf", "100nF")
+    c_hf[1, 2] += v5, gnd
 
     ldo = AP7361C(tag="ldo_3v3", value="AP7361C-33E")
     ldo["VI"] += v5
@@ -273,7 +289,7 @@ def reed_inputs(v3v3, gnd, wind_line, out_wind, out_rain):
 
 def i2c_local(v3v3, gnd, sda, scl):
     """
-    I²C-Bus A (100 kHz): BMP280 und ADS1115 auf der Platine, Sensorkopf über
+    I²C-Bus A (100 kHz): BMP390 und ADS1115 auf der Platine, Sensorkopf über
     ein kurzes Kabel (bis ca. 2 m, 4 Adern). 4,7k Pull-ups, ESD an der Klemme.
     """
     for tag, net in (("r_sda_a", sda), ("r_scl_a", scl)):
@@ -282,24 +298,26 @@ def i2c_local(v3v3, gnd, sda, scl):
 
     # Luftdruck: im Gehäuse unkritisch (Druck hängt nicht von der Gehäusewärme ab),
     # Gehäuse braucht aber einen Druckausgleich (Membranventil).
-    bmp = Part("Sensor_Pressure", "BMP280", tag="bmp", value="BMP280")
+    bmp = BMP390(tag="bmp", value="BMP390")
     bmp["VDD"] += v3v3
     bmp["VDDIO"] += v3v3
     bmp["CSB"] += v3v3          # CSB high = I²C
     bmp["SDO"] += gnd           # Adresse 0x76
-    for gp in bmp["GND"]:
+    for gp in bmp["VSS"]:
         gp += gnd
     bmp["SDI"] += sda
     bmp["SCK"] += scl
-    c = cap("c_bmp", "100nF")
-    c[1, 2] += v3v3, gnd
+    bmp["INT"] += NC  # noqa: F821
+    for tag in ("c_bmp", "c_bmp_io"):   # je 100 nF an VDD und VDDIO (Datenblatt)
+        c = cap(tag, "100nF")
+        c[1, 2] += v3v3, gnd
 
     j = terminal("j_th", 4, "Sensorkopf")
     j[1, 2, 3, 4] += v3v3, sda, scl, gnd
     esd("esd_th", sda, scl, v3v3, gnd)
 
 
-def adc_smt50(v5, v3v3, vin, gnd, sda, scl, aux_io):
+def adc_smt50(v5, v3v3, gnd, sda, scl, aux_io):
     """
     TRUEBNER SMT50: Versorgung 3,3–30 V (~3 mA), Ausgänge 0–3 V,
     Ausgangswiderstand 10 kΩ, nach 300 ms stabil.
@@ -308,7 +326,7 @@ def adc_smt50(v5, v3v3, vin, gnd, sda, scl, aux_io):
     ADS1115 (16 bit, ±4,096 V, Eingangswiderstand MΩ) belastet die 10-kΩ-
     Ausgänge nicht – der ESP32-ADC wäre dafür zu ungenau.
       AIN0 SMT50 Feuchte, AIN1 SMT50 Temperatur,
-      AIN2 Versorgung (100k/10k: 24 V -> 2,18 V), AIN3 Reserve an J7
+      AIN2 Versorgung (10k/10k: 5 V -> 2,5 V), AIN3 Reserve an J7
     Eingänge: ESD-Klemme, 1k + 100 nF (Tiefpass, begrenzt den Strom in die
     Schutzdioden).
     """
@@ -342,9 +360,9 @@ def adc_smt50(v5, v3v3, vin, gnd, sda, scl, aux_io):
     rc("ain0", moist, ain[0])
     rc("ain1", temp, ain[1])
 
-    r1 = resistor("r_vmon_hi", "100k")
+    r1 = resistor("r_vmon_hi", "10k")
     r2 = resistor("r_vmon_lo", "10k")
-    r1[1, 2] += vin, ain[2]
+    r1[1, 2] += v5, ain[2]
     r2[1, 2] += ain[2], gnd
     c_vm = cap("c_vmon", "100nF")
     c_vm[1, 2] += ain[2], gnd
@@ -359,64 +377,27 @@ def adc_smt50(v5, v3v3, vin, gnd, sda, scl, aux_io):
     r_io[1, 2] += aux_dig, aux_io
 
 
-def dbus_end(prefix, vdd_a, vdd_b, gnd, sda, scl, en, dsda_p, dsda_m, dscl_p, dscl_m):
+def windkopf_link(v3v3, gnd, sda, scl, wind_line):
     """
-    NXP PCA9615 (differentielles I²C) an einem Kabelende:
-    - VDD(A) = I²C-Seite (3,3 V), VDD(B) = Leitungsseite (5 V, laut Datenblatt am besten)
-    - je Paar Bias/Abschluss wie im Datenblatt (R1–R2–R1) an BEIDEN Enden:
-      P über 390 Ω nach VDD(B), M über 390 Ω nach GND, 100 Ω zwischen P und M
-      (gleiche Werte wie die SparkFun-QwiicBus-Platinen)
-    - Kabel: verdrillte Paare (Netzwerkkabel), Datenblatt: 3 m bei 1 MHz,
-      länger bei kleinerem Takt (hier 50–100 kHz)
+    I²C-Bus B direkt zum Windkopf (Kabel höchstens 2–3 m), getrennt von Bus A:
+    Ein Fehler am Außenkabel stört BMP390, ADS1115 und SHT45 nicht.
+    - 2,2k Pull-ups (Kabelkapazität ~50–100 pF/m), Takt 50 kHz
+    - PRTR5V0U2X an der Klemme gegen ESD/Einstreuungen vom Kabel
+    - +3,3 V zum Windkopf über PTC (Kurzschluss im Kabel legt die Station nicht lahm)
+    Klemme J8, am besten Netzwerkkabel (jede Signalader mit GND verdrillt):
+      1/2 SDA/GND  3/4 GND/SCL  5/6 +3,3 V/GND  7/8 GND/Reed Windrad
     """
-    u = Part("Interface", "PCA9615DP", tag=f"{prefix}_pca", value="PCA9615DP")
-    u[1] += vdd_a
-    u[2] += sda
-    u[3] += en
-    u[4] += scl
-    u[5] += gnd
-    u[6] += dscl_m
-    u[7] += dscl_p
-    u[8] += dsda_p
-    u[9] += dsda_m
-    u[10] += vdd_b
-    for side, vdd in (("a", vdd_a), ("b", vdd_b)):
-        c1 = cap(f"{prefix}_c_{side}", "100nF")
-        c1[1, 2] += vdd, gnd
-        c2 = cap(f"{prefix}_c_{side}2", "1uF")
-        c2[1, 2] += vdd, gnd
-    for pair, p, m in (("scl", dscl_p, dscl_m), ("sda", dsda_p, dsda_m)):
-        rp = resistor(f"{prefix}_r_{pair}_p", "390R")
-        rp[1, 2] += vdd_b, p
-        rt = resistor(f"{prefix}_r_{pair}_t", "100R")
-        rt[1, 2] += p, m
-        rm = resistor(f"{prefix}_r_{pair}_m", "390R")
-        rm[1, 2] += m, gnd
-    for tag, net in ((f"{prefix}_r_sda", sda), (f"{prefix}_r_scl", scl)):
-        r = resistor(tag, "4k7")
-        r[1, 2] += vdd_a, net
-    return u
+    for tag, net in (("r_sda_b", sda), ("r_scl_b", scl)):
+        r = resistor(tag, "2k2")
+        r[1, 2] += v3v3, net
+    esd("esd_wk", sda, scl, v3v3, gnd)
 
-
-def windkopf_link(v5, v3v3, gnd, sda, scl, en, wind_line):
-    """
-    I²C-Bus B über PCA9615 zum Windkopf, Klemme J8 für ein Netzwerkkabel:
-      1/2 DSCL+/−  3/4 DSDA+/−  5/6 +5 V/GND  7/8 GND/Reed Windrad
-    +5 V zum Windkopf über PTC (Kurzschluss im Kabel legt die Station nicht lahm).
-    EN an GPIO26: Bus B lässt sich abschalten/neu starten, ohne Bus A zu stören.
-    """
-    dsda_p, dsda_m = Net("DSDA_P"), Net("DSDA_M")
-    dscl_p, dscl_m = Net("DSCL_P"), Net("DSCL_M")
-    dbus_end("wk", v3v3, v5, gnd, sda, scl, en, dsda_p, dsda_m, dscl_p, dscl_m)
-    r_en = resistor("r_en_b", "10k")
-    r_en[1, 2] += v3v3, en
-
-    v5_wk = Net("+5V_WK")
+    v_wk = Net("+3V3_WK")
     ptc = Part("Device", "Polyfuse", tag="ptc_wk", value="PTC 100mA", footprint=FP_1206_FUSE)
-    ptc[1, 2] += v5, v5_wk
+    ptc[1, 2] += v3v3, v_wk
     j = terminal("j_wk", 8, "Windkopf")
-    j[1, 2, 3, 4] += dscl_p, dscl_m, dsda_p, dsda_m
-    j[5, 6, 7, 8] += v5_wk, gnd, gnd, wind_line
+    j[1, 2, 3, 4] += sda, gnd, gnd, scl
+    j[5, 6, 7, 8] += v_wk, gnd, gnd, wind_line
 
 
 def mounting_holes():
@@ -429,25 +410,24 @@ def build_main():
     gnd = Net("GND")
     v5 = Net("+5V")
     v3v3 = Net("+3V3")
-    vin = Net("VIN")
-    for n in (gnd, v5, v3v3, vin):
+    for n in (gnd, v5, v3v3):
         n.drive = POWER
     sda_a, scl_a = Net("IO21_SDA_A"), Net("IO22_SCL_A")
-    sda_b, scl_b, en_b = Net("IO32_SDA_B"), Net("IO33_SCL_B"), Net("IO26_EN_B")
+    sda_b, scl_b = Net("IO32_SDA_B"), Net("IO33_SCL_B")
     wind, rain = Net("IO34_WIND"), Net("IO35_RAIN")
     led, aux = Net("IO4_LED"), Net("IO27_AUX")
     wind_line = Net("WIND_REED")
 
-    power_input(vin, v5, v3v3, gnd)
+    power_input(v5, v3v3, gnd)
     esp32_module(v5, v3v3, gnd, {
-        "IO21": sda_a, "IO22": scl_a, "IO32": sda_b, "IO33": scl_b, "IO26": en_b,
+        "IO21": sda_a, "IO22": scl_a, "IO32": sda_b, "IO33": scl_b,
         "IO34": wind, "IO35": rain, "IO4": led, "IO27": aux,
     })
     status_led(led, gnd)
     reed_inputs(v3v3, gnd, wind_line, wind, rain)
     i2c_local(v3v3, gnd, sda_a, scl_a)
-    adc_smt50(v5, v3v3, vin, gnd, sda_a, scl_a, aux)
-    windkopf_link(v5, v3v3, gnd, sda_b, scl_b, en_b, wind_line)
+    adc_smt50(v5, v3v3, gnd, sda_a, scl_a, aux)
+    windkopf_link(v3v3, gnd, sda_b, scl_b, wind_line)
     mounting_holes()
     assign_lcsc()
 
@@ -457,51 +437,34 @@ def build_main():
 # ---------------------------------------------------------------------------
 def build_windkopf():
     """
-    Kleine Platine im Gehäuse des Windmessers: PCA9615-Gegenstelle,
-    AP2112K-3.3 aus den 5 V vom Kabel, VEML7700 (Lichtfenster nach oben,
-    unter einer klaren, UV-beständigen Abdeckung). Der Reed-Kontakt des
-    Windrads wird an Klemme J2 angeschlossen und nur ans Kabel durchgereicht.
+    Kleine Platine im Gehäuse des Windmessers: VEML7700 (Lichtfenster nach
+    oben, unter einer klaren, UV-beständigen Abdeckung) mit 100 nF + 1 µF.
+    Versorgung 3,3 V und Pull-ups kommen von der Hauptplatine. Der
+    Reed-Kontakt des Windrads wird an Klemme J2 angeschlossen und nur ans
+    Kabel durchgereicht. Klemme J1 1:1 wie J8 der Hauptplatine.
     """
     gnd = Net("GND")
-    v5 = Net("+5V")
     v3v3 = Net("+3V3")
-    for n in (gnd, v5, v3v3):
+    for n in (gnd, v3v3):
         n.drive = POWER
     sda, scl = Net("SDA"), Net("SCL")
-    dsda_p, dsda_m = Net("DSDA_P"), Net("DSDA_M")
-    dscl_p, dscl_m = Net("DSCL_P"), Net("DSCL_M")
     wind = Net("WIND_REED")
 
     j = terminal("j_kabel", 8, "zur Station")
-    j[1, 2, 3, 4] += dscl_p, dscl_m, dsda_p, dsda_m
-    j[5, 6, 7, 8] += v5, gnd, gnd, wind
+    j[1, 2, 3, 4] += sda, gnd, gnd, scl
+    j[5, 6, 7, 8] += v3v3, gnd, gnd, wind
     jr = terminal("j_reed", 2, "Reed Windrad")
     jr[1, 2] += wind, gnd
-
-    ldo = Part("Regulator_Linear", "AP2112K-3.3", footprint="Package_TO_SOT_SMD:SOT-23-5",
-               tag="ldo", value="AP2112K-3.3")
-    ldo["VIN"] += v5
-    ldo["EN"] += v5
-    ldo["GND"] += gnd
-    ldo["NC"] += NC  # noqa: F821
-    ldo["VOUT"] += v3v3
-    c_i = cap("c_ldo_in", "1uF")
-    c_i[1, 2] += v5, gnd
-    c_o = cap("c_ldo_out", "1uF")
-    c_o[1, 2] += v3v3, gnd
-
-    # EN direkt an VDD(A): die Gegenstelle ist immer aktiv
-    dbus_end("wk", v3v3, v5, gnd, sda, scl, v3v3, dsda_p, dsda_m, dscl_p, dscl_m)
 
     u = VEML7700(tag="veml", value="VEML7700-TT")
     u["VDD"] += v3v3
     u["GND"] += gnd
     u["SDA"] += sda
     u["SCL"] += scl
-    c = cap("c_veml", "100nF")
-    c[1, 2] += v3v3, gnd
+    for tag, val in (("c_veml", "100nF"), ("c_veml2", "1uF")):
+        c = cap(tag, val)
+        c[1, 2] += v3v3, gnd
     assign_lcsc()
-
 
 # ---------------------------------------------------------------------------
 # Sensorkopf
@@ -542,6 +505,8 @@ LCSC = {
     ("100k", FP_R0603): "C25803",
     ("100nF", FP_C0603): "C14663",
     ("1uF", FP_C0603): "C15849",
+    ("47uF 16V X5R", FP_C1210): "C2961286",
+    ("2k2", FP_R0603): "C4190",
     ("10uF", FP_C0805): "C15850",
     ("22uF", FP_C0805): "C45783",
     ("AP7361C-33E", "Package_TO_SOT_SMD:SOT-223-3_TabPin2"): "C500795",
@@ -550,7 +515,6 @@ LCSC = {
     ("SS34", "Diode_SMD:D_SMA"): "C8678",
     ("ADS1115", "Package_SO:TSSOP-10_3x3mm_P0.5mm"): "C37593",
     ("PRTR5V0U2X", "Package_TO_SOT_SMD:SOT-143"): "C12333",
-    ("BMP280", "Package_LGA:Bosch_LGA-8_2x2.5mm_P0.65mm_ClockwisePinNumbering"): "C83291",
 }
 
 
@@ -581,13 +545,11 @@ MAIN_LAYOUT = {
     "f_in":      g(18, 18, 90, "A"),
     "tvs_in":    g(25, 23, 270),
     "d_rev":     g(32, 18, 180, "A"),
-    "c_vin":     g(40, 21, 0),
-    "c_vin_hf":  g(46, 21, 0),
-    "buck":      g(54, 18, 0, "A"),
-    "c_5v":      g(62, 21, 0),
-    "ldo_3v3":   g(76, 18, 0, "A"),
-    "c_ldo_in":  g(67, 21, 0),
-    "c_ldo_out": g(86, 21, 0),
+    "c_5v_bulk": g(42, 21, 0),
+    "c_5v_hf":   g(48, 21, 0),
+    "ldo_3v3":   g(66, 18, 0, "A"),
+    "c_ldo_in":  g(57, 21, 0),
+    "c_ldo_out": g(76, 21, 0),
     "hole1":     g(96, 16, 0, "R"),
     "hole2":     g(101, 16, 0, "R"),
     "hole3":     g(106, 16, 0, "R"),
@@ -632,76 +594,52 @@ MAIN_LAYOUT = {
     "j_boot":     g(74, 100, 0, True, "L"),
     "r_led":      g(104, 86, 0),
     "led":        g(104, 92, 90),
-    # I²C A: BMP280 + Sensorkopf (rechts oben)
+    # I²C A: BMP390 + Sensorkopf (rechts oben)
     "r_sda_a":    g(116, 30, 0),
     "r_scl_a":    g(120, 30, 0),
     "bmp":        g(132, 34, 0, "A"),
     "c_bmp":      g(142, 34, 0),
+    "c_bmp_io":   g(146, 34, 0),
     "j_th":       g(156, 32, 0, False, "R"),
     "esd_th":     g(150, 44, 0, "A"),
-    # I²C B: PCA9615 -> Windkopf (rechts unten)
-    "wk_r_sda":   g(116, 62, 0),
-    "wk_r_scl":   g(120, 62, 0),
-    "r_en_b":     g(124, 62, 0),
-    "wk_pca":     g(134, 72, 0, "A"),
-    "wk_c_a":     g(118, 84, 0),
-    "wk_c_a2":    g(122, 84, 0),
-    "wk_c_b":     g(126, 84, 0),
-    "wk_c_b2":    g(130, 84, 0),
-    "wk_r_scl_p": g(144, 60, 0),
-    "wk_r_scl_t": g(144, 73, 0),
-    "wk_r_scl_m": g(144, 86, 0),
-    "wk_r_sda_p": g(150, 60, 0),
-    "wk_r_sda_t": g(150, 73, 0),
-    "wk_r_sda_m": g(150, 86, 0),
-    "ptc_wk":     g(140, 96, 90, "A"),
-    "j_wk":       g(158, 74, 0, False, "R"),
+    # I²C B: direkt zum Windkopf (rechts unten)
+    "r_sda_b":    g(118, 62, 0),
+    "r_scl_b":    g(122, 62, 0),
+    "esd_wk":     g(134, 72, 0, "A"),
+    "ptc_wk":     g(136, 86, 90, "A"),
+    "j_wk":       g(156, 72, 0, False, "R"),
 }
 
 MAIN_NOTES = [
-    (g(4, 9)[0], g(4, 9)[1], "Versorgung 9-24 V DC -> 5 V -> 3,3 V", 2),
-    (g(4, 31)[0], g(4, 31)[1], "Kabel vom Steckernetzteil im Haus. TVS fängt Spitzen vom Kabel ab,\n"
-                               "SS34 schützt gegen Verpolung, R-78E: Schaltregler 7-28 V -> 5 V / 1 A.", 1.27),
+    (g(4, 9)[0], g(4, 9)[1], "Versorgung 5 V DC (Hutschienen-Netzteil) -> 3,3 V", 2),
+    (g(4, 31)[0], g(4, 31)[1], "Kabel vom Hutschienen-Netzteil: >= 0,75 mm², Ausgang ggf. auf 5,2-5,3 V stellen.\nTVS fängt Spitzen ab, "
+                               "SS34 schützt gegen Verpolung.", 1.27),
     (g(4, 35)[0], g(4, 35)[1], "Reed-Eingänge: Windmesser (über Windkopf-Kabel) und Regenwippe", 2),
     (g(4, 62)[0], g(4, 62)[1], "Bodenfeuchte SMT50 + ADC ADS1115 (I²C A, 0x48)", 2),
     (g(40, 102)[0], g(40, 102)[1],
      "SMT50: braun +V, weiß GND, grün Temperatur, gelb Feuchte (je 0-3 V, Ri 10 kΩ).\n"
      "Feuchte = U x 50/3 %, Temperatur = (U - 0,5) x 100 °C.\n"
-     "AIN2 = VIN/11, AIN3 = Reserve (J7).", 1.27),
+     "AIN2 = +5V/2, AIN3 = Reserve (J7).", 1.27),
     (g(60, 35)[0], g(60, 35)[1], "ESP32-WROOM-32E mit Programmierleiste", 2),
-    (g(112, 24)[0], g(112, 24)[1], "I²C A: Luftdruck BMP280 (0x76) + Sensorkopf SHT45 (0x44)", 2),
-    (g(112, 55)[0], g(112, 55)[1], "I²C B: PCA9615 (differentiell) -> Windkopf mit VEML7700", 2),
-    (g(112, 103)[0], g(112, 103)[1],
-     "Kabel: Netzwerkkabel, Paare 1/2 DSCL, 3/4 DSDA, 5/6 +5 V/GND, 7/8 GND/Reed.\n"
-     "Abschluss 390/100/390 Ω an beiden Enden. Bus B mit 50-100 kHz betreiben.", 1.27),
+    (g(112, 24)[0], g(112, 24)[1], "I²C A: Luftdruck BMP390 (0x76) + Sensorkopf SHT45 (0x44)", 2),
+    (g(112, 55)[0], g(112, 55)[1], "I²C B: direkt zum Windkopf mit VEML7700 (0x10), Kabel bis 2-3 m", 2),
+    (g(112, 96)[0], g(112, 96)[1],
+     "Kabel bis 2-3 m, am besten Netzwerkkabel: Paare 1/2 SDA/GND, 3/4 GND/SCL,\n"
+     "5/6 +3,3 V/GND, 7/8 GND/Reed. 2,2k Pull-ups nur hier, Bus B mit 50 kHz.", 1.27),
 ]
 
 WINDKOPF_LAYOUT = {
-    "j_kabel":    g(10, 34, 0, True, "A"),
-    "j_reed":     g(10, 56, 0, True, "A"),
-    "ldo":        g(30, 18, 0, "A"),
-    "c_ldo_in":   g(22, 22, 0),
-    "c_ldo_out":  g(38, 22, 0),
-    "wk_pca":     g(50, 42, 0, "A"),
-    "wk_c_a":     g(38, 60, 0),
-    "wk_c_a2":    g(42, 60, 0),
-    "wk_c_b":     g(56, 60, 0),
-    "wk_c_b2":    g(60, 60, 0),
-    "wk_r_scl_p": g(24, 28, 0),
-    "wk_r_scl_t": g(24, 42, 0),
-    "wk_r_scl_m": g(24, 56, 0),
-    "wk_r_sda_p": g(30, 28, 0),
-    "wk_r_sda_t": g(30, 42, 0),
-    "wk_r_sda_m": g(30, 56, 0),
-    "wk_r_sda":   g(64, 32, 0),
-    "wk_r_scl":   g(68, 32, 0),
-    "veml":       g(80, 42, 0, "A"),
-    "c_veml":     g(92, 42, 0),
+    "j_kabel":    g(20, 40, 0, True, "A"),
+    "j_reed":     g(20, 58, 0, True, "A"),
+    "veml":       g(50, 42, 0, "A"),
+    "c_veml":     g(62, 42, 0),
+    "c_veml2":    g(66, 42, 0),
 }
 WINDKOPF_NOTES = [
-    (g(6, 12)[0], g(6, 12)[1], "Windkopf – PCA9615-Gegenstelle + VEML7700 im Gehäuse des Windmessers", 2),
-    (g(6, 66)[0], g(6, 66)[1],
-     "Klemme J1 1:1 wie J8 auf der Hauptplatine (Netzwerkkabel, verdrillte Paare).\n"
+    (g(6, 30)[0], g(6, 30)[1], "Windkopf – VEML7700 im Gehäuse des Windmessers", 2),
+    (g(6, 70)[0], g(6, 70)[1],
+     "Klemme J1 1:1 wie J8 auf der Hauptplatine (Kabel bis 2-3 m, verdrillte Paare).\n"
+     "3,3 V und I²C-Pull-ups kommen von der Hauptplatine.\n"
      "Reed-Kontakt des Windrads an J2, wird nur ans Kabel durchgereicht.\n"
      "VEML7700: Lichtfenster nach oben unter eine klare, UV-beständige Abdeckung.", 1.27),
 ]
@@ -745,7 +683,7 @@ if __name__ == "__main__":
         sch = KICAD_DIR / f"{project}.kicad_sch"
         write_schematic(builtins.default_circuit, layout, notes, sch, project,
                         title=title, paper=paper, source="wetterstation.py",
-                        label_nets={"VIN"})
+                        )
         print(f"Schaltplan: kicad/{project}.kicad_sch")
         result = verify_with_kicad(builtins.default_circuit, sch)
         if result is None:
