@@ -46,9 +46,9 @@ der Originalstecker abgeleitet, siehe kontur.py / docs/kontur_1zu1.pdf):
               7 blau W, 8 schwarz GND
     Mähmotor: 1 schwarz GND, 2 blau W, 3 weiß V, 4 gelb U, 5 rot +5V,
               6 lila H3, 7 grün H2, 8 grau H1, 9/10 frei
-Akkustecker (Pinlage noch offen): + rot, Kennwiderstand gelb A, NTC gelb B, - schwarz
+Akkustecker (Mini-Fit Jr. 5566-04A): 1 gelb A Kennung 3,9 kΩ, 2 rot +, 3 gelb B NTC, 4 schwarz -
 
-Motorstecker: Molex Mini-Fit Jr. (4,2 mm), bestätigt. Akkustecker: noch offen.
+Motor- und Akkustecker: Molex Mini-Fit Jr. (4,2 mm), bestätigt.
 
 Aufruf:
     uv run testplatine.py      -> ERC und Netzliste (out/testplatine.net)
@@ -91,7 +91,7 @@ FP_C1210 = "Capacitor_SMD:C_1210_3225Metric"
 FP_ELKO = "Capacitor_THT:CP_Radial_D10.0mm_P5.00mm"
 FP_L_4040 = "Inductor_SMD:L_Taiyo-Yuden_NR-40xx"
 FP_DRV = "esp-hardware:Texas_RGF0040E_VQFN-40-1EP_5x7mm_P0.5mm_EP3.52x5.52mm"
-# Molex Mini-Fit Jr. (4,2 mm), am Original bestätigt (Motoren). Akku: noch offen.
+# Molex Mini-Fit Jr. (4,2 mm), am Original bestätigt (Motoren und Akku).
 FP_MOTOR_8 = "Connector_Molex:Molex_Mini-Fit_Jr_5566-08A_2x04_P4.20mm_Vertical"
 FP_MOTOR_10 = "Connector_Molex:Molex_Mini-Fit_Jr_5566-10A_2x05_P4.20mm_Vertical"
 FP_BAT_4 = "Connector_Molex:Molex_Mini-Fit_Jr_5566-04A_2x02_P4.20mm_Vertical"
@@ -142,11 +142,12 @@ DRV8316 = Part(
 def power_input(vbat, gnd, bat_id, bat_ntc):
     """Akkustecker -> Sicherung -> Verpolschutz -> VBAT (geschützt)."""
     j = Part("Connector_Generic", "Conn_02x02_Odd_Even", tag="j_bat",
-             value="Akku (vorläufig)", footprint=FP_BAT_4)
+             value="Akku", footprint=FP_BAT_4)
     bat_raw, bat_fused = Net("BAT_RAW"), Net("BAT_FUSED")
     bat_raw.drive = POWER
-    j[1] += bat_raw      # rot  +
-    j[2] += bat_id       # gelb A, 3,9 kΩ gegen Minus
+    # Kabelansicht, Rastnase oben: oben schwarz | gelb B, unten rot | gelb A
+    j[1] += bat_id       # gelb A, 3,9 kΩ gegen Minus
+    j[2] += bat_raw      # rot  +
     j[3] += bat_ntc      # gelb B, NTC ~10 kΩ gegen Minus
     j[4] += gnd          # schwarz -
 

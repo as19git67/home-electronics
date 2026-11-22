@@ -90,13 +90,18 @@ Gardena SILENO minimo 250 komplett entkernen und auf OpenMower (ROS, RTK-GNSS, o
     - Lage im Stecker: **rot – gelb A (3,9 kΩ) – gelb B (10,7 kΩ) – schwarz** (gelb A neben rot, gelb B neben schwarz)
     - Erwärmungstest: gelb B (10,7 kΩ) sinkt → **gelb B = NTC (≈10 kΩ bei 25 °C)** gegen Minus. Gelb A (3,9 kΩ) = **Festwiderstand**, vermutlich Akku-Kennung (Typ/Kapazität).
 
-  **Akkustecker, fertig:**
-  | Pos. | Farbe | Funktion |
-  |---|---|---|
-  | 1 | rot | Plus (5S, 15–21 V) |
-  | 2 | gelb A | Kennwiderstand 3,9 kΩ gegen Minus |
-  | 3 | gelb B | NTC ≈10 kΩ gegen Minus |
-  | 4 | schwarz | Minus |
+  **Akkustecker, fertig:** schwarzer Mini-Fit-Jr.-Stecker 2×2, Kabelansicht mit Rastnase oben (22.11.2026):
+  oben links schwarz, oben rechts gelb; unten links rot, unten rechts gelb.
+  Gelb neben Rot (unten rechts) = gelb A, gelb neben Schwarz (oben rechts) = gelb B.
+
+  | Pin (Footprint 5566-04A) | Lage (Kabelansicht, Nase oben) | Farbe | Funktion |
+  |---|---|---|---|
+  | 1 | unten rechts | gelb A | Kennwiderstand 3,9 kΩ gegen Minus |
+  | 2 | unten links | rot | Plus (5S, 15–21 V) |
+  | 3 | oben rechts | gelb B | NTC ≈10 kΩ gegen Minus |
+  | 4 | oben links | schwarz | Minus |
+
+  Gegenprobe offen: oben rechts gegen schwarz ≈ 10 kΩ (NTC), unten rechts ≈ 3,9 kΩ.
 
   Für das Design: gelb A und gelb B je mit Pull-up auf 3,3 V an einen ADC des STM32. NTC-Wert für die Ladefreigabe (typisch 0–45 °C), Kennwiderstand zur Plausibilitätsprüfung (Akku gesteckt?).
 - **Kleine Service-Platine mit USB-B-Buchse** neben dem Akku. Meldet sich am PC als „Husqvarna Automower FS USB ACM“.
@@ -287,5 +292,5 @@ Offen: freie Höhe. Pi 3 kopfüber auf der Hauptplatine ≈ 20 mm (Buchsen nach 
 - [ ] Prüfen, ob das OpenMower-v2-Core-Board einzeln erhältlich ist (Discord) – Alternative: nur ein Minimo-Carrier-Board entwerfen
 - [x] Motorströme nicht messbar (Originalmäher fährt ohne Begrenzungsdraht nicht) → stattdessen Testplatine mit Strommessung, siehe [testplatine.md](testplatine.md)
 - [x] Steckerserie: **Molex Mini-Fit Jr. (4,2 mm)** – 4-polige Platinenbuchse als Mini-Fit Jr. identifiziert, Gegenstecker aus dem Lager passt auch in die 8-poligen Buchsen
-- [x] Akkustecker: schwarzer Mini-Fit-Jr.-Stecker (2×2) vom Akku, steckt in der weißen 4-poligen Platinenbuchse
+- [x] Akkustecker: schwarzer Mini-Fit-Jr.-Stecker (2×2) vom Akku, steckt in der weißen 4-poligen Platinenbuchse; Kammerbelegung erfasst (Gegenprobe der beiden Gelben offen)
 - [x] Modularbuchse (RJ) auf der Hauptplatine: Kabel zur USB-Service-Platine hinten im Mäher; nur bei geöffnetem Mäher zugänglich → entfällt. Firmware-Update des STM32 stattdessen vom Pi aus (SWD über GPIO oder UART-Bootloader)

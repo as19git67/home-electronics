@@ -86,17 +86,19 @@ Nach einem Reset sind alle Treiber sicher aus: nSLEEP und DRV_EN werden
 
 ## Stecker
 
-Motorstecker: **Molex Mini-Fit Jr. (4,2 mm)**, am Original bestätigt
-(Gegenstecker passt). Offen: Akkustecker; Zuordnung der Kammern zu den
-Footprint-Pins festlegen (Spiegelung beachten: Belegung wurde von der
-Kabelseite aus notiert).
+Motor- und Akkustecker: **Molex Mini-Fit Jr. (4,2 mm)**, am Original
+bestätigt (Gegenstecker passt). Die Pins entsprechen dem KiCad-Footprint
+5566-xxA; umgerechnet aus der Kabelansicht (Rastnase oben), siehe
+[`../kontur.py`](../kontur.py) und [`kontur_1zu1.pdf`](kontur_1zu1.pdf).
 
-Logische Belegung Motorstecker: 1 Phase gelb, 2 Phase weiß, 3 Phase blau,
-4 +5 V rot, 5 GND schwarz, 6 Hall grau, 7 Hall grün, 8 Hall lila
-(Mähmotor: 10-polig, 2 Kammern frei). Welche Hall-Spur zu welcher Phase
-gehört, kalibriert die Firmware beim ersten Lauf.
+| Stecker | Pins |
+|---|---|
+| Rad (8-polig) | 1 grau H1, 2 lila H3, 3 grün H2, 4 rot +5 V, 5 gelb U, 6 weiß V, 7 blau W, 8 schwarz GND |
+| Mähmotor (10-polig) | 1 schwarz GND, 2 blau W, 3 weiß V, 4 gelb U, 5 rot +5 V, 6 lila H3, 7 grün H2, 8 grau H1, 9/10 frei |
+| Akku (4-polig) | 1 gelb A Kennung 3,9 kΩ, 2 rot +, 3 gelb B NTC, 4 schwarz − |
 
-Akkustecker: 1 + rot, 2 Kennwiderstand gelb A, 3 NTC gelb B, 4 − schwarz.
+Welche Hall-Spur zu welcher Phase gehört, kalibriert die Firmware beim
+ersten Lauf.
 
 ## Umfang
 
@@ -106,7 +108,7 @@ Akkustecker: 1 + rot, 2 Kennwiderstand gelb A, 3 NTC gelb B, 4 − schwarz.
 ## Offene Punkte vor dem Layout
 
 - [x] Motorstecker: Mini-Fit Jr. bestätigt
-- [ ] Akkustecker bestimmen
+- [x] Akkustecker: Mini-Fit Jr. 2×2, Belegung erfasst (Gegenprobe der beiden Gelben offen)
 - [ ] Footprint `Texas_RGF0040E_VQFN-40…` gegen die TI-Gehäusezeichnung prüfen (Landmuster, Thermal-Pad)
 - [ ] LCSC-Nummern ergänzen
 - [ ] Lagenzahl festlegen (4 Lagen empfohlen: durchgehende Massefläche unter den Treibern)

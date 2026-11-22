@@ -48,7 +48,7 @@ WHEEL = {1: ("grau", "Hall H1"), 2: ("lila", "Hall H3"), 3: ("grün", "Hall H2")
 MOWER = {1: ("schwarz", "GND Hall"), 2: ("blau", "Phase W"), 3: ("weiß", "Phase V"),
          4: ("gelb", "Phase U"), 5: ("rot", "+5 V Hall"), 6: ("lila", "Hall H3"),
          7: ("grün", "Hall H2"), 8: ("grau", "Hall H1"), 9: ("leer", ""), 10: ("leer", "")}
-BATTERY = {1: ("?", ""), 2: ("?", ""), 3: ("?", ""), 4: ("?", "")}
+BATTERY = {1: ("gelb", "Kennung 3,9k"), 2: ("rot", "Plus"), 3: ("gelb", "NTC 10k"), 4: ("schwarz", "Minus")}
 CONNECTORS = [
     (W - 18.4, 11.0, 4, "Rad", WHEEL),
     (W - 43.4, 11.0, 2, "Akku", BATTERY),
