@@ -48,6 +48,7 @@ PLACE = {
     "j_rain": (-17.0, MF_Y, 0),       # Regenwippe (2x1)
     "j_th":   (-3.0, MF_Y, 0),        # Sensorkopf, I²C A (2x2)
     "j_smt":  (20.0, MF_Y, 0),        # SMT50 (2x2)
+    "j_gnss": (33.0, MF_Y, 0),        # GNSS-Basis F9P, UART2 (2x2) – Lage noch nicht geprüft
     "j_dc":   (-40.0, -MF_Y, 180),    # 5 V vom Hutschienen-Netzteil, Steckseite unten
     "esp":    (32.6, 8.0, 270),       # Antenne nach rechts an die Platinenkante
     "j_prog": (12.0, 36.5, 90),       # Programmierleiste waagerecht unten (FT232 1:1)
@@ -73,6 +74,8 @@ GROUPS = [
     (["ptc_smt", "esd_smt", "ads", "c_ads", "r_ain0", "c_ain0", "r_ain1", "c_ain1",
       "r_vmon_hi", "r_vmon_lo", "c_vmon"],
      [(13.0, -25.5, 38.0, -12.0)]),
+    # GNSS-Basis (rechts neben J7, über der ESP32-Antenne frei lassen)
+    (["ptc_gnss", "esd_gnss", "r_gnss_rx"], [(39.0, -25.5, 47.0, -12.0)]),
     # ESP32: VDD/EN-Pins liegen oben rechts am Modul
     (["c_esp_vdd", "c_esp_bulk", "r_en", "c_en"], [(26.0, -9.0, 41.0, -2.6)]),
     (["r_io0", "led", "r_led"], [(16.0, 19.5, 40.0, 24.0)]),
