@@ -40,12 +40,15 @@ DRV8316CT-Konfiguration (Pins, laut Datenblatt SLVSF16):
     VSEL   offen          -> Buck 5,0 V (Hall-Versorgung, max. 200 mA mit 47 µH)
     VREF   = 3,3 V        -> Strommessung bidirektional um 1,65 V
 
-Motorstecker (logische Belegung, Zuordnung zu den Kammern erst mit bekanntem
-Steckertyp!):  1 Phase gelb, 2 Phase weiß, 3 Phase blau, 4 +5 V rot,
-               5 GND schwarz, 6 Hall grau, 7 Hall grün, 8 Hall lila
-Akkustecker:   1 + rot, 2 Kennwiderstand gelb A, 3 NTC gelb B, 4 - schwarz
+Motorstecker (Pins wie KiCad-Footprint Mini-Fit Jr. 5566-xxA, aus der Farbfolge
+der Originalstecker abgeleitet, siehe kontur.py / docs/kontur_1zu1.pdf):
+    Rad:      1 grau H1, 2 lila H3, 3 grün H2, 4 rot +5V, 5 gelb U, 6 weiß V,
+              7 blau W, 8 schwarz GND
+    Mähmotor: 1 schwarz GND, 2 blau W, 3 weiß V, 4 gelb U, 5 rot +5V,
+              6 lila H3, 7 grün H2, 8 grau H1, 9/10 frei
+Akkustecker (Mini-Fit Jr. 5566-04A): 1 gelb A Kennung 3,9 kΩ, 2 rot +, 3 gelb B NTC, 4 schwarz -
 
-Steckertypen sind VORLÄUFIG (Rastermaß der Originalstecker noch nicht gemessen).
+Motor- und Akkustecker: Molex Mini-Fit Jr. (4,2 mm), bestätigt.
 
 Aufruf:
     uv run testplatine.py      -> ERC und Netzliste (out/testplatine.net)
@@ -88,7 +91,7 @@ FP_C1210 = "Capacitor_SMD:C_1210_3225Metric"
 FP_ELKO = "Capacitor_THT:CP_Radial_D10.0mm_P5.00mm"
 FP_L_4040 = "Inductor_SMD:L_Taiyo-Yuden_NR-40xx"
 FP_DRV = "esp-hardware:Texas_RGF0040E_VQFN-40-1EP_5x7mm_P0.5mm_EP3.52x5.52mm"
-# VORLÄUFIG: Molex Mini-Fit Jr. (4,2 mm). Bei 3,0 mm -> Micro-Fit 3.0 (43045).
+# Molex Mini-Fit Jr. (4,2 mm), am Original bestätigt (Motoren und Akku).
 FP_MOTOR_8 = "Connector_Molex:Molex_Mini-Fit_Jr_5566-08A_2x04_P4.20mm_Vertical"
 FP_MOTOR_10 = "Connector_Molex:Molex_Mini-Fit_Jr_5566-10A_2x05_P4.20mm_Vertical"
 FP_BAT_4 = "Connector_Molex:Molex_Mini-Fit_Jr_5566-04A_2x02_P4.20mm_Vertical"
@@ -139,11 +142,12 @@ DRV8316 = Part(
 def power_input(vbat, gnd, bat_id, bat_ntc):
     """Akkustecker -> Sicherung -> Verpolschutz -> VBAT (geschützt)."""
     j = Part("Connector_Generic", "Conn_02x02_Odd_Even", tag="j_bat",
-             value="Akku (vorläufig)", footprint=FP_BAT_4)
+             value="Akku", footprint=FP_BAT_4)
     bat_raw, bat_fused = Net("BAT_RAW"), Net("BAT_FUSED")
     bat_raw.drive = POWER
-    j[1] += bat_raw      # rot  +
-    j[2] += bat_id       # gelb A, 3,9 kΩ gegen Minus
+    # Kabelansicht, Rastnase oben: oben schwarz | gelb B, unten rot | gelb A
+    j[1] += bat_id       # gelb A, 3,9 kΩ gegen Minus
+    j[2] += bat_raw      # rot  +
     j[3] += bat_ntc      # gelb B, NTC ~10 kΩ gegen Minus
     j[4] += gnd          # schwarz -
 
@@ -284,17 +288,28 @@ def motor_channel(n, label, vbat, v3v3, gnd, pwm, hall, cs, en, nsleep, drvoff,
     u["OUTC"] += out[2]
     if pins10:
         j = Part("Connector_Generic", "Conn_02x05_Odd_Even", tag=f"{p}_j",
-                 value=f"{label} (vorläufig)", footprint=FP_MOTOR_10)
+                 value=f"{label}", footprint=FP_MOTOR_10)
         j[9] += NC
         j[10] += NC
     else:
         j = Part("Connector_Generic", "Conn_02x04_Odd_Even", tag=f"{p}_j",
-                 value=f"{label} (vorläufig)", footprint=FP_MOTOR_8)
+                 value=f"{label}", footprint=FP_MOTOR_8)
     hall_raw = [Net(f"M{n}_H{i}_RAW") for i in (1, 2, 3)]
-    j[1, 2, 3] += out[0], out[1], out[2]     # gelb, weiß, blau
-    j[4] += v5_hall                          # rot
-    j[5] += gnd                              # schwarz
-    j[6, 7, 8] += hall_raw[0], hall_raw[1], hall_raw[2]   # grau, grün, lila
+    # Pinbelegung wie Original (aus der Kabelansicht umgerechnet, siehe kontur.py):
+    # Signal -> Pin im KiCad-Footprint Mini-Fit Jr. 5566-xxA
+    pinmap = (
+        # U gelb, V weiß, W blau, +5V rot, GND schwarz, H1 grau, H2 grün, H3 lila
+        dict(U=4, V=3, W=2, P5=5, GND=1, H1=8, H2=7, H3=6) if pins10 else
+        dict(U=5, V=6, W=7, P5=4, GND=8, H1=1, H2=3, H3=2)
+    )
+    j[pinmap["U"]] += out[0]
+    j[pinmap["V"]] += out[1]
+    j[pinmap["W"]] += out[2]
+    j[pinmap["P5"]] += v5_hall
+    j[pinmap["GND"]] += gnd
+    j[pinmap["H1"]] += hall_raw[0]
+    j[pinmap["H2"]] += hall_raw[1]
+    j[pinmap["H3"]] += hall_raw[2]
 
     # Hall: Open-Collector -> Pull-up auf 3,3 V, 1k/1nF gegen Störungen der Phasen
     for i in range(3):

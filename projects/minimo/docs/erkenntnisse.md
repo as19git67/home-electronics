@@ -34,9 +34,27 @@ Gardena SILENO minimo 250 komplett entkernen und auf OpenMower (ROS, RTK-GNSS, o
   - Spule 10 µH + 2× 150 µF/10 V → Logik-Schaltregler
   - Rechts: 3× TO-252-5 + 2× 3× SO-8 → vermutlich Endstufen der drei Motoren; LQFP-48 + SOICs → Motor-MCU oder Gate-Treiber (Aufdrucke noch offen); 3× 330 µF Puffer
   - Mitte unten: DPAKs, große Diode, 4 Shunt-Widerstände, 10 MΩ → vermutlich Ladepfad
+- **Maße (Scan 300 dpi und Messung, 22.11.2026):**
+  - Hauptteil ca. 104 × 165 mm (aus dem Scan, ±1 mm), Gesamtlänge mit Lasche ca. 199 mm
+  - Lasche vorne: **52 × 34 mm** (gemessen)
+  - Langlöcher für die Ladekontakt-Laschen: **1,4 × 4 mm** (gemessen); die ausgelötete Kontaktplatte des Originals wird wiederverwendet
+  - Zwei Löcher **Ø 5,8 mm** (Säulenhalter der Schale), ein Loch **Ø 14 mm** (gemessen)
+  - **Messschieber (22.11.2026)**, Lasche links, Bauteilseite oben, Ursprung unten links (x nach rechts, y nach oben):
+    - Platine **102,2 × 199 mm** inkl. Lasche; Lasche 34 × 52 mm, mittig (25,3 + 52 + 25,3)
+    - Ø 5,8 mm bei (37 | 63) und (7 | 39); Ø 14 mm bei (48 | 51)
+    - Ø 2,9 mm bei (112,0 | 4,15), (195,05 | 4,15) und (87,35 | 97,35)
+    - Stopp-Sensor (6-polig) bei etwa (111,5 | 98,7), 3,5 mm vom Rand
+    - Langlöcher 1,4 × 4 mm (Längsachse in x): Rand 21,5 mm vom Laschenende → Mitte x = 23,5; Abstand 38,5 mm, symmetrisch zur Mitte → y = 31,85 und 70,35 (falls 38,5 mm Mittenabstand ist)
+    - Molex-Buchsen (Rückseite, senkrecht), Mitte **11 mm vom Längsrand** (gemessen); Lage längs aus Scan B (±1 mm), Zuordnung aus dem Einbaufoto; Längsachse parallel zum Rand, Rastnase zum Rand:
+      - unten (y = 11): Radmotor 8-polig bei x ≈ 180,6; Akku 4-polig bei x ≈ 155,6; daneben die Modularbuchse (entfällt)
+      - oben (y = 91,2): Radmotor 8-polig bei x ≈ 180,6; Mähmotor 10-polig bei x ≈ 149,4
+      - welcher Radmotor links/rechts ist, offen (Firmware kann tauschen)
+    - Ursprung und Zuordnung oben/unten aus Foto abgeleitet, Bestätigung ausstehend
+- **Stopptaste:** magnetisch. Beim Drücken fährt ein Magnet seitlich an einen **6-poligen IC** heran, der am Rand der Platine **87,5 mm von der Seite ohne Lasche** sitzt (gemessen). Typ offen, vermutlich Hall-Sensor (Aufdruck ablesen).
 - **Vorderer Zapfen der Platine (Fotos 20.11.2026):**
   - Stehende Spule **„104“** (Code in µH → 100 mH), vermutlich **Empfangsspule für den Begrenzungsdraht** → entfällt im Neudesign
   - Zwei längliche THT-Lötstellen links/rechts neben den Säulenhaltern = **Ladekontakte** (bestätigt). Einer läuft am Platinenrand direkt zur **ES3B** (Eingangsdiode, Rückstromsperre Akku → Kontakte).
+  - **Ladestation (gemessen 22.11.2026):** Leerlauf **28,4 V DC**. Plus liegt am **linken** Kontakt, gesehen in Einfahrrichtung (hinter dem Mäher stehend, Blick zur Station). Belastet und dauerhaft anliegend oder erst nach Erkennung des Mähers: noch offen. Gegenprobe: Der Kontakt, der zur ES3B läuft, sollte Plus sein.
   - Rundes Loch, darunter graue strukturierte Kunststofffläche → Funktion offen (Stopptaste? Lichtleiter?)
   - Unterseite: schwarzer Gummirahmen mit zwei Bechern (fluchten mit den Säulenhaltern) und grün oxidierter Metallplatte in der Mitte → Funktion offen; Grünspan deutet auf Feuchtigkeit an dieser Stelle hin
 - **Nahaufnahmen (20.11.2026):**
@@ -72,13 +90,18 @@ Gardena SILENO minimo 250 komplett entkernen und auf OpenMower (ROS, RTK-GNSS, o
     - Lage im Stecker: **rot – gelb A (3,9 kΩ) – gelb B (10,7 kΩ) – schwarz** (gelb A neben rot, gelb B neben schwarz)
     - Erwärmungstest: gelb B (10,7 kΩ) sinkt → **gelb B = NTC (≈10 kΩ bei 25 °C)** gegen Minus. Gelb A (3,9 kΩ) = **Festwiderstand**, vermutlich Akku-Kennung (Typ/Kapazität).
 
-  **Akkustecker, fertig:**
-  | Pos. | Farbe | Funktion |
-  |---|---|---|
-  | 1 | rot | Plus (5S, 15–21 V) |
-  | 2 | gelb A | Kennwiderstand 3,9 kΩ gegen Minus |
-  | 3 | gelb B | NTC ≈10 kΩ gegen Minus |
-  | 4 | schwarz | Minus |
+  **Akkustecker, fertig:** schwarzer Mini-Fit-Jr.-Stecker 2×2, Kabelansicht mit Rastnase oben (22.11.2026):
+  oben links schwarz, oben rechts gelb; unten links rot, unten rechts gelb.
+  Gelb neben Rot (unten rechts) = gelb A, gelb neben Schwarz (oben rechts) = gelb B.
+
+  | Pin (Footprint 5566-04A) | Lage (Kabelansicht, Nase oben) | Farbe | Funktion |
+  |---|---|---|---|
+  | 1 | unten rechts | gelb A | Kennwiderstand 3,9 kΩ gegen Minus |
+  | 2 | unten links | rot | Plus (5S, 15–21 V) |
+  | 3 | oben rechts | gelb B | NTC ≈10 kΩ gegen Minus |
+  | 4 | oben links | schwarz | Minus |
+
+  Gegenprobe (22.11.2026): schwarz – gelb oben rechts ≈ 11 kΩ (NTC), schwarz – gelb unten rechts 3,9 kΩ → bestätigt. Rastnase wie bei allen Steckern zur Platinenkante.
 
   Für das Design: gelb A und gelb B je mit Pull-up auf 3,3 V an einen ADC des STM32. NTC-Wert für die Ladefreigabe (typisch 0–45 °C), Kennwiderstand zur Plausibilitätsprüfung (Akku gesteckt?).
 - **Kleine Service-Platine mit USB-B-Buchse** neben dem Akku. Meldet sich am PC als „Husqvarna Automower FS USB ACM“.
@@ -191,7 +214,7 @@ Gleicher Aufbau wie der Mähmotor, höherer Wicklungswiderstand (mehr Windungen,
 - Zwei schaltbare Ausgänge über **TPS2HB16** mit Strommessung, angesteuert per MCP23S08.
 - ATmega32A + CAN, RTC DS3231, OLED, 3 Taster, 4S-Balancer. Platine 144 × 90 mm, 2 Lagen.
 - Schwachstellen:
-  - **für 4S ausgelegt** (CELL_BATPRESZ ≈ 80 % VDDA). Der Minimo-Akku hat 18 V Nennspannung, das spricht für 5S. Dafür wäre ein Lader aus der BQ25730/BQ25731-Familie nötig.
+  - **für 4S ausgelegt** (CELL_BATPRESZ ≈ 80 % VDDA). Der Minimo-Akku hat 18 V Nennspannung, das spricht für 5S. Dafür wäre ein Lader aus der BQ25730/BQ25731-Familie nötig. **Aber:** BQ25730/31 arbeiten nur bis 26 V am Eingang (abs. max. 32 V), die Station liefert 28,4 V → ungeeignet.
   - Teiler zur Zellspannungsmessung entladen den Akku dauerhaft, auch bei ausgeschaltetem Schalter (ca. 2,6 mA oberste, ca. 7 mA unterste Zelle). Zusätzlich laufen die Zellen auseinander.
   - Balancer-Widerstände 47 Ω in 0603: ca. 0,37 W pro Widerstand, Bauform zu klein.
   - Gate-Source-Spannung am obersten Balancer-FET bei 5S ca. 21 V
@@ -205,30 +228,53 @@ Gleicher Aufbau wie der Mähmotor, höherer Wicklungswiderstand (mehr Windungen,
 
 ---
 
-## 3. Architektur (Stand 28.10.2026, Vorschlag)
+## 3. Architektur (Stand 22.11.2026)
 
 Leitgedanke: Der ZED-F9P wird einmal gekauft und wandert nie mehr. Er sitzt auf einer eigenen kleinen Platine mit fest definierter Steckschnittstelle. Die Hauptplatine (Lader, Motortreiber, MCU) darf beliebig oft neu.
 
 **Zwei Platinen plus Pi:**
 
-1. **Hauptplatine** (Kontur der Originalplatine): 5S-Lader (BQ2573x-Klasse) mit Verpolschutz und TVS am Dock-Eingang, 3,3-V-Dauerversorgung für den MCU, schaltbare 5-V-Schiene für Pi und Nav-Platine, drei gleiche BLDC-Stufen (Gate-Treiber mit Strommessung, DRV8323-Klasse, plus 6 FETs), **STM32G474** (3 Advanced-Timer, OpAmps, RTC), Hall-Eingänge mit Pull-ups auf 3,3 V und RC-Filter, Stop/Anheben/Stoß hart auf die Gate-Treiber-Enables verdrahtet. **40-polige Buchse für den Pi** (kopfüber, Platz für die Buchsen am Rand). **Steckverbinder für die Nav-Platine.** Kein CAN. Keine ATmega-Firmware wiederverwendbar.
-2. **Nav-Platine** (ca. 40 × 30 mm, auf Abstandshaltern am vorderen Ende, weit weg von den Motorbrücken): neuer **ZED-F9P** mit Antennenbuchse, Bias-T, Backup-Zelle; **IMU** (ICM-42688 oder BMI088). Kein Regler, kein Controller.
+1. **Hauptplatine** (Kontur der Originalplatine): 5S-Lader mit Verpolschutz und TVS am Dock-Eingang (Station 28,4 V: z. B. **BQ25756**, 4,2–70 V Eingang, 1–14 Zellen, externe FETs, I²C oder Standalone; BQ2573x scheidet aus, max. 26 V), 3,3-V-Dauerversorgung für den MCU, schaltbare 5-V-Schiene für Pi und Nav-Platine, drei gleiche BLDC-Stufen (**DRV8316CT**, Endstufe mit integrierten FETs und Strommessung, Schaltung unverändert von der Testplatine; ursprünglich DRV8323 plus 6 FETs, verworfen), **STM32G474** (3 Advanced-Timer, OpAmps, RTC), Hall-Eingänge mit Pull-ups auf 3,3 V und RC-Filter, Stop/Anheben/Stoß hart auf die Gate-Treiber-Enables verdrahtet. **IMU** (Beschleunigung + Gyro, **BMI088**, Alternative ICM-42688-P) per SPI mit Interrupt direkt am STM32, möglichst nahe der Drehachse zwischen den Antriebsrädern. **40-polige Buchse für den Pi** (kopfüber, Platz für die Buchsen am Rand). **Steckverbinder für die Nav-Platine.** Kein CAN. Keine ATmega-Firmware wiederverwendbar.
+2. **Nav-Platine** (ca. 40 × 30 mm, am vorderen Ende, weit weg von den Motorbrücken): neuer **ZED-F9P** mit Antennenbuchse, Bias-T, Backup-Zelle, eigener **3,3-V-LDO** aus 5 V. Keine IMU, kein Controller. Dieselbe Platine dient auch als RTK-Basis an der Wetterstation (J9 dort, siehe `projects/wetterstation`).
 3. **Pi 3/4** auf dem Header der Hauptplatine. Das alte tmow_nav-HAT bleibt als Testaufbau (RTK-Test im Garten).
 
-**Schnittstelle Nav-Platine ↔ Hauptplatine** (feste Belegung, als gemeinsame SKiDL-Teilschaltung; ca. 2×10, 2,54 mm):
-- 3,3 V, GND
-- F9P UART1 TX/RX → Pi PL011 (GPIO14/15, Bluetooth per Overlay aus); UBX raus, RTCM rein
-- F9P I²C (Reserve), TIMEPULSE, RESET, SAFEBOOT
-- IMU SPI (SCK, MISO, MOSI, CS, INT) → STM32
-- 3–4 Reservepins
+**Schnittstelle Nav-Platine ↔ Hauptplatine / Wetterstation** (Entscheidung 22.11.2026): Kabel mit **Molex Micro-Fit 3.0 2×2**, Belegung identisch mit J9 der Wetterstation:
+
+| Pin | Signal |
+|---|---|
+| 1 | +5 V (auf dem Host über PTC abgesichert) |
+| 2 | TX Host → F9P (RTCM rein, Konfiguration) |
+| 3 | GND |
+| 4 | RX F9P → Host (UBX/NMEA raus bzw. RTCM an der Basis) |
+
+- Ein UART genügt: Der F9P nimmt RTCM auf derselben Schnittstelle an, auf der er Positionen ausgibt (wie bei OpenMower üblich). Im Mäher geht der UART zum Pi (PL011, GPIO14/15, Bluetooth per Overlay aus).
+- Datenpegel 3,3 V. Auf der Nav-Platine liegt der UART des F9P; welcher (UART1 oder UART2), legt der Nav-Schaltplan fest.
+- Nicht nach außen geführt: TIMEPULSE (PPS), RESET, SAFEBOOT → als Lötpunkte/Testpads auf der Nav-Platine (SAFEBOOT nur zur Wiederherstellung).
+- **Kein Kompass:** Magnetometer neben drei BLDC-Motoren, Akku und Motorströmen wäre stark gestört; die Fahrtrichtung kommt aus GNSS-Bewegung und Gyro.
+- **IMU auf der Hauptplatine statt auf der Nav-Platine:** Kipp- und Anhebeerkennung muss auch ohne Nav-Platine funktionieren; die Hauptplatine ist fest mit dem Chassis verschraubt (weniger Schwingung als ein Steckmodul); die IMU kostet wenig und muss nicht geschont werden.
 
 **Pi ↔ STM32:** UART. Pi 3: Mini-UART (fester Core-Takt). Pi 4: UART2 (GPIO0/1). Beide Wege verdrahten, per Lötbrücke wählbar.
 
 Verworfen: ein einzelnes Board mit CM4 (F9P nicht wiederverwendbar, Respin trifft alles); Pi+HAT-Stapel am CAN-Kabel; drei separate Motorboards; Balancer (Pack hat BMS); OLED/Taster; MCP2515; DS3231.
 
+**Platinenstrategie v1 (22.11.2026):** Bei JLCPCB machen die Grundkosten der Bestückung und die teuren Einzelteile den Preis aus, nicht die Stückzahl der billigen Teile. Daher kommt in v1 der Hauptplatine schon alles drauf, was am Ende drauf sein soll (Lader, Motorstufen, MCU, IMU, Pi-Header) – eine große Platine in der Originalkontur. Blöcke lassen sich per Jumper/Lötbrücke freischalten oder abtrennen (z. B. Lader bestückt, aber abschaltbar), Bauteile mit unsicherem Bedarf als DNP-Option. Nur der ZED-F9P sitzt auf der eigenen Nav-Platine, weil er über 100 € kostet und nur einmal gekauft werden soll.
+
+**Ansteuerung der Motoren:** FOC im STM32 mit Hall-Sensoren (Timer-Hall-Interface), keine Trapez-Kommutierung. Vorteile: leiser, rund, das Drehmoment (Iq) ist direkt bekannt. Schlupf/Durchdrehen: Raddrehzahl per Input-Capture der Hall-Flanken, Vergleich mit dem Strom (wenig Drehmoment bei hoher Drehzahl) und mit der Bewegung aus IMU/GNSS. Einschränkung: Hall-Sensoren liefern nur 6 Schritte je elektrischer Umdrehung, bei sehr kleiner Drehzahl ist die Drehzahlauflösung grob.
+
+**Kommunikation:** Pi ↔ STM32 per UART. Ethernet erst, wenn die OpenMower-v2-Software es erzwingt (v2-Hardware: CM4 + Trägerplatine, Ethernet zum STM32). Ethernet hätte den Vorteil, dass ROS zum Debuggen auch auf einem Desktop laufen kann; ohne Ethernet geht das über USB am STM32.
+
+**ROS auf dem Pi:** OpenMower (Kartierung, Pfadplanung, Lokalisierung, Web-Oberfläche, NTRIP-Client) braucht ROS und damit einen Linux-Rechner. Der STM32 übernimmt alles Zeitkritische (FOC, Strom, Hall, Sicherheit, Lader, Sensoren).
+
+**RTK-Korrekturdaten (NTRIP):**
+- SAPOS Bayern HEPS: Caster `sapos-rtk.bayern.de:2101`, Mountpoint `VRS_3_4G_BY` (virtuelle Referenzstation, braucht NMEA-GGA vom Rover), Bereitstellungsgebühr ca. 20 €/Jahr
+- frei: Centipede-Netz, RTK2go (Basen von Privatleuten, Abdeckung schwankt)
+- eigene Basis: Nav-Platine an J9 der Wetterstation (`projects/wetterstation`, README „RTK-Basis“): F9P als feste Basis, RTCM per ESP32 (`stream_server`) zu `str2str` als NTRIP-Caster im Heimnetz. Zugangsdaten nicht ins Repo.
+
 Sensorik: RTK-GNSS bleibt gesetzt (OpenMower, F9P vorhanden). Vorher Fix-Qualität an den kritischen Stellen des Gartens einen Tag loggen. Kamera später per USB für Hinderniserkennung möglich; LiDAR nur mit anderem Rechner, daher Rechner als austauschbares Modul.
 
 Offen: freie Höhe. Pi 3 kopfüber auf der Hauptplatine ≈ 20 mm (Buchsen nach unten), ohne USB/Ethernet-Buchsen ≈ 10 mm. Pi Zero 2 W ≈ 10 mm, aber nur 512 MB RAM.
+
+**Lage des Pi (Vorschlag 22.11.2026):** am hinteren Ende zwischen den Molex-Buchsen, x ≈ 112–197 mm, y ≈ 23–79 mm (eingezeichnet in `kontur.py` / `kontur_1zu1.pdf`). Abstand zu den Buchsengehäusen ca. 6 mm, keine Befestigungsbohrung des Originals im Weg. Kopfüber auf einem 2×20-Pfostenstecker: Die USB-/Ethernet-Buchsen des Pi zeigen dann zur Hauptplatine, darunter nur flache Bauteile; ihre Schmalseite liegt an der Heckkante. Wärme des SoC staut sich zwischen den Platinen (beim Pi 4 Kühlung vorsehen). Mit der 1:1-PDF und einem echten Pi im geöffneten Mäher prüfen, ob die Höhe unter der Schale reicht.
 
 ---
 
@@ -259,12 +305,16 @@ Offen: freie Höhe. Pi 3 kopfüber auf der Hauptplatine ≈ 20 mm (Buchsen nach 
 - [x] Akku: Belegung komplett (rot +, gelb A Kennwiderstand 3,9 kΩ, gelb B NTC, schwarz −)
 - [ ] Akku: Etikett fotografieren (optional)
 - [x] Ladekontakte gefunden: Lötlaschen am vorderen Zapfen, ein Kontakt → ES3B
-- [ ] Ladestation: Leerlaufspannung und Polarität an den Kontakten der Station messen; prüfen, ob die Spannung dauerhaft anliegt oder nur bei angedocktem Mäher
+- [x] Ladekontaktplatte von der Originalplatine ausgelötet (22.11.2026): wird auf der neuen Hauptplatine wiederverwendet, kein Ersatzteil nötig. Die Langlöcher (1,4 × 4 mm) müssen dazu genau passen.
+- [x] Ladestation: Leerlauf 28,4 V DC, Plus links in Einfahrrichtung
+- [ ] Ladestation: Spannung unter Last (z. B. 1 A) und ob sie dauerhaft anliegt oder erst bei angedocktem Mäher; Kontakt zur ES3B als Plus bestätigen
 - [ ] Funktion des grauen Kabels klären
 - [ ] Hauptplatine vermessen: Kontur, Schraubpunkte, Halterpositionen, Steckerpositionen, Loch für die Stopptaste
 - [ ] Freie Höhe über der Platine bei geschlossenem Oberteil messen (Platz für Pi und HAT?)
 - [ ] Stoß- und Anhebesensoren lokalisieren (Hall-Sensor oder Schalter?)
-- [x] Architektur: Hauptplatine mit Pi-Header + steckbare Nav-Platine (F9P, IMU); Pi↔STM32 per UART, zusätzlich USB am STM32 für Desktop-Entwicklung; Ethernet erst bei Bedarf (OpenMower v2)
+- [x] Architektur: Hauptplatine mit Pi-Header und IMU + Nav-Platine (nur F9P, Kabel Micro-Fit 2×2 wie J9 der Wetterstation); Pi↔STM32 per UART, zusätzlich USB am STM32 für Desktop-Entwicklung; Ethernet erst bei Bedarf (OpenMower v2)
 - [ ] Prüfen, ob das OpenMower-v2-Core-Board einzeln erhältlich ist (Discord) – Alternative: nur ein Minimo-Carrier-Board entwerfen
 - [x] Motorströme nicht messbar (Originalmäher fährt ohne Begrenzungsdraht nicht) → stattdessen Testplatine mit Strommessung, siehe [testplatine.md](testplatine.md)
-- [ ] Rastermaß der Motor- und Akkustecker messen (für die Testplatine)
+- [x] Steckerserie: **Molex Mini-Fit Jr. (4,2 mm)** – 4-polige Platinenbuchse als Mini-Fit Jr. identifiziert, Gegenstecker aus dem Lager passt auch in die 8-poligen Buchsen
+- [x] Akkustecker: schwarzer Mini-Fit-Jr.-Stecker (2×2) vom Akku, steckt in der weißen 4-poligen Platinenbuchse; Kammerbelegung erfasst und per Widerstandsmessung bestätigt
+- [x] Modularbuchse (RJ) auf der Hauptplatine: Kabel zur USB-Service-Platine hinten im Mäher; nur bei geöffnetem Mäher zugänglich → entfällt. Firmware-Update des STM32 stattdessen vom Pi aus (SWD über GPIO oder UART-Bootloader)
