@@ -126,9 +126,10 @@ def dock_input(gnd, dock_in, dock_sense):
     for tag, net, label in (("j_dock_p", raw, "Ladekontakt +"), ("j_dock_n", gnd, "Ladekontakt -")):
         j = Part("Connector_Generic", "Conn_01x01", tag=tag, value=label, footprint=FP_LADEKONTAKT)
         j[1] += net
-    # Station: 28,4 V Leerlauf. SMBJ33A: Sperrspannung 33 V, Klemmung 53 V
+    # Station: 28,4 V Leerlauf. SMBJ33CA (bidirektional, Station verpolt
+    # angedockt wäre sonst ein Kurzschluss): Sperrspannung 33 V, Klemmung 53 V
     # (BQ25756 abs. max. 85 V)
-    Part("Device", "D_TVS", tag="tvs_dock", value="SMBJ33A",
+    Part("Device", "D_TVS", tag="tvs_dock", value="SMBJ33CA (bidirektional)",
          footprint="Diode_SMD:D_SMB")[1, 2] += raw, gnd
     # Verpolschutz: P-FET -60 V, Gate über 47k an GND, Zener begrenzt Ugs
     q = Part("Transistor_FET", "Q_PMOS_GDS", tag="q_dock", value="SQD50P06-15L (-60 V)",
@@ -323,9 +324,11 @@ def supply_5v(vbat, v5, v3v3, gnd, pwr_off, pg):
 # Raspberry Pi (kopfüber) und Nav-Platine
 # ---------------------------------------------------------------------------
 def pi_pad(n):
-    """Pi-Pin -> Pad der Buchse. Der Pi liegt um die Längsachse des Headers
-    gewendet auf der Hauptplatine, dadurch tauschen die beiden Reihen."""
-    return n + 1 if n % 2 else n - 1
+    """Pi-Pin -> Pad der Buchse. Der Pi steckt kopfüber (Bauteilseite nach
+    unten) in der Buchse; der KiCad-Footprint PinSocket ist bereits für das
+    Gegenstück von oben gezeichnet, Pi-Pin n liegt daher auf Pad n
+    (geometrisch geprüft in tools/make_board.py)."""
+    return n
 
 
 def raspberry_pi(v5, gnd, s):
@@ -737,7 +740,7 @@ note(234, 116, "5,1 V / 4 A für Pi und Nav-Platine (LMR33640), Mikrocontroller 
 LAYOUT["j_pi"] = g(300, 190, 0, "A")
 for i, n in enumerate((7, 8, 10, 15, 16, 18, 22, 29, 31, 37)):
     LAYOUT[f"r_pi_{n}"] = g(262, 168 + 4 * i, 90)
-note(256, 160, "Raspberry Pi 4/5, kopfüber: Pi-Pin n liegt auf Pad n±1 (Reihen getauscht)")
+note(256, 160, "Raspberry Pi 4/5, kopfüber auf der Buchse (Pi-Pin n = Pad n)")
 LAYOUT["j_nav"] = g(232, 172, 0, "A")
 LAYOUT["f_nav"] = g(244, 168, 90)
 LAYOUT["c_nav"] = g(250, 176, 0)

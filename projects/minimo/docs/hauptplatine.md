@@ -74,9 +74,12 @@ Ladekontakte ─ TVS ─ P-FET ─ DOCK_IN ─ 5 mΩ ─ BQ25756 ─────
 
 ### Raspberry Pi (kopfüber)
 
-Der Pi liegt um die Längsachse des Headers gewendet auf der Hauptplatine:
-Pi-Pin *n* landet auf Pad *n*+1 (ungerade) bzw. *n*−1 (gerade) der Buchse.
-Im Code übernimmt das `pi_pad()`.
+Der Pi liegt um die Längsachse des Headers gewendet auf der Hauptplatine
+(USB/Ethernet zur Heckkante, Leiste dadurch an der unteren Seite des Pi).
+Pi-Pin *n* landet auf Pad *n* der Buchse: Der KiCad-Footprint
+`PinSocket_2x20` ist bereits für ein Gegenstück gezeichnet, das von oben
+gesteckt wird. Das Layout-Skript prüft die Lage geometrisch. (Bis
+22.11.2026 stand hier fälschlich Pad *n*±1.)
 
 | Pi-Pin | GPIO | Funktion | Gegenstelle |
 |---|---|---|---|
@@ -145,22 +148,68 @@ Motorpins wie Testplatine (siehe [testplatine.md](testplatine.md)).
 Fett: anders als auf der Testplatine (UART zum Pi und DRVOFF-Rücklesen
 mussten dem I2C des Laders weichen).
 
-## Offene Punkte vor dem Layout
+## Annahmen im Layout
 
-- [ ] Footprint `esp-hardware:Texas_RRV0036A_VQFN-36…` für den BQ25756 aus
-      der TI-Gehäusezeichnung anlegen (ERC meldet ihn bis dahin als fehlend)
-- [ ] Footprint `esp-hardware:Minimo_Ladekontakt_Langloch_1.4x4mm` für die
-      Kontaktplatte anlegen (Lage aus `kontur.py`)
+- **Station unter Last:** nicht gemessen. Angenommen wird, dass die Station
+  mit angedocktem Mäher mindestens 2 A bei 28,4 V (Leerlauf) liefert und
+  die Spannung nicht unter 20 V einbricht. Der Lader begrenzt den
+  Eingangsstrom auf 2 A (ILIM_HIZ-Widerstand), das Eingangsfenster ist
+  15,0–33,8 V (ACUV/ACOV). Die Leiterbahnen für den Ladepfad sind auf 3 A
+  ausgelegt. Wenn die Messung etwas anderes ergibt, ändern sich nur zwei
+  Widerstände (R für ILIM_HIZ, Teiler ACUV/ACOV).
+- **Polarität der Ladekontakte:** Plus am oberen Kontakt (y = 70,35 mm,
+  Blick auf die Bauteilseite, Lasche links), das heißt links in
+  Einfahrrichtung. Wegen der bidirektionalen TVS und des P-FET ist ein
+  vertauschter Anschluss unkritisch.
+- **Hall-Schalter der Säulen:** vorläufig neben den Ø5,8-Bohrungen und an
+  den hinteren Ecken, die echten Positionen des Originals sind nicht
+  vermessen. Stopp-Sensor am vermessenen Ort (87,5 mm von der Seite ohne
+  Lasche, 3,5 mm vom Rand).
+- **IMU:** 150 mm / 51 mm, mittig zwischen den Radmotor-Buchsen und damit
+  nahe der Radachse.
+- **Lagen:** 4 Lagen. F.Cu und B.Cu Signale und Bauteile, In1 GND, In2 VBAT.
+  Molex-Buchsen der Motoren und des Akkus auf der Rückseite wie beim
+  Original, alles andere auf der Bauteilseite.
+
+## Layout erzeugen
+
+```sh
+FREEROUTING=~/freerouting-1.9.0.jar sh tools/route_board.sh
+```
+
+`tools/make_board.py` platziert alles (Platzierung als Code, Kontur und
+Bohrungen aus `kontur.py`), Freerouting routet (rund eine Stunde),
+`tools/finish_board.py` füllt die Flächen, `tools/fanout_planes.py` bindet
+GND- und VBAT-Pads über kurze Leitungen mit Via an die Innenlagen an, wo
+Freerouting das nicht geschafft hat. Danach wird das Board in KiCad
+weiterbearbeitet; das Skript überschreibt ein vorhandenes Board nur im Ganzen.
+
+**Stand des Layouts (22.11.2026): Startpunkt, nicht fertig.** Platzierung
+und Kontur stehen, rund 90 % der Verbindungen sind geroutet. Der DRC meldet
+**75 offene Verbindungen** (vor allem die VDD-/VSS-Pins des STM32 im QFP,
+einige Kondensatoren im Lader und im Bereich Motor 3, einzelne +3V3- und
+VBAT-Stücke) und nur kosmetische Silkscreen-Warnungen. Diese Reste müssen in
+KiCad von Hand fertig gelegt werden, bevor Fertigungsdaten bestellt werden.
+Außerdem ist die Leistungsführung (Ladepfad 3 A, Motorströme) noch nicht von
+Hand geprüft und nachgezogen.
+
+## Offene Punkte nach dem ersten Layout
+
+- [x] Footprints `Texas_RRV0036A_VQFN-36-1EP_5x6mm_P0.5mm` (BQ25756) und
+      `Minimo_Ladekontakt_Langloch_1.4x4mm` angelegt. **Der BQ25756-Footprint
+      ist aus dem TI-Landmuster QFND780 übernommen, aber nicht gegen die
+      Zeichnung geprüft (Pin-1-Ecke, Seitenzuordnung) – vor der Bestellung
+      prüfen.**
 - [ ] Ladestation unter Last messen (Spannungseinbruch, Strombegrenzung):
       ILIM 2 A und ACUV 15 V gegebenenfalls anpassen
 - [ ] Polarität der Säulen-Sensoren (Magnet nah/fern beim Anheben) klären;
       dann entscheiden, ob Anheben ebenfalls hart auf DRVOFF geht
 - [ ] Typ des 6-poligen Stopp-Sensors auf der Originalplatine ablesen
       (Hall-Schalter als Ersatz vorgesehen)
-- [ ] Lage der IMU nahe der Radachse in `kontur.py` eintragen
+- [ ] Lage der IMU nahe der Radachse in `kontur.py` eintragen (im Layout bei 150 / 51 mm)
 - [ ] Freie Höhe für den Pi 4 kopfüber unter der Schale prüfen (siehe
       erkenntnisse.md, „Lage des Pi“); Pi 4 braucht Kühlung
 - [ ] LCSC-Nummern, Lagenzahl (4 Lagen), Schaltplan auf mehrere Blätter
       aufteilen, falls A1 unübersichtlich wird
 - [ ] ERC: 7× `power_pin_not_driven` (fehlende PWR_FLAGs, wie in allen
-      Projekten im Repo) und die zwei fehlenden Footprints oben
+      Projekten im Repo)
