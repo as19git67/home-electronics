@@ -5879,6 +5879,18 @@
 			(embedded_fonts no)
 		)
 	)
+	(text "ESP32-WROOM-32UE (externe Antenne) mit Programmierleiste"
+		(exclude_from_sim no)
+		(at 152.4 88.9 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "015bd48e-ac1a-5af6-bf5c-74d90470383e")
+	)
 	(text "Kabel vom Hutschienen-Netzteil: >= 0,75 mm², Ausgang ggf. auf 5,2-5,3 V stellen.\nTVS fängt Spitzen ab, SS34 schützt gegen Verpolung."
 		(exclude_from_sim no)
 		(at 10.16 78.74 0)
@@ -5970,17 +5982,6 @@
 		)
 		(uuid "b2d4bc88-c87b-5ba8-914f-93a898b28a93")
 	)
-	(text "Ausgänge 24 V low-side, je ca. 2 A: Treiber 74AHCT1G125 an 5 V, MOSFET 60 V"
-		(exclude_from_sim no)
-		(at 426.72 157.48 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "b97bf8e8-cb38-5ba5-832d-5cd90257ce83")
-	)
 	(text "I²C A: Luftdruck BMP390 (0x76) + Sensorkopf SHT45 (0x44)"
 		(exclude_from_sim no)
 		(at 284.48 60.96 0)
@@ -6039,18 +6040,6 @@
 		)
 		(uuid "e080b69f-852e-58e2-b93a-532dc09ee995")
 	)
-	(text "ESP32-WROOM-32E mit Programmierleiste"
-		(exclude_from_sim no)
-		(at 152.4 88.9 0)
-		(effects
-			(font
-				(size 2 2)
-				(bold yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "e5c2b330-cb9b-57d0-89de-1a97ae746e80")
-	)
 	(text "Bewässerung (Variante „Bewaesserung“, bei der Wetterstation unbestückt)"
 		(exclude_from_sim no)
 		(at 426.72 10.16 0)
@@ -6062,6 +6051,17 @@
 			(justify left bottom)
 		)
 		(uuid "ed17bceb-884d-5057-ad83-3f6ba27ac3cd")
+	)
+	(text "Ausgänge 24 V low-side, je bis 1,5 A: Treiber 74AHCT1G125 an 5 V, MOSFET 60 V"
+		(exclude_from_sim no)
+		(at 426.72 157.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "eedb80ac-0c18-5300-8b23-caee6c8cceb0")
 	)
 	(junction
 		(at 63.5 45.72)
@@ -18629,7 +18629,7 @@
 				)
 			)
 		)
-		(property "Value" "ESP32-WROOM-32E-N4"
+		(property "Value" "ESP32-WROOM-32UE-N4"
 			(at 223.52 133.35 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18639,7 +18639,7 @@
 				)
 			)
 		)
-		(property "Footprint" "esp-hardware:ESP32-WROOM-32E_Antenne_kompakt"
+		(property "Footprint" "esp-hardware:ESP32-WROOM-32UE_Via0.3"
 			(at 223.52 162.56 0)
 			(hide yes)
 			(show_name no)
@@ -18663,17 +18663,6 @@
 		)
 		(property "Description" ""
 			(at 223.52 162.56 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C701341"
-			(at 223.52 162.56 0)
-			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

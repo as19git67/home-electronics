@@ -5,7 +5,8 @@ wetterstation – ESP32-Wetterstation mit ESPHome (SKiDL)
 Drei Platinen, alle aus diesem Skript:
 
 1. Hauptplatine (kicad/wetterstation.*) im Außengehäuse am Mast
-   - ESP32-WROOM-32E direkt aufgelötet, eigener 3,3-V-LDO, Programmierleiste
+   - ESP32-WROOM-32UE (U.FL für externe Antenne) direkt aufgelötet, eigener
+     3,3-V-LDO, Programmierleiste
    - Versorgung 5 V vom Hutschienen-Netzteil: Sicherung, TVS, Verpolschutz,
      3,3-V-LDO AP7361C
    - zwei Reed-Eingänge (Windmesser, Regenwippe): Pull-up, RC-Entprellung,
@@ -267,13 +268,15 @@ def power_input(vin, v5, v3v3, gnd):
 
 def esp32_module(v5, v3v3, gnd, gpio):
     """
-    ESP32-WROOM-32E wie beim Badheizkörper: EN 10k + 1 µF, IO0 10k Pull-up,
+    ESP32-WROOM-32UE (wie der 32E beim Badheizkörper, aber mit U.FL-Buchse für
+    eine externe Antenne; gleiche Pins): EN 10k + 1 µF, IO0 10k Pull-up,
     Programmierleiste 1:1 zum Waveshare-FT232-Modul, Zusatzanschluss
     5 V / frei / GND / IO0 zum Flashen ohne Netzteil. Strapping-Pins
-    IO2, IO5, IO12, IO15 bleiben frei. Antenne an die Platinenkante.
+    IO2, IO5, IO12, IO15 bleiben frei. U.FL-Buchse zur Platinenkante.
     gpio: dict ESP-Pinname -> Netz
     """
-    esp = ESP32_WROOM(tag="esp", value="ESP32-WROOM-32E-N4")
+    esp = ESP32_WROOM(tag="esp", value="ESP32-WROOM-32UE-N4",
+                      footprint="esp-hardware:ESP32-WROOM-32UE_Via0.3")
     esp["VDD"] += v3v3
     for n in ("1", "15", "38", "39"):
         esp[n] += gnd
@@ -517,12 +520,14 @@ def relay_driver(vin, gnd, inputs):
 
 def switched_outputs(vin, v5, gnd, inputs):
     """
-    Bewässerung: zwei Low-Side-Ausgänge 24 V (Magnetventile, Pumpe), je bis
-    ca. 2 A. Der Gate-Treiber 74AHCT1G125 an 5 V hebt die 3,3 V vom ESP32 auf
+    Bewässerung: zwei Low-Side-Ausgänge 24 V (Magnetventile), je bis 1,5 A
+    dauerhaft. Der Gate-Treiber 74AHCT1G125 an 5 V hebt die 3,3 V vom ESP32 auf
     5 V (TTL-Schwelle), damit ein 60-V-MOSFET voll durchschaltet. 100k am
     Treibereingang hält den Ausgang beim Booten aus. Freilaufdiode B360 je
     Ausgang gegen die Abschaltspitze der Spule.
-    MOSFET: DMN6075S (60 V, SOT-23); pinkompatibel z. B. IRLML0060.
+    MOSFET: DMN6075S (60 V, SOT-23, RDS(on) max. 120 mΩ bei 4,5 V,
+    RθJA 157 K/W bzw. 110 K/W mit Kupferfläche): bei 1,5 A ca. 0,27 W, ca.
+    30–40 K über Umgebung. Pinkompatibel z. B. IRLML0060.
     Stecker J11 (Micro-Fit 2x2): 1 und 3 +24 V, 2 Ausgang 1, 4 Ausgang 2.
     """
     outs = []
@@ -900,14 +905,14 @@ MAIN_NOTES = [
      "SMT50: braun +V (1), gelb Feuchte (2), weiß GND (3), grün Temperatur (4).\n"
      "Feuchte = U x 50/3 %, Temperatur = (U - 0,5) x 100 °C.\n"
      "AIN2 = +5V/2, AIN3 = 4-20 mA (Bewässerung).", 1.27),
-    (g(60, 35)[0], g(60, 35)[1], "ESP32-WROOM-32E mit Programmierleiste", 2),
+    (g(60, 35)[0], g(60, 35)[1], "ESP32-WROOM-32UE (externe Antenne) mit Programmierleiste", 2),
     (g(112, 6)[0], g(112, 6)[1], "UART2: RTK-Basis u-blox ZED-F9P (RTCM -> NTRIP)", 2),
     (g(112, 24)[0], g(112, 24)[1], "I²C A: Luftdruck BMP390 (0x76) + Sensorkopf SHT45 (0x44)", 2),
     (g(112, 55)[0], g(112, 55)[1], "I²C B: direkt zum Windkopf mit VEML7700 (0x10), Kabel bis 2-3 m", 2),
     (g(168, 4)[0], g(168, 4)[1], "Bewässerung (Variante „Bewaesserung“, bei der Wetterstation unbestückt)", 2),
     (g(168, 8)[0], g(168, 8)[1], "24 V (LOGO!Power) -> 5 V: Buck LMR16006YQ5. Wetterstation: 0-Ohm-Brücke R statt Buck.", 1.27),
     (g(168, 40)[0], g(168, 40)[1], "Relais 1-4: ULN2003A (oder TPL7407LA), COM an +24 V, J10 Pin 1/4 +24 V", 1.27),
-    (g(168, 62)[0], g(168, 62)[1], "Ausgänge 24 V low-side, je ca. 2 A: Treiber 74AHCT1G125 an 5 V, MOSFET 60 V", 1.27),
+    (g(168, 62)[0], g(168, 62)[1], "Ausgänge 24 V low-side, je bis 1,5 A: Treiber 74AHCT1G125 an 5 V, MOSFET 60 V", 1.27),
     (g(168, 104)[0], g(168, 104)[1], "Füllstand 4-20 mA: 120 Ohm -> 0,48-2,4 V an ADS1115 AIN3", 1.27),
     (g(168, 130)[0], g(168, 130)[1], "1-Wire DS18B20: 4,7k Pull-up, J13 1 +3,3 V, 2 DQ, 3/4 GND", 1.27),
     (g(112, 96)[0], g(112, 96)[1],

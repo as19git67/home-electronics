@@ -13,6 +13,10 @@ dort (`wetterstation.py`, `kicad/wetterstation.*`), hier stehen nur die
 Beschreibung der Variante und die ESPHome-Konfiguration
 [`gartenbewaesserung.yaml`](gartenbewaesserung.yaml).
 
+ESP32-Modul ist wie bei der Wetterstation das **ESP32-WROOM-32UE** mit
+U.FL-Buchse; die WLAN-Antenne sitzt außen am Verteiler (Pigtail U.FL auf
+SMA/RP-SMA).
+
 **Stand:** Schaltung mit beiden Varianten (ERC und Gegenprobe mit KiCad ohne
 Fehler), Platine neu platziert und automatisch geroutet (Startpunkt, siehe
 README der Wetterstation), ESPHome-Konfiguration. Noch nichts aufgebaut.
@@ -103,13 +107,17 @@ thermisch begrenzt), dafür sind die zwei FET-Ausgänge da. Kanäle 5–7 bleibe
 frei; mehr Relais gingen mit einem I²C-Portexpander auf Bus A.
 
 **Ausgänge 24 V.** Je ein N-MOSFET 60 V (DMN6075S, SOT-23; pinkompatibel
-z. B. IRLML0060) low-side, ausgelegt für ca. 2 A je Ausgang (Ventile,
-kleine Pumpe). Damit der MOSFET voll durchschaltet, hebt ein 74AHCT1G125 an
+z. B. IRLML0060) low-side, je Ausgang bis **1,5 A dauerhaft** (24-V-Magnetventile
+brauchen typisch 0,2–0,5 A; eine Pumpe über ein Relais an J10 schalten). Damit der MOSFET voll durchschaltet, hebt ein 74AHCT1G125 an
 5 V das 3,3-V-Signal auf 5 V; 100 kΩ am Treibereingang und zwischen Gate und
 Source halten den Ausgang beim Booten sicher aus. Freilaufdiode B360 je
 Ausgang. Summe Ausgänge + Relais + Elektronik unter 3 A (Sicherung F1).
-**Vor der Bestellung** RDS(on) des gewählten MOSFETs bei 4,5 V Gate im
-Datenblatt prüfen (Wärme bei 2 A).
+DMN6075S laut Diodes-Datenblatt (DS37023): 60 V, RDS(on) max. 85 mΩ bei
+10 V und 120 mΩ bei 4,5 V, VGS(th) 1–3 V, RθJA 157 K/W (minimale Pads) bzw.
+110 K/W (Kupferfläche). Mit 5 V Gate sind das bei 1,5 A höchstens 0,27 W,
+also etwa 30–40 K über der Umgebung; bei 2 A wären es bis 0,48 W (über 50 K),
+das ist im geschlossenen Verteiler im Sommer zu knapp. Die Lastleitungen
+(J1, VIN, Ausgänge) sind 0,8 mm breit.
 
 **Füllstand 4–20 mA.** Zweileiter-Sensor, versorgt aus den 24 V über PTC
 50 mA. Der Strom fließt durch einen 120-Ω-Shunt (0,1 %, Bauform 2512) nach

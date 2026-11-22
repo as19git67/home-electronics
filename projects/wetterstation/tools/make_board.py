@@ -15,7 +15,7 @@ Die Netzliste vorher erzeugen:
 Koordinaten: mm, Ursprung = Platinenmitte, +y nach unten (KiCad).
 Oben (−y) liegen die Stecker (Molex Micro-Fit 3.0) für die Sensoren, unten (+y)
 die Einspeisung (5 V bzw. 24 V) und die Stecker der Bewässerung, rechts die
-ESP32-Antenne. Bestückungsvarianten (DNP) kommen aus der Netzliste.
+ESP32-Modul (WROOM-32UE, U.FL-Buchse zur Kante). Bestückungsvarianten (DNP) kommen aus der Netzliste.
 """
 import os
 import re
@@ -56,7 +56,7 @@ PLACE = {
     "j_ow":   (-28.0, -MF_Y, 180),    # 1-Wire (2x2)
     "j_rel":  (-12.4, -MF_Y, 180),    # Relais (2x3)
     "j_out":  (0.0, -MF_Y, 180),      # Ausgänge 24 V (2x2)
-    "esp":    (32.6, 8.0, 270),       # Antenne nach rechts an die Platinenkante
+    "esp":    (32.6, 8.0, 270),       # WROOM-32UE, U.FL-Buchse nach rechts
     "j_prog": (12.0, 36.5, 90),       # Programmierleiste waagerecht unten (FT232 1:1)
     "j_boot": (30.0, 36.5, 90),       # 5V / frei / GND / IO0
     # Schraubdome laut Gehäuse (Innenmaß 99 × 82, Blick auf die Bestückungsseite):
@@ -80,7 +80,7 @@ GROUPS = [
     (["ptc_smt", "esd_smt", "ads", "c_ads", "r_ain0", "c_ain0", "r_ain1", "c_ain1",
       "r_vmon_hi", "r_vmon_lo", "c_vmon"],
      [(13.0, -25.5, 38.0, -12.0)]),
-    # GNSS-Basis (rechts neben J7, über der ESP32-Antenne frei lassen)
+    # GNSS-Basis (rechts neben J7, über dem ESP32-Modul)
     (["ptc_gnss", "esd_gnss", "r_gnss_rx"], [(39.0, -21.0, 48.0, -10.5)]),
     # ESP32: VDD/EN-Pins liegen oben rechts am Modul
     (["c_esp_vdd", "c_esp_bulk", "r_en", "c_en"], [(26.0, -9.0, 41.0, -2.6)]),
@@ -112,11 +112,14 @@ GND_VIAS = [("bmp", "3", -0.9, 0.0)]
 ZONE_INSET = 0.5
 
 # Breitere Leitungen für die Versorgung (Freerouting übernimmt die Netzklasse)
-# Nur die 5-V-Einspeisung breit; +3V3 führt an Pads mit 0,5 mm Raster (BMP390,
-# ADS1115), SMT50 und Windkopf brauchen nur wenige mA.
-POWER_NETS = ["+5V", "Net-(J1-Pin_1)", "Net-(D1-A1)", "/VIN", "/BUCK_SW",
-              "/AUSGANG1", "/AUSGANG2"]
+# +5V-Zweig 0,5 mm; +3V3 führt an Pads mit 0,5 mm Raster (BMP390, ADS1115),
+# SMT50 und Windkopf brauchen nur wenige mA.
+POWER_NETS = ["+5V", "/BUCK_SW"]
 POWER_WIDTH = 0.5
+# Lastpfad der Bewässerung (24 V bis 3 A an J1, je Ausgang bis 1,5 A): 0,8 mm
+# (passt noch an die SOT-23-6-Pins des Buck-Wandlers, Raster 0,95 mm)
+LOAD_NETS = ["Net-(J1-Pin_1)", "Net-(D1-A1)", "/VIN", "/AUSGANG1", "/AUSGANG2"]
+LOAD_WIDTH = 0.8
 SIGNAL_WIDTH = 0.25
 
 
@@ -271,9 +274,11 @@ def write_netclasses():
                 "priority": prio}
     data["net_settings"] = {
         "classes": [cls("Default", SIGNAL_WIDTH, 0.6, 0.3, 2147483647),
-                    cls("Versorgung", POWER_WIDTH, 0.8, 0.4, 0)],
+                    cls("Versorgung", POWER_WIDTH, 0.8, 0.4, 1),
+                    cls("Last", LOAD_WIDTH, 1.0, 0.5, 0)],
         "meta": {"version": 4},
-        "netclass_patterns": [{"netclass": "Versorgung", "pattern": n} for n in POWER_NETS],
+        "netclass_patterns": [{"netclass": "Versorgung", "pattern": n} for n in POWER_NETS]
+                             + [{"netclass": "Last", "pattern": n} for n in LOAD_NETS],
     }
     pro.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
 
