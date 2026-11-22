@@ -228,13 +228,13 @@ Gleicher Aufbau wie der Mähmotor, höherer Wicklungswiderstand (mehr Windungen,
 
 ---
 
-## 3. Architektur (Stand 28.10.2026, Vorschlag)
+## 3. Architektur (Stand 22.11.2026)
 
 Leitgedanke: Der ZED-F9P wird einmal gekauft und wandert nie mehr. Er sitzt auf einer eigenen kleinen Platine mit fest definierter Steckschnittstelle. Die Hauptplatine (Lader, Motortreiber, MCU) darf beliebig oft neu.
 
 **Zwei Platinen plus Pi:**
 
-1. **Hauptplatine** (Kontur der Originalplatine): 5S-Lader mit Verpolschutz und TVS am Dock-Eingang (Station 28,4 V: z. B. **BQ25756**, 4,2–70 V Eingang, 1–14 Zellen, externe FETs, I²C oder Standalone; BQ2573x scheidet aus, max. 26 V), 3,3-V-Dauerversorgung für den MCU, schaltbare 5-V-Schiene für Pi und Nav-Platine, drei gleiche BLDC-Stufen (Gate-Treiber mit Strommessung, DRV8323-Klasse, plus 6 FETs), **STM32G474** (3 Advanced-Timer, OpAmps, RTC), Hall-Eingänge mit Pull-ups auf 3,3 V und RC-Filter, Stop/Anheben/Stoß hart auf die Gate-Treiber-Enables verdrahtet. **IMU** (Beschleunigung + Gyro, **BMI088**, Alternative ICM-42688-P) per SPI mit Interrupt direkt am STM32, möglichst nahe der Drehachse zwischen den Antriebsrädern. **40-polige Buchse für den Pi** (kopfüber, Platz für die Buchsen am Rand). **Steckverbinder für die Nav-Platine.** Kein CAN. Keine ATmega-Firmware wiederverwendbar.
+1. **Hauptplatine** (Kontur der Originalplatine): 5S-Lader mit Verpolschutz und TVS am Dock-Eingang (Station 28,4 V: z. B. **BQ25756**, 4,2–70 V Eingang, 1–14 Zellen, externe FETs, I²C oder Standalone; BQ2573x scheidet aus, max. 26 V), 3,3-V-Dauerversorgung für den MCU, schaltbare 5-V-Schiene für Pi und Nav-Platine, drei gleiche BLDC-Stufen (**DRV8316CT**, Endstufe mit integrierten FETs und Strommessung, Schaltung unverändert von der Testplatine; ursprünglich DRV8323 plus 6 FETs, verworfen), **STM32G474** (3 Advanced-Timer, OpAmps, RTC), Hall-Eingänge mit Pull-ups auf 3,3 V und RC-Filter, Stop/Anheben/Stoß hart auf die Gate-Treiber-Enables verdrahtet. **IMU** (Beschleunigung + Gyro, **BMI088**, Alternative ICM-42688-P) per SPI mit Interrupt direkt am STM32, möglichst nahe der Drehachse zwischen den Antriebsrädern. **40-polige Buchse für den Pi** (kopfüber, Platz für die Buchsen am Rand). **Steckverbinder für die Nav-Platine.** Kein CAN. Keine ATmega-Firmware wiederverwendbar.
 2. **Nav-Platine** (ca. 40 × 30 mm, am vorderen Ende, weit weg von den Motorbrücken): neuer **ZED-F9P** mit Antennenbuchse, Bias-T, Backup-Zelle, eigener **3,3-V-LDO** aus 5 V. Keine IMU, kein Controller. Dieselbe Platine dient auch als RTK-Basis an der Wetterstation (J9 dort, siehe `projects/wetterstation`).
 3. **Pi 3/4** auf dem Header der Hauptplatine. Das alte tmow_nav-HAT bleibt als Testaufbau (RTK-Test im Garten).
 
@@ -256,6 +256,19 @@ Leitgedanke: Der ZED-F9P wird einmal gekauft und wandert nie mehr. Er sitzt auf 
 **Pi ↔ STM32:** UART. Pi 3: Mini-UART (fester Core-Takt). Pi 4: UART2 (GPIO0/1). Beide Wege verdrahten, per Lötbrücke wählbar.
 
 Verworfen: ein einzelnes Board mit CM4 (F9P nicht wiederverwendbar, Respin trifft alles); Pi+HAT-Stapel am CAN-Kabel; drei separate Motorboards; Balancer (Pack hat BMS); OLED/Taster; MCP2515; DS3231.
+
+**Platinenstrategie v1 (22.11.2026):** Bei JLCPCB machen die Grundkosten der Bestückung und die teuren Einzelteile den Preis aus, nicht die Stückzahl der billigen Teile. Daher kommt in v1 der Hauptplatine schon alles drauf, was am Ende drauf sein soll (Lader, Motorstufen, MCU, IMU, Pi-Header) – eine große Platine in der Originalkontur. Blöcke lassen sich per Jumper/Lötbrücke freischalten oder abtrennen (z. B. Lader bestückt, aber abschaltbar), Bauteile mit unsicherem Bedarf als DNP-Option. Nur der ZED-F9P sitzt auf der eigenen Nav-Platine, weil er über 100 € kostet und nur einmal gekauft werden soll.
+
+**Ansteuerung der Motoren:** FOC im STM32 mit Hall-Sensoren (Timer-Hall-Interface), keine Trapez-Kommutierung. Vorteile: leiser, rund, das Drehmoment (Iq) ist direkt bekannt. Schlupf/Durchdrehen: Raddrehzahl per Input-Capture der Hall-Flanken, Vergleich mit dem Strom (wenig Drehmoment bei hoher Drehzahl) und mit der Bewegung aus IMU/GNSS. Einschränkung: Hall-Sensoren liefern nur 6 Schritte je elektrischer Umdrehung, bei sehr kleiner Drehzahl ist die Drehzahlauflösung grob.
+
+**Kommunikation:** Pi ↔ STM32 per UART. Ethernet erst, wenn die OpenMower-v2-Software es erzwingt (v2-Hardware: CM4 + Trägerplatine, Ethernet zum STM32). Ethernet hätte den Vorteil, dass ROS zum Debuggen auch auf einem Desktop laufen kann; ohne Ethernet geht das über USB am STM32.
+
+**ROS auf dem Pi:** OpenMower (Kartierung, Pfadplanung, Lokalisierung, Web-Oberfläche, NTRIP-Client) braucht ROS und damit einen Linux-Rechner. Der STM32 übernimmt alles Zeitkritische (FOC, Strom, Hall, Sicherheit, Lader, Sensoren).
+
+**RTK-Korrekturdaten (NTRIP):**
+- SAPOS Bayern HEPS: Caster `sapos-rtk.bayern.de:2101`, Mountpoint `VRS_3_4G_BY` (virtuelle Referenzstation, braucht NMEA-GGA vom Rover), Bereitstellungsgebühr ca. 20 €/Jahr
+- frei: Centipede-Netz, RTK2go (Basen von Privatleuten, Abdeckung schwankt)
+- eigene Basis: Nav-Platine an J9 der Wetterstation (`projects/wetterstation`, README „RTK-Basis“): F9P als feste Basis, RTCM per ESP32 (`stream_server`) zu `str2str` als NTRIP-Caster im Heimnetz. Zugangsdaten nicht ins Repo.
 
 Sensorik: RTK-GNSS bleibt gesetzt (OpenMower, F9P vorhanden). Vorher Fix-Qualität an den kritischen Stellen des Gartens einen Tag loggen. Kamera später per USB für Hinderniserkennung möglich; LiDAR nur mit anderem Rechner, daher Rechner als austauschbares Modul.
 
