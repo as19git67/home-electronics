@@ -234,9 +234,9 @@ Leitgedanke: Der ZED-F9P wird einmal gekauft und wandert nie mehr. Er sitzt auf 
 
 **Zwei Platinen plus Pi:**
 
-1. **Hauptplatine** (Kontur der Originalplatine): 5S-Lader mit Verpolschutz und TVS am Dock-Eingang (Station 28,4 V: z. B. **BQ25756**, 4,2–70 V Eingang, 1–14 Zellen, externe FETs, I²C oder Standalone; BQ2573x scheidet aus, max. 26 V), 3,3-V-Dauerversorgung für den MCU, schaltbare 5-V-Schiene für Pi und Nav-Platine, drei gleiche BLDC-Stufen (**DRV8316CT**, Endstufe mit integrierten FETs und Strommessung, Schaltung unverändert von der Testplatine; ursprünglich DRV8323 plus 6 FETs, verworfen), **STM32G474** (3 Advanced-Timer, OpAmps, RTC), Hall-Eingänge mit Pull-ups auf 3,3 V und RC-Filter, Stop/Anheben/Stoß hart auf die Gate-Treiber-Enables verdrahtet. **IMU** (Beschleunigung + Gyro, **BMI088**, Alternative ICM-42688-P) per SPI mit Interrupt direkt am STM32, möglichst nahe der Drehachse zwischen den Antriebsrädern. **40-polige Buchse für den Pi** (kopfüber, Platz für die Buchsen am Rand). **Steckverbinder für die Nav-Platine.** Kein CAN. Keine ATmega-Firmware wiederverwendbar.
+1. **Hauptplatine** (Kontur der Originalplatine): 5S-Lader mit Verpolschutz und TVS am Dock-Eingang (Station 28,4 V: z. B. **BQ25756**, 4,2–70 V Eingang, 1–14 Zellen, externe FETs, I²C oder Standalone; BQ2573x scheidet aus, max. 26 V), 3,3-V-Dauerversorgung für den MCU, schaltbare 5-V-Schiene für Pi und Nav-Platine, drei gleiche BLDC-Stufen (**DRV8316CT**, Endstufe mit integrierten FETs und Strommessung, Schaltung unverändert von der Testplatine; ursprünglich DRV8323 plus 6 FETs, verworfen), **STM32G474** (3 Advanced-Timer, OpAmps, RTC), Hall-Eingänge mit Pull-ups auf 3,3 V und RC-Filter, Stop/Anheben/Stoß hart auf die Gate-Treiber-Enables verdrahtet. **IMU** (Beschleunigung + Gyro, **LSM6DS3TR-C** wie OpenMower v2; vorher BMI088 geplant) per SPI mit Interrupt direkt am STM32, möglichst nahe der Drehachse zwischen den Antriebsrädern. **40-polige Buchse für den Pi** (kopfüber, Platz für die Buchsen am Rand). **Steckverbinder für die Nav-Platine.** Kein CAN. Keine ATmega-Firmware wiederverwendbar.
 2. **Nav-Platine** (ca. 40 × 30 mm, am vorderen Ende, weit weg von den Motorbrücken): neuer **ZED-F9P** mit Antennenbuchse, Bias-T, Backup-Zelle, eigener **3,3-V-LDO** aus 5 V. Keine IMU, kein Controller. Dieselbe Platine dient auch als RTK-Basis an der Wetterstation (J9 dort, siehe `projects/wetterstation`).
-3. **Pi 3/4** auf dem Header der Hauptplatine. Das alte tmow_nav-HAT bleibt als Testaufbau (RTK-Test im Garten).
+3. **Pi 4** auf dem Header der Hauptplatine (Entscheidung 22.11.2026; Pi 3 entfällt, er hat nur einen brauchbaren UART). Das alte tmow_nav-HAT bleibt als Testaufbau (RTK-Test im Garten).
 
 **Schnittstelle Nav-Platine ↔ Hauptplatine / Wetterstation** (Entscheidung 22.11.2026): Kabel mit **Molex Micro-Fit 3.0 2×2**, Belegung identisch mit J9 der Wetterstation:
 
@@ -253,7 +253,7 @@ Leitgedanke: Der ZED-F9P wird einmal gekauft und wandert nie mehr. Er sitzt auf 
 - **Kein Kompass:** Magnetometer neben drei BLDC-Motoren, Akku und Motorströmen wäre stark gestört; die Fahrtrichtung kommt aus GNSS-Bewegung und Gyro.
 - **IMU auf der Hauptplatine statt auf der Nav-Platine:** Kipp- und Anhebeerkennung muss auch ohne Nav-Platine funktionieren; die Hauptplatine ist fest mit dem Chassis verschraubt (weniger Schwingung als ein Steckmodul); die IMU kostet wenig und muss nicht geschont werden.
 
-**Pi ↔ STM32:** UART. Pi 3: Mini-UART (fester Core-Takt). Pi 4: UART2 (GPIO0/1). Beide Wege verdrahten, per Lötbrücke wählbar.
+**Pi ↔ STM32:** UART auf GPIO4/5 (Pi 4: UART3, Pi 5: UART2); GPIO0/1 bleiben für die HAT-EEPROM-Kennung frei. Details in [hauptplatine.md](hauptplatine.md).
 
 Verworfen: ein einzelnes Board mit CM4 (F9P nicht wiederverwendbar, Respin trifft alles); Pi+HAT-Stapel am CAN-Kabel; drei separate Motorboards; Balancer (Pack hat BMS); OLED/Taster; MCP2515; DS3231.
 

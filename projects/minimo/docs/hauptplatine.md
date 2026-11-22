@@ -1,0 +1,166 @@
+# Hauptplatine – Konzept
+
+Ersetzt die Originalplatine (Kontur, Bohrungen und Steckerlagen siehe
+[`../kontur.py`](../kontur.py)) und trägt alles, was der Mäher mit OpenMower
+braucht. Nur der ZED-F9P sitzt auf der eigenen Nav-Platine (teuer, wird nur
+einmal gekauft), der Raspberry Pi steckt kopfüber auf einer 40-poligen
+Buchse.
+
+Schaltung als Code: [`../hauptplatine.py`](../hauptplatine.py)
+(`uv run hauptplatine.py` → ERC, Netzliste und `kicad/hauptplatine.kicad_sch`).
+Die Motorkanäle, der Akkueingang und die 3,3-V-Versorgung kommen unverändert
+aus [`../testplatine.py`](../testplatine.py). Noch kein Layout.
+
+## Entscheidungen
+
+| Thema | Entscheidung | Grund |
+|---|---|---|
+| Rechner | **Raspberry Pi 4** (ab 4 GB) auf 40-poliger Buchse, kopfüber; Pi 5 passt elektrisch auch | Entscheidung 22.11.2026. OpenMower v1 läuft auf dem Pi 4, Rechner bleibt austauschbar, kein Hochgeschwindigkeits-Layout (CM4/CM5 bräuchte eMMC, Ethernet, PCIe). Pi 3 fällt weg: nur ein brauchbarer UART, F9P und STM32 brauchen zwei. |
+| Lader | **TI BQ25756** (Buck-Boost, 4,2–70 V, 1–14 Zellen, externe FETs) | Station liefert 28,4 V, Akku 15–21 V; BQ2573x scheidet aus (max. 26 V Eingang). OpenMower v2 (xCore, Sabo, YardForce) nutzt dieselbe Familie (BQ2576/BQ2579), die Firmware dort ist eine Vorlage. |
+| IMU | **LSM6DS3TR-C** auf der Hauptplatine, nahe der Radachse | Wie OpenMower v2 (Treiber vorhanden). Auf der Hauptplatine statt auf der Nav-Platine: Kipp- und Anhebeerkennung funktioniert auch ohne Nav-Platine, die Hauptplatine ist fest verschraubt (weniger Schwingung als ein Steckmodul), die Nav-Platine bleibt identisch mit der RTK-Basis an der Wetterstation. Kein Magnetometer (Motoren, Akku und Ströme stören; OpenMower nutzt GNSS-Bewegung und Gyro). Ersetzt den bisher geplanten BMI088. |
+| Mikrocontroller | STM32G474**VET6** (LQFP-100) statt RET6 | Die 64 Pins der Testplatine reichen nicht für Lader, IMU, Pi, USB, Sensoren. Gleiche Familie, gleiche Firmware, Motorpins unverändert. |
+| Platinenaufteilung | Hauptplatine mit allem + Nav-Platine (nur F9P) + Pi | wie [erkenntnisse.md](erkenntnisse.md) Abschnitt 3, unverändert |
+
+## Blöcke
+
+```
+Akku 5S ─ Sicherung ─ P-FET ─ BAT_PROT ─ 5 mΩ (Akkustrom) ─ VBAT (Systemschiene)
+                                                              ├─ 3× DRV8316CT ─ Motoren
+Ladekontakte ─ TVS ─ P-FET ─ DOCK_IN ─ 5 mΩ ─ BQ25756 ─────────┤
+                                                              ├─ AP63203 ─ +3V3 (dauernd)
+                                                              └─ LMR33640 ─ +5V ─ Pi, Nav-Platine
+```
+
+### Ladekontakte und Lader
+
+- Ladekontakte: die ausgelötete Kontaktplatte des Originals in Langlöchern
+  1,4 × 4 mm. TVS SMBJ33A, Verpolschutz mit P-FET (−60 V), Spannung der
+  Station über 100k/10k an PD13 (bis 36 V messbar).
+- BQ25756 mit vier N-FETs CSD18563Q5A (60 V), 10 µH, 400 kHz.
+- **Akkushunt zwischen Systemschiene und Akku:** Der Lader speist VBAT,
+  der 5-mΩ-Shunt (SRP/SRN) liegt zwischen VBAT und dem Akku. So regelt der
+  Lader den echten Akkustrom, auch wenn Pi und Mikrocontroller während des
+  Ladens laufen (sonst würde die Ladeabschaltung nie greifen). Beim Fahren
+  fließt der Motorstrom durch den Shunt (bei 10 A 0,5 W, 2512 mit 1 W).
+- Ohne Firmware lauffähig (leerer Akku, Mikrocontroller aus):
+  | Größe | Beschaltung | Wert |
+  |---|---|---|
+  | Ladeschluss | FB 249k / 20k | 20,66 V (4,13 V/Zelle), per I2C 20,2–21,05 V |
+  | Ladestrom | ICHG 1,8k + 31,6k | 1,5 A (Vorladen 0,3 A, Abschaltung 0,15 A) |
+  | Eingangsstrom | ILIM_HIZ 1,8k + 8,2k (5 mΩ) | 2,0 A |
+  | Eingangsfenster | ACUV/ACOV 261k / 10,7k / 10k | 15,0 … 33,8 V |
+  | Schaltfrequenz | FSW 66,5k | 400 kHz |
+- TS fest auf 50 % REGN: Die Temperatur des Akkus (NTC) misst der
+  Mikrocontroller und sperrt bei Über-/Untertemperatur über ~CE. Der NTC
+  lässt sich nicht gleichzeitig vom Lader (Teiler an REGN, nur bei
+  angedocktem Mäher versorgt) und vom Mikrocontroller auswerten.
+- ~CE über 10k auf GND: Laden ist ohne Firmware freigegeben, der
+  Mikrocontroller sperrt mit High.
+- I2C2 (PC4/PF0) mit 4,7k, ~INT, ~PG, STAT1, STAT2 an den Mikrocontroller.
+  Der BQ25756 wird nur aus VAC versorgt; per I2C erreichbar ist er nur,
+  solange der Mäher in der Station steht.
+
+### Versorgung
+
+- 3,3 V dauernd (AP63203WU) wie auf der Testplatine.
+- 5,1 V / 4 A (LMR33640ADDA, 400 kHz) für Pi 4 (bis 3 A) und Nav-Platine.
+  EN über 100k/33k an VBAT, also **standardmäßig an** (damit der Pi den
+  STM32 auch mit leerem Flash programmieren kann). Der Mikrocontroller
+  schaltet über einen 2N7002 ab (PD14 High = aus), z. B. nachdem der Pi
+  heruntergefahren ist. PG an PE15.
+- Der Pi wird über die GPIO-5-V-Pins versorgt; er hat dort keinen
+  Rückspeiseschutz. **Den Pi im Mäher nicht zusätzlich über USB-C
+  versorgen.**
+
+### Raspberry Pi (kopfüber)
+
+Der Pi liegt um die Längsachse des Headers gewendet auf der Hauptplatine:
+Pi-Pin *n* landet auf Pad *n*+1 (ungerade) bzw. *n*−1 (gerade) der Buchse.
+Im Code übernimmt das `pi_pad()`.
+
+| Pi-Pin | GPIO | Funktion | Gegenstelle |
+|---|---|---|---|
+| 2, 4 | – | +5 V | 5-V-Schiene |
+| 6, 9, 14, 20, 25, 30, 34, 39 | – | GND | |
+| 8 / 10 | GPIO14 / 15 | UART0 (PL011) TX / RX, Bluetooth per Overlay aus | Nav-Platine (F9P), 33 Ω |
+| 7 / 29 | GPIO4 / 5 | UART3 (Pi 4) bzw. UART2 (Pi 5) TX / RX | STM32 USART1 PE1 / PE0, 1k |
+| 18 / 22 | GPIO24 / 25 | SWCLK / SWDIO (OpenOCD bcm2835gpio) | STM32, 1k |
+| 16 | GPIO23 | NRST | STM32, 1k |
+| 15 | GPIO22 | BOOT0 (UART-Bootloader) | STM32, 1k |
+| 31 | GPIO6 | `gpio-shutdown`: STM32 fordert Herunterfahren an | PD15, 1k |
+| 37 | GPIO26 | `gpio-poweroff`: Pi ist heruntergefahren | PD9, 1k |
+
+Die 3,3 V des Pi (Pins 1, 17) bleiben offen. Die 1k-Serienwiderstände
+begrenzen den Strom, wenn eine Seite ohne Versorgung ist.
+
+### Nav-Platine
+
+Micro-Fit 3.0 2×2 wie J9 der Wetterstation: 1 +5 V über PTC 0,5 A,
+2 TX (Pi → F9P), 3 GND, 4 RX (F9P → Pi).
+
+### Sensoren und Sonstiges
+
+- **IMU** LSM6DS3TR-C an SPI4 (PE12 SCK, PE13 MISO, PE14 MOSI, PE11 CS),
+  INT1 PE7, INT2 PE9. Hilfs-I2C (SDx/SCx) an GND.
+- **Hall-Schalter** AH1806 (omnipolar, 3,3 V): Stopptaste (Magnet fährt beim
+  Drücken heran, Position wie das Original: 87,5 mm von der Seite ohne
+  Lasche) und vier Säulen der Schale (Anheben/Stoß). Ausgang Low bei Magnet,
+  100k Pull-up, an PE2…PE6 (EXTI).
+- **Stopptaste hart verdrahtet:** Hall-Ausgang Low → P-FET AO3401A leitet
+  → DRVOFF High → alle drei Endstufen aus, ohne Firmware. Die vier
+  Säulen-Sensoren gehen nur an den Mikrocontroller, weil ihre Polarität
+  (Magnet nah oder fern beim Anheben) noch nicht bekannt ist. Der Stecker
+  für einen externen Not-Aus bleibt.
+- **Regensensor** (OpenMower pausiert bei Regen): JST PH 2-polig, 100k
+  Pull-up, ADC an PE10.
+- **Summer** (Magnetsummer 3,6 V) über 2N7002 an PD12 (TIM4_CH1).
+- **USB-C** nur für die Entwicklung am Desktop (STM32 USB FS, Takt aus
+  HSI48 mit CRS, kein Quarz). VBUS versorgt nichts, wird nur über 10k/20k
+  an PE8 erkannt. ESD USBLC6-2SC6.
+- SWD-Stiftleiste, Erweiterungsleiste mit PA4 PA5 PC5 PC6 PC9 PD5 PD6 PD11,
+  Status-LED an PF1.
+
+## Pinbelegung STM32G474VET6
+
+Motorpins wie Testplatine (siehe [testplatine.md](testplatine.md)).
+
+| Funktion | Pin |
+|---|---|
+| Akku: Spannung / NTC / Kennung | PB14 / PB15 / PB11 |
+| Ladekontakte (Spannung) | PD13 (ADC3_IN10) |
+| Treiber: EN / nSLEEP / DRVOFF setzen / lesen | PB7 / PC10 / PC11 / **PD0** |
+| nFAULT M1/M2/M3 | PC12 / PD2 / PC13 |
+| Lader I2C2 SCL / SDA | PC4 / PF0 |
+| Lader ~INT / ~PG / STAT1 / STAT2 / ~CE | PD1 / PD3 / PD4 / PD7 / PD10 |
+| IMU SPI4 SCK / MISO / MOSI / CS | PE12 / PE13 / PE14 / PE11 |
+| IMU INT1 / INT2 | PE7 / PE9 |
+| Pi UART (USART1) TX / RX | **PE0 / PE1** |
+| 5 V aus / 5 V PG | PD14 / PE15 |
+| Pi herunterfahren / Pi ist unten | PD15 / PD9 |
+| Hall Stopp / Säulen 1–4 | PE2 / PE3–PE6 |
+| Regen / Summer | PE10 / PD12 |
+| USB DM / DP / VBUS | PA11 / PA12 / PE8 |
+| SWD, BOOT0, NRST, LED | PA13/PA14, PB8, PG10, PF1 |
+
+Fett: anders als auf der Testplatine (UART zum Pi und DRVOFF-Rücklesen
+mussten dem I2C des Laders weichen).
+
+## Offene Punkte vor dem Layout
+
+- [ ] Footprint `esp-hardware:Texas_RRV0036A_VQFN-36…` für den BQ25756 aus
+      der TI-Gehäusezeichnung anlegen (ERC meldet ihn bis dahin als fehlend)
+- [ ] Footprint `esp-hardware:Minimo_Ladekontakt_Langloch_1.4x4mm` für die
+      Kontaktplatte anlegen (Lage aus `kontur.py`)
+- [ ] Ladestation unter Last messen (Spannungseinbruch, Strombegrenzung):
+      ILIM 2 A und ACUV 15 V gegebenenfalls anpassen
+- [ ] Polarität der Säulen-Sensoren (Magnet nah/fern beim Anheben) klären;
+      dann entscheiden, ob Anheben ebenfalls hart auf DRVOFF geht
+- [ ] Typ des 6-poligen Stopp-Sensors auf der Originalplatine ablesen
+      (Hall-Schalter als Ersatz vorgesehen)
+- [ ] Lage der IMU nahe der Radachse in `kontur.py` eintragen
+- [ ] Freie Höhe für den Pi 4 kopfüber unter der Schale prüfen (siehe
+      erkenntnisse.md, „Lage des Pi“); Pi 4 braucht Kühlung
+- [ ] LCSC-Nummern, Lagenzahl (4 Lagen), Schaltplan auf mehrere Blätter
+      aufteilen, falls A1 unübersichtlich wird
+- [ ] ERC: 7× `power_pin_not_driven` (fehlende PWR_FLAGs, wie in allen
+      Projekten im Repo) und die zwei fehlenden Footprints oben
