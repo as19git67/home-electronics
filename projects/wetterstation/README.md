@@ -69,32 +69,34 @@ Nacharbeiten** in KiCad.
 
 - Annahme zur Lage: Blick auf die Bestückungsseite, 99 mm waagerecht.
   Oben die Sensorstecker, unten links die Einspeisung (5 V bzw. 24 V) und
-  daneben die Stecker der Gartenbewässerung (J13, J10, J11), rechts das
-  ESP32-Modul mit der Antenne an der Platinenkante (Kunststoffgehäuse,
-  daher reicht die Leiterplattenantenne).
+  daneben die Stecker der Gartenbewässerung (J13, J10, J11, J15, J14), darüber
+  die Programmierleiste J2, unten rechts J3, rechts das
+  ESP32-Modul **ESP32-WROOM-32UE** mit U.FL-Buchse für eine externe
+  WLAN-Antenne (2,4 GHz, z. B. Stabantenne außen am Verteiler über ein
+  kurzes U.FL-auf-SMA/RP-SMA-Pigtail). Footprint
+  `esp-hardware:ESP32-WROOM-32UE_Via0.3` (KiCad-Footprint
+  `RF_Module:ESP32-WROOM-32UE`, Wärmevias auf 0,3 mm aufgebohrt); gleiche Pinbelegung wie der 32E, eine
+  LCSC-Nummer ist noch nicht hinterlegt.
 - Zwei M3-Löcher für die Schraubdome (Ø 3 mm, außen Ø 4,8 mm): 7 mm vom
   linken / 16 mm vom unteren und 7 mm vom rechten / 16 mm vom oberen Rand
   der Innenwand. Sind die Dome spiegelverkehrt, in `tools/make_board.py`
   (`PLACE`, `hole1`/`hole2`) tauschen.
 - `tools/make_board.py` – Kontur, Löcher, Platzierung, Netzklassen
-  (5-V-Zweig 0,5 mm, sonst 0,25 mm). Läuft mit dem Python von KiCad 10
+  (5-V-Zweig 0,5 mm, Lastpfad 24 V der Bewässerung 0,8 mm, sonst 0,25 mm). Läuft mit dem Python von KiCad 10
   (Modul `pcbnew`) und überschreibt ein Board nur mit `--force`.
 - `tools/route_board.sh` – alles neu erzeugen und mit Freerouting 1.9
   routen, Übernahme mit `../../tools/import_ses.py`, danach
   `tools/finish_board.py` (GND-Flächen auf beiden Lagen, Inseln mit Vias
   angebunden). Überschreibt das Board.
 - Stand (mit den Teilen der Gartenbewässerung): alle Verbindungen geroutet
-  (Freerouting, 300 Durchgänge), DRC ohne Fehler (nur Hinweise zum
-  Bestückungsdruck und zu Wärmefallen mit einem Steg). Nach dem Routen wurde
-  eine GND-Leitung neben dem 3,3-V-Regler von Hand auf 0,24 mm verschmälert
-  (Abstand 0,199 statt 0,2 mm).
+  (Freerouting, 300 Durchgänge, Optimierung bis unter 1 % Verbesserung;
+  dauert hier gut 15 Minuten), DRC ohne Fehler (nur Hinweise zum
+  Bestückungsdruck und zu Wärmefallen mit einem Steg).
 - Bestückungsvarianten: Die Footprints tragen DNP und Variante
   „Bewaesserung“ aus der Netzliste, z. B.
   `kicad-cli pcb export pos --exclude-dnp --variant Bewaesserung`.
 
-Vor der Bestellung im PCB-Editor: Leitungen der 24-V-Ausgänge (AUSGANG1/2,
-VIN, 0,5 mm) für 2 A möglichst verbreitern oder auf beiden Lagen führen,
-Leitungen glätten, Bestückungsdruck
+Vor der Bestellung im PCB-Editor: Leitungen glätten, Bestückungsdruck
 aufräumen, Lage der Stecker und Dome am echten Gehäuse nachmessen.
 
 ## Platine (Sensorkopf)
@@ -127,7 +129,7 @@ und Pin 3 (GND), rechts Pin 2 und Pin 4:
 | J8 Windkopf (I²C B) | 43045-0402 (2×2) | +3,3 V (PTC) | SDA | GND | SCL |
 | J9 GNSS-Basis (UART2) | 43045-0402 (2×2) | +5 V (PTC 200 mA) | TX (ESP → F9P RXD2) | GND | RX (F9P TXD2 → ESP) |
 
-J10–J13 gehören zur Gartenbewässerung (bei der Wetterstation unbestückt),
+J10–J15 gehören zur Gartenbewässerung (bei der Wetterstation unbestückt),
 Belegung im [README der Bewässerung](../gartenbewaesserung/README.md).
 
 Footprints aus der KiCad-Bibliothek `Connector_Molex` (43650-0200, 43045-0200,
@@ -146,10 +148,12 @@ Micro-Fit 43645 (1-reihig) bzw. 43025 (2-reihig) mit Crimpkontakten 43030.
 | Regenwippe (Reed) | 35 |
 | Status-LED | 4 |
 | UART2 GNSS-Basis TX / RX | 17 / 16 |
-| nur Bewässerung: Relais 1–4 / Ausgänge 1–2 / 1-Wire | 13, 18, 19, 23 / 25, 26 / 27 |
+| nur Bewässerung: Relais 1–4 / Ausgang / 1-Wire / Ventile AC 1–4 | 13, 18, 19, 23 / 25 / 27 / 2, 12, 32, 33 |
 | Flashen: TXD0 / RXD0 / IO0 / EN | 1 / 3 / 0 / – |
 
-Strapping-Pins IO2, IO5, IO12, IO15 bleiben frei. ESPHome: [`wetterstation.yaml`](wetterstation.yaml)
+Strapping-Pins IO5 und IO15 bleiben frei. IO2 und IO12 sind nur in der Variante
+Bewässerung belegt (Ventile AC 1/2): Die LED des Photorelais mit 330 Ω zieht sie beim
+Booten auf low, das ist für beide der richtige Pegel. ESPHome: [`wetterstation.yaml`](wetterstation.yaml)
 (geprüft mit `esphome config`).
 
 ## Versorgung

@@ -5,7 +5,8 @@ wetterstation – ESP32-Wetterstation mit ESPHome (SKiDL)
 Drei Platinen, alle aus diesem Skript:
 
 1. Hauptplatine (kicad/wetterstation.*) im Außengehäuse am Mast
-   - ESP32-WROOM-32E direkt aufgelötet, eigener 3,3-V-LDO, Programmierleiste
+   - ESP32-WROOM-32UE (U.FL für externe Antenne) direkt aufgelötet, eigener
+     3,3-V-LDO, Programmierleiste
    - Versorgung 5 V vom Hutschienen-Netzteil: Sicherung, TVS, Verpolschutz,
      3,3-V-LDO AP7361C
    - zwei Reed-Eingänge (Windmesser, Regenwippe): Pull-up, RC-Entprellung,
@@ -32,6 +33,7 @@ VARIANTS. Zusätzlich auf der Platine (bei der Wetterstation unbestückt):
    - zwei Low-Side-Ausgänge 24 V mit MOSFET (Ventile, Pumpe)
    - 4–20-mA-Eingang (hydrostatischer Füllstandssensor) an ADS1115 AIN3
    - 1-Wire für DS18B20
+   - vier Ventilausgänge 24 V AC mit MOSFET-Photorelais CPC1019N
 
 GPIO-Belegung:
     I²C A (BMP390, ADS1115, Sensorkopf)  GPIO21 (SDA), GPIO22 (SCL)
@@ -41,8 +43,10 @@ GPIO-Belegung:
     Status-LED                           GPIO4
     UART2 GNSS-Basis (F9P) TX / RX       GPIO17 / GPIO16
     Bewässerung: Relais 1–4               GPIO13, GPIO18, GPIO19, GPIO23
-                 Ausgänge 24 V 1 / 2      GPIO25 / GPIO26
+                 Ausgang 24 V             GPIO25
                  1-Wire                   GPIO27
+                 Ventile 24 V AC 1–4      GPIO2, GPIO12, GPIO32, GPIO33
+                 (GPIO32/33 sind bei der Wetterstation I²C B)
 
 Aufruf:
     uv run wetterstation.py
@@ -113,6 +117,7 @@ MICROFIT = {
     "2x1": (2, "Connector_Molex:Molex_Micro-Fit_3.0_43045-0200_2x01_P3.00mm_Horizontal", "43045-0202"),
     "2x2": (4, "Connector_Molex:Molex_Micro-Fit_3.0_43045-0400_2x02_P3.00mm_Horizontal", "43045-0402"),
     "2x3": (6, "Connector_Molex:Molex_Micro-Fit_3.0_43045-0600_2x03_P3.00mm_Horizontal", "43045-0602"),
+    "2x4": (8, "Connector_Molex:Molex_Micro-Fit_3.0_43045-0800_2x04_P3.00mm_Horizontal", "43045-0802"),
 }
 
 
@@ -267,13 +272,15 @@ def power_input(vin, v5, v3v3, gnd):
 
 def esp32_module(v5, v3v3, gnd, gpio):
     """
-    ESP32-WROOM-32E wie beim Badheizkörper: EN 10k + 1 µF, IO0 10k Pull-up,
+    ESP32-WROOM-32UE (wie der 32E beim Badheizkörper, aber mit U.FL-Buchse für
+    eine externe Antenne; gleiche Pins): EN 10k + 1 µF, IO0 10k Pull-up,
     Programmierleiste 1:1 zum Waveshare-FT232-Modul, Zusatzanschluss
     5 V / frei / GND / IO0 zum Flashen ohne Netzteil. Strapping-Pins
-    IO2, IO5, IO12, IO15 bleiben frei. Antenne an die Platinenkante.
+    IO2, IO5, IO12, IO15 bleiben frei. U.FL-Buchse zur Platinenkante.
     gpio: dict ESP-Pinname -> Netz
     """
-    esp = ESP32_WROOM(tag="esp", value="ESP32-WROOM-32E-N4")
+    esp = ESP32_WROOM(tag="esp", value="ESP32-WROOM-32UE-N4",
+                      footprint="esp-hardware:ESP32-WROOM-32UE_Via0.3")
     esp["VDD"] += v3v3
     for n in ("1", "15", "38", "39"):
         esp[n] += gnd
@@ -517,13 +524,15 @@ def relay_driver(vin, gnd, inputs):
 
 def switched_outputs(vin, v5, gnd, inputs):
     """
-    Bewässerung: zwei Low-Side-Ausgänge 24 V (Magnetventile, Pumpe), je bis
-    ca. 2 A. Der Gate-Treiber 74AHCT1G125 an 5 V hebt die 3,3 V vom ESP32 auf
+    Bewässerung: ein Low-Side-Ausgang 24 V (Magnetventil), bis 1,5 A
+    dauerhaft. Der Gate-Treiber 74AHCT1G125 an 5 V hebt die 3,3 V vom ESP32 auf
     5 V (TTL-Schwelle), damit ein 60-V-MOSFET voll durchschaltet. 100k am
-    Treibereingang hält den Ausgang beim Booten aus. Freilaufdiode B360 je
-    Ausgang gegen die Abschaltspitze der Spule.
-    MOSFET: DMN6075S (60 V, SOT-23); pinkompatibel z. B. IRLML0060.
-    Stecker J11 (Micro-Fit 2x2): 1 und 3 +24 V, 2 Ausgang 1, 4 Ausgang 2.
+    Treibereingang hält den Ausgang beim Booten aus. Freilaufdiode B360
+    gegen die Abschaltspitze der Spule.
+    MOSFET: DMN6075S (60 V, SOT-23, RDS(on) max. 120 mΩ bei 4,5 V,
+    RθJA 157 K/W bzw. 110 K/W mit Kupferfläche): bei 1,5 A ca. 0,27 W, ca.
+    30–40 K über Umgebung. Pinkompatibel z. B. IRLML0060.
+    Stecker J11 (Micro-Fit 2x1): 1 +24 V, 2 Ausgang.
     """
     outs = []
     for i, inp in enumerate(inputs, start=1):
@@ -552,8 +561,8 @@ def switched_outputs(vin, v5, gnd, inputs):
         d["A"] += out
         d["K"] += vin
         outs.append(out)
-    j = microfit("j_out", "2x2", "Ausgänge 24V")
-    j[1, 2, 3, 4] += vin, outs[0], vin, outs[1]
+    j = microfit("j_out", "2x1", "Ausgang 24V")
+    j[1, 2] += vin, outs[0]
 
 
 def level_4_20ma(vin, gnd, ain3):
@@ -581,6 +590,49 @@ def level_4_20ma(vin, gnd, ain3):
     r[1, 2] += loop_m, ain3
     c = cap("c_ain3", "100nF")
     c[1, 2] += ain3, gnd
+
+
+def ac_valves(gnd, inputs):
+    """
+    Bewässerung: vier Ventile 24 V AC (eigener Trafo, z. B. Klingeltrafo),
+    geschaltet mit MOSFET-Photorelais CPC1019N (Littelfuse/IXYS, SOP-4):
+    60 V Sperrspannung (Spitze), AC bis 1 A Spitze dauerhaft, 3 A für 10 ms,
+    max. 0,6 Ω, LED-Steuerstrom max. 2 mA (über 60 °C mind. 4 mA empfohlen).
+    24 V AC +10 % = 37 V Spitze; typische Ventile 0,2–0,3 A, Einschalten bis
+    0,5 A (eff.).
+    - LED direkt am GPIO über 330 Ω (ca. 6 mA). Ohne Ansteuerung (Boot) aus.
+    - Bidirektionale TVS SMAJ40CA je Ausgang: klemmt die Abschaltspitze der
+      Ventilspule (Durchbruch ab 44 V) unter den 60 V des Photorelais.
+    - Sicherung 1 A in der Phase vom Trafo.
+    Die AC-Seite ist von der Elektronik galvanisch getrennt (1500 V eff.).
+    Stecker J15 Trafo (Micro-Fit 2x1): 1 Phase, 2 Rückleiter.
+    Stecker J14 Ventile (Micro-Fit 2x4): Ventil i an Pin i (geschaltet) und
+    Pin i+4 (Rückleiter), je Ventil eine Spalte, damit jedes Ventil einzeln
+    abgesteckt werden kann.
+    """
+    v_in, v_ac, v_ret = Net("VAC_IN"), Net("VAC"), Net("VAC_RET")
+    f = Part("Device", "Fuse", tag="f_ac", value="1A", footprint=FP_1206_FUSE)
+    f[1, 2] += v_in, v_ac
+    outs = []
+    for i, inp in enumerate(inputs, start=1):
+        r = resistor(f"r_ssr{i}", "330R")
+        led_a = Net(f"SSR{i}_LED")
+        r[1, 2] += inp, led_a
+        k = Part("Relay_SolidState", "CPC1019N", tag=f"ssr{i}", value="CPC1019N")
+        out = Net(f"VENTIL{i}")
+        k[1] += led_a
+        k[2] += gnd
+        k[3] += v_ac
+        k[4] += out
+        tvs = Part("Device", "D_TVS", tag=f"tvs_ac{i}", value="SMAJ40CA",
+                   footprint="Diode_SMD:D_SMA")
+        tvs[1, 2] += v_ac, out
+        outs.append(out)
+    j = microfit("j_ac", "2x4", "Ventile 24VAC")
+    j[1, 2, 3, 4] += outs
+    j[5, 6, 7, 8] += v_ret, v_ret, v_ret, v_ret
+    jt = microfit("j_trafo", "2x1", "Trafo 24VAC")
+    jt[1, 2] += v_in, v_ret
 
 
 def onewire(v3v3, gnd, dq):
@@ -620,8 +672,9 @@ def build_main():
     gnss_tx, gnss_rx = Net("IO17_GNSS_TX"), Net("IO16_GNSS_RX")
     wind_line = Net("WIND_REED")
     relays = [Net(f"IO{n}_RELAIS{i + 1}") for i, n in enumerate((13, 18, 19, 23))]
-    outs = [Net("IO25_AUSGANG1"), Net("IO26_AUSGANG2")]
+    outs = [Net("IO25_AUSGANG1")]
     ow = Net("IO27_1WIRE")
+    ac = [Net("IO2_VENTIL1"), Net("IO12_VENTIL2")]
 
     power_input(vin, v5, v3v3, gnd)
     esp32_module(v5, v3v3, gnd, {
@@ -629,7 +682,8 @@ def build_main():
         "IO34": wind, "IO35": rain, "IO4": led,
         "IO17": gnss_tx, "IO16": gnss_rx,
         "IO13": relays[0], "IO18": relays[1], "IO19": relays[2], "IO23": relays[3],
-        "IO25": outs[0], "IO26": outs[1], "IO27": ow,
+        "IO25": outs[0], "IO27": ow,
+        "IO2": ac[0], "IO12": ac[1],
     })
     status_led(led, gnd)
     reed_inputs(v3v3, gnd, wind_line, wind, rain)
@@ -641,6 +695,8 @@ def build_main():
     switched_outputs(vin, v5, gnd, outs)
     level_4_20ma(vin, gnd, ain3)
     onewire(v3v3, gnd, ow)
+    # Ventile 3/4 an GPIO32/33: bei der Bewässerung ist I²C B (Windkopf) unbestückt
+    ac_valves(gnd, [ac[0], ac[1], sda_b, scl_b])
     mounting_holes()
     assign_lcsc()
 
@@ -837,13 +893,6 @@ MAIN_LAYOUT = {
     "r_gs_out1":  g(196, 76, 0),
     "q_out1":     g(202, 72, 0, "A"),
     "d_out1":     g(209, 67, 90, "A"),
-    "r_pd_out2":  g(172, 94, 0),
-    "drv_out2":   g(180, 90, 0, "A"),
-    "c_drv_out2": g(186, 84, 0),
-    "r_g_out2":   g(191, 90, 90, "A"),
-    "r_gs_out2":  g(196, 94, 0),
-    "q_out2":     g(202, 90, 0, "A"),
-    "d_out2":     g(209, 85, 90, "A"),
     "j_out":      g(222, 80, 0, False, "R"),
     # 4-20 mA
     "ptc_420":    g(180, 112, 90, "A"),
@@ -857,6 +906,22 @@ MAIN_LAYOUT = {
     "r_ow":       g(190, 138, 0),
     "esd_ow":     g(202, 144, 0, "A"),
     "j_ow":       g(222, 136, 0, False, "R"),
+    # Ventile 24 V AC (unten links)
+    "f_ac":       g(92, 118, 90, "A"),
+    "r_ssr1":     g(14, 124, 90, "A"),
+    "ssr1":       g(24, 124, 0, "A"),
+    "tvs_ac1":    g(36, 124, 0),
+    "r_ssr2":     g(14, 136, 90, "A"),
+    "ssr2":       g(24, 136, 0, "A"),
+    "tvs_ac2":    g(36, 136, 0),
+    "r_ssr3":     g(50, 124, 90, "A"),
+    "ssr3":       g(60, 124, 0, "A"),
+    "tvs_ac3":    g(72, 124, 0),
+    "r_ssr4":     g(50, 136, 90, "A"),
+    "ssr4":       g(60, 136, 0, "A"),
+    "tvs_ac4":    g(72, 136, 0),
+    "j_trafo":    g(104, 112, 0, False, "R"),
+    "j_ac":       g(104, 130, 0, False, "R"),
 }
 
 # ---------------------------------------------------------------------------
@@ -867,10 +932,10 @@ IRRIGATION_ONLY = [
     "buck", "c_buck_in", "c_buck_cb", "d_buck", "l_buck", "c_buck_out",
     "uln", "j_rel",
     "r_pd_out1", "drv_out1", "c_drv_out1", "r_g_out1", "r_gs_out1", "q_out1", "d_out1",
-    "r_pd_out2", "drv_out2", "c_drv_out2", "r_g_out2", "r_gs_out2", "q_out2", "d_out2",
     "j_out",
     "ptc_420", "j_420", "tvs_420",
     "ptc_ow", "r_ow", "esd_ow", "j_ow",
+    "f_ac", "j_trafo", "j_ac", *[f"{p}{i}" for i in range(1, 5) for p in ("r_ssr", "ssr", "tvs_ac")],
 ]
 # Bei der Bewässerung weggelassen: Brücke statt Buck, Windmesser, Windkopf, GNSS.
 # Regenwippe, SMT50, BMP390 und Sensorkopf können bleiben (sinnvoll fürs Gießen).
@@ -900,16 +965,17 @@ MAIN_NOTES = [
      "SMT50: braun +V (1), gelb Feuchte (2), weiß GND (3), grün Temperatur (4).\n"
      "Feuchte = U x 50/3 %, Temperatur = (U - 0,5) x 100 °C.\n"
      "AIN2 = +5V/2, AIN3 = 4-20 mA (Bewässerung).", 1.27),
-    (g(60, 35)[0], g(60, 35)[1], "ESP32-WROOM-32E mit Programmierleiste", 2),
+    (g(60, 35)[0], g(60, 35)[1], "ESP32-WROOM-32UE (externe Antenne) mit Programmierleiste", 2),
     (g(112, 6)[0], g(112, 6)[1], "UART2: RTK-Basis u-blox ZED-F9P (RTCM -> NTRIP)", 2),
     (g(112, 24)[0], g(112, 24)[1], "I²C A: Luftdruck BMP390 (0x76) + Sensorkopf SHT45 (0x44)", 2),
     (g(112, 55)[0], g(112, 55)[1], "I²C B: direkt zum Windkopf mit VEML7700 (0x10), Kabel bis 2-3 m", 2),
     (g(168, 4)[0], g(168, 4)[1], "Bewässerung (Variante „Bewaesserung“, bei der Wetterstation unbestückt)", 2),
     (g(168, 8)[0], g(168, 8)[1], "24 V (LOGO!Power) -> 5 V: Buck LMR16006YQ5. Wetterstation: 0-Ohm-Brücke R statt Buck.", 1.27),
     (g(168, 40)[0], g(168, 40)[1], "Relais 1-4: ULN2003A (oder TPL7407LA), COM an +24 V, J10 Pin 1/4 +24 V", 1.27),
-    (g(168, 62)[0], g(168, 62)[1], "Ausgänge 24 V low-side, je ca. 2 A: Treiber 74AHCT1G125 an 5 V, MOSFET 60 V", 1.27),
+    (g(168, 62)[0], g(168, 62)[1], "Ausgänge 24 V low-side, je bis 1,5 A: Treiber 74AHCT1G125 an 5 V, MOSFET 60 V", 1.27),
     (g(168, 104)[0], g(168, 104)[1], "Füllstand 4-20 mA: 120 Ohm -> 0,48-2,4 V an ADS1115 AIN3", 1.27),
     (g(168, 130)[0], g(168, 130)[1], "1-Wire DS18B20: 4,7k Pull-up, J13 1 +3,3 V, 2 DQ, 3/4 GND", 1.27),
+    (g(6, 112)[0], g(6, 112)[1], "Ventile 24 V AC (Bewässerung): Photorelais CPC1019N, GPIO 2/12/32/33 (32/33 = I²C B der Wetterstation)", 1.27),
     (g(112, 96)[0], g(112, 96)[1],
      "Kabel bis 2-3 m, verdrillte Paare SDA/GND und SCL/+3,3 V.\n"
      "2,2k Pull-ups nur hier, Bus B mit 50 kHz.\n"
