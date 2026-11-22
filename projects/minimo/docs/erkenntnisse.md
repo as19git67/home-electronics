@@ -54,6 +54,7 @@ Gardena SILENO minimo 250 komplett entkernen und auf OpenMower (ROS, RTK-GNSS, o
 - **Vorderer Zapfen der Platine (Fotos 20.11.2026):**
   - Stehende Spule **„104“** (Code in µH → 100 mH), vermutlich **Empfangsspule für den Begrenzungsdraht** → entfällt im Neudesign
   - Zwei längliche THT-Lötstellen links/rechts neben den Säulenhaltern = **Ladekontakte** (bestätigt). Einer läuft am Platinenrand direkt zur **ES3B** (Eingangsdiode, Rückstromsperre Akku → Kontakte).
+  - **Ladestation (gemessen 22.11.2026):** Leerlauf **28,4 V DC**. Plus liegt am **linken** Kontakt, gesehen in Einfahrrichtung (hinter dem Mäher stehend, Blick zur Station). Belastet und dauerhaft anliegend oder erst nach Erkennung des Mähers: noch offen. Gegenprobe: Der Kontakt, der zur ES3B läuft, sollte Plus sein.
   - Rundes Loch, darunter graue strukturierte Kunststofffläche → Funktion offen (Stopptaste? Lichtleiter?)
   - Unterseite: schwarzer Gummirahmen mit zwei Bechern (fluchten mit den Säulenhaltern) und grün oxidierter Metallplatte in der Mitte → Funktion offen; Grünspan deutet auf Feuchtigkeit an dieser Stelle hin
 - **Nahaufnahmen (20.11.2026):**
@@ -208,7 +209,7 @@ Gleicher Aufbau wie der Mähmotor, höherer Wicklungswiderstand (mehr Windungen,
 - Zwei schaltbare Ausgänge über **TPS2HB16** mit Strommessung, angesteuert per MCP23S08.
 - ATmega32A + CAN, RTC DS3231, OLED, 3 Taster, 4S-Balancer. Platine 144 × 90 mm, 2 Lagen.
 - Schwachstellen:
-  - **für 4S ausgelegt** (CELL_BATPRESZ ≈ 80 % VDDA). Der Minimo-Akku hat 18 V Nennspannung, das spricht für 5S. Dafür wäre ein Lader aus der BQ25730/BQ25731-Familie nötig.
+  - **für 4S ausgelegt** (CELL_BATPRESZ ≈ 80 % VDDA). Der Minimo-Akku hat 18 V Nennspannung, das spricht für 5S. Dafür wäre ein Lader aus der BQ25730/BQ25731-Familie nötig. **Aber:** BQ25730/31 arbeiten nur bis 26 V am Eingang (abs. max. 32 V), die Station liefert 28,4 V → ungeeignet.
   - Teiler zur Zellspannungsmessung entladen den Akku dauerhaft, auch bei ausgeschaltetem Schalter (ca. 2,6 mA oberste, ca. 7 mA unterste Zelle). Zusätzlich laufen die Zellen auseinander.
   - Balancer-Widerstände 47 Ω in 0603: ca. 0,37 W pro Widerstand, Bauform zu klein.
   - Gate-Source-Spannung am obersten Balancer-FET bei 5S ca. 21 V
@@ -228,7 +229,7 @@ Leitgedanke: Der ZED-F9P wird einmal gekauft und wandert nie mehr. Er sitzt auf 
 
 **Zwei Platinen plus Pi:**
 
-1. **Hauptplatine** (Kontur der Originalplatine): 5S-Lader (BQ2573x-Klasse) mit Verpolschutz und TVS am Dock-Eingang, 3,3-V-Dauerversorgung für den MCU, schaltbare 5-V-Schiene für Pi und Nav-Platine, drei gleiche BLDC-Stufen (Gate-Treiber mit Strommessung, DRV8323-Klasse, plus 6 FETs), **STM32G474** (3 Advanced-Timer, OpAmps, RTC), Hall-Eingänge mit Pull-ups auf 3,3 V und RC-Filter, Stop/Anheben/Stoß hart auf die Gate-Treiber-Enables verdrahtet. **40-polige Buchse für den Pi** (kopfüber, Platz für die Buchsen am Rand). **Steckverbinder für die Nav-Platine.** Kein CAN. Keine ATmega-Firmware wiederverwendbar.
+1. **Hauptplatine** (Kontur der Originalplatine): 5S-Lader mit Verpolschutz und TVS am Dock-Eingang (Station 28,4 V: z. B. **BQ25756**, 4,2–70 V Eingang, 1–14 Zellen, externe FETs, I²C oder Standalone; BQ2573x scheidet aus, max. 26 V), 3,3-V-Dauerversorgung für den MCU, schaltbare 5-V-Schiene für Pi und Nav-Platine, drei gleiche BLDC-Stufen (Gate-Treiber mit Strommessung, DRV8323-Klasse, plus 6 FETs), **STM32G474** (3 Advanced-Timer, OpAmps, RTC), Hall-Eingänge mit Pull-ups auf 3,3 V und RC-Filter, Stop/Anheben/Stoß hart auf die Gate-Treiber-Enables verdrahtet. **40-polige Buchse für den Pi** (kopfüber, Platz für die Buchsen am Rand). **Steckverbinder für die Nav-Platine.** Kein CAN. Keine ATmega-Firmware wiederverwendbar.
 2. **Nav-Platine** (ca. 40 × 30 mm, auf Abstandshaltern am vorderen Ende, weit weg von den Motorbrücken): neuer **ZED-F9P** mit Antennenbuchse, Bias-T, Backup-Zelle; **IMU** (ICM-42688 oder BMI088). Kein Regler, kein Controller.
 3. **Pi 3/4** auf dem Header der Hauptplatine. Das alte tmow_nav-HAT bleibt als Testaufbau (RTK-Test im Garten).
 
@@ -276,7 +277,8 @@ Offen: freie Höhe. Pi 3 kopfüber auf der Hauptplatine ≈ 20 mm (Buchsen nach 
 - [x] Akku: Belegung komplett (rot +, gelb A Kennwiderstand 3,9 kΩ, gelb B NTC, schwarz −)
 - [ ] Akku: Etikett fotografieren (optional)
 - [x] Ladekontakte gefunden: Lötlaschen am vorderen Zapfen, ein Kontakt → ES3B
-- [ ] Ladestation: Leerlaufspannung und Polarität an den Kontakten der Station messen; prüfen, ob die Spannung dauerhaft anliegt oder nur bei angedocktem Mäher
+- [x] Ladestation: Leerlauf 28,4 V DC, Plus links in Einfahrrichtung
+- [ ] Ladestation: Spannung unter Last (z. B. 1 A) und ob sie dauerhaft anliegt oder erst bei angedocktem Mäher; Kontakt zur ES3B als Plus bestätigen
 - [ ] Funktion des grauen Kabels klären
 - [ ] Hauptplatine vermessen: Kontur, Schraubpunkte, Halterpositionen, Steckerpositionen, Loch für die Stopptaste
 - [ ] Freie Höhe über der Platine bei geschlossenem Oberteil messen (Platz für Pi und HAT?)

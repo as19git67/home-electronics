@@ -16,7 +16,7 @@ sobald die Steckertypen feststehen.
 | Motorstufe | TI DRV8316CT, 3× | Endstufe mit integrierten FETs (40 V abs. max., 8 A Spitze, 95 mΩ), drei Strommessverstärker eingebaut, kaum Außenbeschaltung |
 | Ansteuerung | FOC im Mikrocontroller, 3x-PWM-Modus | leiser und runder als Trapez, Drehmoment (Iq) direkt bekannt → Schlupferkennung möglich |
 | Mikrocontroller | STM32G474RET6 (LQFP-64) | 3 Advanced-Timer (TIM1/8/20) für PWM, 4 weitere Timer mit Hall-Interface, 5 ADCs, CORDIC |
-| Lader | keiner | Stationsspannung noch unbekannt; Laden extern |
+| Lader | keiner | Laden extern; Station liefert 28,4 V, Lader erst auf der Hauptplatine |
 | Fertigung | Leiterplatte JLCPCB, Bestückung selbst im Reflow-Ofen (Schablone) | QFN braucht ohnehin den Ofen; Passive in 0805, Stecker/Taster/Elko bedrahtet |
 | Kommunikation | UART (FT232-Reihenfolge) + SWD | kein USB, um feine Buchsen zu vermeiden |
 
