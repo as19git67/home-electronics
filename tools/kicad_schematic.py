@@ -315,7 +315,8 @@ def write_schematic(circuit, layout, notes, out_path: Path, project: str,
             continue
 
         if net in POWER_NETS:
-            pts = _merge_power_pins(pts, wire)
+            others = [e for n2, lst in pin_points.items() if n2 != net for e in lst]
+            pts = _merge_power_pins(pts, wire, others)
 
         for sx, sy, ang, ref in pts:
             ex, ey = _step(sx, sy, ang, STUB)
@@ -462,9 +463,22 @@ def _route_direct(pts, wire, junction) -> bool:
     return False
 
 
-def _merge_power_pins(pts, wire):
-    """Benachbarte Pins (<= 7,62 mm) mit gleicher Richtung -> ein Symbol."""
+def _merge_power_pins(pts, wire, others=()):
+    """Benachbarte Pins (<= 7,62 mm) mit gleicher Richtung -> ein Symbol.
+    others: Pins anderer Netze; liegt einer dazwischen, wird nicht verbunden
+    (die Sammelleitung liefe sonst über dessen Anschluss)."""
     out, used = [], set()
+
+    def blocked(a, b):
+        for o in others:
+            if o[2] != a[2]:
+                continue
+            if a[2] in (90, 270) and o[1] == a[1] and min(a[0], b[0]) < o[0] < max(a[0], b[0]):
+                return True
+            if a[2] in (0, 180) and o[0] == a[0] and min(a[1], b[1]) < o[1] < max(a[1], b[1]):
+                return True
+        return False
+
     for i, a in enumerate(pts):
         if i in used:
             continue
@@ -473,7 +487,8 @@ def _merge_power_pins(pts, wire):
             if j in used or b[2] != a[2]:
                 continue
             same_line = (a[2] in (90, 270) and a[1] == b[1]) or (a[2] in (0, 180) and a[0] == b[0])
-            if same_line and max(abs(a[0] - b[0]), abs(a[1] - b[1])) <= 7.63:
+            if (same_line and max(abs(a[0] - b[0]), abs(a[1] - b[1])) <= 7.63
+                    and not blocked(group[-1], b)):
                 group.append(b)
                 used.add(j)
         if len(group) == 1:
