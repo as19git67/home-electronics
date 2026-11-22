@@ -34,6 +34,13 @@ Gardena SILENO minimo 250 komplett entkernen und auf OpenMower (ROS, RTK-GNSS, o
   - Spule 10 µH + 2× 150 µF/10 V → Logik-Schaltregler
   - Rechts: 3× TO-252-5 + 2× 3× SO-8 → vermutlich Endstufen der drei Motoren; LQFP-48 + SOICs → Motor-MCU oder Gate-Treiber (Aufdrucke noch offen); 3× 330 µF Puffer
   - Mitte unten: DPAKs, große Diode, 4 Shunt-Widerstände, 10 MΩ → vermutlich Ladepfad
+- **Maße (Scan 300 dpi und Messung, 22.11.2026):**
+  - Hauptteil ca. 104 × 165 mm (aus dem Scan, ±1 mm), Gesamtlänge mit Lasche ca. 199 mm
+  - Lasche vorne: **52 × 34 mm** (gemessen)
+  - Langlöcher für die Ladekontakt-Laschen: **1,4 × 4 mm** (gemessen)
+  - Zwei Löcher **Ø 5,8 mm** (Säulenhalter der Schale), ein Loch **Ø 14 mm** (gemessen)
+  - Lage der Löcher, der Langlöcher und der Lasche relativ zum Rand: noch mit dem Messschieber aufzunehmen
+- **Stopptaste:** magnetisch. Beim Drücken fährt ein Magnet seitlich an einen **6-poligen IC** heran, der am Rand der Platine **87,5 mm von der Seite ohne Lasche** sitzt (gemessen). Typ offen, vermutlich Hall-Sensor (Aufdruck ablesen).
 - **Vorderer Zapfen der Platine (Fotos 20.11.2026):**
   - Stehende Spule **„104“** (Code in µH → 100 mH), vermutlich **Empfangsspule für den Begrenzungsdraht** → entfällt im Neudesign
   - Zwei längliche THT-Lötstellen links/rechts neben den Säulenhaltern = **Ladekontakte** (bestätigt). Einer läuft am Platinenrand direkt zur **ES3B** (Eingangsdiode, Rückstromsperre Akku → Kontakte).
