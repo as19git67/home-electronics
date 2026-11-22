@@ -108,7 +108,7 @@ ersten Lauf.
 ## Offene Punkte vor dem Layout
 
 - [x] Motorstecker: Mini-Fit Jr. bestätigt
-- [x] Akkustecker: Mini-Fit Jr. 2×2, Belegung erfasst (Gegenprobe der beiden Gelben offen)
+- [x] Akkustecker: Mini-Fit Jr. 2×2, Belegung bestätigt (NTC ≈ 11 kΩ, Kennung 3,9 kΩ)
 - [ ] Footprint `Texas_RGF0040E_VQFN-40…` gegen die TI-Gehäusezeichnung prüfen (Landmuster, Thermal-Pad)
 - [ ] LCSC-Nummern ergänzen
 - [ ] Lagenzahl festlegen (4 Lagen empfohlen: durchgehende Massefläche unter den Treibern)

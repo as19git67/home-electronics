@@ -101,7 +101,7 @@ Gardena SILENO minimo 250 komplett entkernen und auf OpenMower (ROS, RTK-GNSS, o
   | 3 | oben rechts | gelb B | NTC ≈10 kΩ gegen Minus |
   | 4 | oben links | schwarz | Minus |
 
-  Gegenprobe offen: oben rechts gegen schwarz ≈ 10 kΩ (NTC), unten rechts ≈ 3,9 kΩ.
+  Gegenprobe (22.11.2026): schwarz – gelb oben rechts ≈ 11 kΩ (NTC), schwarz – gelb unten rechts 3,9 kΩ → bestätigt. Rastnase wie bei allen Steckern zur Platinenkante.
 
   Für das Design: gelb A und gelb B je mit Pull-up auf 3,3 V an einen ADC des STM32. NTC-Wert für die Ladefreigabe (typisch 0–45 °C), Kennwiderstand zur Plausibilitätsprüfung (Akku gesteckt?).
 - **Kleine Service-Platine mit USB-B-Buchse** neben dem Akku. Meldet sich am PC als „Husqvarna Automower FS USB ACM“.
@@ -300,5 +300,5 @@ Offen: freie Höhe. Pi 3 kopfüber auf der Hauptplatine ≈ 20 mm (Buchsen nach 
 - [ ] Prüfen, ob das OpenMower-v2-Core-Board einzeln erhältlich ist (Discord) – Alternative: nur ein Minimo-Carrier-Board entwerfen
 - [x] Motorströme nicht messbar (Originalmäher fährt ohne Begrenzungsdraht nicht) → stattdessen Testplatine mit Strommessung, siehe [testplatine.md](testplatine.md)
 - [x] Steckerserie: **Molex Mini-Fit Jr. (4,2 mm)** – 4-polige Platinenbuchse als Mini-Fit Jr. identifiziert, Gegenstecker aus dem Lager passt auch in die 8-poligen Buchsen
-- [x] Akkustecker: schwarzer Mini-Fit-Jr.-Stecker (2×2) vom Akku, steckt in der weißen 4-poligen Platinenbuchse; Kammerbelegung erfasst (Gegenprobe der beiden Gelben offen)
+- [x] Akkustecker: schwarzer Mini-Fit-Jr.-Stecker (2×2) vom Akku, steckt in der weißen 4-poligen Platinenbuchse; Kammerbelegung erfasst und per Widerstandsmessung bestätigt
 - [x] Modularbuchse (RJ) auf der Hauptplatine: Kabel zur USB-Service-Platine hinten im Mäher; nur bei geöffnetem Mäher zugänglich → entfällt. Firmware-Update des STM32 stattdessen vom Pi aus (SWD über GPIO oder UART-Bootloader)
