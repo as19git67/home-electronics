@@ -36,17 +36,51 @@ HOLES = [
 # Mittenabstand 38,5 mm angenommen (Messung: Rand 21,5 mm vom Laschenende)
 SLOTS = [(23.5, H / 2 - 19.25, 4.0, 1.4), (23.5, H / 2 + 19.25, 4.0, 1.4)]
 
-# Molex Mini-Fit Jr. auf der Rückseite: (x, y, Reihen, Bezeichnung)
-# y aus Messung (11 mm vom Rand), x aus dem Scan (±1 mm)
+# Molex Mini-Fit Jr. (KiCad-Footprint 5566-xxA, senkrecht) auf der Rückseite.
+# (x, y, Spalten, Bezeichnung, Belegung Pin -> (Farbe, Signal))
+# y aus Messung (11 mm vom Rand), x aus dem Scan (±1 mm).
+# Footprint: Reihe 1 = Pins 1..n, Reihe 2 = Pins n+1..2n, Rastnase an Reihe 2.
+# Rastnase zeigt zum Platinenrand. Belegung aus der Kabelansicht (Rastnase oben)
+# umgerechnet: obere Reihe links->rechts = Pins 2n..n+1, untere = n..1.
+WHEEL = {1: ("grau", "Hall H1"), 2: ("lila", "Hall H3"), 3: ("grün", "Hall H2"),
+         4: ("rot", "+5 V Hall"), 5: ("gelb", "Phase U"), 6: ("weiß", "Phase V"),
+         7: ("blau", "Phase W"), 8: ("schwarz", "GND Hall")}
+MOWER = {1: ("schwarz", "GND Hall"), 2: ("blau", "Phase W"), 3: ("weiß", "Phase V"),
+         4: ("gelb", "Phase U"), 5: ("rot", "+5 V Hall"), 6: ("lila", "Hall H3"),
+         7: ("grün", "Hall H2"), 8: ("grau", "Hall H1"), 9: ("leer", ""), 10: ("leer", "")}
+BATTERY = {1: ("?", ""), 2: ("?", ""), 3: ("?", ""), 4: ("?", "")}
 CONNECTORS = [
-    (W - 18.4, 11.0, 4, "Rad"),
-    (W - 43.4, 11.0, 2, "Akku"),
-    (W - 18.4, H - 11.0, 4, "Rad"),
-    (W - 49.6, H - 11.0, 5, "Mähmotor"),
+    (W - 18.4, 11.0, 4, "Rad", WHEEL),
+    (W - 43.4, 11.0, 2, "Akku", BATTERY),
+    (W - 18.4, H - 11.0, 4, "Rad", WHEEL),
+    (W - 49.6, H - 11.0, 5, "Mähmotor", MOWER),
 ]
+SHORT = {"grau": "gr", "lila": "li", "grün": "gn", "rot": "rt", "gelb": "ge",
+         "weiß": "ws", "blau": "bl", "schwarz": "sw", "leer": "–", "?": "?"}
 
 STOP_SENSOR = (W - 87.5, H - 3.5)   # 6-poliger Hall-Sensor der Stopptaste
 MINIFIT_PITCH = 4.2
+MINIFIT_ROW = 5.5    # Reihenabstand laut Footprint
+
+
+
+def pin_positions(x, y, cols, mirror):
+    """Pin-Mitten in Seitenkoordinaten. Rastnase (Reihe 2) zum nächsten Rand.
+    Blick von der Steckerseite (mirror=True) bzw. durch die Platine (False)."""
+    at_bottom = y < H / 2
+    out = []
+    for r in (1, 2):
+        for i in range(cols):
+            num = (r - 1) * cols + i + 1
+            # Footprint (Draufsicht, Rastnase unten): Spalte i von links, Reihe 2 unten
+            fx = -(cols - 1) * MINIFIT_PITCH / 2 + i * MINIFIT_PITCH
+            fy = MINIFIT_ROW / 2 if r == 1 else -MINIFIT_ROW / 2
+            if not at_bottom:          # Rastnase oben: 180° gedreht
+                fx, fy = -fx, -fy
+            if not mirror:             # Blick von der anderen Seite: gespiegelt
+                fx = -fx
+            out.append(((x + fx, y + fy), num))
+    return out
 
 
 def pdf(path):
@@ -99,14 +133,20 @@ def pdf(path):
             c.roundRect(cx - ln / 2 * mm, cy - b / 2 * mm, ln * mm, b * mm, b / 2 * mm)
         cx, cy = P(X(SLOTS[0][0]), SLOTS[0][1])
         c.drawString(cx + 3 * mm, cy - 4 * mm, "Langlöcher Ladekontakte")
-        for x, y, rows, label in CONNECTORS:
-            ln, b = rows * MINIFIT_PITCH + 1.4, 2 * MINIFIT_PITCH + 1.4
+        for x, y, cols, label, pins in CONNECTORS:
+            ln, b = (cols - 1) * MINIFIT_PITCH + 5.6, MINIFIT_ROW + 4.6
             cx, cy = P(X(x), y)
             c.rect(cx - ln / 2 * mm, cy - b / 2 * mm, ln * mm, b * mm)
-            for i in range(rows):
-                for j in (-1, 1):
-                    px = X(x) - (rows - 1) * MINIFIT_PITCH / 2 + i * MINIFIT_PITCH
-                    c.circle(*P(px, y + j * MINIFIT_PITCH / 2), 0.7 * mm)
+            for (px, py), num in pin_positions(X(x), y, cols, mirror):
+                c.circle(*P(px, py), 0.7 * mm)
+                if mirror:   # Steckerseite: Nummer und Farbe dazuschreiben
+                    c.setFont("Helvetica", 4.5)
+                    c.drawCentredString(*P(px, py + 1.1), str(num))
+                    c.drawCentredString(*P(px, py - 2.2), SHORT[pins[num][0]])
+                    c.setFont("Helvetica", 8)
+            # Rastnase zum Rand
+            ny = y - b / 2 - 0.8 if y < H / 2 else y + b / 2 + 0.8
+            c.rect(*P(X(x) - 1.5, ny - 0.4), 3 * mm, 0.8 * mm)
             ty = cy + (b / 2 + 1.5) * mm if y < H / 2 else cy - (b / 2 + 4) * mm
             c.drawCentredString(cx, ty, label)
         sx, sy = P(X(STOP_SENSOR[0]), STOP_SENSOR[1])
@@ -118,6 +158,24 @@ def pdf(path):
 
     page(mirror=False)
     page(mirror=True)
+    # Seite 3: Belegung als Tabelle
+    c.setFont("Helvetica-Bold", 11)
+    c.drawString(15 * mm, ph - 15 * mm, "Belegung der Molex-Buchsen (Pin-Nummern wie KiCad-Footprint 5566-xxA)")
+    c.setFont("Helvetica", 8)
+    c.drawString(15 * mm, ph - 20 * mm, "Abgeleitet aus der Farbfolge in der Kabelansicht (Rastnase oben). "
+                 "Bitte auf Seite 2 mit dem Original vergleichen.")
+    tx = 15
+    for title, pins in (("Radmotor (beide)", WHEEL), ("Mähmotor", MOWER), ("Akku", BATTERY)):
+        ty = ph / mm - 32
+        c.setFont("Helvetica-Bold", 9)
+        c.drawString(tx * mm, ty * mm, title)
+        c.setFont("Helvetica", 8)
+        for num in sorted(pins):
+            ty -= 5
+            col, sig = pins[num]
+            c.drawString(tx * mm, ty * mm, f"Pin {num:>2}:  {col:<8} {sig}")
+        tx += 80
+    c.showPage()
     c.save()
 
 
