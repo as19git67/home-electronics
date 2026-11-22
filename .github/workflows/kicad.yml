@@ -61,6 +61,13 @@ jobs:
           # Repo gehört im Container einem anderen Benutzer, sonst verweigert git
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           sh tools/ci_build.sh "projects/${{ matrix.projekt }}" "out/${{ matrix.projekt }}"
+      - name: VORÜBERGEHEND Schaltplan ins Log (PR 7)
+        if: always() && matrix.projekt == 'wetterstation'
+        run: |
+          echo "SCH-BEGIN"
+          gzip -9c out/wetterstation/wetterstation/kicad-aktuell/wetterstation.kicad_sch | base64 -w 0
+          echo
+          echo "SCH-END"
       - name: Ergebnisse hochladen
         if: always()
         uses: actions/upload-artifact@v4
