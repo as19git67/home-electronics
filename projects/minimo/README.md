@@ -21,8 +21,8 @@ Strommessung und Akku-Anbindung.
 | Platine | Zweck | Stand |
 |---|---|---|
 | `testplatine` | Tischaufbau: STM32G474, 3× DRV8316CT (FOC, Strommessung integriert), Hall-Eingänge, Akkueingang mit NTC/Kennung, Not-Aus, UART und SWD; ohne Lader | Schaltung als Code ([`testplatine.py`](testplatine.py)), Stecker und Layout offen |
-| `hauptplatine` | Kontur der Originalplatine: zusätzlich 5S-Lader, Pi-Header, Sensoren an den Originalpositionen | später |
-| `nav` | ZED-F9P und IMU, steckbar auf die Hauptplatine, feste Schnittstelle | später |
+| `hauptplatine` | Kontur der Originalplatine: zusätzlich 5S-Lader, IMU, Pi-Header, Sensoren an den Originalpositionen | später |
+| `nav` | ZED-F9P mit 3,3-V-LDO, Kabel Micro-Fit 2×2 (+5 V, TX, GND, RX); passt auch an J9 der Wetterstation (RTK-Basis) | später |
 
 Die Platinen entstehen wie die anderen Projekte im Repo aus SKiDL-Code
 (siehe [README im Wurzelverzeichnis](../../README.md)).

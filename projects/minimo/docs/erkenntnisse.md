@@ -234,16 +234,24 @@ Leitgedanke: Der ZED-F9P wird einmal gekauft und wandert nie mehr. Er sitzt auf 
 
 **Zwei Platinen plus Pi:**
 
-1. **Hauptplatine** (Kontur der Originalplatine): 5S-Lader mit Verpolschutz und TVS am Dock-Eingang (Station 28,4 V: z. B. **BQ25756**, 4,2–70 V Eingang, 1–14 Zellen, externe FETs, I²C oder Standalone; BQ2573x scheidet aus, max. 26 V), 3,3-V-Dauerversorgung für den MCU, schaltbare 5-V-Schiene für Pi und Nav-Platine, drei gleiche BLDC-Stufen (Gate-Treiber mit Strommessung, DRV8323-Klasse, plus 6 FETs), **STM32G474** (3 Advanced-Timer, OpAmps, RTC), Hall-Eingänge mit Pull-ups auf 3,3 V und RC-Filter, Stop/Anheben/Stoß hart auf die Gate-Treiber-Enables verdrahtet. **40-polige Buchse für den Pi** (kopfüber, Platz für die Buchsen am Rand). **Steckverbinder für die Nav-Platine.** Kein CAN. Keine ATmega-Firmware wiederverwendbar.
-2. **Nav-Platine** (ca. 40 × 30 mm, auf Abstandshaltern am vorderen Ende, weit weg von den Motorbrücken): neuer **ZED-F9P** mit Antennenbuchse, Bias-T, Backup-Zelle; **IMU** (ICM-42688 oder BMI088). Kein Regler, kein Controller.
+1. **Hauptplatine** (Kontur der Originalplatine): 5S-Lader mit Verpolschutz und TVS am Dock-Eingang (Station 28,4 V: z. B. **BQ25756**, 4,2–70 V Eingang, 1–14 Zellen, externe FETs, I²C oder Standalone; BQ2573x scheidet aus, max. 26 V), 3,3-V-Dauerversorgung für den MCU, schaltbare 5-V-Schiene für Pi und Nav-Platine, drei gleiche BLDC-Stufen (Gate-Treiber mit Strommessung, DRV8323-Klasse, plus 6 FETs), **STM32G474** (3 Advanced-Timer, OpAmps, RTC), Hall-Eingänge mit Pull-ups auf 3,3 V und RC-Filter, Stop/Anheben/Stoß hart auf die Gate-Treiber-Enables verdrahtet. **IMU** (Beschleunigung + Gyro, **BMI088**, Alternative ICM-42688-P) per SPI mit Interrupt direkt am STM32, möglichst nahe der Drehachse zwischen den Antriebsrädern. **40-polige Buchse für den Pi** (kopfüber, Platz für die Buchsen am Rand). **Steckverbinder für die Nav-Platine.** Kein CAN. Keine ATmega-Firmware wiederverwendbar.
+2. **Nav-Platine** (ca. 40 × 30 mm, am vorderen Ende, weit weg von den Motorbrücken): neuer **ZED-F9P** mit Antennenbuchse, Bias-T, Backup-Zelle, eigener **3,3-V-LDO** aus 5 V. Keine IMU, kein Controller. Dieselbe Platine dient auch als RTK-Basis an der Wetterstation (J9 dort, siehe `projects/wetterstation`).
 3. **Pi 3/4** auf dem Header der Hauptplatine. Das alte tmow_nav-HAT bleibt als Testaufbau (RTK-Test im Garten).
 
-**Schnittstelle Nav-Platine ↔ Hauptplatine** (feste Belegung, als gemeinsame SKiDL-Teilschaltung; ca. 2×10, 2,54 mm):
-- 3,3 V, GND
-- F9P UART1 TX/RX → Pi PL011 (GPIO14/15, Bluetooth per Overlay aus); UBX raus, RTCM rein
-- F9P I²C (Reserve), TIMEPULSE, RESET, SAFEBOOT
-- IMU SPI (SCK, MISO, MOSI, CS, INT) → STM32
-- 3–4 Reservepins
+**Schnittstelle Nav-Platine ↔ Hauptplatine / Wetterstation** (Entscheidung 22.11.2026): Kabel mit **Molex Micro-Fit 3.0 2×2**, Belegung identisch mit J9 der Wetterstation:
+
+| Pin | Signal |
+|---|---|
+| 1 | +5 V (auf dem Host über PTC abgesichert) |
+| 2 | TX Host → F9P (RTCM rein, Konfiguration) |
+| 3 | GND |
+| 4 | RX F9P → Host (UBX/NMEA raus bzw. RTCM an der Basis) |
+
+- Ein UART genügt: Der F9P nimmt RTCM auf derselben Schnittstelle an, auf der er Positionen ausgibt (wie bei OpenMower üblich). Im Mäher geht der UART zum Pi (PL011, GPIO14/15, Bluetooth per Overlay aus).
+- Datenpegel 3,3 V. Auf der Nav-Platine liegt der UART des F9P; welcher (UART1 oder UART2), legt der Nav-Schaltplan fest.
+- Nicht nach außen geführt: TIMEPULSE (PPS), RESET, SAFEBOOT → als Lötpunkte/Testpads auf der Nav-Platine (SAFEBOOT nur zur Wiederherstellung).
+- **Kein Kompass:** Magnetometer neben drei BLDC-Motoren, Akku und Motorströmen wäre stark gestört; die Fahrtrichtung kommt aus GNSS-Bewegung und Gyro.
+- **IMU auf der Hauptplatine statt auf der Nav-Platine:** Kipp- und Anhebeerkennung muss auch ohne Nav-Platine funktionieren; die Hauptplatine ist fest mit dem Chassis verschraubt (weniger Schwingung als ein Steckmodul); die IMU kostet wenig und muss nicht geschont werden.
 
 **Pi ↔ STM32:** UART. Pi 3: Mini-UART (fester Core-Takt). Pi 4: UART2 (GPIO0/1). Beide Wege verdrahten, per Lötbrücke wählbar.
 
@@ -288,7 +296,7 @@ Offen: freie Höhe. Pi 3 kopfüber auf der Hauptplatine ≈ 20 mm (Buchsen nach 
 - [ ] Hauptplatine vermessen: Kontur, Schraubpunkte, Halterpositionen, Steckerpositionen, Loch für die Stopptaste
 - [ ] Freie Höhe über der Platine bei geschlossenem Oberteil messen (Platz für Pi und HAT?)
 - [ ] Stoß- und Anhebesensoren lokalisieren (Hall-Sensor oder Schalter?)
-- [x] Architektur: Hauptplatine mit Pi-Header + steckbare Nav-Platine (F9P, IMU); Pi↔STM32 per UART, zusätzlich USB am STM32 für Desktop-Entwicklung; Ethernet erst bei Bedarf (OpenMower v2)
+- [x] Architektur: Hauptplatine mit Pi-Header und IMU + Nav-Platine (nur F9P, Kabel Micro-Fit 2×2 wie J9 der Wetterstation); Pi↔STM32 per UART, zusätzlich USB am STM32 für Desktop-Entwicklung; Ethernet erst bei Bedarf (OpenMower v2)
 - [ ] Prüfen, ob das OpenMower-v2-Core-Board einzeln erhältlich ist (Discord) – Alternative: nur ein Minimo-Carrier-Board entwerfen
 - [x] Motorströme nicht messbar (Originalmäher fährt ohne Begrenzungsdraht nicht) → stattdessen Testplatine mit Strommessung, siehe [testplatine.md](testplatine.md)
 - [x] Steckerserie: **Molex Mini-Fit Jr. (4,2 mm)** – 4-polige Platinenbuchse als Mini-Fit Jr. identifiziert, Gegenstecker aus dem Lager passt auch in die 8-poligen Buchsen
