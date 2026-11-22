@@ -37,7 +37,7 @@ Gardena SILENO minimo 250 komplett entkernen und auf OpenMower (ROS, RTK-GNSS, o
 - **Maße (Scan 300 dpi und Messung, 22.11.2026):**
   - Hauptteil ca. 104 × 165 mm (aus dem Scan, ±1 mm), Gesamtlänge mit Lasche ca. 199 mm
   - Lasche vorne: **52 × 34 mm** (gemessen)
-  - Langlöcher für die Ladekontakt-Laschen: **1,4 × 4 mm** (gemessen)
+  - Langlöcher für die Ladekontakt-Laschen: **1,4 × 4 mm** (gemessen); die ausgelötete Kontaktplatte des Originals wird wiederverwendet
   - Zwei Löcher **Ø 5,8 mm** (Säulenhalter der Schale), ein Loch **Ø 14 mm** (gemessen)
   - **Messschieber (22.11.2026)**, Lasche links, Bauteilseite oben, Ursprung unten links (x nach rechts, y nach oben):
     - Platine **102,2 × 199 mm** inkl. Lasche; Lasche 34 × 52 mm, mittig (25,3 + 52 + 25,3)
@@ -303,6 +303,7 @@ Offen: freie Höhe. Pi 3 kopfüber auf der Hauptplatine ≈ 20 mm (Buchsen nach 
 - [x] Akku: Belegung komplett (rot +, gelb A Kennwiderstand 3,9 kΩ, gelb B NTC, schwarz −)
 - [ ] Akku: Etikett fotografieren (optional)
 - [x] Ladekontakte gefunden: Lötlaschen am vorderen Zapfen, ein Kontakt → ES3B
+- [x] Ladekontaktplatte von der Originalplatine ausgelötet (22.11.2026): wird auf der neuen Hauptplatine wiederverwendet, kein Ersatzteil nötig. Die Langlöcher (1,4 × 4 mm) müssen dazu genau passen.
 - [x] Ladestation: Leerlauf 28,4 V DC, Plus links in Einfahrrichtung
 - [ ] Ladestation: Spannung unter Last (z. B. 1 A) und ob sie dauerhaft anliegt oder erst bei angedocktem Mäher; Kontakt zur ES3B als Plus bestätigen
 - [ ] Funktion des grauen Kabels klären
