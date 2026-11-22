@@ -281,4 +281,4 @@ Offen: freie Höhe. Pi 3 kopfüber auf der Hauptplatine ≈ 20 mm (Buchsen nach 
 - [x] Motorströme nicht messbar (Originalmäher fährt ohne Begrenzungsdraht nicht) → stattdessen Testplatine mit Strommessung, siehe [testplatine.md](testplatine.md)
 - [x] Steckerserie: **Molex Mini-Fit Jr. (4,2 mm)** – 4-polige Platinenbuchse als Mini-Fit Jr. identifiziert, Gegenstecker aus dem Lager passt auch in die 8-poligen Buchsen
 - [x] Akkustecker: schwarzer Mini-Fit-Jr.-Stecker (2×2) vom Akku, steckt in der weißen 4-poligen Platinenbuchse
-- [ ] Modularbuchse (RJ) auf der Hauptplatine: Kabel zur kleinen USB-Service-Platine hinten im Mäher. Belegung USB-B ↔ RJ per Durchgangsprüfer aufnehmen; prüfen, ob die Service-Platine Elektronik trägt
+- [x] Modularbuchse (RJ) auf der Hauptplatine: Kabel zur USB-Service-Platine hinten im Mäher; nur bei geöffnetem Mäher zugänglich → entfällt. Firmware-Update des STM32 stattdessen vom Pi aus (SWD über GPIO oder UART-Bootloader)
