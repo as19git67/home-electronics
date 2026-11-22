@@ -4,7 +4,9 @@ Wetterstation mit ESP32 und ESPHome: Windgeschwindigkeit (Reed-Kontakt),
 Regenmenge (Regenwippe mit Reed-Kontakt), Helligkeit (VEML7700 im Gehäuse
 des Windmessers), Bodenfeuchte und Bodentemperatur (TRUEBNER SMT50),
 Lufttemperatur und Luftfeuchte (SHT45 abgesetzt im Strahlungsschutz) und
-Luftdruck (BMP390).
+Luftdruck (BMP390). Optional hängt an J9 eine RTK-Basis mit u-blox ZED-F9P;
+der ESP32 reicht deren Korrekturdaten (RTCM) per WLAN weiter, z. B. für den
+Mähroboter ([`../minimo`](../minimo/README.md)).
 
 Wie beim Badheizkörper ist die Schaltung Code (`wetterstation.py`,
 [SKiDL](https://github.com/devbisme/skidl)), daraus entstehen die
@@ -23,7 +25,7 @@ Drei Platinen:
 
 | Platine | Ort | Inhalt |
 |---|---|---|
-| Hauptplatine `kicad/wetterstation.*` | Hutschienengehäuse im Verteiler (ELS RK) | ESP32, Versorgung, Reed-Eingänge, ADC für SMT50, Luftdruck, I²C-Bus zum Windkopf |
+| Hauptplatine `kicad/wetterstation.*` | Hutschienengehäuse im Verteiler (ELS RK) | ESP32, Versorgung, Reed-Eingänge, ADC für SMT50, Luftdruck, I²C-Bus zum Windkopf, UART zur GNSS-Basis |
 | Windkopf `kicad/windkopf.*` | im Gehäuse des Windmessers | VEML7700 (3,3 V und Pull-ups von der Hauptplatine) |
 | Sensorkopf `kicad/sensorkopf.*` | im Strahlungsschutz | SHT45 mit 100 nF, vier Lötaugen fürs Kabel |
 
@@ -32,7 +34,8 @@ Hutschienen-Netzteil 5 V ── J1 Hauptplatine J8 ──Kabel ≤ 3 m── Win
                                    │ J4 ─────────── Reed Windmesser (2-adrig)
                                    │ J5 ─────────── Regenwippe (2-adrig)
                                    │ J6 ─ 4-adrig ─ Sensorkopf (SHT45) im Strahlungsschutz
-                                   └ J7 ─────────── SMT50 (eigenes Kabel, 10 m)
+                                   │ J7 ─────────── SMT50 (eigenes Kabel, 10 m)
+                                   └ J9 ─ 4-adrig ─ RTK-Basis ZED-F9P (optional)
 ```
 
 ## Workflow
@@ -107,6 +110,7 @@ und Pin 3 (GND), rechts Pin 2 und Pin 4:
 | J6 Sensorkopf (I²C A) | 43045-0402 (2×2) | +3,3 V | SDA | GND | SCL |
 | J7 SMT50 | 43045-0402 (2×2) | +5 V (PTC) | ADC1 Feuchte | GND | ADC2 Temperatur |
 | J8 Windkopf (I²C B) | 43045-0402 (2×2) | +3,3 V (PTC) | SDA | GND | SCL |
+| J9 GNSS-Basis (UART2) | 43045-0402 (2×2) | +5 V (PTC 200 mA) | TX (ESP → F9P RXD2) | GND | RX (F9P TXD2 → ESP) |
 
 Footprints aus der KiCad-Bibliothek `Connector_Molex` (43650-0200, 43045-0200,
 43045-0400; die bestellten Varianten unterscheiden sich nur in der
@@ -123,6 +127,7 @@ Micro-Fit 43645 (1-reihig) bzw. 43025 (2-reihig) mit Crimpkontakten 43030.
 | Windmesser (Reed) | 34 |
 | Regenwippe (Reed) | 35 |
 | Status-LED | 4 |
+| UART2 GNSS-Basis TX / RX | 17 / 16 |
 | Flashen: TXD0 / RXD0 / IO0 / EN | 1 / 3 / 0 / – |
 
 Strapping-Pins IO2, IO5, IO12, IO15 bleiben frei. ESPHome: [`wetterstation.yaml`](wetterstation.yaml)
@@ -227,16 +232,53 @@ stabil, Kabel 10 m (Verlängerung bis 20 m).
   dafür zu ungenau und nichtlinear. Vor jedem Eingang PRTR5V0U2X und
   1 kΩ / 100 nF.
 
+## RTK-Basis (ZED-F9P, optional)
+
+Die Wetterstation steht an einem festen, freien Platz und eignet sich als
+Referenzstation für RTK-GNSS. Ein ZED-F9P (eigene Platine, z. B. die
+Nav-Platine des Mähroboters, oder ein fertiges Modul) hängt an J9:
+
+- **Versorgung** +5 V über PTC 200 mA. F9P-Platinen haben einen eigenen
+  3,3-V-Regler und speisen die aktive Antenne (zusammen ca. 150 mA). Die
+  Datenleitungen sind 3,3 V, nicht 5-V-fest.
+- **Schutz** PRTR5V0U2X an TX/RX, 10k Pull-up an RX (ohne Modul kein Rauschen).
+- **F9P einmalig konfigurieren** (u-center, im Flash speichern): Betrieb als
+  Basis mit fester Position (*Fixed Mode*, Koordinaten aus einem
+  mehrstündigen Survey-in oder besser aus einer Nachbearbeitung, z. B. über
+  einen Korrekturdienst); UART2 mit 115200 Baud, Ausgabe nur RTCM3:
+  1005 (Antennenposition, alle 10 s), 1074, 1084, 1094, 1124 (MSM4 GPS,
+  GLONASS, Galileo, BeiDou) und 1230 (GLONASS-Code-Phase-Bias), je 1 Hz.
+  Das sind etwa 1–2 kB/s.
+- **ESP32** (ESPHome, [`wetterstation.yaml`](wetterstation.yaml)): UART2 auf
+  GPIO17/16 und die externe Komponente
+  [`stream_server`](https://github.com/oxan/esphome-stream-server), die den
+  Datenstrom roh per TCP (Port 6638) bereitstellt. Kein NTRIP im ESP32.
+- **NTRIP-Caster** im Heimnetz, z. B. `str2str` aus RTKLIB im Container:
+  `str2str -in tcpcli://wetterstation:6638 -out ntripc://:passwort@:2101/BASE`
+  (Zugangsdaten nicht ins Repo). OpenMower bzw. andere Rover verbinden
+  sich als NTRIP-Client darauf. Alternativ zusätzlich an einen öffentlichen
+  Caster (Centipede, RTK2go) weitergeben.
+- **Antenne**: freie Sicht nach oben, Masseplatte (z. B. 10 cm Blech), fest
+  montiert. Ändert sich die Lage, muss die Basisposition neu bestimmt werden.
+
+Der Abstand zwischen Basis und Rover beträgt nur wenige Meter bis
+Hunderte Meter, damit ist die RTK-Lösung schnell und stabil.
+
 ## Bauteile
 
 LCSC-Nummern stehen im Code (`LCSC = {...}`) nur, wo sie sicher sind
 (Widerstände/Kondensatoren aus der Basic-Liste, AP7361C, AP2112K, ESP32,
 SS34, ADS1115, PRTR5V0U2X). Noch zu ergänzen: BMP390, 74LVC2G17GW,
 SHT45-AD1F, SMBJ5.0CA, Sicherung und PTCs (1206), VEML7700-TT.
+Ebenso der PTC 200 mA (J9).
 Bedrahtet bzw. von Hand: Micro-Fit-Leisten (Hauptplatine), Schraubklemmen
 (Windkopf), Stiftleisten. ADS1115-Eingang AIN3 und GPIO27 sind frei.
 
 ## Offene Punkte
+
+- J9 (GNSS-Basis) ist im Schaltplan, aber noch nicht im Layout: Lage in
+  `tools/make_board.py` (`PLACE["j_gnss"]`, neben J7 oben rechts) prüfen,
+  dann `tools/route_board.sh` (KiCad 10, Freerouting).
 
 - Lage der Schraubdome (nicht gespiegelt?) und Bauhöhe am Gehäuse prüfen.
 - Layout des Windkopfs.

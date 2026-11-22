@@ -13,6 +13,8 @@ Drei Platinen, alle aus diesem Skript:
    - I²C-Bus A (kurz): Luftdruck BMP390 auf der Platine, Anschluss für den
      abgesetzten Sensorkopf (SHT45 im Strahlungsschutz)
    - I²C-Bus B (eigener Bus, Kabel bis 2–3 m) zum Windkopf
+   - UART-Anschluss für eine RTK-Basis (u-blox ZED-F9P): der ESP32 reicht
+     die RTCM-Korrekturdaten per WLAN an einen NTRIP-Caster weiter
    - 16-bit-ADC ADS1115 für den Bodenfeuchtesensor SMT50 (Feuchte und
      Temperatur, je 0–3 V) und die Versorgungsspannung
    - Stecker: Molex Micro-Fit 3.0 (rechtwinklig), Sensoren oben, 5 V unten
@@ -27,6 +29,7 @@ GPIO-Belegung:
     Windmesser (Reed)                    GPIO34
     Regenwippe (Reed)                    GPIO35
     Status-LED                           GPIO4
+    UART2 GNSS-Basis (F9P) TX / RX       GPIO17 / GPIO16
 
 Aufruf:
     uv run wetterstation.py
@@ -418,6 +421,29 @@ def windkopf_link(v3v3, gnd, sda, scl):
     j[1, 2, 3, 4] += v_wk, sda, gnd, scl
 
 
+def gnss_link(v5, v3v3, gnd, tx, rx):
+    """
+    UART2 zu einer RTK-Basis mit u-blox ZED-F9P (eigene Platine oder fertiges
+    Modul, z. B. die Nav-Platine des Mähroboters). Der ESP32 leitet die
+    RTCM-Daten (ca. 1 kB/s bei 1 Hz) per TCP weiter (ESPHome stream_server),
+    ein NTRIP-Caster (str2str) verteilt sie.
+    - +5 V über PTC 200 mA: F9P-Platinen haben einen eigenen 3,3-V-Regler und
+      versorgen die aktive Antenne (zusammen ca. 150 mA)
+    - Datenleitungen 3,3 V, PRTR5V0U2X gegen ESD vom Kabel
+    - 10k Pull-up an RX: ohne gestecktes Modul kein Rauschen am Eingang
+    Stecker J9 (Micro-Fit 2x2): 1 +5 V, 2 TX (ESP -> F9P RXD2), 3 GND,
+    4 RX (F9P TXD2 -> ESP).
+    """
+    v_gnss = Net("+5V_GNSS")
+    ptc = Part("Device", "Polyfuse", tag="ptc_gnss", value="PTC 200mA", footprint=FP_1206_FUSE)
+    ptc[1, 2] += v5, v_gnss
+    r = resistor("r_gnss_rx", "10k")
+    r[1, 2] += v3v3, rx
+    esd("esd_gnss", tx, rx, v3v3, gnd)
+    j = microfit("j_gnss", "2x2", "GNSS F9P")
+    j[1, 2, 3, 4] += v_gnss, tx, gnd, rx
+
+
 def mounting_holes():
     # Zwei Schraubdome im Hutschienengehäuse (diagonal, Ø 3 mm, außen Ø 4,8 mm)
     for i in range(1, 3):
@@ -435,18 +461,21 @@ def build_main():
     sda_b, scl_b = Net("IO32_SDA_B"), Net("IO33_SCL_B")
     wind, rain = Net("IO34_WIND"), Net("IO35_RAIN")
     led = Net("IO4_LED")
+    gnss_tx, gnss_rx = Net("IO17_GNSS_TX"), Net("IO16_GNSS_RX")
     wind_line = Net("WIND_REED")
 
     power_input(v5, v3v3, gnd)
     esp32_module(v5, v3v3, gnd, {
         "IO21": sda_a, "IO22": scl_a, "IO32": sda_b, "IO33": scl_b,
         "IO34": wind, "IO35": rain, "IO4": led,
+        "IO17": gnss_tx, "IO16": gnss_rx,
     })
     status_led(led, gnd)
     reed_inputs(v3v3, gnd, wind_line, wind, rain)
     i2c_local(v3v3, gnd, sda_a, scl_a)
     adc_smt50(v5, v3v3, gnd, sda_a, scl_a)
     windkopf_link(v3v3, gnd, sda_b, scl_b)
+    gnss_link(v5, v3v3, gnd, gnss_tx, gnss_rx)
     mounting_holes()
     assign_lcsc()
 
@@ -617,6 +646,11 @@ MAIN_LAYOUT = {
     "esd_wk":     g(134, 72, 0, "A"),
     "ptc_wk":     g(136, 86, 90, "A"),
     "j_wk":       g(156, 72, 0, False, "R"),
+    # UART2 zur GNSS-Basis (rechts oben)
+    "r_gnss_rx":  g(116, 13, 0),
+    "esd_gnss":   g(130, 15, 0, "A"),
+    "ptc_gnss":   g(142, 10, 90, "A"),
+    "j_gnss":     g(156, 14, 0, False, "R"),
 }
 
 MAIN_NOTES = [
@@ -630,6 +664,7 @@ MAIN_NOTES = [
      "Feuchte = U x 50/3 %, Temperatur = (U - 0,5) x 100 °C.\n"
      "AIN2 = +5V/2, AIN3 frei.", 1.27),
     (g(60, 35)[0], g(60, 35)[1], "ESP32-WROOM-32E mit Programmierleiste", 2),
+    (g(112, 6)[0], g(112, 6)[1], "UART2: RTK-Basis u-blox ZED-F9P (RTCM -> NTRIP)", 2),
     (g(112, 24)[0], g(112, 24)[1], "I²C A: Luftdruck BMP390 (0x76) + Sensorkopf SHT45 (0x44)", 2),
     (g(112, 55)[0], g(112, 55)[1], "I²C B: direkt zum Windkopf mit VEML7700 (0x10), Kabel bis 2-3 m", 2),
     (g(112, 96)[0], g(112, 96)[1],
