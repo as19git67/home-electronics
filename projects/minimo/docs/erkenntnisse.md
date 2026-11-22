@@ -274,4 +274,5 @@ Offen: freie Höhe. Pi 3 kopfüber auf der Hauptplatine ≈ 20 mm (Buchsen nach 
 - [x] Architektur: Hauptplatine mit Pi-Header + steckbare Nav-Platine (F9P, IMU); Pi↔STM32 per UART, zusätzlich USB am STM32 für Desktop-Entwicklung; Ethernet erst bei Bedarf (OpenMower v2)
 - [ ] Prüfen, ob das OpenMower-v2-Core-Board einzeln erhältlich ist (Discord) – Alternative: nur ein Minimo-Carrier-Board entwerfen
 - [x] Motorströme nicht messbar (Originalmäher fährt ohne Begrenzungsdraht nicht) → stattdessen Testplatine mit Strommessung, siehe [testplatine.md](testplatine.md)
-- [ ] Rastermaß der Motor- und Akkustecker messen (für die Testplatine)
+- [x] Steckerserie: **Molex Mini-Fit Jr. (4,2 mm)** – 4-polige Platinenbuchse als Mini-Fit Jr. identifiziert, Gegenstecker aus dem Lager passt auch in die 8-poligen Buchsen
+- [ ] Akkustecker (schwarz) und Funktion der weißen 2×2-Buchse klären

@@ -45,7 +45,7 @@ Steckertyp!):  1 Phase gelb, 2 Phase weiß, 3 Phase blau, 4 +5 V rot,
                5 GND schwarz, 6 Hall grau, 7 Hall grün, 8 Hall lila
 Akkustecker:   1 + rot, 2 Kennwiderstand gelb A, 3 NTC gelb B, 4 - schwarz
 
-Steckertypen sind VORLÄUFIG (Rastermaß der Originalstecker noch nicht gemessen).
+Motorstecker: Molex Mini-Fit Jr. (4,2 mm), bestätigt. Akkustecker: noch offen.
 
 Aufruf:
     uv run testplatine.py      -> ERC und Netzliste (out/testplatine.net)
@@ -88,7 +88,7 @@ FP_C1210 = "Capacitor_SMD:C_1210_3225Metric"
 FP_ELKO = "Capacitor_THT:CP_Radial_D10.0mm_P5.00mm"
 FP_L_4040 = "Inductor_SMD:L_Taiyo-Yuden_NR-40xx"
 FP_DRV = "esp-hardware:Texas_RGF0040E_VQFN-40-1EP_5x7mm_P0.5mm_EP3.52x5.52mm"
-# VORLÄUFIG: Molex Mini-Fit Jr. (4,2 mm). Bei 3,0 mm -> Micro-Fit 3.0 (43045).
+# Molex Mini-Fit Jr. (4,2 mm), am Original bestätigt (Motoren). Akku: noch offen.
 FP_MOTOR_8 = "Connector_Molex:Molex_Mini-Fit_Jr_5566-08A_2x04_P4.20mm_Vertical"
 FP_MOTOR_10 = "Connector_Molex:Molex_Mini-Fit_Jr_5566-10A_2x05_P4.20mm_Vertical"
 FP_BAT_4 = "Connector_Molex:Molex_Mini-Fit_Jr_5566-04A_2x02_P4.20mm_Vertical"
@@ -284,12 +284,12 @@ def motor_channel(n, label, vbat, v3v3, gnd, pwm, hall, cs, en, nsleep, drvoff,
     u["OUTC"] += out[2]
     if pins10:
         j = Part("Connector_Generic", "Conn_02x05_Odd_Even", tag=f"{p}_j",
-                 value=f"{label} (vorläufig)", footprint=FP_MOTOR_10)
+                 value=f"{label}", footprint=FP_MOTOR_10)
         j[9] += NC
         j[10] += NC
     else:
         j = Part("Connector_Generic", "Conn_02x04_Odd_Even", tag=f"{p}_j",
-                 value=f"{label} (vorläufig)", footprint=FP_MOTOR_8)
+                 value=f"{label}", footprint=FP_MOTOR_8)
     hall_raw = [Net(f"M{n}_H{i}_RAW") for i in (1, 2, 3)]
     j[1, 2, 3] += out[0], out[1], out[2]     # gelb, weiß, blau
     j[4] += v5_hall                          # rot

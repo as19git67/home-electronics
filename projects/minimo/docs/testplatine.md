@@ -86,10 +86,10 @@ Nach einem Reset sind alle Treiber sicher aus: nSLEEP und DRV_EN werden
 
 ## Stecker
 
-Steckertypen sind **vorläufig** Molex Mini-Fit Jr. (4,2 mm). Offen:
-Rastermaß und Hersteller der Originalbuchsen messen; danach Footprints
-und die Zuordnung der Kammern zu den Pins festlegen (Spiegelung beachten:
-Belegung wurde von der Kabelseite aus notiert).
+Motorstecker: **Molex Mini-Fit Jr. (4,2 mm)**, am Original bestätigt
+(Gegenstecker passt). Offen: Akkustecker; Zuordnung der Kammern zu den
+Footprint-Pins festlegen (Spiegelung beachten: Belegung wurde von der
+Kabelseite aus notiert).
 
 Logische Belegung Motorstecker: 1 Phase gelb, 2 Phase weiß, 3 Phase blau,
 4 +5 V rot, 5 GND schwarz, 6 Hall grau, 7 Hall grün, 8 Hall lila
@@ -105,7 +105,8 @@ Akkustecker: 1 + rot, 2 Kennwiderstand gelb A, 3 NTC gelb B, 4 − schwarz.
 
 ## Offene Punkte vor dem Layout
 
-- [ ] Rastermaß/Typ der Motor- und Akkustecker → Footprints
+- [x] Motorstecker: Mini-Fit Jr. bestätigt
+- [ ] Akkustecker bestimmen
 - [ ] Footprint `Texas_RGF0040E_VQFN-40…` gegen die TI-Gehäusezeichnung prüfen (Landmuster, Thermal-Pad)
 - [ ] LCSC-Nummern ergänzen
 - [ ] Lagenzahl festlegen (4 Lagen empfohlen: durchgehende Massefläche unter den Treibern)
