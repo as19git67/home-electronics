@@ -39,7 +39,12 @@ Gardena SILENO minimo 250 komplett entkernen und auf OpenMower (ROS, RTK-GNSS, o
   - Lasche vorne: **52 × 34 mm** (gemessen)
   - Langlöcher für die Ladekontakt-Laschen: **1,4 × 4 mm** (gemessen)
   - Zwei Löcher **Ø 5,8 mm** (Säulenhalter der Schale), ein Loch **Ø 14 mm** (gemessen)
-  - Lage der Löcher, der Langlöcher und der Lasche relativ zum Rand: noch mit dem Messschieber aufzunehmen
+  - **Messschieber (22.11.2026)**, Lasche links, Bauteilseite oben, Ursprung unten links (x nach rechts, y nach oben):
+    - Platine **102,2 × 199 mm** inkl. Lasche; Lasche 34 × 52 mm, mittig (25,3 + 52 + 25,3)
+    - Ø 5,8 mm bei (37 | 63) und (7 | 39); Ø 14 mm bei (48 | 51)
+    - Ø 2,9 mm bei (112,0 | 4,15), (195,05 | 4,15) und (87,35 | 97,35)
+    - Stopp-Sensor (6-polig) bei etwa (111,5 | 98,7), 3,5 mm vom Rand
+    - Ursprung und Zuordnung oben/unten aus Foto abgeleitet, Bestätigung ausstehend; Langlöcher noch offen
 - **Stopptaste:** magnetisch. Beim Drücken fährt ein Magnet seitlich an einen **6-poligen IC** heran, der am Rand der Platine **87,5 mm von der Seite ohne Lasche** sitzt (gemessen). Typ offen, vermutlich Hall-Sensor (Aufdruck ablesen).
 - **Vorderer Zapfen der Platine (Fotos 20.11.2026):**
   - Stehende Spule **„104“** (Code in µH → 100 mH), vermutlich **Empfangsspule für den Begrenzungsdraht** → entfällt im Neudesign
