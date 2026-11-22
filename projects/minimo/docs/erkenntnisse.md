@@ -45,6 +45,7 @@ Gardena SILENO minimo 250 komplett entkernen und auf OpenMower (ROS, RTK-GNSS, o
     - Ø 2,9 mm bei (112,0 | 4,15), (195,05 | 4,15) und (87,35 | 97,35)
     - Stopp-Sensor (6-polig) bei etwa (111,5 | 98,7), 3,5 mm vom Rand
     - Langlöcher 1,4 × 4 mm (Längsachse in x): Rand 21,5 mm vom Laschenende → Mitte x = 23,5; Abstand 38,5 mm, symmetrisch zur Mitte → y = 31,85 und 70,35 (falls 38,5 mm Mittenabstand ist)
+    - Molex-Buchsen: Mitte jeweils **11 mm vom Längsrand** (gemessen). Aus dem Scan grob: je zwei Buchsen an beiden Längsrändern am Ende ohne Lasche, Mitten etwa 18 mm und 44–50 mm vom Ende ohne Lasche (genaue x-Lage und Zuordnung offen)
     - Ursprung und Zuordnung oben/unten aus Foto abgeleitet, Bestätigung ausstehend
 - **Stopptaste:** magnetisch. Beim Drücken fährt ein Magnet seitlich an einen **6-poligen IC** heran, der am Rand der Platine **87,5 mm von der Seite ohne Lasche** sitzt (gemessen). Typ offen, vermutlich Hall-Sensor (Aufdruck ablesen).
 - **Vorderer Zapfen der Platine (Fotos 20.11.2026):**
