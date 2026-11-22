@@ -2,8 +2,9 @@
 
 Steuerung für die Gartenbewässerung mit ESP32 und ESPHome: Füllstand der
 Zisterne (hydrostatischer Sensor, 4–20 mA), Temperaturen (DS18B20 an
-1-Wire), vier 24-V-Koppelrelais (z. B. Pumpe, Nachspeisung) und zwei
-geschaltete 24-V-DC-Ausgänge (Magnetventile).
+1-Wire), vier 24-V-Koppelrelais (z. B. Pumpe, Trafo, Nachspeisung), einen
+geschalteten 24-V-DC-Ausgang und vier Ausgänge für 24-V-AC-Magnetventile
+(Photorelais auf der Platine).
 
 **Gleiche Platine wie die Wetterstation.** Es gibt keine eigene Leiterplatte:
 Die Hauptplatine aus [`../wetterstation`](../wetterstation/README.md) trägt
@@ -31,7 +32,7 @@ hinterlegt (Menü „Design-Variante“ im Schaltplan- und PCB-Editor):
 | Netzteil an J1 | 5 V | 24 V (LOGO!Power o. ä.) |
 | F1 / D1 (TVS) | 1 A / SMBJ5.0CA | 3 A / SMBJ28CA |
 | 5 V aus VIN | 0-Ω-Brücke R1 | Buck-Wandler LMR16006YQ5 mit Spule, Diode, Kondensatoren |
-| Relais, Ausgänge, 4–20 mA, 1-Wire | unbestückt | bestückt |
+| Relais, DC-Ausgänge, AC-Ventile, 4–20 mA, 1-Wire | unbestückt | bestückt |
 | Windmesser J4, Windkopf J8, GNSS J9 | bestückt | unbestückt |
 | Regenwippe J5, Sensorkopf J6, SMT50 J7, BMP390 | bestückt | bestückt (optional, z. B. Regen und Bodenfeuchte fürs Gießen) |
 
@@ -53,23 +54,27 @@ heil, F1 tauschen). Platinen nach dem Bestücken beschriften.
 ```
 LOGO!Power 24 V ── J1 ── F1 3 A ── TVS ── SS34 ── VIN (24 V) ──┬── Buck LMR16006 ── +5 V ── AP7361C ── +3,3 V
                                                                ├── J10 Relais 1–4 (ULN2003A) ── Koppelrelais (Hutschiene)
-                                                               ├── J11 Ausgang 1/2 (MOSFET low-side) ── Magnetventile
+                                                               ├── J11 Ausgang (MOSFET low-side) ──── Magnetventil 24 V DC
                                                                └── PTC 50 mA ── J12 4–20 mA ── Füllstandssensor ── Shunt 120 Ω
+Trafo 24 V AC ── J14 ── F 1 A ── 4 × Photorelais CPC1019N ── J14 Ventil 1–4 ── Ventile ── Rückleitung direkt zum Trafo
+230 V ── Koppelrelais (Hutschiene, gesteuert von Relais 2 an J10) ── Trafo
                                                     +3,3 V ── PTC ── J13 1-Wire ── DS18B20
 ```
 
 ## Stecker (Molex Micro-Fit 3.0, rechtwinklig)
 
-Zusätzlich zu den Steckern der Wetterstation (Belegung dort). J10, J11 und
-J13 sitzen an der Unterkante neben J1, J12 oben zwischen J6 und J7.
+Zusätzlich zu den Steckern der Wetterstation (Belegung dort). J10, J11, J13
+und J14 sitzen an der Unterkante neben J1, J12 oben zwischen J6 und J7. Die
+Programmierleisten sind dafür nach rechts unten gerückt.
 
 | Stecker | Leiste | Pin 1 | Pin 2 | Pin 3 | Pin 4 | Pin 5 | Pin 6 |
 |---|---|---|---|---|---|---|---|
 | J1 Versorgung | 43650-0272 (1×2) | +24 V | GND | | | | |
 | J10 Relais | 43045-0602 (2×3) | +24 V | Relais 1 | Relais 2 | +24 V | Relais 3 | Relais 4 |
-| J11 Ausgänge | 43045-0402 (2×2) | +24 V | Ausgang 1 (−) | +24 V | Ausgang 2 (−) | | |
+| J11 Ausgang | 43045-0202 (2×1) | +24 V | Ausgang (−) | | | | |
 | J12 4–20 mA | 43045-0202 (2×1) | Schleife + (24 V) | Schleife − (Signal) | | | | |
 | J13 1-Wire | 43045-0402 (2×2) | +3,3 V | DQ | GND | GND | | |
+| J14 Ventile 24 V AC | 43045-0602 (2×3) | 24 V AC (Trafo) | Ventil 1 | Ventil 2 | 24 V AC (Trafo) | Ventil 3 | Ventil 4 |
 
 Relais und Ausgänge schalten nach GND (low-side): Die Last hängt zwischen
 +24 V und dem Ausgangspin. Gegenstücke: Micro-Fit 43025 (2-reihig) bzw. 43645
@@ -80,12 +85,16 @@ Relais und Ausgänge schalten nach GND (low-side): Die Last hängt zwischen
 | Funktion | GPIO |
 |---|---|
 | Relais 1 / 2 / 3 / 4 | 13 / 18 / 19 / 23 |
-| Ausgang 1 / 2 (24 V) | 25 / 26 |
+| Ausgang (24 V) | 25 |
 | 1-Wire (DS18B20) | 27 |
+| Ventil AC 1 / 2 / 3 / 4 | 2 / 12 / 32 / 33 |
 | 4–20 mA | ADS1115 AIN3 (I²C A, 0x48) |
 
-Alle sieben Pins geben beim Booten keine Pulse aus; die Strapping-Pins
-bleiben weiter frei.
+Keiner der Pins gibt beim Booten Pulse aus. GPIO2 und GPIO12 sind
+Strapping-Pins: Die LED des Photorelais mit 330 Ω zieht sie beim Start auf
+low, das ist für beide der richtige Pegel (GPIO12 low = 3,3-V-Flash).
+GPIO32/33 sind bei der Wetterstation der I²C-Bus B zum Windkopf; dessen
+Teile sind bei der Bewässerung nicht bestückt.
 
 ## Schaltungsteile
 
@@ -103,15 +112,14 @@ Freilaufdioden sind eingebaut (COM an +24 V), und die internen Widerstände
 halten die Ausgänge beim Booten aus. Spannungsabfall ca. 1 V, bei 24-V-Spulen
 egal. Pinkompatibel ist der **TPL7407LA** (TI, MOSFET-Ausgänge, 40 V,
 kleinerer Abfall). Nicht für Magnetventile direkt gedacht (Summe aller Kanäle
-thermisch begrenzt), dafür sind die zwei FET-Ausgänge da. Kanäle 5–7 bleiben
+thermisch begrenzt), dafür ist der FET-Ausgang da. Kanäle 5–7 bleiben
 frei; mehr Relais gingen mit einem I²C-Portexpander auf Bus A.
 
-**Ausgänge 24 V.** Je ein N-MOSFET 60 V (DMN6075S, SOT-23; pinkompatibel
-z. B. IRLML0060) low-side, je Ausgang bis **1,5 A dauerhaft** (24-V-Magnetventile
+**Ausgang 24 V.** Ein N-MOSFET 60 V (DMN6075S, SOT-23; pinkompatibel
+z. B. IRLML0060) low-side, bis **1,5 A dauerhaft** (24-V-Magnetventile
 brauchen typisch 0,2–0,5 A; eine Pumpe über ein Relais an J10 schalten). Damit der MOSFET voll durchschaltet, hebt ein 74AHCT1G125 an
 5 V das 3,3-V-Signal auf 5 V; 100 kΩ am Treibereingang und zwischen Gate und
-Source halten den Ausgang beim Booten sicher aus. Freilaufdiode B360 je
-Ausgang. Summe Ausgänge + Relais + Elektronik unter 3 A (Sicherung F1).
+Source halten den Ausgang beim Booten sicher aus. Freilaufdiode B360. Summe Ausgang + Relais + Elektronik unter 3 A (Sicherung F1).
 DMN6075S laut Diodes-Datenblatt (DS37023): 60 V, RDS(on) max. 85 mΩ bei
 10 V und 120 mΩ bei 4,5 V, VGS(th) 1–3 V, RθJA 157 K/W (minimale Pads) bzw.
 110 K/W (Kupferfläche). Mit 5 V Gate sind das bei 1,5 A höchstens 0,27 W,
@@ -131,6 +139,24 @@ Der Shunt ist auch bei der Wetterstation bestückt, dann liegt AIN3 auf GND.
 **1-Wire.** DS18B20 (auch mehrere parallel, z. B. Wasser, Boden,
 Schaltkasten) an J13, 4,7 kΩ Pull-up, +3,3 V über PTC 100 mA, PRTR5V0U2X
 gegen ESD. Bei Kabeln über ca. 20 m den Pull-up auf 2,2 kΩ verkleinern.
+
+**Ventile 24 V AC.** Vier MOSFET-Photorelais **CPC1019N** (Littelfuse/IXYS,
+SOP-4), laut Datenblatt (Rev. R07): 60 V Sperrspannung (Spitze), Laststrom
+AC 1 A Spitze dauerhaft und 3 A für 10 ms, max. 0,6 Ω, Steuerstrom max.
+2 mA (über 60 °C mind. 4 mA empfohlen), 1500 V eff. Isolation. 24 V AC mit
++10 % sind 37 V Spitze; übliche Gartenventile ziehen 0,2–0,3 A und beim
+Einschalten bis etwa 0,5 A (eff.). Die LED hängt über 330 Ω direkt am GPIO
+(ca. 6 mA). Je Ausgang klemmt eine bidirektionale TVS-Diode SMAJ40CA
+(Durchbruch ab 44 V) die Abschaltspitze der Spule unter den 60 V. In der
+Phase vom Trafo sitzt eine Sicherung 1 A. Die Rückleitung des Trafos geht
+direkt zu den Ventilen, die AC-Seite hat keine Verbindung zur Elektronik.
+
+**Trafo nur bei Bedarf (230 V).** Nicht auf dieser Platine: Sie bleibt frei
+von Netzspannung. Stattdessen schaltet Relais 2 (J10) ein Koppelrelais oder
+Hutschienen-SSR mit 24-V-DC-Eingang, das die 230 V zum Trafo schaltet
+(Ringkerntrafo: hoher Einschaltstrom, Relais bzw. SSR reichlich bemessen).
+ESPHome schaltet den Trafo mit dem ersten AC-Ventil ein und
+`trafo_off_delay` nach dem letzten wieder aus.
 
 ## ESPHome
 

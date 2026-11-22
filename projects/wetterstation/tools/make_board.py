@@ -55,10 +55,11 @@ PLACE = {
     # Bewässerung unten, Steckseite unten (bei 180° liegt Pin 1 rechts)
     "j_ow":   (-28.0, -MF_Y, 180),    # 1-Wire (2x2)
     "j_rel":  (-12.4, -MF_Y, 180),    # Relais (2x3)
-    "j_out":  (0.0, -MF_Y, 180),      # Ausgänge 24 V (2x2)
+    "j_out":  (0.0, -MF_Y, 180),      # Ausgang 24 V (2x1)
+    "j_ac":   (15.2, -MF_Y, 180),     # Ventile 24 V AC (2x3)
     "esp":    (32.6, 8.0, 270),       # WROOM-32UE, U.FL-Buchse nach rechts
-    "j_prog": (12.0, 36.5, 90),       # Programmierleiste waagerecht unten (FT232 1:1)
-    "j_boot": (30.0, 36.5, 90),       # 5V / frei / GND / IO0
+    "j_prog": (21.6, 36.5, 90),       # Programmierleiste waagerecht unten (FT232 1:1)
+    "j_boot": (38.8, 36.5, 90),       # 5V / frei / GND / IO0
     # Schraubdome laut Gehäuse (Innenmaß 99 × 82, Blick auf die Bestückungsseite):
     # 7 mm von links / 16 mm von unten und 7 mm von rechts / 16 mm von oben
     "hole1":  (-49.5 + 7.0, 41.0 - 16.0, 0),
@@ -94,11 +95,14 @@ GROUPS = [
      [(-47.0, -9.0, -35.0, 19.0)]),
     # Relaistreiber und 1-Wire in der Mitte
     (["uln", "r_ow", "ptc_ow", "esd_ow"], [(-33.0, -9.0, -8.0, 7.0)]),
-    # Ausgänge 24 V (über J11, links vom Programmieranschluss)
+    # Ausgang 24 V (über J11, links vom Programmieranschluss)
     (["drv_out1", "c_drv_out1", "r_pd_out1", "r_g_out1", "r_gs_out1",
-      "drv_out2", "c_drv_out2", "r_pd_out2", "r_g_out2", "r_gs_out2",
-      "q_out1", "q_out2", "d_out1", "d_out2"],
-     [(-5.0, 4.0, 18.0, 26.0)]),
+      "q_out1", "d_out1"],
+     [(-5.0, 11.0, 21.0, 26.0)]),
+    # Ventile 24 V AC (Photorelais) in der Mitte über den Ausgängen
+    (["f_ac", "ssr1", "ssr2", "ssr3", "ssr4", "tvs_ac1", "tvs_ac2", "tvs_ac3", "tvs_ac4",
+      "r_ssr1", "r_ssr2", "r_ssr3", "r_ssr4"],
+     [(-8.0, -1.5, 21.0, 10.5), (-33.0, 2.5, -9.0, 8.7)]),
     # 4–20 mA (unter J12)
     (["ptc_420", "r_shunt", "tvs_420", "r_ain3", "c_ain3"], [(-6.0, -11.0, 18.0, -2.0)]),
 ]
@@ -114,11 +118,12 @@ ZONE_INSET = 0.5
 # Breitere Leitungen für die Versorgung (Freerouting übernimmt die Netzklasse)
 # +5V-Zweig 0,5 mm; +3V3 führt an Pads mit 0,5 mm Raster (BMP390, ADS1115),
 # SMT50 und Windkopf brauchen nur wenige mA.
-POWER_NETS = ["+5V", "/BUCK_SW"]
+POWER_NETS = ["+5V", "/BUCK_SW", "/VAC_IN", "/VAC", "/VENTIL1", "/VENTIL2", "/VENTIL3",
+              "/VENTIL4"]
 POWER_WIDTH = 0.5
 # Lastpfad der Bewässerung (24 V bis 3 A an J1, je Ausgang bis 1,5 A): 0,8 mm
 # (passt noch an die SOT-23-6-Pins des Buck-Wandlers, Raster 0,95 mm)
-LOAD_NETS = ["Net-(J1-Pin_1)", "Net-(D1-A1)", "/VIN", "/AUSGANG1", "/AUSGANG2"]
+LOAD_NETS = ["Net-(J1-Pin_1)", "Net-(D1-A1)", "/VIN", "/AUSGANG1"]
 LOAD_WIDTH = 0.8
 SIGNAL_WIDTH = 0.25
 

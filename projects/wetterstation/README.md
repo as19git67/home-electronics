@@ -69,7 +69,8 @@ Nacharbeiten** in KiCad.
 
 - Annahme zur Lage: Blick auf die Bestückungsseite, 99 mm waagerecht.
   Oben die Sensorstecker, unten links die Einspeisung (5 V bzw. 24 V) und
-  daneben die Stecker der Gartenbewässerung (J13, J10, J11), rechts das
+  daneben die Stecker der Gartenbewässerung (J13, J10, J11, J14), unten
+  rechts die Programmierleisten, rechts das
   ESP32-Modul **ESP32-WROOM-32UE** mit U.FL-Buchse für eine externe
   WLAN-Antenne (2,4 GHz, z. B. Stabantenne außen am Verteiler über ein
   kurzes U.FL-auf-SMA/RP-SMA-Pigtail). Footprint
@@ -128,7 +129,7 @@ und Pin 3 (GND), rechts Pin 2 und Pin 4:
 | J8 Windkopf (I²C B) | 43045-0402 (2×2) | +3,3 V (PTC) | SDA | GND | SCL |
 | J9 GNSS-Basis (UART2) | 43045-0402 (2×2) | +5 V (PTC 200 mA) | TX (ESP → F9P RXD2) | GND | RX (F9P TXD2 → ESP) |
 
-J10–J13 gehören zur Gartenbewässerung (bei der Wetterstation unbestückt),
+J10–J14 gehören zur Gartenbewässerung (bei der Wetterstation unbestückt),
 Belegung im [README der Bewässerung](../gartenbewaesserung/README.md).
 
 Footprints aus der KiCad-Bibliothek `Connector_Molex` (43650-0200, 43045-0200,
@@ -147,10 +148,12 @@ Micro-Fit 43645 (1-reihig) bzw. 43025 (2-reihig) mit Crimpkontakten 43030.
 | Regenwippe (Reed) | 35 |
 | Status-LED | 4 |
 | UART2 GNSS-Basis TX / RX | 17 / 16 |
-| nur Bewässerung: Relais 1–4 / Ausgänge 1–2 / 1-Wire | 13, 18, 19, 23 / 25, 26 / 27 |
+| nur Bewässerung: Relais 1–4 / Ausgang / 1-Wire / Ventile AC 1–4 | 13, 18, 19, 23 / 25 / 27 / 2, 12, 32, 33 |
 | Flashen: TXD0 / RXD0 / IO0 / EN | 1 / 3 / 0 / – |
 
-Strapping-Pins IO2, IO5, IO12, IO15 bleiben frei. ESPHome: [`wetterstation.yaml`](wetterstation.yaml)
+Strapping-Pins IO5 und IO15 bleiben frei. IO2 und IO12 sind nur in der Variante
+Bewässerung belegt (Ventile AC 1/2): Die LED des Photorelais mit 330 Ω zieht sie beim
+Booten auf low, das ist für beide der richtige Pegel. ESPHome: [`wetterstation.yaml`](wetterstation.yaml)
 (geprüft mit `esphome config`).
 
 ## Versorgung

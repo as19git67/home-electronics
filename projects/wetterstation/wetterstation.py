@@ -33,6 +33,7 @@ VARIANTS. Zusätzlich auf der Platine (bei der Wetterstation unbestückt):
    - zwei Low-Side-Ausgänge 24 V mit MOSFET (Ventile, Pumpe)
    - 4–20-mA-Eingang (hydrostatischer Füllstandssensor) an ADS1115 AIN3
    - 1-Wire für DS18B20
+   - vier Ventilausgänge 24 V AC mit MOSFET-Photorelais CPC1019N
 
 GPIO-Belegung:
     I²C A (BMP390, ADS1115, Sensorkopf)  GPIO21 (SDA), GPIO22 (SCL)
@@ -42,8 +43,10 @@ GPIO-Belegung:
     Status-LED                           GPIO4
     UART2 GNSS-Basis (F9P) TX / RX       GPIO17 / GPIO16
     Bewässerung: Relais 1–4               GPIO13, GPIO18, GPIO19, GPIO23
-                 Ausgänge 24 V 1 / 2      GPIO25 / GPIO26
+                 Ausgang 24 V             GPIO25
                  1-Wire                   GPIO27
+                 Ventile 24 V AC 1–4      GPIO2, GPIO12, GPIO32, GPIO33
+                 (GPIO32/33 sind bei der Wetterstation I²C B)
 
 Aufruf:
     uv run wetterstation.py
@@ -520,15 +523,15 @@ def relay_driver(vin, gnd, inputs):
 
 def switched_outputs(vin, v5, gnd, inputs):
     """
-    Bewässerung: zwei Low-Side-Ausgänge 24 V (Magnetventile), je bis 1,5 A
+    Bewässerung: ein Low-Side-Ausgang 24 V (Magnetventil), bis 1,5 A
     dauerhaft. Der Gate-Treiber 74AHCT1G125 an 5 V hebt die 3,3 V vom ESP32 auf
     5 V (TTL-Schwelle), damit ein 60-V-MOSFET voll durchschaltet. 100k am
-    Treibereingang hält den Ausgang beim Booten aus. Freilaufdiode B360 je
-    Ausgang gegen die Abschaltspitze der Spule.
+    Treibereingang hält den Ausgang beim Booten aus. Freilaufdiode B360
+    gegen die Abschaltspitze der Spule.
     MOSFET: DMN6075S (60 V, SOT-23, RDS(on) max. 120 mΩ bei 4,5 V,
     RθJA 157 K/W bzw. 110 K/W mit Kupferfläche): bei 1,5 A ca. 0,27 W, ca.
     30–40 K über Umgebung. Pinkompatibel z. B. IRLML0060.
-    Stecker J11 (Micro-Fit 2x2): 1 und 3 +24 V, 2 Ausgang 1, 4 Ausgang 2.
+    Stecker J11 (Micro-Fit 2x1): 1 +24 V, 2 Ausgang.
     """
     outs = []
     for i, inp in enumerate(inputs, start=1):
@@ -557,8 +560,8 @@ def switched_outputs(vin, v5, gnd, inputs):
         d["A"] += out
         d["K"] += vin
         outs.append(out)
-    j = microfit("j_out", "2x2", "Ausgänge 24V")
-    j[1, 2, 3, 4] += vin, outs[0], vin, outs[1]
+    j = microfit("j_out", "2x1", "Ausgang 24V")
+    j[1, 2] += vin, outs[0]
 
 
 def level_4_20ma(vin, gnd, ain3):
@@ -586,6 +589,44 @@ def level_4_20ma(vin, gnd, ain3):
     r[1, 2] += loop_m, ain3
     c = cap("c_ain3", "100nF")
     c[1, 2] += ain3, gnd
+
+
+def ac_valves(gnd, inputs):
+    """
+    Bewässerung: vier Ventile 24 V AC (eigener Trafo, z. B. Klingeltrafo),
+    geschaltet mit MOSFET-Photorelais CPC1019N (Littelfuse/IXYS, SOP-4):
+    60 V Sperrspannung (Spitze), AC bis 1 A Spitze dauerhaft, 3 A für 10 ms,
+    max. 0,6 Ω, LED-Steuerstrom max. 2 mA (über 60 °C mind. 4 mA empfohlen).
+    24 V AC +10 % = 37 V Spitze; typische Ventile 0,2–0,3 A, Einschalten bis
+    0,5 A (eff.).
+    - LED direkt am GPIO über 330 Ω (ca. 6 mA). Ohne Ansteuerung (Boot) aus.
+    - Bidirektionale TVS SMAJ40CA je Ausgang: klemmt die Abschaltspitze der
+      Ventilspule (Durchbruch ab 44 V) unter den 60 V des Photorelais.
+    - Sicherung 1 A in der Phase vom Trafo.
+    Die AC-Seite ist von der Elektronik galvanisch getrennt (1500 V eff.).
+    Stecker J14 (Micro-Fit 2x3): 1 und 4 24 V AC (Phase vom Trafo),
+    2/3/5/6 Ventil 1–4. Die Rückleitung vom Trafo geht direkt zu den Ventilen.
+    """
+    v_in, v_ac = Net("VAC_IN"), Net("VAC")
+    f = Part("Device", "Fuse", tag="f_ac", value="1A", footprint=FP_1206_FUSE)
+    f[1, 2] += v_in, v_ac
+    outs = []
+    for i, inp in enumerate(inputs, start=1):
+        r = resistor(f"r_ssr{i}", "330R")
+        led_a = Net(f"SSR{i}_LED")
+        r[1, 2] += inp, led_a
+        k = Part("Relay_SolidState", "CPC1019N", tag=f"ssr{i}", value="CPC1019N")
+        out = Net(f"VENTIL{i}")
+        k[1] += led_a
+        k[2] += gnd
+        k[3] += v_ac
+        k[4] += out
+        tvs = Part("Device", "D_TVS", tag=f"tvs_ac{i}", value="SMAJ40CA",
+                   footprint="Diode_SMD:D_SMA")
+        tvs[1, 2] += v_ac, out
+        outs.append(out)
+    j = microfit("j_ac", "2x3", "Ventile 24VAC")
+    j[1, 2, 3, 4, 5, 6] += v_in, outs[0], outs[1], v_in, outs[2], outs[3]
 
 
 def onewire(v3v3, gnd, dq):
@@ -625,8 +666,9 @@ def build_main():
     gnss_tx, gnss_rx = Net("IO17_GNSS_TX"), Net("IO16_GNSS_RX")
     wind_line = Net("WIND_REED")
     relays = [Net(f"IO{n}_RELAIS{i + 1}") for i, n in enumerate((13, 18, 19, 23))]
-    outs = [Net("IO25_AUSGANG1"), Net("IO26_AUSGANG2")]
+    outs = [Net("IO25_AUSGANG1")]
     ow = Net("IO27_1WIRE")
+    ac = [Net("IO2_VENTIL1"), Net("IO12_VENTIL2")]
 
     power_input(vin, v5, v3v3, gnd)
     esp32_module(v5, v3v3, gnd, {
@@ -634,7 +676,8 @@ def build_main():
         "IO34": wind, "IO35": rain, "IO4": led,
         "IO17": gnss_tx, "IO16": gnss_rx,
         "IO13": relays[0], "IO18": relays[1], "IO19": relays[2], "IO23": relays[3],
-        "IO25": outs[0], "IO26": outs[1], "IO27": ow,
+        "IO25": outs[0], "IO27": ow,
+        "IO2": ac[0], "IO12": ac[1],
     })
     status_led(led, gnd)
     reed_inputs(v3v3, gnd, wind_line, wind, rain)
@@ -646,6 +689,8 @@ def build_main():
     switched_outputs(vin, v5, gnd, outs)
     level_4_20ma(vin, gnd, ain3)
     onewire(v3v3, gnd, ow)
+    # Ventile 3/4 an GPIO32/33: bei der Bewässerung ist I²C B (Windkopf) unbestückt
+    ac_valves(gnd, [ac[0], ac[1], sda_b, scl_b])
     mounting_holes()
     assign_lcsc()
 
@@ -842,13 +887,6 @@ MAIN_LAYOUT = {
     "r_gs_out1":  g(196, 76, 0),
     "q_out1":     g(202, 72, 0, "A"),
     "d_out1":     g(209, 67, 90, "A"),
-    "r_pd_out2":  g(172, 94, 0),
-    "drv_out2":   g(180, 90, 0, "A"),
-    "c_drv_out2": g(186, 84, 0),
-    "r_g_out2":   g(191, 90, 90, "A"),
-    "r_gs_out2":  g(196, 94, 0),
-    "q_out2":     g(202, 90, 0, "A"),
-    "d_out2":     g(209, 85, 90, "A"),
     "j_out":      g(222, 80, 0, False, "R"),
     # 4-20 mA
     "ptc_420":    g(180, 112, 90, "A"),
@@ -862,6 +900,21 @@ MAIN_LAYOUT = {
     "r_ow":       g(190, 138, 0),
     "esd_ow":     g(202, 144, 0, "A"),
     "j_ow":       g(222, 136, 0, False, "R"),
+    # Ventile 24 V AC (unten links)
+    "f_ac":       g(92, 118, 90, "A"),
+    "r_ssr1":     g(14, 124, 90, "A"),
+    "ssr1":       g(24, 124, 0, "A"),
+    "tvs_ac1":    g(36, 124, 0),
+    "r_ssr2":     g(14, 136, 90, "A"),
+    "ssr2":       g(24, 136, 0, "A"),
+    "tvs_ac2":    g(36, 136, 0),
+    "r_ssr3":     g(50, 124, 90, "A"),
+    "ssr3":       g(60, 124, 0, "A"),
+    "tvs_ac3":    g(72, 124, 0),
+    "r_ssr4":     g(50, 136, 90, "A"),
+    "ssr4":       g(60, 136, 0, "A"),
+    "tvs_ac4":    g(72, 136, 0),
+    "j_ac":       g(104, 130, 0, False, "R"),
 }
 
 # ---------------------------------------------------------------------------
@@ -872,10 +925,10 @@ IRRIGATION_ONLY = [
     "buck", "c_buck_in", "c_buck_cb", "d_buck", "l_buck", "c_buck_out",
     "uln", "j_rel",
     "r_pd_out1", "drv_out1", "c_drv_out1", "r_g_out1", "r_gs_out1", "q_out1", "d_out1",
-    "r_pd_out2", "drv_out2", "c_drv_out2", "r_g_out2", "r_gs_out2", "q_out2", "d_out2",
     "j_out",
     "ptc_420", "j_420", "tvs_420",
     "ptc_ow", "r_ow", "esd_ow", "j_ow",
+    "f_ac", "j_ac", *[f"{p}{i}" for i in range(1, 5) for p in ("r_ssr", "ssr", "tvs_ac")],
 ]
 # Bei der Bewässerung weggelassen: Brücke statt Buck, Windmesser, Windkopf, GNSS.
 # Regenwippe, SMT50, BMP390 und Sensorkopf können bleiben (sinnvoll fürs Gießen).
@@ -915,6 +968,7 @@ MAIN_NOTES = [
     (g(168, 62)[0], g(168, 62)[1], "Ausgänge 24 V low-side, je bis 1,5 A: Treiber 74AHCT1G125 an 5 V, MOSFET 60 V", 1.27),
     (g(168, 104)[0], g(168, 104)[1], "Füllstand 4-20 mA: 120 Ohm -> 0,48-2,4 V an ADS1115 AIN3", 1.27),
     (g(168, 130)[0], g(168, 130)[1], "1-Wire DS18B20: 4,7k Pull-up, J13 1 +3,3 V, 2 DQ, 3/4 GND", 1.27),
+    (g(6, 112)[0], g(6, 112)[1], "Ventile 24 V AC (Bewässerung): Photorelais CPC1019N, GPIO 2/12/32/33 (32/33 = I²C B der Wetterstation)", 1.27),
     (g(112, 96)[0], g(112, 96)[1],
      "Kabel bis 2-3 m, verdrillte Paare SDA/GND und SCL/+3,3 V.\n"
      "2,2k Pull-ups nur hier, Bus B mit 50 kHz.\n"

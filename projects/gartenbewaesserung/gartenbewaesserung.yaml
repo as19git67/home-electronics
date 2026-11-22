@@ -18,6 +18,9 @@ substitutions:
   pump_min_level_cm: "15"
   # Ventile schalten spätestens nach dieser Zeit ab (Sicherheit bei WLAN-Ausfall)
   valve_max_minutes: "60"
+  # Trafo (230 V über Relais 2 und Koppelrelais) nach dem letzten AC-Ventil
+  # noch so lange anlassen, damit er bei Ventilwechseln nicht taktet
+  trafo_off_delay: "30s"
 
 esphome:
   name: ${name}
@@ -140,7 +143,7 @@ sensor:
       - multiply: 2.0
 
 # ---------------------------------------------------------------------------
-# Relais (J10, ULN2003A) und Ausgänge 24 V (J11, MOSFET)
+# Relais (J10, ULN2003A) und Ausgang 24 V DC (J11, MOSFET)
 # ---------------------------------------------------------------------------
 switch:
   - platform: gpio
@@ -157,7 +160,7 @@ switch:
             - switch.turn_off: relay_1
   - platform: gpio
     id: relay_2
-    name: "Relais 2"
+    name: "Trafo 24 V AC (Relais 2)"
     pin: GPIO18
     restore_mode: ALWAYS_OFF
   - platform: gpio
@@ -173,22 +176,74 @@ switch:
 
   - platform: gpio
     id: valve_1
-    name: "Ventil 1"
+    name: "Ventil DC"
     pin: GPIO25
     restore_mode: ALWAYS_OFF
     on_turn_on:
       - script.execute: valve_1_timeout
     on_turn_off:
       - script.stop: valve_1_timeout
+
+  # -------------------------------------------------------------------------
+  # Ventile 24 V AC (J14, Photorelais CPC1019N). Der Trafo hängt über ein
+  # Koppelrelais an Relais 2 und läuft nur, solange ein AC-Ventil offen ist.
+  # -------------------------------------------------------------------------
   - platform: gpio
-    id: valve_2
-    name: "Ventil 2"
-    pin: GPIO26
+    id: ac_valve_1
+    name: "Ventil AC 1"
+    # Strapping-Pin: LED des Photorelais + 330 Ω ziehen ihn beim Booten auf
+    # low, das ist für GPIO2 der richtige Pegel.
+    pin:
+      number: GPIO2
+      ignore_strapping_warning: true
     restore_mode: ALWAYS_OFF
     on_turn_on:
-      - script.execute: valve_2_timeout
+      - script.stop: trafo_off
+      - switch.turn_on: relay_2
+      - script.execute: ac_valve_1_timeout
     on_turn_off:
-      - script.stop: valve_2_timeout
+      - script.stop: ac_valve_1_timeout
+      - script.execute: trafo_off
+  - platform: gpio
+    id: ac_valve_2
+    name: "Ventil AC 2"
+    # Strapping-Pin: LED des Photorelais + 330 Ω ziehen ihn beim Booten auf
+    # low, das ist für GPIO12 der richtige Pegel.
+    pin:
+      number: GPIO12
+      ignore_strapping_warning: true
+    restore_mode: ALWAYS_OFF
+    on_turn_on:
+      - script.stop: trafo_off
+      - switch.turn_on: relay_2
+      - script.execute: ac_valve_2_timeout
+    on_turn_off:
+      - script.stop: ac_valve_2_timeout
+      - script.execute: trafo_off
+  - platform: gpio
+    id: ac_valve_3
+    name: "Ventil AC 3"
+    pin: GPIO32
+    restore_mode: ALWAYS_OFF
+    on_turn_on:
+      - script.stop: trafo_off
+      - switch.turn_on: relay_2
+      - script.execute: ac_valve_3_timeout
+    on_turn_off:
+      - script.stop: ac_valve_3_timeout
+      - script.execute: trafo_off
+  - platform: gpio
+    id: ac_valve_4
+    name: "Ventil AC 4"
+    pin: GPIO33
+    restore_mode: ALWAYS_OFF
+    on_turn_on:
+      - script.stop: trafo_off
+      - switch.turn_on: relay_2
+      - script.execute: ac_valve_4_timeout
+    on_turn_off:
+      - script.stop: ac_valve_4_timeout
+      - script.execute: trafo_off
 
 script:
   - id: valve_1_timeout
@@ -196,8 +251,36 @@ script:
     then:
       - delay: ${valve_max_minutes}min
       - switch.turn_off: valve_1
-  - id: valve_2_timeout
+  - id: ac_valve_1_timeout
     mode: restart
     then:
       - delay: ${valve_max_minutes}min
-      - switch.turn_off: valve_2
+      - switch.turn_off: ac_valve_1
+  - id: ac_valve_2_timeout
+    mode: restart
+    then:
+      - delay: ${valve_max_minutes}min
+      - switch.turn_off: ac_valve_2
+  - id: ac_valve_3_timeout
+    mode: restart
+    then:
+      - delay: ${valve_max_minutes}min
+      - switch.turn_off: ac_valve_3
+  - id: ac_valve_4_timeout
+    mode: restart
+    then:
+      - delay: ${valve_max_minutes}min
+      - switch.turn_off: ac_valve_4
+  - id: trafo_off
+    mode: restart
+    then:
+      - delay: ${trafo_off_delay}
+      - if:
+          condition:
+            and:
+              - switch.is_off: ac_valve_1
+              - switch.is_off: ac_valve_2
+              - switch.is_off: ac_valve_3
+              - switch.is_off: ac_valve_4
+          then:
+            - switch.turn_off: relay_2
