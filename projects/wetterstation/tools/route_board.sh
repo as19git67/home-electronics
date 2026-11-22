@@ -10,7 +10,7 @@ B=$K/wetterstation
 kicad-cli sch export netlist -o $B.net $B.kicad_sch
 python3 tools/make_board.py $B.net --force
 python3 -c "import pcbnew; b=pcbnew.LoadBoard('$B.kicad_pcb'); pcbnew.ExportSpecctraDSN(b, '$K/board.dsn')"
-java -jar "${FREEROUTING:?Pfad zu freerouting-1.9.0.jar}" -de $K/board.dsn -do $K/board.ses -mp 100
+java -jar "${FREEROUTING:?Pfad zu freerouting-1.9.0.jar}" -de $K/board.dsn -do $K/board.ses -mp ${FR_PASSES:-300}
 python3 ../../tools/import_ses.py $B.kicad_pcb $K/board.ses $K/routed.kicad_pcb
 python3 tools/finish_board.py $K/routed.kicad_pcb $B.kicad_pcb
 rm -f $K/board.dsn $K/board.ses $K/routed.kicad_pcb $K/routed.kicad_pro $B.net

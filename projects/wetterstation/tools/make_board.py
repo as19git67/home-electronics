@@ -14,7 +14,8 @@ Die Netzliste vorher erzeugen:
 
 Koordinaten: mm, Ursprung = Platinenmitte, +y nach unten (KiCad).
 Oben (−y) liegen die Stecker (Molex Micro-Fit 3.0) für die Sensoren, unten (+y)
-die 5-V-Einspeisung, rechts die ESP32-Antenne.
+die Einspeisung (5 V bzw. 24 V) und die Stecker der Bewässerung, rechts die
+ESP32-Antenne. Bestückungsvarianten (DNP) kommen aus der Netzliste.
 """
 import os
 import re
@@ -49,7 +50,12 @@ PLACE = {
     "j_th":   (-3.0, MF_Y, 0),        # Sensorkopf, I²C A (2x2)
     "j_smt":  (20.0, MF_Y, 0),        # SMT50 (2x2)
     "j_gnss": (33.0, MF_Y, 0),        # GNSS-Basis F9P, UART2 (2x2) – Lage noch nicht geprüft
-    "j_dc":   (-40.0, -MF_Y, 180),    # 5 V vom Hutschienen-Netzteil, Steckseite unten
+    "j_420":  (10.0, MF_Y, 0),        # Bewässerung: 4–20 mA (2x1), Lücke zwischen J6 und J7
+    "j_dc":   (-40.0, -MF_Y, 180),    # 5 V / 24 V vom Hutschienen-Netzteil, Steckseite unten
+    # Bewässerung unten, Steckseite unten (bei 180° liegt Pin 1 rechts)
+    "j_ow":   (-28.0, -MF_Y, 180),    # 1-Wire (2x2)
+    "j_rel":  (-12.4, -MF_Y, 180),    # Relais (2x3)
+    "j_out":  (0.0, -MF_Y, 180),      # Ausgänge 24 V (2x2)
     "esp":    (32.6, 8.0, 270),       # Antenne nach rechts an die Platinenkante
     "j_prog": (12.0, 36.5, 90),       # Programmierleiste waagerecht unten (FT232 1:1)
     "j_boot": (30.0, 36.5, 90),       # 5V / frei / GND / IO0
@@ -75,13 +81,26 @@ GROUPS = [
       "r_vmon_hi", "r_vmon_lo", "c_vmon"],
      [(13.0, -25.5, 38.0, -12.0)]),
     # GNSS-Basis (rechts neben J7, über der ESP32-Antenne frei lassen)
-    (["ptc_gnss", "esd_gnss", "r_gnss_rx"], [(39.0, -25.5, 47.0, -12.0)]),
+    (["ptc_gnss", "esd_gnss", "r_gnss_rx"], [(39.0, -21.0, 48.0, -10.5)]),
     # ESP32: VDD/EN-Pins liegen oben rechts am Modul
     (["c_esp_vdd", "c_esp_bulk", "r_en", "c_en"], [(26.0, -9.0, 41.0, -2.6)]),
     (["r_io0", "led", "r_led"], [(16.0, 19.5, 40.0, 24.0)]),
-    # Einspeisung und 3,3-V-Regler unten links
-    (["f_in", "tvs_in", "d_rev", "c_5v_bulk", "c_5v_hf", "ldo_3v3", "c_ldo_in", "c_ldo_out"],
-     [(-31.0, 14.0, -6.0, 30.0)]),
+    # Einspeisung und 3,3-V-Regler unten links (über den unteren Steckern)
+    (["f_in", "tvs_in", "d_rev", "c_vin", "r_bypass", "ldo_3v3", "c_5v_bulk", "c_5v_hf",
+      "c_ldo_in", "c_ldo_out"],
+     [(-33.0, 9.0, -6.0, 26.0)]),
+    # Bewässerung: Buck 24 V -> 5 V links
+    (["buck", "c_buck_in", "c_buck_cb", "l_buck", "d_buck", "c_buck_out"],
+     [(-47.0, -9.0, -35.0, 19.0)]),
+    # Relaistreiber und 1-Wire in der Mitte
+    (["uln", "r_ow", "ptc_ow", "esd_ow"], [(-33.0, -9.0, -8.0, 7.0)]),
+    # Ausgänge 24 V (über J11, links vom Programmieranschluss)
+    (["drv_out1", "c_drv_out1", "r_pd_out1", "r_g_out1", "r_gs_out1",
+      "drv_out2", "c_drv_out2", "r_pd_out2", "r_g_out2", "r_gs_out2",
+      "q_out1", "q_out2", "d_out1", "d_out2"],
+     [(-5.0, 4.0, 18.0, 26.0)]),
+    # 4–20 mA (unter J12)
+    (["ptc_420", "r_shunt", "tvs_420", "r_ain3", "c_ain3"], [(-6.0, -11.0, 18.0, -2.0)]),
 ]
 
 # Vorverlegte GND-Anbindungen (gesperrt): (tag, Pad, dx, dy) -> kurze Leitung
@@ -95,7 +114,8 @@ ZONE_INSET = 0.5
 # Breitere Leitungen für die Versorgung (Freerouting übernimmt die Netzklasse)
 # Nur die 5-V-Einspeisung breit; +3V3 führt an Pads mit 0,5 mm Raster (BMP390,
 # ADS1115), SMT50 und Windkopf brauchen nur wenige mA.
-POWER_NETS = ["+5V", "Net-(J1-Pin_1)", "Net-(D1-A1)"]
+POWER_NETS = ["+5V", "Net-(J1-Pin_1)", "Net-(D1-A1)", "/VIN", "/BUCK_SW",
+              "/AUSGANG1", "/AUSGANG2"]
 POWER_WIDTH = 0.5
 SIGNAL_WIDTH = 0.25
 
@@ -123,6 +143,19 @@ def parse_netlist(path):
     S = lambda x: x.value() if isinstance(x, sexpdata.Symbol) else x  # noqa: E731
     kid = lambda n, name: next((c for c in n if isinstance(c, list) and S(c[0]) == name), None)  # noqa: E731
     comps, nets = {}, {}
+
+    def variants(c):
+        out = {}
+        for v in (kid(c, "variants") or [])[1:]:
+            name = kid(v, "name")[1]
+            d = out.setdefault(name, {})
+            for pr in v[1:]:
+                if isinstance(pr, list) and S(pr[0]) == "property" and kid(pr, "name")[1] == "dnp":
+                    d["dnp"] = kid(pr, "value")[1] not in ("0", "no")
+            for f in (kid(v, "fields") or [])[1:]:
+                d[kid(f, "name")[1]] = f[2]
+        return out
+
     for c in kid(data, "components")[1:]:
         ref = kid(c, "ref")[1]
         comps[ref] = {
@@ -132,6 +165,9 @@ def parse_netlist(path):
             "fields": {S(f[1][1]): f[2] for f in (kid(c, "fields") or [])[1:]
                        if isinstance(f, list) and S(f[0]) == "field" and len(f) > 2
                        and S(f[1][1]) == "LCSC"},
+            "dnp": any(isinstance(x, list) and S(x[0]) == "property" and kid(x, "name")[1] == "dnp"
+                       for x in c),
+            "variants": variants(c),
         }
     for n in kid(data, "nets")[1:]:
         name = kid(n, "name")[1]
@@ -273,6 +309,17 @@ def main():
         # Befestigungslöcher: Stücklisten-Attribut wie im Schaltplan (sonst DRC-Warnung)
         fp.SetAttributes(fp.GetAttributes() & ~pcbnew.FP_EXCLUDE_FROM_BOM)
         fp.SetPath(pcbnew.KIID_PATH(f"/{c['tstamp'].strip('/')}"))
+        # Bestückungsvarianten (KiCad 10): Standard = Wetterstation
+        fp.SetDNP(c["dnp"])
+        for vname, diff in sorted(c["variants"].items()):
+            if not board.HasVariant(vname):
+                board.AddVariant(vname)
+            v = fp.AddVariant(vname)
+            if "dnp" in diff:
+                v.SetDNP(diff["dnp"])
+            for fname, fval in diff.items():
+                if fname != "dnp":
+                    v.SetFieldValue(fname, fval)
         board.Add(fp)
         for pad in fp.Pads():
             name = pin_net.get((ref, pad.GetNumber()))
@@ -321,7 +368,7 @@ def main():
 
     # Text auf der Unterseite
     txt = pcbnew.PCB_TEXT(board)
-    txt.SetText("Wetterstation Hauptplatine")
+    txt.SetText("Wetterstation / Bewässerung Hauptplatine")
     txt.SetLayer(pcbnew.B_SilkS)
     txt.SetMirrored(True)
     txt.SetPosition(pt(-20.0, 0.0))
