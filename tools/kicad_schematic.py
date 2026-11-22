@@ -241,6 +241,8 @@ def write_schematic(circuit, layout, notes, out_path: Path, project: str,
             fields = [(right + 7.62, midy - 1.27, "left"), (right + 7.62, midy + 1.27, "left")]
         elif mode == "L":
             fields = [(left - 1.27, midy - 1.27, "right"), (left - 1.27, midy + 1.27, "right")]
+        elif mode == "LT":   # links neben der oberen Ecke (Pins oben in der Mitte)
+            fields = [(left - 1.27, top + 1.27, "right"), (left - 1.27, top + 3.81, "right")]
         else:
             fields = [(right + 1.27, midy - 1.27, "left"), (right + 1.27, midy + 1.27, "left")]
 

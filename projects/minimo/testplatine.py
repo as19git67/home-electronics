@@ -528,7 +528,7 @@ LAYOUT = {
     "r_id_pu":     g(161, 52, 0),
     "c_id":        g(167, 52, 0),
     # Mikrocontroller
-    "mcu":         g(176, 90, 0, "A"),
+    "mcu":         g(176, 90, 0, "LT"),
     "c_vdd1":      g(150, 126, 0),
     "c_vdd2":      g(156, 126, 0),
     "c_vdd3":      g(162, 126, 0),
@@ -548,9 +548,9 @@ LAYOUT = {
     "r_en_pd":     g(150, 146, 0),
     "r_nsleep_pd": g(158, 146, 0),
     "r_drvoff_pd": g(166, 146, 0),
-    "sw_stop":     g(180, 146, 0),
-    "j_stop":      g(196, 147, 0),
-    "d_drvoff":    g(212, 146, 0),
+    "sw_stop":     g(182, 141, 0),
+    "j_stop":      g(198, 141, 0),
+    "d_drvoff":    g(214, 141, 0),
 }
 for _n, _ in CHANNELS:
     LAYOUT.update(channel_layout(_n, 4, CH_Y[_n]))
