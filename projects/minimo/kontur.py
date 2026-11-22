@@ -59,6 +59,15 @@ SHORT = {"grau": "gr", "lila": "li", "grün": "gn", "rot": "rt", "gelb": "ge",
          "weiß": "ws", "blau": "bl", "schwarz": "sw", "leer": "–", "?": "?"}
 
 STOP_SENSOR = (W - 87.5, H - 3.5)   # 6-poliger Hall-Sensor der Stopptaste
+# Vorschlag Raspberry Pi 3/4 (85 x 56 mm), kopfüber auf einem 2x20-Pfostenstecker,
+# zwischen den Molex-Buchsen am hinteren Ende. (x0, y0) = linke untere Ecke
+# auf der Bauteilseite; Pi-Bohrungen 58 x 49 mm, 3,5 mm vom Rand; 40-polige
+# Leiste mittig über den Bohrungen an der Längskante (hier oben, kopfüber
+# gespiegelt). USB-/Ethernet-Buchsen an der Schmalseite x0 + 85 (Heckkante).
+PI = (112.0, H / 2 - 28.0, 85.0, 56.0)
+PI_HOLES = [(3.5, 3.5), (61.5, 3.5), (3.5, 52.5), (61.5, 52.5)]
+PI_HEADER = (32.5, 52.5, 50.8, 5.1)    # Mitte x, Mitte y, Länge, Breite (Pi-Koordinaten)
+
 MINIFIT_PITCH = 4.2
 MINIFIT_ROW = 5.5    # Reihenabstand laut Footprint
 
@@ -149,6 +158,20 @@ def pdf(path):
             c.rect(*P(X(x) - 1.5, ny - 0.4), 3 * mm, 0.8 * mm)
             ty = cy + (b / 2 + 1.5) * mm if y < H / 2 else cy - (b / 2 + 4) * mm
             c.drawCentredString(cx, ty, label)
+        # Raspberry Pi (Vorschlag), gestrichelt
+        px0, py0, pw_, ph_ = PI
+        c.setDash(2, 1.5)
+        x_l = X(px0 + pw_) if mirror else X(px0)
+        c.rect(*P(x_l, py0), pw_ * mm, ph_ * mm)
+        hx, hy, hl, hb = PI_HEADER
+        c.rect(*P(X(px0 + hx) - hl / 2, py0 + hy - hb / 2), hl * mm, hb * mm)
+        c.setDash()
+        for hx_, hy_ in PI_HOLES:
+            c.circle(*P(X(px0 + hx_), py0 + hy_), 1.35 * mm)
+        c.drawCentredString(*P(X(px0 + pw_ / 2), py0 + ph_ / 2 + 2),
+                            "Raspberry Pi 85 × 56 (Vorschlag, kopfüber)")
+        c.drawCentredString(*P(X(px0 + pw_ / 2), py0 + ph_ / 2 - 3),
+                            "40-pol. Leiste oben, USB/Ethernet zur Heckkante")
         sx, sy = P(X(STOP_SENSOR[0]), STOP_SENSOR[1])
         c.rect(sx - 1.5 * mm, sy - 1.5 * mm, 3 * mm, 3 * mm)
         c.drawString(sx + 3 * mm, sy - 5 * mm, "Stopp-Sensor")

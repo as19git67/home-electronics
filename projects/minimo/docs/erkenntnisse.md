@@ -274,6 +274,8 @@ Sensorik: RTK-GNSS bleibt gesetzt (OpenMower, F9P vorhanden). Vorher Fix-Qualit�
 
 Offen: freie Höhe. Pi 3 kopfüber auf der Hauptplatine ≈ 20 mm (Buchsen nach unten), ohne USB/Ethernet-Buchsen ≈ 10 mm. Pi Zero 2 W ≈ 10 mm, aber nur 512 MB RAM.
 
+**Lage des Pi (Vorschlag 22.11.2026):** am hinteren Ende zwischen den Molex-Buchsen, x ≈ 112–197 mm, y ≈ 23–79 mm (eingezeichnet in `kontur.py` / `kontur_1zu1.pdf`). Abstand zu den Buchsengehäusen ca. 6 mm, keine Befestigungsbohrung des Originals im Weg. Kopfüber auf einem 2×20-Pfostenstecker: Die USB-/Ethernet-Buchsen des Pi zeigen dann zur Hauptplatine, darunter nur flache Bauteile; ihre Schmalseite liegt an der Heckkante. Wärme des SoC staut sich zwischen den Platinen (beim Pi 4 Kühlung vorsehen). Mit der 1:1-PDF und einem echten Pi im geöffneten Mäher prüfen, ob die Höhe unter der Schale reicht.
+
 ---
 
 ## 4. Tooling (wie Projekt badheizkoerper-ir)
