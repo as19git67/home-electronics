@@ -8,6 +8,12 @@ Luftdruck (BMP390). Optional hängt an J9 eine RTK-Basis mit u-blox ZED-F9P;
 der ESP32 reicht deren Korrekturdaten (RTCM) per WLAN weiter, z. B. für den
 Mähroboter ([`../minimo`](../minimo/README.md)).
 
+Die Hauptplatine ist zugleich die Platine der
+[Gartenbewässerung](../gartenbewaesserung/README.md): eine zweite
+Bestückungsvariante („Bewaesserung“, KiCad 10 Design Variants) mit 24-V-Eingang,
+Relaistreibern, 24-V-Ausgängen, 4–20-mA-Eingang und 1-Wire. Bei der
+Wetterstation bleiben diese Teile unbestückt; Details dort.
+
 Wie beim Badheizkörper ist die Schaltung Code (`wetterstation.py`,
 [SKiDL](https://github.com/devbisme/skidl)), daraus entstehen die
 KiCad-Schaltpläne. Gemeinsam genutzt (siehe [README im Wurzelverzeichnis](../../README.md)):
@@ -62,7 +68,8 @@ erzeugt und automatisch geroutet; sie ist ein **Startpunkt zum Prüfen und
 Nacharbeiten** in KiCad.
 
 - Annahme zur Lage: Blick auf die Bestückungsseite, 99 mm waagerecht.
-  Oben die Sensorstecker, unten links die 5-V-Einspeisung, rechts das
+  Oben die Sensorstecker, unten links die Einspeisung (5 V bzw. 24 V) und
+  daneben die Stecker der Gartenbewässerung (J13, J10, J11), rechts das
   ESP32-Modul mit der Antenne an der Platinenkante (Kunststoffgehäuse,
   daher reicht die Leiterplattenantenne).
 - Zwei M3-Löcher für die Schraubdome (Ø 3 mm, außen Ø 4,8 mm): 7 mm vom
@@ -76,10 +83,18 @@ Nacharbeiten** in KiCad.
   routen, Übernahme mit `../../tools/import_ses.py`, danach
   `tools/finish_board.py` (GND-Flächen auf beiden Lagen, Inseln mit Vias
   angebunden). Überschreibt das Board.
-- Stand: alle Verbindungen geroutet, DRC ohne Fehler (nur Hinweise zum
-  Bestückungsdruck und zu Wärmefallen mit einem Steg).
+- Stand (mit den Teilen der Gartenbewässerung): alle Verbindungen geroutet
+  (Freerouting, 300 Durchgänge), DRC ohne Fehler (nur Hinweise zum
+  Bestückungsdruck und zu Wärmefallen mit einem Steg). Nach dem Routen wurde
+  eine GND-Leitung neben dem 3,3-V-Regler von Hand auf 0,24 mm verschmälert
+  (Abstand 0,199 statt 0,2 mm).
+- Bestückungsvarianten: Die Footprints tragen DNP und Variante
+  „Bewaesserung“ aus der Netzliste, z. B.
+  `kicad-cli pcb export pos --exclude-dnp --variant Bewaesserung`.
 
-Vor der Bestellung im PCB-Editor: Leitungen glätten, Bestückungsdruck
+Vor der Bestellung im PCB-Editor: Leitungen der 24-V-Ausgänge (AUSGANG1/2,
+VIN, 0,5 mm) für 2 A möglichst verbreitern oder auf beiden Lagen führen,
+Leitungen glätten, Bestückungsdruck
 aufräumen, Lage der Stecker und Dome am echten Gehäuse nachmessen.
 
 ## Platine (Sensorkopf)
@@ -112,6 +127,9 @@ und Pin 3 (GND), rechts Pin 2 und Pin 4:
 | J8 Windkopf (I²C B) | 43045-0402 (2×2) | +3,3 V (PTC) | SDA | GND | SCL |
 | J9 GNSS-Basis (UART2) | 43045-0402 (2×2) | +5 V (PTC 200 mA) | TX (ESP → F9P RXD2) | GND | RX (F9P TXD2 → ESP) |
 
+J10–J13 gehören zur Gartenbewässerung (bei der Wetterstation unbestückt),
+Belegung im [README der Bewässerung](../gartenbewaesserung/README.md).
+
 Footprints aus der KiCad-Bibliothek `Connector_Molex` (43650-0200, 43045-0200,
 43045-0400; die bestellten Varianten unterscheiden sich nur in der
 Oberfläche bzw. sind laut Bibliothek kompatibel – vor der Bestellung im
@@ -128,6 +146,7 @@ Micro-Fit 43645 (1-reihig) bzw. 43025 (2-reihig) mit Crimpkontakten 43030.
 | Regenwippe (Reed) | 35 |
 | Status-LED | 4 |
 | UART2 GNSS-Basis TX / RX | 17 / 16 |
+| nur Bewässerung: Relais 1–4 / Ausgänge 1–2 / 1-Wire | 13, 18, 19, 23 / 25, 26 / 27 |
 | Flashen: TXD0 / RXD0 / IO0 / EN | 1 / 3 / 0 / – |
 
 Strapping-Pins IO2, IO5, IO12, IO15 bleiben frei. ESPHome: [`wetterstation.yaml`](wetterstation.yaml)
@@ -139,8 +158,10 @@ Strapping-Pins IO2, IO5, IO12, IO15 bleiben frei. ESPHome: [`wetterstation.yaml`
 Platine.
 
 - J1 → Sicherung 1 A (1206) → TVS SMBJ5.0CA → Schottky SS34 (Verpolschutz,
-  ca. 0,35 V Abfall) → 47 µF → AP7361C-33E (3,3 V / 1 A, Dropout ca. 0,36 V
+  ca. 0,35 V Abfall) → VIN → 0-Ω-Brücke R1 → +5 V → 47 µF → AP7361C-33E (3,3 V / 1 A, Dropout ca. 0,36 V
   bei 1 A, wie beim Badheizkörper).
+- Bei der Gartenbewässerung kommen an J1 24 V; statt R1 ist dann der
+  Buck-Wandler LMR16006YQ5 bestückt (siehe dort).
 - **Kabel**: Die WLAN-Spitzen (bis ca. 0,5 A) dürfen die 5 V nicht unter
   etwa 4,2 V ziehen. Also Querschnitt mindestens 0,75 mm² (bei 10 m Kabel
   fallen dann ca. 0,25 V ab) und, falls das Netzteil einen Einstellregler

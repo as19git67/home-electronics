@@ -1,0 +1,133 @@
+# gartenbewaesserung
+
+Steuerung für die Gartenbewässerung mit ESP32 und ESPHome: Füllstand der
+Zisterne (hydrostatischer Sensor, 4–20 mA), Temperaturen (DS18B20 an
+1-Wire), vier 24-V-Koppelrelais (z. B. Pumpe, Nachspeisung) und zwei
+geschaltete 24-V-DC-Ausgänge (Magnetventile).
+
+**Gleiche Platine wie die Wetterstation.** Es gibt keine eigene Leiterplatte:
+Die Hauptplatine aus [`../wetterstation`](../wetterstation/README.md) trägt
+beide Schaltungen, die Gartenbewässerung ist nur eine andere
+**Bestückungsvariante**. Schaltung, Layout und Fertigungsdaten liegen deshalb
+dort (`wetterstation.py`, `kicad/wetterstation.*`), hier stehen nur die
+Beschreibung der Variante und die ESPHome-Konfiguration
+[`gartenbewaesserung.yaml`](gartenbewaesserung.yaml).
+
+**Stand:** Schaltung mit beiden Varianten (ERC und Gegenprobe mit KiCad ohne
+Fehler), Platine neu platziert und automatisch geroutet (Startpunkt, siehe
+README der Wetterstation), ESPHome-Konfiguration. Noch nichts aufgebaut.
+
+## Bestückungsvarianten (KiCad 10)
+
+Die Varianten sind als **Design Variants** von KiCad 10 im Schaltplan
+hinterlegt (Menü „Design-Variante“ im Schaltplan- und PCB-Editor):
+
+| | Standard (Wetterstation) | Variante `Bewaesserung` |
+|---|---|---|
+| Netzteil an J1 | 5 V | 24 V (LOGO!Power o. ä.) |
+| F1 / D1 (TVS) | 1 A / SMBJ5.0CA | 3 A / SMBJ28CA |
+| 5 V aus VIN | 0-Ω-Brücke R1 | Buck-Wandler LMR16006YQ5 mit Spule, Diode, Kondensatoren |
+| Relais, Ausgänge, 4–20 mA, 1-Wire | unbestückt | bestückt |
+| Windmesser J4, Windkopf J8, GNSS J9 | bestückt | unbestückt |
+| Regenwippe J5, Sensorkopf J6, SMT50 J7, BMP390 | bestückt | bestückt (optional, z. B. Regen und Bodenfeuchte fürs Gießen) |
+
+Stückliste je Variante:
+
+    kicad-cli sch export bom --exclude-dnp --variant Bewaesserung kicad/wetterstation.kicad_sch
+
+(im Ordner `../wetterstation`; ohne `--variant` kommt die Wetterstation).
+Die Platine selbst ist für beide Varianten dieselbe. Die JLCPCB-Dateien aus
+der CI gelten für den Standard-Stand; für die Bewässerung die Stückliste wie
+oben erzeugen bzw. im PCB-Editor die Variante wählen und exportieren.
+
+**Wichtig:** J1 ist bei beiden Varianten derselbe Stecker. Eine Platine mit
+Wetterstation-Bestückung an 24 V löst Sicherung und TVS aus (Platine bleibt
+heil, F1 tauschen). Platinen nach dem Bestücken beschriften.
+
+## Aufbau
+
+```
+LOGO!Power 24 V ── J1 ── F1 3 A ── TVS ── SS34 ── VIN (24 V) ──┬── Buck LMR16006 ── +5 V ── AP7361C ── +3,3 V
+                                                               ├── J10 Relais 1–4 (ULN2003A) ── Koppelrelais (Hutschiene)
+                                                               ├── J11 Ausgang 1/2 (MOSFET low-side) ── Magnetventile
+                                                               └── PTC 50 mA ── J12 4–20 mA ── Füllstandssensor ── Shunt 120 Ω
+                                                    +3,3 V ── PTC ── J13 1-Wire ── DS18B20
+```
+
+## Stecker (Molex Micro-Fit 3.0, rechtwinklig)
+
+Zusätzlich zu den Steckern der Wetterstation (Belegung dort). J10, J11 und
+J13 sitzen an der Unterkante neben J1, J12 oben zwischen J6 und J7.
+
+| Stecker | Leiste | Pin 1 | Pin 2 | Pin 3 | Pin 4 | Pin 5 | Pin 6 |
+|---|---|---|---|---|---|---|---|
+| J1 Versorgung | 43650-0272 (1×2) | +24 V | GND | | | | |
+| J10 Relais | 43045-0602 (2×3) | +24 V | Relais 1 | Relais 2 | +24 V | Relais 3 | Relais 4 |
+| J11 Ausgänge | 43045-0402 (2×2) | +24 V | Ausgang 1 (−) | +24 V | Ausgang 2 (−) | | |
+| J12 4–20 mA | 43045-0202 (2×1) | Schleife + (24 V) | Schleife − (Signal) | | | | |
+| J13 1-Wire | 43045-0402 (2×2) | +3,3 V | DQ | GND | GND | | |
+
+Relais und Ausgänge schalten nach GND (low-side): Die Last hängt zwischen
++24 V und dem Ausgangspin. Gegenstücke: Micro-Fit 43025 (2-reihig) bzw. 43645
+(1-reihig) mit Crimpkontakten 43030.
+
+## GPIO-Belegung (zusätzlich)
+
+| Funktion | GPIO |
+|---|---|
+| Relais 1 / 2 / 3 / 4 | 13 / 18 / 19 / 23 |
+| Ausgang 1 / 2 (24 V) | 25 / 26 |
+| 1-Wire (DS18B20) | 27 |
+| 4–20 mA | ADS1115 AIN3 (I²C A, 0x48) |
+
+Alle sieben Pins geben beim Booten keine Pulse aus; die Strapping-Pins
+bleiben weiter frei.
+
+## Schaltungsteile
+
+**Versorgung 24 V.** LMR16006YQ5 (TI, 4–60 V Eingang, 0,6 A, feste 5 V,
+0,7 MHz, SOT-23-6) mit 22 µH, Freilaufdiode B360 und 22 µF; reicht für den
+ESP32 mit WLAN-Spitzen (ca. 0,5 A an 5 V) und die Sensoren. 60 V
+Eingangsspannung, damit die TVS-Diode (SMBJ28CA, klemmt bei Spitzen bis gut
+40 V) den Regler sicher schützt. An VIN zusätzlich 10 µF/50 V. Bei einer
+GNSS-Basis an J9 (bei der Bewässerung nicht vorgesehen) würde der Buck knapp.
+
+**Relais (ULN2003A).** Für 24-V-Koppelrelais auf der Hutschiene (Spule
+ca. 10–40 mA) passt der ULN2003A gut: Er schaltet mit den 3,3 V des ESP32
+sicher bis ca. 150 mA je Kanal (Datenblatt: 2,4 V Eingang für 200 mA), die
+Freilaufdioden sind eingebaut (COM an +24 V), und die internen Widerstände
+halten die Ausgänge beim Booten aus. Spannungsabfall ca. 1 V, bei 24-V-Spulen
+egal. Pinkompatibel ist der **TPL7407LA** (TI, MOSFET-Ausgänge, 40 V,
+kleinerer Abfall). Nicht für Magnetventile direkt gedacht (Summe aller Kanäle
+thermisch begrenzt), dafür sind die zwei FET-Ausgänge da. Kanäle 5–7 bleiben
+frei; mehr Relais gingen mit einem I²C-Portexpander auf Bus A.
+
+**Ausgänge 24 V.** Je ein N-MOSFET 60 V (DMN6075S, SOT-23; pinkompatibel
+z. B. IRLML0060) low-side, ausgelegt für ca. 2 A je Ausgang (Ventile,
+kleine Pumpe). Damit der MOSFET voll durchschaltet, hebt ein 74AHCT1G125 an
+5 V das 3,3-V-Signal auf 5 V; 100 kΩ am Treibereingang und zwischen Gate und
+Source halten den Ausgang beim Booten sicher aus. Freilaufdiode B360 je
+Ausgang. Summe Ausgänge + Relais + Elektronik unter 3 A (Sicherung F1).
+**Vor der Bestellung** RDS(on) des gewählten MOSFETs bei 4,5 V Gate im
+Datenblatt prüfen (Wärme bei 2 A).
+
+**Füllstand 4–20 mA.** Zweileiter-Sensor, versorgt aus den 24 V über PTC
+50 mA. Der Strom fließt durch einen 120-Ω-Shunt (0,1 %, Bauform 2512) nach
+GND: 4 mA = 0,48 V, 20 mA = 2,4 V, gemessen vom ADS1115 (AIN3, ±4,096 V,
+über 1 kΩ / 100 nF). PESD5V0S1BA klemmt Spitzen vom Kabel. Bei Kurzschluss
+im Kabel begrenzt der PTC. Typische Sensoren brauchen 10–12 V an den
+Klemmen, bei 24 V bleibt genug Reserve für lange Kabel. Ein Strom unter
+3,6 mA bedeutet Kabelbruch (in ESPHome als „nicht verfügbar“ gemeldet).
+Der Shunt ist auch bei der Wetterstation bestückt, dann liegt AIN3 auf GND.
+
+**1-Wire.** DS18B20 (auch mehrere parallel, z. B. Wasser, Boden,
+Schaltkasten) an J13, 4,7 kΩ Pull-up, +3,3 V über PTC 100 mA, PRTR5V0U2X
+gegen ESD. Bei Kabeln über ca. 20 m den Pull-up auf 2,2 kΩ verkleinern.
+
+## ESPHome
+
+[`gartenbewaesserung.yaml`](gartenbewaesserung.yaml): Relais und Ausgänge als
+Schalter (beim Start aus), Ventile mit Sicherheitsabschaltung nach einer
+einstellbaren Höchstzeit, Füllstand in cm und Prozent, Trockenlaufschutz der
+Pumpe (Relais 1) bei zu niedrigem Füllstand, DS18B20. Vor dem Einsatz
+`level_range_cm` (Messbereich des Sensors) und die Behälterhöhe einstellen.

@@ -1,0 +1,203 @@
+# ESPHome-Konfiguration der Gartenbewässerung (Hauptplatine der Wetterstation,
+# Bestückungsvariante „Bewaesserung“, siehe README.md)
+#
+# Zugangsdaten stehen in secrets.yaml neben dieser Datei (nicht im Repo):
+#   wifi_ssid, wifi_password, api_key
+#
+# Vor dem ersten Einsatz anpassen: level_range_cm (Messbereich des
+# Füllstandssensors), tank_height_cm, pump_min_level_cm, valve_max_minutes.
+
+substitutions:
+  name: gartenbewaesserung
+  friendly_name: Gartenbewässerung
+  # Hydrostatischer Sensor: Messbereich in cm Wassersäule (4 mA = 0, 20 mA = Ende)
+  level_range_cm: "200"
+  # Füllhöhe, die 100 % entspricht
+  tank_height_cm: "180"
+  # Pumpe (Relais 1) unterhalb dieser Füllhöhe abschalten (Trockenlaufschutz)
+  pump_min_level_cm: "15"
+  # Ventile schalten spätestens nach dieser Zeit ab (Sicherheit bei WLAN-Ausfall)
+  valve_max_minutes: "60"
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+
+logger:
+
+api:
+  encryption:
+    key: !secret api_key
+
+ota:
+  - platform: esphome
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+# Grüne LED auf der Platine
+status_led:
+  pin: GPIO4
+
+# ---------------------------------------------------------------------------
+# I²C A: ADS1115 (4–20 mA an AIN3, ggf. SMT50 an AIN0/1), BMP390, Sensorkopf
+# ---------------------------------------------------------------------------
+i2c:
+  - id: bus_a
+    sda: GPIO21
+    scl: GPIO22
+    frequency: 100kHz
+    scan: true
+
+ads1115:
+  - id: adc
+    i2c_id: bus_a
+    address: 0x48
+
+# ---------------------------------------------------------------------------
+# 1-Wire (J13): DS18B20
+# ---------------------------------------------------------------------------
+one_wire:
+  - platform: gpio
+    id: ow_bus
+    pin: GPIO27
+
+sensor:
+  # -------------------------------------------------------------------------
+  # Füllstand: 4–20 mA über 120 Ω -> 0,48–2,4 V an AIN3
+  # -------------------------------------------------------------------------
+  - platform: ads1115
+    ads1115_id: adc
+    id: level_current
+    name: "Füllstand Sensorstrom"
+    multiplexer: A3_GND
+    gain: 4.096
+    unit_of_measurement: mA
+    accuracy_decimals: 2
+    entity_category: diagnostic
+    update_interval: 10s
+    filters:
+      - multiply: 8.3333        # U / 120 Ω in mA
+      - median:
+          window_size: 5
+          send_every: 3
+
+  - platform: template
+    id: level_cm
+    name: "Füllstand"
+    unit_of_measurement: cm
+    accuracy_decimals: 1
+    device_class: distance
+    update_interval: 30s
+    lambda: |-
+      float i = id(level_current).state;
+      if (isnan(i) || i < 3.6f) return NAN;   // Kabelbruch oder Sensor fehlt
+      float cm = (i - 4.0f) / 16.0f * ${level_range_cm};
+      return cm < 0 ? 0.0f : cm;
+    on_value:
+      then:
+        - if:
+            condition:
+              lambda: 'return isnan(x) || x < ${pump_min_level_cm};'
+            then:
+              - switch.turn_off: relay_1
+
+  - platform: template
+    name: "Füllstand Prozent"
+    unit_of_measurement: "%"
+    accuracy_decimals: 0
+    update_interval: 30s
+    lambda: |-
+      float cm = id(level_cm).state;
+      if (isnan(cm)) return NAN;
+      float p = cm / ${tank_height_cm} * 100.0f;
+      return p > 100 ? 100.0f : p;
+
+  # -------------------------------------------------------------------------
+  # Temperaturen (DS18B20). Bei mehreren Fühlern je einen Eintrag mit
+  # address: anlegen (Adressen stehen nach dem ersten Start im Log).
+  # -------------------------------------------------------------------------
+  - platform: dallas_temp
+    one_wire_id: ow_bus
+    name: "Wassertemperatur"
+    update_interval: 60s
+
+  # Versorgung der Elektronik (+5 V nach dem Buck, 10k/10k an AIN2)
+  - platform: ads1115
+    ads1115_id: adc
+    name: "Versorgung 5 V"
+    multiplexer: A2_GND
+    gain: 4.096
+    entity_category: diagnostic
+    update_interval: 60s
+    filters:
+      - multiply: 2.0
+
+# ---------------------------------------------------------------------------
+# Relais (J10, ULN2003A) und Ausgänge 24 V (J11, MOSFET)
+# ---------------------------------------------------------------------------
+switch:
+  - platform: gpio
+    id: relay_1
+    name: "Pumpe (Relais 1)"
+    pin: GPIO13
+    restore_mode: ALWAYS_OFF
+    on_turn_on:
+      # nicht trocken laufen lassen
+      - if:
+          condition:
+            lambda: 'return isnan(id(level_cm).state) || id(level_cm).state < ${pump_min_level_cm};'
+          then:
+            - switch.turn_off: relay_1
+  - platform: gpio
+    id: relay_2
+    name: "Relais 2"
+    pin: GPIO18
+    restore_mode: ALWAYS_OFF
+  - platform: gpio
+    id: relay_3
+    name: "Relais 3"
+    pin: GPIO19
+    restore_mode: ALWAYS_OFF
+  - platform: gpio
+    id: relay_4
+    name: "Relais 4"
+    pin: GPIO23
+    restore_mode: ALWAYS_OFF
+
+  - platform: gpio
+    id: valve_1
+    name: "Ventil 1"
+    pin: GPIO25
+    restore_mode: ALWAYS_OFF
+    on_turn_on:
+      - script.execute: valve_1_timeout
+    on_turn_off:
+      - script.stop: valve_1_timeout
+  - platform: gpio
+    id: valve_2
+    name: "Ventil 2"
+    pin: GPIO26
+    restore_mode: ALWAYS_OFF
+    on_turn_on:
+      - script.execute: valve_2_timeout
+    on_turn_off:
+      - script.stop: valve_2_timeout
+
+script:
+  - id: valve_1_timeout
+    mode: restart
+    then:
+      - delay: ${valve_max_minutes}min
+      - switch.turn_off: valve_1
+  - id: valve_2_timeout
+    mode: restart
+    then:
+      - delay: ${valve_max_minutes}min
+      - switch.turn_off: valve_2

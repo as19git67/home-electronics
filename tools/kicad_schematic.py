@@ -177,7 +177,14 @@ def _step(x, y, ang, dist):
 # ---------------------------------------------------------------------------
 def write_schematic(circuit, layout, notes, out_path: Path, project: str,
                     title: str, paper: str = "A4", merge_library: bool = True,
-                    source: str = "badheizkoerper_ir.py", label_nets=()):
+                    source: str = "badheizkoerper_ir.py", label_nets=(),
+                    dnp=(), variants=None):
+    """
+    dnp: Tags, die im Standard-Stand nicht bestückt werden.
+    variants: Bestückungsvarianten (KiCad 10), {Variante: {Tag: {"dnp": bool,
+    "Value": ..., "LCSC": ...}}} – nur die Abweichungen vom Standard.
+    """
+    variants = variants or {}
     sym_dir = Path(os.environ["KICAD_SYMBOL_DIR"])
     custom_syms = {}
     for part in circuit.parts:
@@ -265,9 +272,10 @@ def write_schematic(circuit, layout, notes, out_path: Path, project: str,
         mirror_txt = " (mirror y)" if mirror else ""
         items.append(
             f'  (symbol (lib_id {_q(lid)}) (at {_f(x)} {_f(y)} {_f(rot)}){mirror_txt} (unit 1)'
-            f'\n    (in_bom yes) (on_board yes) (dnp no)'
+            f'\n    (in_bom yes) (on_board yes) (dnp {"yes" if tag in dnp else "no"})'
             f'\n    (uuid {su}){prop_txt}{pin_txt}'
-            f'\n    (instances (project {_q(project)} (path "/{root_uuid}" (reference {_q(part.ref)}) (unit 1))))'
+            f'\n    (instances (project {_q(project)} (path "/{root_uuid}" (reference {_q(part.ref)}) (unit 1)'
+            f'{_variant_txt(tag, variants)})))'
             f'\n  )'
         )
 
@@ -379,6 +387,22 @@ def write_schematic(circuit, layout, notes, out_path: Path, project: str,
 # ---------------------------------------------------------------------------
 # Direkte Leitungen statt Labels, wo die Geometrie es hergibt
 # ---------------------------------------------------------------------------
+def _variant_txt(tag, variants) -> str:
+    """Abweichungen einer Bestückungsvariante (KiCad 10) für eine Symbolinstanz."""
+    out = ""
+    for name in sorted(variants):
+        diff = variants[name].get(tag)
+        if not diff:
+            continue
+        txt = f" (variant (name {_q(name)})"
+        if "dnp" in diff:
+            txt += f' (dnp {"yes" if diff["dnp"] else "no"})'
+        for fname in sorted(k for k in diff if k != "dnp"):
+            txt += f" (field (name {_q(fname)}) (value {_q(diff[fname])}))"
+        out += txt + ")"
+    return out
+
+
 def _route_direct(pts, wire, junction) -> bool:
     """
     1) Zwei fluchtende, zueinander zeigende Pins -> gerade Leitung.
