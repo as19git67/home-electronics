@@ -51,10 +51,10 @@ Akkustecker (Mini-Fit Jr. 5566-04A): 1 gelb A Kennung 3,9 kΩ, 2 rot +, 3 gelb B
 Motor- und Akkustecker: Molex Mini-Fit Jr. (4,2 mm), bestätigt.
 
 Aufruf:
-    uv run testplatine.py      -> ERC und Netzliste (out/testplatine.net)
+    uv run testplatine.py      -> ERC, Netzliste (out/testplatine.net) und
+                                  Schaltplan kicad/testplatine.kicad_sch
 
-Noch kein Schaltplan/Layout: die Bauteilplatzierung für den Schaltplan-
-Generator folgt, sobald die Stecker feststehen.
+Noch kein Layout.
 """
 
 import os
@@ -134,6 +134,15 @@ DRV8316 = Part(
     name="DRV8316CT", tool=SKIDL, dest=TEMPLATE, ref_prefix="U", footprint=FP_DRV,
     pins=[Pin(num=n, name=nm, func=getattr(Pin.types, f)) for n, nm, f in _DRV_PINS],
 )
+# Anordnung im Schaltplansymbol: Steuerung und Konfiguration links,
+# Versorgung, Phasen und Strommessung rechts, Masse unten
+DRV8316.sym_sides = {
+    "left": ["27", "28", "29", "30", "31", "32", "23", "21", "22",
+             "33", "34", "35", "36", "24", "37", "1"],
+    "right": ["9", "10", "11", "8", "7", "6", "25", "5", "3",
+              "13", "14", "16", "17", "19", "20", "40", "39", "38"],
+    "bottom": ["2", "26", "4", "12", "15", "18", "41"],
+}
 
 
 # ---------------------------------------------------------------------------
@@ -158,7 +167,7 @@ def power_input(vbat, gnd, bat_id, bat_ntc):
     # Verpolschutz: P-FET in der Plusleitung, Drain zur Batterie. Bei richtiger
     # Polung leitet erst die Bodydiode, dann schaltet das Gate (über 10k an GND)
     # den FET durch. Zenerdiode begrenzt Ugs auf -12 V (Akku bis 21 V).
-    q = Part("Device", "Q_PMOS_GDS", tag="q_rev", value="AOD4185 (-40 V)",
+    q = Part("Transistor_FET", "Q_PMOS_GDS", tag="q_rev", value="AOD4185 (-40 V)",
              footprint="Package_TO_SOT_SMD:TO-252-2")
     gate = Net("REV_GATE")
     q["D"] += bat_fused
@@ -429,7 +438,9 @@ def build():
     # Status-LED gegen 3,3 V, Pin zieht auf GND
     led_part = Part("Device", "LED", tag="led", value="grün", footprint="LED_SMD:LED_0805_2012Metric")
     r_led = res("r_led", "1k")
-    r_led[1, 2] += v3v3, led_part["A"]
+    led_a = Net("LED_A")
+    r_led[1, 2] += v3v3, led_a
+    led_part["A"] += led_a
     led_part["K"] += led
 
     # SWD 1x5: 3V3, SWDIO, SWCLK, NRST, GND (passt zu ST-LINK-V2-Klonen)
@@ -454,10 +465,139 @@ def build():
     jx[8] += gnd
 
 
+# ---------------------------------------------------------------------------
+# Schaltplan-Anordnung: tag -> (x, y, Drehung[, gespiegelt][, Beschriftung])
+# Zweipolige Teile: Drehung 0 = Pin 1 oben (R/C/L), 90 = Pin 1 links;
+# Dioden: 0 = Pin 1 (Kathode) links, 270 = Pin 1 oben.
+# ---------------------------------------------------------------------------
+KICAD_DIR = HERE / "kicad"
+G = 2.54
+
+
+def g(x, y, *rest):
+    """Position im 2,54-mm-Raster (Angabe in Rastern)."""
+    return (round(x * G, 2), round(y * G, 2), *rest)
+
+
+def channel_layout(n, ox, oy):
+    """Motorkanal n als Block ab (ox, oy): Treiber, waagerechte Teile,
+    zwei Reihen senkrechter Teile, Stecker rechts."""
+    p = f"m{n}"
+    lay = {f"{p}_drv": g(ox + 12, oy + 18, 0, "A")}
+    waagerecht = ["c_cp", "c_fly", "l_bk", "r_mode", "r_nfault",
+                  "r_soa", "r_sob", "r_soc", "r_h1", "r_h2", "r_h3"]
+    for i, t in enumerate(waagerecht):
+        lay[f"{p}_{t}"] = g(ox + 34, oy + 3 + 4 * i, 90)
+    reihe1 = ["c_vm", "c_vm_hf", "c_avdd", "c_bk", "c_vref", "c_soa", "c_sob"]
+    reihe2 = ["c_soc", "r_h1_pu", "r_h2_pu", "r_h3_pu", "c_h1", "c_h2", "c_h3"]
+    for i, t in enumerate(reihe1):
+        lay[f"{p}_{t}"] = g(ox + 48 + 7 * i, oy + 12, 0)
+    for i, t in enumerate(reihe2):
+        lay[f"{p}_{t}"] = g(ox + 48 + 7 * i, oy + 32, 0)
+    lay[f"{p}_j"] = g(ox + 106, oy + 18, 0, "A")
+    return lay
+
+
+CHANNELS = [(1, "M1 Mähmotor (Stecker 2x5)"), (2, "M2 Rad links (Stecker 2x4)"),
+            (3, "M3 Rad rechts (Stecker 2x4)")]
+CH_Y = {1: 8, 2: 57, 3: 106}
+
+LAYOUT = {
+    # Akku, Sicherung, Verpolschutz, TVS, Pufferelko (oben rechts)
+    "j_bat":       g(126, 16, 0, "A"),
+    "fuse":        g(142, 16, 90),
+    "q_rev":       g(156, 16, 0),
+    "z_rev":       g(170, 16, 0),
+    "r_rev_gate":  g(182, 16, 0),
+    "tvs":         g(190, 16, 270),
+    "c_bulk":      g(197, 16, 0),
+    # 3,3 V
+    "c_3v3_in":    g(124, 34, 0),
+    "c_3v3_in_hf": g(130, 34, 0),
+    "u_3v3":       g(144, 34, 0, "A"),
+    "c_3v3_bst":   g(164, 33, 90),
+    "l_3v3":       g(182, 35, 90),
+    "c_3v3_out1":  g(192, 36, 0),
+    "c_3v3_out2":  g(198, 36, 0),
+    # Akku-Messung
+    "r_vbat_hi":   g(124, 52, 0),
+    "r_vbat_lo":   g(131, 52, 0),
+    "c_vbat":      g(137, 52, 0),
+    "r_ntc_pu":    g(146, 52, 0),
+    "c_ntc":       g(152, 52, 0),
+    "r_id_pu":     g(161, 52, 0),
+    "c_id":        g(167, 52, 0),
+    # Mikrocontroller
+    "mcu":         g(176, 90, 0, "A"),
+    "c_vdd1":      g(150, 126, 0),
+    "c_vdd2":      g(156, 126, 0),
+    "c_vdd3":      g(162, 126, 0),
+    "c_vdd4":      g(168, 126, 0),
+    "c_vdd_bulk":  g(174, 126, 0),
+    "c_vdda":      g(180, 126, 0),
+    "c_vdda_hf":   g(186, 126, 0),
+    "c_nrst":      g(194, 126, 0),
+    "r_boot0":     g(202, 126, 0),
+    # Anschlüsse und LED (rechts vom Mikrocontroller)
+    "j_swd":       g(218, 74, 0),
+    "j_uart":      g(218, 88, 0),
+    "j_ext":       g(218, 104, 0),
+    "r_led":       g(204, 116, 90),
+    "led":         g(212, 116, 180),
+    # Treibersignale und Not-Aus (unten)
+    "r_en_pd":     g(150, 146, 0),
+    "r_nsleep_pd": g(158, 146, 0),
+    "r_drvoff_pd": g(166, 146, 0),
+    "sw_stop":     g(180, 146, 0),
+    "j_stop":      g(196, 147, 0),
+    "d_drvoff":    g(212, 146, 0),
+}
+for _n, _ in CHANNELS:
+    LAYOUT.update(channel_layout(_n, 4, CH_Y[_n]))
+
+
+def _note(x, y, text, size=2):
+    return (*g(x, y), text, size)
+
+
+NOTES = [
+    *(_note(5, CH_Y[n] - 1, f"Motorkanal {t}: DRV8316CT") for n, t in CHANNELS),
+    _note(120, 6, "Akku 5S (15-21 V): Sicherung, Verpolschutz, TVS"),
+    _note(120, 25, "3,3 V für den Mikrocontroller (AP63203WU)"),
+    _note(120, 43, "Akku: Spannung, NTC, Kennwiderstand"),
+    _note(146, 63, "STM32G474RET6 (FOC für alle drei Motoren)"),
+    _note(146, 116, "Abblockkondensatoren, Reset, BOOT0"),
+    _note(146, 136, "Treiber-Freigabe und Not-Aus"),
+    _note(146, 156, "Not-Aus zieht DRVOFF aller Treiber auf 3,3 V, unabhängig von der Firmware.\n"
+                    "Der Mikrocontroller kann über D3 zusätzlich abschalten, aber nicht einschalten.", 1.27),
+    _note(205, 63, "SWD, UART, Erweiterung"),
+]
+
+
 if __name__ == "__main__":
+    from kicad_schematic import (verify_with_kicad, write_lib_tables, write_project_file,
+                                 write_schematic)
+
     build()
     ERC()
     out = HERE / "out"
     out.mkdir(exist_ok=True)
     generate_netlist(file_=str(out / "testplatine.net"))
     print(f"Netzliste: {out / 'testplatine.net'}")
+
+    KICAD_DIR.mkdir(exist_ok=True)
+    write_lib_tables(KICAD_DIR)
+    if write_project_file(KICAD_DIR, "testplatine"):
+        print("KiCad-Projekt angelegt: kicad/testplatine.kicad_pro")
+    sch = KICAD_DIR / "testplatine.kicad_sch"
+    write_schematic(builtins.default_circuit, LAYOUT, NOTES, sch, "testplatine",
+                    title="minimo – Testplatine Motoransteuerung", paper="A2",
+                    source="testplatine.py")
+    print("Schaltplan: kicad/testplatine.kicad_sch")
+    result = verify_with_kicad(builtins.default_circuit, sch)
+    if result is None:
+        print("Hinweis: Gegenprobe mit KiCad übersprungen (kicad-cli nicht gefunden)")
+    elif result:
+        print("Gegenprobe mit KiCad: testplatine stimmt")
+    else:
+        raise SystemExit("FEHLER: testplatine – Schaltplan weicht von der Schaltung ab!")
