@@ -117,6 +117,7 @@ MICROFIT = {
     "2x1": (2, "Connector_Molex:Molex_Micro-Fit_3.0_43045-0200_2x01_P3.00mm_Horizontal", "43045-0202"),
     "2x2": (4, "Connector_Molex:Molex_Micro-Fit_3.0_43045-0400_2x02_P3.00mm_Horizontal", "43045-0402"),
     "2x3": (6, "Connector_Molex:Molex_Micro-Fit_3.0_43045-0600_2x03_P3.00mm_Horizontal", "43045-0602"),
+    "2x4": (8, "Connector_Molex:Molex_Micro-Fit_3.0_43045-0800_2x04_P3.00mm_Horizontal", "43045-0802"),
 }
 
 
@@ -604,10 +605,12 @@ def ac_valves(gnd, inputs):
       Ventilspule (Durchbruch ab 44 V) unter den 60 V des Photorelais.
     - Sicherung 1 A in der Phase vom Trafo.
     Die AC-Seite ist von der Elektronik galvanisch getrennt (1500 V eff.).
-    Stecker J14 (Micro-Fit 2x3): 1 und 4 24 V AC (Phase vom Trafo),
-    2/3/5/6 Ventil 1–4. Die Rückleitung vom Trafo geht direkt zu den Ventilen.
+    Stecker J15 Trafo (Micro-Fit 2x1): 1 Phase, 2 Rückleiter.
+    Stecker J14 Ventile (Micro-Fit 2x4): Ventil i an Pin i (geschaltet) und
+    Pin i+4 (Rückleiter), je Ventil eine Spalte, damit jedes Ventil einzeln
+    abgesteckt werden kann.
     """
-    v_in, v_ac = Net("VAC_IN"), Net("VAC")
+    v_in, v_ac, v_ret = Net("VAC_IN"), Net("VAC"), Net("VAC_RET")
     f = Part("Device", "Fuse", tag="f_ac", value="1A", footprint=FP_1206_FUSE)
     f[1, 2] += v_in, v_ac
     outs = []
@@ -625,8 +628,11 @@ def ac_valves(gnd, inputs):
                    footprint="Diode_SMD:D_SMA")
         tvs[1, 2] += v_ac, out
         outs.append(out)
-    j = microfit("j_ac", "2x3", "Ventile 24VAC")
-    j[1, 2, 3, 4, 5, 6] += v_in, outs[0], outs[1], v_in, outs[2], outs[3]
+    j = microfit("j_ac", "2x4", "Ventile 24VAC")
+    j[1, 2, 3, 4] += outs
+    j[5, 6, 7, 8] += v_ret, v_ret, v_ret, v_ret
+    jt = microfit("j_trafo", "2x1", "Trafo 24VAC")
+    jt[1, 2] += v_in, v_ret
 
 
 def onewire(v3v3, gnd, dq):
@@ -914,6 +920,7 @@ MAIN_LAYOUT = {
     "r_ssr4":     g(50, 136, 90, "A"),
     "ssr4":       g(60, 136, 0, "A"),
     "tvs_ac4":    g(72, 136, 0),
+    "j_trafo":    g(104, 112, 0, False, "R"),
     "j_ac":       g(104, 130, 0, False, "R"),
 }
 
@@ -928,7 +935,7 @@ IRRIGATION_ONLY = [
     "j_out",
     "ptc_420", "j_420", "tvs_420",
     "ptc_ow", "r_ow", "esd_ow", "j_ow",
-    "f_ac", "j_ac", *[f"{p}{i}" for i in range(1, 5) for p in ("r_ssr", "ssr", "tvs_ac")],
+    "f_ac", "j_trafo", "j_ac", *[f"{p}{i}" for i in range(1, 5) for p in ("r_ssr", "ssr", "tvs_ac")],
 ]
 # Bei der Bewässerung weggelassen: Brücke statt Buck, Windmesser, Windkopf, GNSS.
 # Regenwippe, SMT50, BMP390 und Sensorkopf können bleiben (sinnvoll fürs Gießen).

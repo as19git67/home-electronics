@@ -56,25 +56,27 @@ LOGO!Power 24 V ── J1 ── F1 3 A ── TVS ── SS34 ── VIN (24 V)
                                                                ├── J10 Relais 1–4 (ULN2003A) ── Koppelrelais (Hutschiene)
                                                                ├── J11 Ausgang (MOSFET low-side) ──── Magnetventil 24 V DC
                                                                └── PTC 50 mA ── J12 4–20 mA ── Füllstandssensor ── Shunt 120 Ω
-Trafo 24 V AC ── J14 ── F 1 A ── 4 × Photorelais CPC1019N ── J14 Ventil 1–4 ── Ventile ── Rückleitung direkt zum Trafo
+Trafo 24 V AC ── J15 ── F 1 A ── 4 × Photorelais CPC1019N ── J14 Ventil 1–4 ── Ventile ── J14 Rückleiter ── J15
 230 V ── Koppelrelais (Hutschiene, gesteuert von Relais 2 an J10) ── Trafo
                                                     +3,3 V ── PTC ── J13 1-Wire ── DS18B20
 ```
 
 ## Stecker (Molex Micro-Fit 3.0, rechtwinklig)
 
-Zusätzlich zu den Steckern der Wetterstation (Belegung dort). J10, J11, J13
-und J14 sitzen an der Unterkante neben J1, J12 oben zwischen J6 und J7. Die
-Programmierleisten sind dafür nach rechts unten gerückt.
+Zusätzlich zu den Steckern der Wetterstation (Belegung dort). J10, J11, J13,
+J14 und J15 sitzen an der Unterkante neben J1, J12 oben zwischen J6 und J7.
+Die Programmierleiste J2 sitzt dafür etwa 12 mm von der Unterkante entfernt
+über J14, J3 rechts unten.
 
-| Stecker | Leiste | Pin 1 | Pin 2 | Pin 3 | Pin 4 | Pin 5 | Pin 6 |
-|---|---|---|---|---|---|---|---|
+| Stecker | Leiste | Pin 1 | Pin 2 | Pin 3 | Pin 4 | Pin 5 | Pin 6 | Pin 7 | Pin 8 |
+|---|---|---|---|---|---|---|---|---|---|
 | J1 Versorgung | 43650-0272 (1×2) | +24 V | GND | | | | |
 | J10 Relais | 43045-0602 (2×3) | +24 V | Relais 1 | Relais 2 | +24 V | Relais 3 | Relais 4 |
 | J11 Ausgang | 43045-0202 (2×1) | +24 V | Ausgang (−) | | | | |
 | J12 4–20 mA | 43045-0202 (2×1) | Schleife + (24 V) | Schleife − (Signal) | | | | |
 | J13 1-Wire | 43045-0402 (2×2) | +3,3 V | DQ | GND | GND | | |
-| J14 Ventile 24 V AC | 43045-0602 (2×3) | 24 V AC (Trafo) | Ventil 1 | Ventil 2 | 24 V AC (Trafo) | Ventil 3 | Ventil 4 |
+| J14 Ventile 24 V AC | 43045-0802 (2×4) | Ventil 1 | Ventil 2 | Ventil 3 | Ventil 4 | Rückleiter 1 | Rückleiter 2 | Rückleiter 3 | Rückleiter 4 |
+| J15 Trafo 24 V AC | 43045-0202 (2×1) | 24 V AC (über Sicherung zu den Photorelais) | Rückleiter | | | | | | |
 
 Relais und Ausgänge schalten nach GND (low-side): Die Last hängt zwischen
 +24 V und dem Ausgangspin. Gegenstücke: Micro-Fit 43025 (2-reihig) bzw. 43645
@@ -148,8 +150,11 @@ AC 1 A Spitze dauerhaft und 3 A für 10 ms, max. 0,6 Ω, Steuerstrom max.
 Einschalten bis etwa 0,5 A (eff.). Die LED hängt über 330 Ω direkt am GPIO
 (ca. 6 mA). Je Ausgang klemmt eine bidirektionale TVS-Diode SMAJ40CA
 (Durchbruch ab 44 V) die Abschaltspitze der Spule unter den 60 V. In der
-Phase vom Trafo sitzt eine Sicherung 1 A. Die Rückleitung des Trafos geht
-direkt zu den Ventilen, die AC-Seite hat keine Verbindung zur Elektronik.
+Phase vom Trafo sitzt eine Sicherung 1 A. Die Rückleitung des Trafos kommt
+über J15 auf die Platine und geht an J14 einzeln zu jedem Ventil (Pin 1–4
+geschaltet, Pin 5–8 Rückleiter, jedes Ventil eine Spalte), so lässt sich
+jedes Ventil einzeln abstecken. Die AC-Seite hat keine Verbindung zur
+Elektronik.
 
 **Trafo nur bei Bedarf (230 V).** Nicht auf dieser Platine: Sie bleibt frei
 von Netzspannung. Stattdessen schaltet Relais 2 (J10) ein Koppelrelais oder

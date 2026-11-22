@@ -56,9 +56,10 @@ PLACE = {
     "j_ow":   (-28.0, -MF_Y, 180),    # 1-Wire (2x2)
     "j_rel":  (-12.4, -MF_Y, 180),    # Relais (2x3)
     "j_out":  (0.0, -MF_Y, 180),      # Ausgang 24 V (2x1)
-    "j_ac":   (15.2, -MF_Y, 180),     # Ventile 24 V AC (2x3)
+    "j_trafo": (9.2, -MF_Y, 180),     # Trafo 24 V AC (2x1)
+    "j_ac":   (27.4, -MF_Y, 180),     # Ventile 24 V AC mit Rückleiter (2x4)
     "esp":    (32.6, 8.0, 270),       # WROOM-32UE, U.FL-Buchse nach rechts
-    "j_prog": (21.6, 36.5, 90),       # Programmierleiste waagerecht unten (FT232 1:1)
+    "j_prog": (23.0, 24.5, 90),       # Programmierleiste waagerecht über J14 (FT232 1:1)
     "j_boot": (38.8, 36.5, 90),       # 5V / frei / GND / IO0
     # Schraubdome laut Gehäuse (Innenmaß 99 × 82, Blick auf die Bestückungsseite):
     # 7 mm von links / 16 mm von unten und 7 mm von rechts / 16 mm von oben
@@ -118,7 +119,7 @@ ZONE_INSET = 0.5
 # Breitere Leitungen für die Versorgung (Freerouting übernimmt die Netzklasse)
 # +5V-Zweig 0,5 mm; +3V3 führt an Pads mit 0,5 mm Raster (BMP390, ADS1115),
 # SMT50 und Windkopf brauchen nur wenige mA.
-POWER_NETS = ["+5V", "/BUCK_SW", "/VAC_IN", "/VAC", "/VENTIL1", "/VENTIL2", "/VENTIL3",
+POWER_NETS = ["+5V", "/BUCK_SW", "/VAC_IN", "/VAC", "/VAC_RET", "/VENTIL1", "/VENTIL2", "/VENTIL3",
               "/VENTIL4"]
 POWER_WIDTH = 0.5
 # Lastpfad der Bewässerung (24 V bis 3 A an J1, je Ausgang bis 1,5 A): 0,8 mm
