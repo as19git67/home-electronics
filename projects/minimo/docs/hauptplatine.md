@@ -56,7 +56,10 @@ Ladekontakte ─ TVS ─ P-FET ─ DOCK_IN ─ 5 mΩ ─ BQ25756 ─────
   angedocktem Mäher versorgt) und vom Mikrocontroller auswerten.
 - ~CE über 10k auf GND: Laden ist ohne Firmware freigegeben, der
   Mikrocontroller sperrt mit High.
-- I2C2 (PC4/PF0) mit 4,7k, ~INT, ~PG, STAT1, STAT2 an den Mikrocontroller.
+- I2C2 (PC4/PF0) mit 4,7k, ~INT, ~PG, STAT1, STAT2 an den Mikrocontroller. Die vier
+  Open-Drain-Leitungen haben keine externen Pull-ups mehr (spart 4 Widerstände): die
+  Firmware schaltet an PD3/PD4/PD7 und der INT-Leitung den internen Pull-up des STM32 ein.
+  REGN und DRV_SUP teilen sich einen 10-µF-Kondensator.
   Der BQ25756 wird nur aus VAC versorgt; per I2C erreichbar ist er nur,
   solange der Mäher in der Station steht.
 
@@ -87,14 +90,17 @@ gesteckt wird. Das Layout-Skript prüft die Lage geometrisch. (Bis
 | 6, 9, 14, 20, 25, 30, 34, 39 | – | GND | |
 | 8 / 10 | GPIO14 / 15 | UART0 (PL011) TX / RX, Bluetooth per Overlay aus | Nav-Platine (F9P), 33 Ω |
 | 7 / 29 | GPIO4 / 5 | UART3 (Pi 4) bzw. UART2 (Pi 5) TX / RX | STM32 USART1 PE1 / PE0, 1k |
-| 18 / 22 | GPIO24 / 25 | SWCLK / SWDIO (OpenOCD bcm2835gpio) | STM32, 1k |
-| 16 | GPIO23 | NRST | STM32, 1k |
-| 15 | GPIO22 | BOOT0 (UART-Bootloader) | STM32, 1k |
+| 18 / 22 | GPIO24 / 25 | SWCLK / SWDIO (OpenOCD bcm2835gpio) | STM32, direkt |
+| 16 | GPIO23 | NRST | STM32, direkt |
+| 15 | GPIO22 | BOOT0 (UART-Bootloader) | STM32, direkt |
 | 31 | GPIO6 | `gpio-shutdown`: STM32 fordert Herunterfahren an | PD15, 1k |
 | 37 | GPIO26 | `gpio-poweroff`: Pi ist heruntergefahren | PD9, 1k |
 
 Die 3,3 V des Pi (Pins 1, 17) bleiben offen. Die 1k-Serienwiderstände
-begrenzen den Strom, wenn eine Seite ohne Versorgung ist.
+begrenzen den Strom, wenn eine Seite ohne Versorgung ist. SWD, NRST und BOOT0 (Pi treibt
+nur Eingänge des STM32) sind ohne Widerstand direkt verbunden. Der Pi muss diese Pins
+vor dem Start auf Eingang ohne Pull setzen (`gpio=22-25=ip,np` in config.txt), sonst hält
+der Standard-Pull-down NRST und BOOT0 schwach auf Low.
 
 ### Nav-Platine
 
@@ -186,12 +192,12 @@ weiterbearbeitet; das Skript überschreibt ein vorhandenes Board nur im Ganzen.
 
 **Stand des Layouts (23.11.2026, nach Neuplatzierung mit 1,2 mm Bauteilabstand): Startpunkt, nicht fertig.** Platzierung
 und Kontur stehen, rund 90 % der Verbindungen sind geroutet. Der DRC meldet
-**44 offene Verbindungen** (vor allem die VDD-/VSS-Pins des STM32 im QFP,
+**41 offene Verbindungen** (vor allem die VDD-/VSS-Pins des STM32 im QFP,
 einige Kondensatoren im Lader und im Bereich Motor 3, einzelne +3V3- und
 VBAT-Stücke) und nur kosmetische Silkscreen-Warnungen. Diese Reste müssen in
 KiCad von Hand fertig gelegt werden, bevor Fertigungsdaten bestellt werden.
 `tools/rest_dump.py`, `rest_route.py` und `rest_apply.py` (Rasterrouter für die Reste)
-haben Reste geschlossen (75 → 44 offen). 20 Bahnen halten nur 0,15 statt 0,2 mm Abstand zu den Bohrungen am Rand (copper_edge_clearance), von Hand nachziehen. Die übrigen liegen in Taschen, die von
+haben Reste geschlossen (75 → 41 offen). 13 Bahnen halten nur 0,15 statt 0,2 mm Abstand zu den Bohrungen am Rand (copper_edge_clearance), von Hand nachziehen. Die übrigen liegen in Taschen, die von
 Kupfer anderer Netze umschlossen sind (Lader und Motor 3, STM32-Pins): dort hilft nur
 mehr Platz, also Bauteile umsetzen oder von Hand in KiCad nachziehen.
 Außerdem ist die Leistungsführung (Ladepfad 3 A, Motorströme) noch nicht von

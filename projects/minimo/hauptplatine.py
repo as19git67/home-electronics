@@ -216,8 +216,8 @@ def charger(gnd, v3v3, dock_in, vbat, bat_prot, ctl):
                  footprint="Diode_SMD:D_SOD-123")
         d["A"] += regn
         d["K"] += b
-    cap("chg_c_regn", "4.7uF 16V")[1, 2] += regn, gnd
-    cap("chg_c_drv", "4.7uF 16V")[1, 2] += regn, gnd
+    # REGN und DRV_SUP liegen am selben Netz: ein 10-µF-Kondensator statt 2x 4,7 µF
+    cap("chg_c_regn", "10uF 16V")[1, 2] += regn, gnd
     for i in (1, 2):
         cap(f"chg_c_in{i}", "10uF 50V", FP_C1210)[1, 2] += vin, gnd
         cap(f"chg_c_out{i}", "10uF 50V", FP_C1210)[1, 2] += vbat, gnd
@@ -273,9 +273,10 @@ def charger(gnd, v3v3, dock_in, vbat, bat_prot, ctl):
     u["SDA"] += ctl["sda"]
     res("chg_r_scl", "4.7k")[1, 2] += v3v3, ctl["scl"]
     res("chg_r_sda", "4.7k")[1, 2] += v3v3, ctl["sda"]
+    # Open-Drain-Ausgänge ~INT, ~PG, STAT1/2: Pull-ups übernimmt der Mikrocontroller
+    # (interner Pull-up der Eingänge, siehe docs/hauptplatine.md)
     for nm, key in (("~{INT}", "int"), ("~{PG}", "pg"), ("STAT1", "stat1"), ("STAT2", "stat2")):
         u[nm] += ctl[key]
-        res(f"chg_r_{key}", "10k")[1, 2] += v3v3, ctl[key]
 
 
 # ---------------------------------------------------------------------------
@@ -314,7 +315,7 @@ def supply_5v(vbat, v5, v3v3, gnd, pwr_off, pg):
     # FB: 1,0 V x (1 + 100k/24,3k) = 5,12 V (Reserve für Kabel und Steckverbinder)
     res("r_5v_fb1", "100k")[1, 2] += v5, fb
     res("r_5v_fb2", "24.3k")[1, 2] += fb, gnd
-    for i in range(1, 5):
+    for i in range(1, 4):
         cap(f"c_5v_out{i}", "22uF 10V", "Capacitor_SMD:C_1206_3216Metric")[1, 2] += v5, gnd
     Part("Device", "C_Polarized", tag="c_5v_bulk", value="220uF 10V",
          footprint="Capacitor_SMD:CP_Elec_6.3x7.7")[1, 2] += v5, gnd
@@ -345,14 +346,19 @@ def raspberry_pi(v5, gnd, s):
         10: ("PI_GPIO15", s["nav_rx"], "33"),     # RXD0 <- F9P
         7: ("PI_GPIO4", s["mcu_rx"], "1k"),       # UART3 (Pi 4) / UART2 (Pi 5) TX -> STM32
         29: ("PI_GPIO5", s["mcu_tx"], "1k"),      # RX <- STM32
-        18: ("PI_GPIO24", s["swclk"], "1k"),      # SWD per OpenOCD (bcm2835gpio)
-        22: ("PI_GPIO25", s["swdio"], "1k"),
-        16: ("PI_GPIO23", s["nrst"], "1k"),
-        15: ("PI_GPIO22", s["boot0"], "1k"),
+        # SWD, NRST, BOOT0: Pi treibt nur Eingänge des Mikrocontrollers, direkt verbunden
+        # (Pi-Pins vor dem Start per config.txt auf Eingang ohne Pull: gpio=22-25=ip,np)
+        18: ("PI_GPIO24", s["swclk"], None),      # SWD per OpenOCD (bcm2835gpio)
+        22: ("PI_GPIO25", s["swdio"], None),
+        16: ("PI_GPIO23", s["nrst"], None),
+        15: ("PI_GPIO22", s["boot0"], None),
         31: ("PI_GPIO6", s["shutdown_req"], "1k"),   # gpio-shutdown: STM32 fordert an
         37: ("PI_GPIO26", s["pi_alive"], "1k"),      # gpio-poweroff: Pi ist unten
     }
     for n, (pin_name, net, r_val) in links.items():
+        if r_val is None:
+            used[n] = net
+            continue
         pn = Net(pin_name)
         used[n] = pn
         res(f"r_pi_{n}", r_val)[1, 2] += pn, net
@@ -712,11 +718,11 @@ col(["chg_r_ac", "chg_r_acp", "chg_r_acn", "chg_r_uv1", "chg_r_uv2", "chg_r_uv3"
 row(["chg_c_vac", "chg_c_acp", "chg_c_acn", "chg_c_acd"], 232, 62, dx=5)
 row(["chg_r_ichg_f", "chg_r_ichg", "chg_c_ichg", "chg_r_ilim_f", "chg_r_ilim",
      "chg_c_ilim", "chg_r_fsw", "chg_r_ts1", "chg_r_ts2", "chg_r_ce"], 236, 96)
-row(["chg_r_scl", "chg_r_sda", "chg_r_int", "chg_r_pg", "chg_r_stat1", "chg_r_stat2"],
+row(["chg_r_scl", "chg_r_sda"],
     236, 108)
 row(["chg_q1", "chg_q2", "chg_q3", "chg_q4"], 280, 38, dx=12)
 LAYOUT["chg_l"] = g(300, 30, 90)
-row(["chg_c_bt1", "chg_c_bt2", "chg_c_regn", "chg_c_drv"], 284, 50)
+row(["chg_c_bt1", "chg_c_bt2", "chg_c_regn"], 284, 50)
 LAYOUT["chg_d_bt1"] = g(312, 48, 0)
 LAYOUT["chg_d_bt2"] = g(312, 54, 0)
 row(["chg_c_in1", "chg_c_in2", "chg_c_in_hf", "chg_c_out1", "chg_c_out2", "chg_c_out_hf"],
@@ -732,13 +738,13 @@ LAYOUT["q_5v_off"] = g(276, 146, 0)
 LAYOUT["c_5v_bst"] = g(278, 122, 90)
 LAYOUT["c_5v_vcc"] = g(284, 132, 0)
 LAYOUT["l_5v"] = g(294, 126, 90)
-row(["r_5v_fb1", "r_5v_fb2", "c_5v_out1", "c_5v_out2", "c_5v_out3", "c_5v_out4",
+row(["r_5v_fb1", "r_5v_fb2", "c_5v_out1", "c_5v_out2", "c_5v_out3",
      "c_5v_bulk", "r_5v_pg"], 284, 146, dx=5)
 note(234, 116, "5,1 V / 4 A für Pi und Nav-Platine (LMR33640), Mikrocontroller kann abschalten")
 
 # Pi und Nav-Platine (unten rechts)
 LAYOUT["j_pi"] = g(300, 190, 0, "A")
-for i, n in enumerate((7, 8, 10, 15, 16, 18, 22, 29, 31, 37)):
+for i, n in enumerate((7, 8, 10, 29, 31, 37)):
     LAYOUT[f"r_pi_{n}"] = g(262, 168 + 4 * i, 90)
 note(256, 160, "Raspberry Pi 4/5, kopfüber auf der Buchse (Pi-Pin n = Pad n)")
 LAYOUT["j_nav"] = g(232, 172, 0, "A")
