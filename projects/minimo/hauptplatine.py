@@ -491,22 +491,43 @@ def usb(gnd, dm, dp, vbus_sense):
 # ---------------------------------------------------------------------------
 # Ein/Aus: Taster der Folientastatur, Selbsthaltung über den Mikrocontroller
 # ---------------------------------------------------------------------------
-def power_switch(vbat, v3v3, gnd, en, pwr_hold, pwr_btn):
-    """Taster (gegen GND) zieht über einen PNP den EN-Eingang des 3,3-V-Wandlers hoch.
-    Sobald der Mikrocontroller läuft, hält er EN über PWR_HOLD (Diode) und liest den
-    Taster über eine Diode am Pin (interner Pull-up). Lässt er PWR_HOLD los und ist der
-    Taster nicht gedrückt, zieht der 100k EN auf Low: der Wandler und damit alles
-    dahinter sind aus (Ruhestrom nur Leckstrom)."""
-    j = Part("Connector_Generic", "Conn_01x02", tag="j_pwr", value="Power-Taster (Platzhalter)",
-             footprint="Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")
+def power_switch(vbat, v3v3, gnd, en, pwr_hold, pwr_sense):
+    """Power-Taster der Folientastatur (Pin 2 und 4 gegen Masse Pin 1: im Ruhezustand ca.
+    11k, gedrückt ca. 0,5k, an der Originalplatine gemessen) schaltet über einen PNP den
+    EN-Eingang des 3,3-V-Wandlers ein. 3,3k von VBAT auf die Taste: Ruhe 0,77 VBAT, gedrückt
+    0,13 VBAT; die 8,2-V-Zenerdiode im Basispfad schaltet erst ab etwa 9 V Differenz, also
+    nur beim Drücken. Sobald der Mikrocontroller läuft, hält er EN über PWR_HOLD (Diode) und
+    liest den Taster über einen Teiler am Kollektor (hoch = gedrückt). Lässt er PWR_HOLD los
+    und ist der Taster nicht gedrückt, zieht der 100k EN auf Low: der Wandler und alles
+    dahinter sind aus."""
+    # Folie: 17 mm breit, 16 Kontakte (2 außen unbelegt), Raster ca. 1,0 mm -> FFC 16-polig
+    # (Platzhalter, Raster und Pinnummern noch zu bestätigen)
+    j = Part("Connector_Generic", "Conn_01x16", tag="j_pwr", value="Folientastatur (FFC 16, 1,0 mm)",
+             footprint="Connector_FFC-FPC:Molex_200528-0160_1x16-1MP_P1.00mm_Horizontal")
     btn = Net("PWR_BTN")
-    j[1, 2] += btn, gnd
-    res("r_pwr_pu", "100k")[1, 2] += vbat, btn
+    for n in range(1, 17):
+        j[n] += NC
+    j[1] += gnd                 # quadratisches Pad = Masse
+    raw = Net("PWR_RAW")
+    j[2] += raw                 # Power-Taster (Pin 2 und 4 parallel)
+    j[4] += raw
+    # Entstörung des Folienkabels (Antenne): TVS 24 V und 10 nF direkt am Stecker, dahinter 100R
+    Part("Device", "D_TVS", tag="d_pwr_tvs", value="24V TVS bidirektional SOD-323",
+         footprint="Diode_SMD:D_SOD-323")[1, 2] += raw, gnd
+    cap("c_pwr_f", "10nF 50V")[1, 2] += raw, gnd
+    res("r_pwr_f", "100")[1, 2] += raw, btn
+    Part("Device", "R", tag="r_pwr_pu", value="3.3k 1/4W",
+         footprint="Resistor_SMD:R_1206_3216Metric")[1, 2] += vbat, btn
     q = Part("Transistor_BJT", "BC857", tag="q_pwr", value="BC857", footprint=FP_SOT23)
     q["E"] += vbat
-    base = Net("PWR_BASE")
+    base, zn = Net("PWR_BASE"), Net("PWR_Z")
     q["B"] += base
-    res("r_pwr_b", "10k")[1, 2] += btn, base
+    res("r_pwr_be", "100k")[1, 2] += vbat, base
+    res("r_pwr_b", "10k")[1, 2] += base, zn
+    z = Part("Device", "D_Zener", tag="z_pwr", value="BZT52C8V2",
+             footprint="Diode_SMD:D_SOD-123")
+    z["K"] += zn
+    z["A"] += btn
     col_n = Net("PWR_COLL")
     q["C"] += col_n
     def schottky(tag, a, k):
@@ -516,7 +537,9 @@ def power_switch(vbat, v3v3, gnd, en, pwr_hold, pwr_btn):
         d["K"] += k
     schottky("d_pwr_btn", col_n, en)       # Taster -> EN
     schottky("d_pwr_hold", pwr_hold, en)   # Mikrocontroller hält EN
-    schottky("d_pwr_sense", pwr_btn, btn)  # Taster lesen (Pull-up im Mikrocontroller)
+    # Taster lesen: Kollektor 21 V gedrückt -> 3,9 V (FT-Pin), 15 V -> 2,6 V; sonst 0 V
+    res("r_pwr_s1", "220k")[1, 2] += col_n, pwr_sense
+    res("r_pwr_s2", "47k")[1, 2] += pwr_sense, gnd
     res("r_pwr_en_pd", "100k")[1, 2] += en, gnd
 
 
@@ -596,11 +619,11 @@ def build():
     hall = {i: [Net(f"M{i}_H{k}") for k in (1, 2, 3)] for i in (1, 2, 3)}
     cs = {i: [Net(f"M{i}_I{x}") for x in "ABC"] for i in (1, 2, 3)}
     tp.motor_channel(1, "Mähmotor", vbat, v3v3, gnd, pwm[1], hall[1], cs[1], en, nsleep,
-                     drvoff, nfault[0], gain_low=True, pins10=True)
+                     drvoff, nfault[0], gain_low=True, pins10=True, hall_jumper=True)
     tp.motor_channel(2, "Rad links", vbat, v3v3, gnd, pwm[2], hall[2], cs[2], en, nsleep,
-                     drvoff, nfault[1], gain_low=False)
+                     drvoff, nfault[1], gain_low=False, hall_jumper=True)
     tp.motor_channel(3, "Rad rechts", vbat, v3v3, gnd, pwm[3], hall[3], cs[3], en, nsleep,
-                     drvoff, nfault[2], gain_low=False)
+                     drvoff, nfault[2], gain_low=False, hall_jumper=True)
 
     s = {k: Net(n) for k, n in {
         "nav_tx": "NAV_TX", "nav_rx": "NAV_RX", "mcu_tx": "PI_UART_TX", "mcu_rx": "PI_UART_RX",
@@ -708,7 +731,7 @@ def col(tags, x, y, dy=4, rot=90):
 
 # Motorkanäle links (wie Testplatine)
 for _n, _t in tp.CHANNELS:
-    LAYOUT.update(tp.channel_layout(_n, 4, tp.CH_Y[_n]))
+    LAYOUT.update(tp.channel_layout(_n, 4, tp.CH_Y[_n], hall_jumper=True))
     note(5, tp.CH_Y[_n] - 1, f"Motorkanal {_t}: DRV8316CT")
 
 # Akku, 3,3 V, Akkumessung (oben Mitte, wie Testplatine)
@@ -730,11 +753,11 @@ note(150, 66, "STM32G474VET6 (LQFP-100)")
 note(138, 160, "Abblockkondensatoren, Reset, BOOT0")
 LAYOUT["j_swd"] = g(226, 76, 0)
 LAYOUT["j_ext"] = g(226, 92, 0)
-row(["r_pwr_pu", "r_pwr_b", "r_pwr_en_pd", "d_pwr_btn", "d_pwr_hold", "d_pwr_sense"], 340, 46,
-    dx=10)
-LAYOUT["q_pwr"] = g(404, 46, 0)
+row(["r_pwr_pu", "r_pwr_be", "r_pwr_b", "z_pwr", "r_pwr_en_pd", "d_pwr_btn", "d_pwr_hold",
+     "r_pwr_s1", "r_pwr_s2", "r_pwr_f", "c_pwr_f", "d_pwr_tvs"], 340, 46, dx=10)
+LAYOUT["q_pwr"] = g(440, 46, 0)
 LAYOUT["j_pwr"] = g(340, 66, 0)
-note(340, 34, "Ein/Aus: Taster mit Selbsthaltung über PD5, Taster lesen PD6")
+note(340, 34, "Ein/Aus: Taster der Folie (Pin 2+4) mit Selbsthaltung über PD5, Taster lesen PD6 (hoch = gedrückt)")
 LAYOUT["r_led"] = g(220, 110, 90)
 LAYOUT["led"] = g(228, 110, 180)
 note(220, 68, "SWD, Erweiterung, LED")

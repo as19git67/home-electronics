@@ -103,7 +103,8 @@ def ch(n):
     return [f"{p}_{t}" for t in (
         "c_vm", "c_vm_hf", "c_cp", "c_fly", "c_avdd", "l_bk", "c_bk", "r_mode", "r_nfault",
         "c_vref", "r_soa", "r_sob", "r_soc", "c_soa", "c_sob", "c_soc",
-        "r_h1_pu", "r_h2_pu", "r_h3_pu", "r_h1", "r_h2", "r_h3", "c_h1", "c_h2", "c_h3")]
+        "r_h1_pu", "r_h2_pu", "r_h3_pu", "r_h1", "r_h2", "r_h3", "c_h1", "c_h2", "c_h3",
+        "jp_hall")]
 
 
 GROUPS = [
@@ -126,8 +127,13 @@ GROUPS = [
     (["u_3v3", "l_3v3", "c_3v3_in", "c_3v3_in_hf", "c_3v3_bst", "c_3v3_out1", "c_3v3_out2"],
      [(36.0, 8.0, 60.0, 22.0)]),
     (["j_ext"], [(34.6, 0.8, 65.0, 7.5)]),
-    (["j_pwr", "q_pwr", "r_pwr_pu", "r_pwr_b", "r_pwr_en_pd", "d_pwr_btn", "d_pwr_hold",
-      "d_pwr_sense"], [(60.0, 8.0, 82.0, 22.0), (12.0, 76.0, 33.0, 86.0)]),
+    (["j_pwr"], [(1.0, 1.0, 34.0, 12.0), (96.0, 1.0, 140.0, 12.0), (115.0, 96.0, 160.0, 101.0),
+                 (36.0, 22.0, 56.0, 43.0), (60.0, 8.0, 92.0, 22.0)]),
+    (["d_pwr_tvs", "c_pwr_f", "r_pwr_f"], [(60.0, 8.0, 92.0, 22.0)]),   # am Folienstecker
+    (["q_pwr", "r_pwr_pu", "r_pwr_be", "r_pwr_b", "z_pwr", "r_pwr_en_pd", "d_pwr_btn",
+      "d_pwr_hold", "r_pwr_s1", "r_pwr_s2"],
+     [(60.0, 8.0, 92.0, 22.0), (12.0, 76.0, 33.0, 86.0),
+                                              (92.0, 24.0, 125.0, 54.0), (125.0, 38.0, 165.0, 57.0)]),
     (["j_swd", "j_stop", "j_rain", "r_rain_pu", "c_rain"], [(36.0, 22.0, 56.0, 43.0),
                                                                      (12.0, 66.0, 33.0, 76.0)]),
     (["u_usb_esd", "r_usb_cc1", "r_usb_cc2", "r_usb_vbus_hi", "r_usb_vbus_lo"],
