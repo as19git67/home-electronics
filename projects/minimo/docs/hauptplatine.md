@@ -56,7 +56,10 @@ Ladekontakte ─ TVS ─ P-FET ─ DOCK_IN ─ 5 mΩ ─ BQ25756 ─────
   angedocktem Mäher versorgt) und vom Mikrocontroller auswerten.
 - ~CE über 10k auf GND: Laden ist ohne Firmware freigegeben, der
   Mikrocontroller sperrt mit High.
-- I2C2 (PC4/PF0) mit 4,7k, ~INT, ~PG, STAT1, STAT2 an den Mikrocontroller.
+- I2C2 (PC4/PF0) mit 4,7k, ~INT, ~PG, STAT1, STAT2 an den Mikrocontroller. Die vier
+  Open-Drain-Leitungen haben keine externen Pull-ups mehr (spart 4 Widerstände): die
+  Firmware schaltet an PD3/PD4/PD7 und der INT-Leitung den internen Pull-up des STM32 ein.
+  REGN und DRV_SUP teilen sich einen 10-µF-Kondensator.
   Der BQ25756 wird nur aus VAC versorgt; per I2C erreichbar ist er nur,
   solange der Mäher in der Station steht.
 
@@ -87,19 +90,34 @@ gesteckt wird. Das Layout-Skript prüft die Lage geometrisch. (Bis
 | 6, 9, 14, 20, 25, 30, 34, 39 | – | GND | |
 | 8 / 10 | GPIO14 / 15 | UART0 (PL011) TX / RX, Bluetooth per Overlay aus | Nav-Platine (F9P), 33 Ω |
 | 7 / 29 | GPIO4 / 5 | UART3 (Pi 4) bzw. UART2 (Pi 5) TX / RX | STM32 USART1 PE1 / PE0, 1k |
-| 18 / 22 | GPIO24 / 25 | SWCLK / SWDIO (OpenOCD bcm2835gpio) | STM32, 1k |
-| 16 | GPIO23 | NRST | STM32, 1k |
-| 15 | GPIO22 | BOOT0 (UART-Bootloader) | STM32, 1k |
+| 18 / 22 | GPIO24 / 25 | SWCLK / SWDIO (OpenOCD bcm2835gpio) | STM32, direkt |
+| 16 | GPIO23 | NRST | STM32, direkt |
+| 15 | GPIO22 | BOOT0 (UART-Bootloader) | STM32, direkt |
 | 31 | GPIO6 | `gpio-shutdown`: STM32 fordert Herunterfahren an | PD15, 1k |
 | 37 | GPIO26 | `gpio-poweroff`: Pi ist heruntergefahren | PD9, 1k |
 
 Die 3,3 V des Pi (Pins 1, 17) bleiben offen. Die 1k-Serienwiderstände
-begrenzen den Strom, wenn eine Seite ohne Versorgung ist.
+begrenzen den Strom, wenn eine Seite ohne Versorgung ist. SWD, NRST und BOOT0 (Pi treibt
+nur Eingänge des STM32) sind ohne Widerstand direkt verbunden. Der Pi muss diese Pins
+vor dem Start auf Eingang ohne Pull setzen (`gpio=22-25=ip,np` in config.txt), sonst hält
+der Standard-Pull-down NRST und BOOT0 schwach auf Low.
 
 ### Nav-Platine
 
 Micro-Fit 3.0 2×2 wie J9 der Wetterstation: 1 +5 V über PTC 0,5 A,
 2 TX (Pi → F9P), 3 GND, 4 RX (F9P → Pi).
+
+### Ein/Aus (Power-Taster mit Selbsthaltung)
+
+Der Originalmäher schaltet mit dem Power-Taster der Folientastatur. Hier: Der Taster
+(gegen GND, Platzhalter-Stiftleiste `J_PWR`, Pinbelegung der Folie noch unbekannt) zieht
+über 10k die Basis eines PNP (BC857, Emitter an VBAT) nach unten; dieser legt über eine
+BAT54 EN des 3,3-V-Wandlers (AP63203) auf VBAT. Sobald der STM32 läuft, hält er EN über PD5
+(`PWR_HOLD`, BAT54) und liest den Taster an PD6 (BAT54, interner Pull-up). Beim Ausschalten
+lässt die Firmware PD5 los (und schaltet vorher den Pi über `gpio-shutdown` und PD14 ab);
+ist der Taster nicht gedrückt, zieht ein 100k EN auf Low, der Mäher ist stromlos bis auf
+Leckströme. Beim Einschalten muss die Firmware PD5 innerhalb der Tasterdauer setzen.
+Offen: Belegung der Folientastatur, Entprellung/Langdruck in der Firmware.
 
 ### Sensoren und Sonstiges
 
@@ -120,7 +138,7 @@ Micro-Fit 3.0 2×2 wie J9 der Wetterstation: 1 +5 V über PTC 0,5 A,
 - **USB-C** nur für die Entwicklung am Desktop (STM32 USB FS, Takt aus
   HSI48 mit CRS, kein Quarz). VBUS versorgt nichts, wird nur über 10k/20k
   an PE8 erkannt. ESD USBLC6-2SC6.
-- SWD-Stiftleiste, Erweiterungsleiste mit PA4 PA5 PC5 PC6 PC9 PD5 PD6 PD11,
+- SWD-Stiftleiste, Erweiterungsleiste mit PA4 PA5 PC5 PC6 PC9 PD11,
   Status-LED an PF1.
 
 ## Pinbelegung STM32G474VET6
@@ -184,12 +202,16 @@ GND- und VBAT-Pads über kurze Leitungen mit Via an die Innenlagen an, wo
 Freerouting das nicht geschafft hat. Danach wird das Board in KiCad
 weiterbearbeitet; das Skript überschreibt ein vorhandenes Board nur im Ganzen.
 
-**Stand des Layouts (22.11.2026): Startpunkt, nicht fertig.** Platzierung
+**Stand des Layouts (23.11.2026, nach Neuplatzierung mit 1,2 mm Bauteilabstand): Startpunkt, nicht fertig.** Platzierung
 und Kontur stehen, rund 90 % der Verbindungen sind geroutet. Der DRC meldet
-**75 offene Verbindungen** (vor allem die VDD-/VSS-Pins des STM32 im QFP,
+**40 offene Verbindungen** (vor allem die VDD-/VSS-Pins des STM32 im QFP,
 einige Kondensatoren im Lader und im Bereich Motor 3, einzelne +3V3- und
 VBAT-Stücke) und nur kosmetische Silkscreen-Warnungen. Diese Reste müssen in
 KiCad von Hand fertig gelegt werden, bevor Fertigungsdaten bestellt werden.
+`tools/rest_dump.py`, `rest_route.py` und `rest_apply.py` (Rasterrouter für die Reste)
+haben Reste geschlossen (75 → 40 offen). 6 Bahnen halten nur 0,15 statt 0,2 mm Abstand zu den Bohrungen am Rand (copper_edge_clearance), von Hand nachziehen. Die übrigen liegen in Taschen, die von
+Kupfer anderer Netze umschlossen sind (Lader und Motor 3, STM32-Pins): dort hilft nur
+mehr Platz, also Bauteile umsetzen oder von Hand in KiCad nachziehen.
 Außerdem ist die Leistungsführung (Ladepfad 3 A, Motorströme) noch nicht von
 Hand geprüft und nachgezogen.
 

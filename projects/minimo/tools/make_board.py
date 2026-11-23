@@ -112,13 +112,12 @@ GROUPS = [
     (["chg_q1", "chg_q2", "chg_l", "chg_q3", "chg_q4", "chg_r_ac", "chg_c_in1", "chg_c_in2",
       "chg_c_in_hf", "chg_c_out1", "chg_c_out2", "chg_c_out_hf", "chg_c_vac"],
      [(68.0, 66.0, 86.0, 100.5), (40.0, 90.0, 68.0, 100.5)]),
-    (["chg_c_bt1", "chg_c_bt2", "chg_d_bt1", "chg_d_bt2", "chg_c_regn", "chg_c_drv",
+    (["chg_c_bt1", "chg_c_bt2", "chg_d_bt1", "chg_d_bt2", "chg_c_regn",
       "chg_r_acp", "chg_r_acn", "chg_c_acp", "chg_c_acn", "chg_c_acd",
       "chg_r_uv1", "chg_r_uv2", "chg_r_uv3", "chg_r_srp", "chg_r_srn", "chg_c_srp", "chg_c_srn",
       "chg_c_srd", "chg_r_fb1", "chg_r_fb2", "chg_r_ichg_f", "chg_r_ichg", "chg_c_ichg",
       "chg_r_ilim_f", "chg_r_ilim", "chg_c_ilim", "chg_r_fsw", "chg_r_ts1", "chg_r_ts2",
-      "chg_r_ce", "chg_r_scl", "chg_r_sda", "chg_r_int", "chg_r_pg", "chg_r_stat1",
-      "chg_r_stat2"],
+      "chg_r_ce", "chg_r_scl", "chg_r_sda"],
      [(41.0, 67.0, 68.0, 90.0)]),
     (["c_vdd1", "c_vdd2", "c_vdd3", "c_vdd4", "c_vdd5", "c_vdd_bulk", "c_vdda", "c_vdda_hf",
       "c_nrst", "r_boot0", "r_en_pd", "r_nsleep_pd", "r_drvoff_pd", "d_drvoff", "q_stop",
@@ -127,18 +126,20 @@ GROUPS = [
     (["u_3v3", "l_3v3", "c_3v3_in", "c_3v3_in_hf", "c_3v3_bst", "c_3v3_out1", "c_3v3_out2"],
      [(36.0, 8.0, 60.0, 22.0)]),
     (["j_ext"], [(34.6, 0.8, 65.0, 7.5)]),
+    (["j_pwr", "q_pwr", "r_pwr_pu", "r_pwr_b", "r_pwr_en_pd", "d_pwr_btn", "d_pwr_hold",
+      "d_pwr_sense"], [(60.0, 8.0, 82.0, 22.0), (12.0, 76.0, 33.0, 86.0)]),
     (["j_swd", "j_stop", "j_rain", "r_rain_pu", "c_rain"], [(36.0, 22.0, 56.0, 43.0),
                                                                      (12.0, 66.0, 33.0, 76.0)]),
     (["u_usb_esd", "r_usb_cc1", "r_usb_cc2", "r_usb_vbus_hi", "r_usb_vbus_lo"],
      [(78.0, 2.0, 92.0, 22.0)]),
     (["u_5v", "l_5v", "c_5v_in1", "c_5v_in2", "c_5v_in_hf", "c_5v_bst", "c_5v_vcc",
-      "r_5v_fb1", "r_5v_fb2", "c_5v_out1", "c_5v_out2", "c_5v_out3", "c_5v_out4", "c_5v_bulk",
+      "r_5v_fb1", "r_5v_fb2", "c_5v_out1", "c_5v_out2", "c_5v_out3", "c_5v_bulk",
       "r_5v_pg", "r_5v_en_hi", "r_5v_en_lo", "q_5v_off", "r_5v_off_pd"],
      [(92.0, 2.0, 125.0, 24.0), (92.0, 54.0, 111.0, 66.0)]),
     (["q_rev", "z_rev", "r_rev_gate", "tvs", "chg_r_bat", "r_vbat_hi", "r_vbat_lo", "c_vbat",
       "r_ntc_pu", "c_ntc", "r_id_pu", "c_id"],
      [(140.0, 1.0, 172.0, 22.0), (125.0, 18.0, 140.0, 23.0)]),
-    ([f"r_pi_{n}" for n in (7, 8, 10, 15, 16, 18, 22, 29, 31, 37)] + ["f_nav", "c_nav"],
+    ([f"r_pi_{n}" for n in (7, 8, 10, 29, 31, 37)] + ["f_nav", "c_nav"],
      [(115.0, 30.0, 165.0, 37.0)]),
     (["c_imu_vdd", "c_imu_vddio", "c_imu_bulk"], [(140.0, 44.0, 160.0, 56.0)]),
     (ch(1), [(124.0, 57.0, 162.0, 79.0)]),
@@ -285,7 +286,7 @@ class Placer:
     def free(self, b):
         return inside_board(b) and not any(overlaps(b, t) for t in self.taken)
 
-    def pack(self, fps, regions, gap=0.5):
+    def pack(self, fps, regions, gap=1.2):
         """Regal-Packen mit Hindernisprüfung: Reihen von oben nach unten."""
         rest = list(fps)
         for (x0, y0, x1, y1) in regions:
