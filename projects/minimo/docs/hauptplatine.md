@@ -107,6 +107,18 @@ der Standard-Pull-down NRST und BOOT0 schwach auf Low.
 Micro-Fit 3.0 2×2 wie J9 der Wetterstation: 1 +5 V über PTC 0,5 A,
 2 TX (Pi → F9P), 3 GND, 4 RX (F9P → Pi).
 
+### Ein/Aus (Power-Taster mit Selbsthaltung)
+
+Der Originalmäher schaltet mit dem Power-Taster der Folientastatur. Hier: Der Taster
+(gegen GND, Platzhalter-Stiftleiste `J_PWR`, Pinbelegung der Folie noch unbekannt) zieht
+über 10k die Basis eines PNP (BC857, Emitter an VBAT) nach unten; dieser legt über eine
+BAT54 EN des 3,3-V-Wandlers (AP63203) auf VBAT. Sobald der STM32 läuft, hält er EN über PD5
+(`PWR_HOLD`, BAT54) und liest den Taster an PD6 (BAT54, interner Pull-up). Beim Ausschalten
+lässt die Firmware PD5 los (und schaltet vorher den Pi über `gpio-shutdown` und PD14 ab);
+ist der Taster nicht gedrückt, zieht ein 100k EN auf Low, der Mäher ist stromlos bis auf
+Leckströme. Beim Einschalten muss die Firmware PD5 innerhalb der Tasterdauer setzen.
+Offen: Belegung der Folientastatur, Entprellung/Langdruck in der Firmware.
+
 ### Sensoren und Sonstiges
 
 - **IMU** LSM6DS3TR-C an SPI4 (PE12 SCK, PE13 MISO, PE14 MOSI, PE11 CS),
@@ -126,7 +138,7 @@ Micro-Fit 3.0 2×2 wie J9 der Wetterstation: 1 +5 V über PTC 0,5 A,
 - **USB-C** nur für die Entwicklung am Desktop (STM32 USB FS, Takt aus
   HSI48 mit CRS, kein Quarz). VBUS versorgt nichts, wird nur über 10k/20k
   an PE8 erkannt. ESD USBLC6-2SC6.
-- SWD-Stiftleiste, Erweiterungsleiste mit PA4 PA5 PC5 PC6 PC9 PD5 PD6 PD11,
+- SWD-Stiftleiste, Erweiterungsleiste mit PA4 PA5 PC5 PC6 PC9 PD11,
   Status-LED an PF1.
 
 ## Pinbelegung STM32G474VET6
@@ -192,12 +204,12 @@ weiterbearbeitet; das Skript überschreibt ein vorhandenes Board nur im Ganzen.
 
 **Stand des Layouts (23.11.2026, nach Neuplatzierung mit 1,2 mm Bauteilabstand): Startpunkt, nicht fertig.** Platzierung
 und Kontur stehen, rund 90 % der Verbindungen sind geroutet. Der DRC meldet
-**41 offene Verbindungen** (vor allem die VDD-/VSS-Pins des STM32 im QFP,
+**40 offene Verbindungen** (vor allem die VDD-/VSS-Pins des STM32 im QFP,
 einige Kondensatoren im Lader und im Bereich Motor 3, einzelne +3V3- und
 VBAT-Stücke) und nur kosmetische Silkscreen-Warnungen. Diese Reste müssen in
 KiCad von Hand fertig gelegt werden, bevor Fertigungsdaten bestellt werden.
 `tools/rest_dump.py`, `rest_route.py` und `rest_apply.py` (Rasterrouter für die Reste)
-haben Reste geschlossen (75 → 41 offen). 13 Bahnen halten nur 0,15 statt 0,2 mm Abstand zu den Bohrungen am Rand (copper_edge_clearance), von Hand nachziehen. Die übrigen liegen in Taschen, die von
+haben Reste geschlossen (75 → 40 offen). 6 Bahnen halten nur 0,15 statt 0,2 mm Abstand zu den Bohrungen am Rand (copper_edge_clearance), von Hand nachziehen. Die übrigen liegen in Taschen, die von
 Kupfer anderer Netze umschlossen sind (Lader und Motor 3, STM32-Pins): dort hilft nur
 mehr Platz, also Bauteile umsetzen oder von Hand in KiCad nachziehen.
 Außerdem ist die Leistungsführung (Ladepfad 3 A, Motorströme) noch nicht von

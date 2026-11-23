@@ -489,6 +489,38 @@ def usb(gnd, dm, dp, vbus_sense):
 
 
 # ---------------------------------------------------------------------------
+# Ein/Aus: Taster der Folientastatur, Selbsthaltung über den Mikrocontroller
+# ---------------------------------------------------------------------------
+def power_switch(vbat, v3v3, gnd, en, pwr_hold, pwr_btn):
+    """Taster (gegen GND) zieht über einen PNP den EN-Eingang des 3,3-V-Wandlers hoch.
+    Sobald der Mikrocontroller läuft, hält er EN über PWR_HOLD (Diode) und liest den
+    Taster über eine Diode am Pin (interner Pull-up). Lässt er PWR_HOLD los und ist der
+    Taster nicht gedrückt, zieht der 100k EN auf Low: der Wandler und damit alles
+    dahinter sind aus (Ruhestrom nur Leckstrom)."""
+    j = Part("Connector_Generic", "Conn_01x02", tag="j_pwr", value="Power-Taster (Platzhalter)",
+             footprint="Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")
+    btn = Net("PWR_BTN")
+    j[1, 2] += btn, gnd
+    res("r_pwr_pu", "100k")[1, 2] += vbat, btn
+    q = Part("Transistor_BJT", "BC857", tag="q_pwr", value="BC857", footprint=FP_SOT23)
+    q["E"] += vbat
+    base = Net("PWR_BASE")
+    q["B"] += base
+    res("r_pwr_b", "10k")[1, 2] += btn, base
+    col_n = Net("PWR_COLL")
+    q["C"] += col_n
+    def schottky(tag, a, k):
+        d = Part("Device", "D_Schottky", tag=tag, value="BAT54 / SOD-123",
+                 footprint="Diode_SMD:D_SOD-123")
+        d["A"] += a
+        d["K"] += k
+    schottky("d_pwr_btn", col_n, en)       # Taster -> EN
+    schottky("d_pwr_hold", pwr_hold, en)   # Mikrocontroller hält EN
+    schottky("d_pwr_sense", pwr_btn, btn)  # Taster lesen (Pull-up im Mikrocontroller)
+    res("r_pwr_en_pd", "100k")[1, 2] += en, gnd
+
+
+# ---------------------------------------------------------------------------
 # Mikrocontroller (LQFP-100)
 # ---------------------------------------------------------------------------
 def mcu(v3v3, gnd, sig):
@@ -530,7 +562,9 @@ def build():
     # Akku (Testplatine): Sicherung, Verpolschutz, TVS, Elko an BAT_PROT;
     # dahinter der Akkushunt des Laders zur Systemschiene VBAT
     tp.power_input(bat_prot, gnd, bat_id, bat_ntc)
-    tp.logic_supply(vbat, v3v3, gnd)
+    en_3v3, pwr_hold, pwr_btn = Net("EN_3V3"), Net("PWR_HOLD"), Net("PWR_BTN_SENSE")
+    tp.logic_supply(vbat, v3v3, gnd, en=en_3v3)
+    power_switch(vbat, v3v3, gnd, en_3v3, pwr_hold, pwr_btn)
     tp.battery_sense(bat_prot, v3v3, gnd, vbat_sense, bat_id, bat_ntc)
     Part("Device", "C_Polarized", tag="c_bulk_sys", value="470uF 35V",
          footprint=FP_ELKO)[1, 2] += vbat, gnd
@@ -600,14 +634,14 @@ def build():
                footprint="Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical")
     swd[1, 2, 3, 4, 5] += v3v3, s["swdio"], s["swclk"], s["nrst"], gnd
 
-    ext_pins = ("PA4", "PA5", "PC5", "PC6", "PC9", "PD5", "PD6", "PD11")
+    ext_pins = ("PA4", "PA5", "PC5", "PC6", "PC9", "PD11")
     ext = {p: Net(f"EXT_{p}") for p in ext_pins}
-    jx = Part("Connector_Generic", "Conn_01x10", tag="j_ext", value="Erweiterung",
-              footprint="Connector_PinHeader_2.54mm:PinHeader_1x10_P2.54mm_Vertical")
+    jx = Part("Connector_Generic", "Conn_01x08", tag="j_ext", value="Erweiterung",
+              footprint="Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical")
     jx[1] += v3v3
     for i, p in enumerate(ext_pins):
         jx[i + 2] += ext[p]
-    jx[10] += gnd
+    jx[8] += gnd
 
     sig = {
         # Motoren (wie Testplatine)
@@ -634,6 +668,8 @@ def build():
         # Pi
         "PE0": s["mcu_tx"], "PE1": s["mcu_rx"], "PD14": pi_pwr_off, "PE15": pg_5v,
         "PD15": s["shutdown_req"], "PD9": s["pi_alive"],
+        # Ein/Aus (Selbsthaltung, Taster)
+        "PD5": pwr_hold, "PD6": pwr_btn,
         # Sensoren, Summer
         "PE2": halls["stop"], "PE3": halls["s1"], "PE4": halls["s2"],
         "PE5": halls["s3"], "PE6": halls["s4"], "PE10": rain, "PD12": buzzer,
@@ -694,6 +730,10 @@ note(150, 66, "STM32G474VET6 (LQFP-100)")
 note(138, 160, "Abblockkondensatoren, Reset, BOOT0")
 LAYOUT["j_swd"] = g(226, 76, 0)
 LAYOUT["j_ext"] = g(226, 92, 0)
+row(["r_pwr_pu", "r_pwr_b", "r_pwr_en_pd", "d_pwr_btn", "d_pwr_hold", "d_pwr_sense"], 236, 80)
+LAYOUT["q_pwr"] = g(266, 80, 0)
+LAYOUT["j_pwr"] = g(226, 84, 0)
+note(226, 72, "Ein/Aus: Taster mit Selbsthaltung über PD5, Taster lesen PD6")
 LAYOUT["r_led"] = g(220, 110, 90)
 LAYOUT["led"] = g(228, 110, 180)
 note(220, 68, "SWD, Erweiterung, LED")

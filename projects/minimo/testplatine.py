@@ -189,13 +189,13 @@ def power_input(vbat, gnd, bat_id, bat_ntc):
     elko[1, 2] += vbat, gnd
 
 
-def logic_supply(vbat, v3v3, gnd):
+def logic_supply(vbat, v3v3, gnd, en=None):
     """AP63203WU: 3,8-32 V Eingang, 3,3 V fest, bis 2 A (gebraucht < 100 mA)."""
     u = Part("Regulator_Switching", "AP63203WU", tag="u_3v3", value="AP63203WU",
              footprint="Package_TO_SOT_SMD:TSOT-23-6")
     sw, bst = Net("BUCK3V3_SW"), Net("BUCK3V3_BST")
     u["IN"] += vbat
-    u["EN"] += vbat
+    u["EN"] += vbat if en is None else en
     u["GND"] += gnd
     u["SW"] += sw
     u["BST"] += bst

@@ -126,6 +126,8 @@ GROUPS = [
     (["u_3v3", "l_3v3", "c_3v3_in", "c_3v3_in_hf", "c_3v3_bst", "c_3v3_out1", "c_3v3_out2"],
      [(36.0, 8.0, 60.0, 22.0)]),
     (["j_ext"], [(34.6, 0.8, 65.0, 7.5)]),
+    (["j_pwr", "q_pwr", "r_pwr_pu", "r_pwr_b", "r_pwr_en_pd", "d_pwr_btn", "d_pwr_hold",
+      "d_pwr_sense"], [(60.0, 8.0, 82.0, 22.0), (12.0, 76.0, 33.0, 86.0)]),
     (["j_swd", "j_stop", "j_rain", "r_rain_pu", "c_rain"], [(36.0, 22.0, 56.0, 43.0),
                                                                      (12.0, 66.0, 33.0, 76.0)]),
     (["u_usb_esd", "r_usb_cc1", "r_usb_cc2", "r_usb_vbus_hi", "r_usb_vbus_lo"],

@@ -25,7 +25,7 @@ von Hand fertigzustellen, siehe [`docs/hauptplatine.md`](docs/hauptplatine.md)).
 | Platine | Zweck | Stand |
 |---|---|---|
 | `testplatine` | Tischaufbau: STM32G474, 3× DRV8316CT (FOC, Strommessung integriert), Hall-Eingänge, Akkueingang mit NTC/Kennung, Not-Aus, UART und SWD; ohne Lader | Schaltung als Code ([`testplatine.py`](testplatine.py)), Stecker und Layout offen |
-| `hauptplatine` | Kontur der Originalplatine: Motorkanäle wie Testplatine, Lader BQ25756 für die Station (28,4 V), 5 V/4 A für den Pi, IMU LSM6DS3TR-C, Hall-Schalter (Stopp, Säulen), Regen, Summer, USB-C, 40-polige Buchse für den Pi 4 (kopfüber), Stecker zur Nav-Platine | Schaltplan als Code ([`hauptplatine.py`](hauptplatine.py), Konzept [`docs/hauptplatine.md`](docs/hauptplatine.md)), erstes Layout auf der Originalkontur (4 Lagen), 41 Verbindungen von Hand offen |
+| `hauptplatine` | Kontur der Originalplatine: Motorkanäle wie Testplatine, Lader BQ25756 für die Station (28,4 V), 5 V/4 A für den Pi, IMU LSM6DS3TR-C, Hall-Schalter (Stopp, Säulen), Regen, Summer, USB-C, 40-polige Buchse für den Pi 4 (kopfüber), Stecker zur Nav-Platine | Schaltplan als Code ([`hauptplatine.py`](hauptplatine.py), Konzept [`docs/hauptplatine.md`](docs/hauptplatine.md)), erstes Layout auf der Originalkontur (4 Lagen), 40 Verbindungen von Hand offen |
 | `nav` | ZED-F9P mit 3,3-V-LDO, Kabel Micro-Fit 2×2 (+5 V, TX, GND, RX); passt auch an J9 der Wetterstation (RTK-Basis) | später |
 
 Die Platinen entstehen wie die anderen Projekte im Repo aus SKiDL-Code
