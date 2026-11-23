@@ -224,7 +224,7 @@ def battery_sense(vbat, v3v3, gnd, sense, bat_id, bat_ntc):
 # Motorkanal: DRV8316CT + Hall-Anschluss + Stecker
 # ---------------------------------------------------------------------------
 def motor_channel(n, label, vbat, v3v3, gnd, pwm, hall, cs, en, nsleep, drvoff,
-                  nfault, gain_low, pins10=False):
+                  nfault, gain_low, pins10=False, hall_jumper=False):
     """Ein Motor: Treiber, Beschaltung laut Datenblatt, Hall-Pull-ups, Stecker."""
     p = f"m{n}"
     u = DRV8316(tag=f"{p}_drv", value="DRV8316CTRGFR")
@@ -314,7 +314,19 @@ def motor_channel(n, label, vbat, v3v3, gnd, pwm, hall, cs, en, nsleep, drvoff,
     j[pinmap["U"]] += out[0]
     j[pinmap["V"]] += out[1]
     j[pinmap["W"]] += out[2]
-    j[pinmap["P5"]] += v5_hall
+    if hall_jumper:
+        # Hall-Versorgung wählbar (Sensortyp des Motors unbekannt): Lötbrücke ab Werk
+        # 1-2 = 5 V, Brücke auftrennen und 2-3 schließen = 3,3 V
+        jp = Part("Jumper", "SolderJumper_3_Bridged12", tag=f"{p}_jp_hall",
+                  value="Hall 5V / 3V3",
+                  footprint="Jumper:SolderJumper-3_P1.3mm_Bridged12_RoundedPad1.0x1.5mm")
+        hall_vcc = Net(f"M{n}_HALL_VCC")
+        jp[1] += v5_hall
+        jp[2] += hall_vcc
+        jp[3] += v3v3
+        j[pinmap["P5"]] += hall_vcc
+    else:
+        j[pinmap["P5"]] += v5_hall
     j[pinmap["GND"]] += gnd
     j[pinmap["H1"]] += hall_raw[0]
     j[pinmap["H2"]] += hall_raw[1]
@@ -479,7 +491,7 @@ def g(x, y, *rest):
     return (round(x * G, 2), round(y * G, 2), *rest)
 
 
-def channel_layout(n, ox, oy):
+def channel_layout(n, ox, oy, hall_jumper=False):
     """Motorkanal n als Block ab (ox, oy): Treiber, waagerechte Teile,
     zwei Reihen senkrechter Teile, Stecker rechts."""
     p = f"m{n}"
@@ -495,6 +507,8 @@ def channel_layout(n, ox, oy):
     for i, t in enumerate(reihe2):
         lay[f"{p}_{t}"] = g(ox + 48 + 7 * i, oy + 32, 0)
     lay[f"{p}_j"] = g(ox + 106, oy + 18, 0, "A")
+    if hall_jumper:
+        lay[f"{p}_jp_hall"] = g(ox + 98, oy + 40, 0)
     return lay
 
 

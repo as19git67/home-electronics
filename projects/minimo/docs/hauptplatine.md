@@ -109,15 +109,39 @@ Micro-Fit 3.0 2×2 wie J9 der Wetterstation: 1 +5 V über PTC 0,5 A,
 
 ### Ein/Aus (Power-Taster mit Selbsthaltung)
 
-Der Originalmäher schaltet mit dem Power-Taster der Folientastatur. Hier: Der Taster
-(gegen GND, Platzhalter-Stiftleiste `J_PWR`, Pinbelegung der Folie noch unbekannt) zieht
-über 10k die Basis eines PNP (BC857, Emitter an VBAT) nach unten; dieser legt über eine
-BAT54 EN des 3,3-V-Wandlers (AP63203) auf VBAT. Sobald der STM32 läuft, hält er EN über PD5
-(`PWR_HOLD`, BAT54) und liest den Taster an PD6 (BAT54, interner Pull-up). Beim Ausschalten
-lässt die Firmware PD5 los (und schaltet vorher den Pi über `gpio-shutdown` und PD14 ab);
-ist der Taster nicht gedrückt, zieht ein 100k EN auf Low, der Mäher ist stromlos bis auf
-Leckströme. Beim Einschalten muss die Firmware PD5 innerhalb der Tasterdauer setzen.
-Offen: Belegung der Folientastatur, Entprellung/Langdruck in der Firmware.
+Der Originalmäher schaltet mit dem Power-Taster der Folientastatur. Die Folie ist 17 mm breit und hat 16 Kontakte (die zwei äußeren ohne Leitung, also 14
+Leitungen), Raster daher ca. 1,0 mm; auf der Platine `J_PWR` als FFC-Platzhalter, 16 Pole,
+1,0 mm (Molex 200528-0160 als Footprint, Gegenstück noch festzulegen). Die Pinnummern
+stammen aus Antons Messung am 2 × 8-Pad-Feld der Originalplatine (18,5 mm Gehäusebreite) und
+sind noch dem FFC zuzuordnen. Pin 1 (quadratisch) ist Masse. An der
+Originalplatine (Kabel angeschlossen) hat Anton an Pin 2 und Pin 4 jeweils gegen Pin 1 gemessen:
+ca. 11 kΩ in Ruhe, ca. 0,5 kΩ bei gedrücktem Power-Taster. Pin 2 und 4 sind hier parallel
+auf `PWR_BTN` gelegt, alle anderen Pins offen.
+
+Entstörung (die Folie wirkt als Antenne): TVS 24 V (bidirektional, SOD-323) und 10 nF gegen
+Masse direkt am Stecker auf `PWR_RAW`, dahinter 100 Ω auf `PWR_BTN`; Masse-Pin 1 ist
+niederohmig an die Massefläche anzubinden, die Entstörteile gehören unmittelbar an den
+Stecker (Placer: Gruppe `j_pwr`). Die nicht verwendeten Folienleitungen bleiben offen.
+
+Schaltung: 3,3k (1206) von VBAT auf `PWR_BTN`: Ruhe ca. 0,77·VBAT, gedrückt ca. 0,13·VBAT. Der
+PNP (BC857, Emitter an VBAT) bekommt seinen Basisstrom über 10k und eine 8,2-V-Zenerdiode; er
+schaltet erst bei etwa 9 V Differenz zwischen VBAT und der Taste, also nur beim Drücken (nicht
+durch den 11k-Ruhewert). Über eine BAT54 liegt dann EN des 3,3-V-Wandlers (AP63203) auf VBAT.
+Sobald der STM32 läuft, hält er EN über PD5 (`PWR_HOLD`, BAT54) und liest den Taster an PD6 über
+einen Teiler 220k/47k am Kollektor (hoch = gedrückt, bis 3,9 V bei 21 V, Pin ist 5-V-tolerant).
+Beim Ausschalten lässt die Firmware PD5 los (und schaltet vorher den Pi über `gpio-shutdown`
+und PD14 ab); ist der Taster nicht gedrückt, zieht ein 100k EN auf Low, der Mäher ist stromlos
+bis auf Leckströme. Beim Einschalten muss die Firmware PD5 innerhalb der Tasterdauer setzen.
+Solange die Folie angeschlossen ist, fließen im Ruhezustand ca. 1,5 mA (21 V über 3,3k + 11k),
+wenn der 11k-Wert wirklich auf der Folie sitzt; sitzt er auf der Originalplatine, entfällt das.
+
+**Annahmen/offen:** Ob die 11 kΩ auf der Folie oder auf der Originalplatine liegen (Messung
+am abgezogenen Kabel: Pin 2 und 4 gegen Pin 1, im Ruhezustand und gedrückt), Raster des
+Gegensteckers (angenommen 2,0 mm), Entprellung und Langdruck in der Firmware.
+
+Zur Erkundung (Fotos, 23.11.2026): Auf der Originalplatine ist neben einem FFC-Stecker (ca. 14
+Kontakte) ein Lötpad-Feld 2 × 8 mit quadratischem Pin 1 und einer Reihe SOT-Bauteile (ESD-Schutz)
+zu sehen; das 2 × 8-Feld entspricht dem Kabelstecker der Tastatur.
 
 ### Sensoren und Sonstiges
 
@@ -168,6 +192,12 @@ mussten dem I2C des Laders weichen).
 
 ## Annahmen im Layout
 
+- **Hall-Sensoren der Motoren (Typ unbekannt):** Die Eingänge sind für Open-Collector
+  und Push-Pull ausgelegt (Pull-up 4,7k auf 3,3 V, 1k in Reihe, 1 nF, STM32-Pins
+  5-V-tolerant). Die Versorgung ist pro Kanal über eine Lötbrücke (`JP_HALL`, SolderJumper-3)
+  wählbar: ab Werk 5 V (Pad 1-2), für 3,3-V-Sensoren Brücke auftrennen und Pad 2-3 schließen.
+  Ohne Messung am Original ist 5 V die Annahme (rote Ader der Motorstecker, OpenMower-Motoren
+  laufen ebenfalls mit 5 V).
 - **Station unter Last:** nicht gemessen. Angenommen wird, dass die Station
   mit angedocktem Mäher mindestens 2 A bei 28,4 V (Leerlauf) liefert und
   die Spannung nicht unter 20 V einbricht. Der Lader begrenzt den
@@ -204,12 +234,12 @@ weiterbearbeitet; das Skript überschreibt ein vorhandenes Board nur im Ganzen.
 
 **Stand des Layouts (23.11.2026, nach Neuplatzierung mit 1,2 mm Bauteilabstand): Startpunkt, nicht fertig.** Platzierung
 und Kontur stehen, rund 90 % der Verbindungen sind geroutet. Der DRC meldet
-**40 offene Verbindungen** (vor allem die VDD-/VSS-Pins des STM32 im QFP,
+**47 offene Verbindungen** (vor allem die VDD-/VSS-Pins des STM32 im QFP,
 einige Kondensatoren im Lader und im Bereich Motor 3, einzelne +3V3- und
 VBAT-Stücke) und nur kosmetische Silkscreen-Warnungen. Diese Reste müssen in
 KiCad von Hand fertig gelegt werden, bevor Fertigungsdaten bestellt werden.
 `tools/rest_dump.py`, `rest_route.py` und `rest_apply.py` (Rasterrouter für die Reste)
-haben Reste geschlossen (75 → 40 offen). 6 Bahnen halten nur 0,15 statt 0,2 mm Abstand zu den Bohrungen am Rand (copper_edge_clearance), von Hand nachziehen. Die übrigen liegen in Taschen, die von
+haben Reste geschlossen (75 → 47 offen). 8 Bahnen halten nur 0,15 statt 0,2 mm Abstand zu den Bohrungen am Rand (copper_edge_clearance), von Hand nachziehen. Die übrigen liegen in Taschen, die von
 Kupfer anderer Netze umschlossen sind (Lader und Motor 3, STM32-Pins): dort hilft nur
 mehr Platz, also Bauteile umsetzen oder von Hand in KiCad nachziehen.
 Außerdem ist die Leistungsführung (Ladepfad 3 A, Motorströme) noch nicht von
