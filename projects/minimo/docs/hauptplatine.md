@@ -184,14 +184,14 @@ GND- und VBAT-Pads über kurze Leitungen mit Via an die Innenlagen an, wo
 Freerouting das nicht geschafft hat. Danach wird das Board in KiCad
 weiterbearbeitet; das Skript überschreibt ein vorhandenes Board nur im Ganzen.
 
-**Stand des Layouts (23.11.2026): Startpunkt, nicht fertig.** Platzierung
+**Stand des Layouts (23.11.2026, nach Neuplatzierung mit 1,2 mm Bauteilabstand): Startpunkt, nicht fertig.** Platzierung
 und Kontur stehen, rund 90 % der Verbindungen sind geroutet. Der DRC meldet
-**59 offene Verbindungen** (vor allem die VDD-/VSS-Pins des STM32 im QFP,
+**44 offene Verbindungen** (vor allem die VDD-/VSS-Pins des STM32 im QFP,
 einige Kondensatoren im Lader und im Bereich Motor 3, einzelne +3V3- und
 VBAT-Stücke) und nur kosmetische Silkscreen-Warnungen. Diese Reste müssen in
 KiCad von Hand fertig gelegt werden, bevor Fertigungsdaten bestellt werden.
 `tools/rest_dump.py`, `rest_route.py` und `rest_apply.py` (Rasterrouter für die Reste)
-haben 16 der ursprünglich 75 geschlossen. Die übrigen liegen in Taschen, die von
+haben Reste geschlossen (75 → 44 offen). 20 Bahnen halten nur 0,15 statt 0,2 mm Abstand zu den Bohrungen am Rand (copper_edge_clearance), von Hand nachziehen. Die übrigen liegen in Taschen, die von
 Kupfer anderer Netze umschlossen sind (Lader und Motor 3, STM32-Pins): dort hilft nur
 mehr Platz, also Bauteile umsetzen oder von Hand in KiCad nachziehen.
 Außerdem ist die Leistungsführung (Ladepfad 3 A, Motorströme) noch nicht von

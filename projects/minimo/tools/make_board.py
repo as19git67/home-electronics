@@ -285,7 +285,7 @@ class Placer:
     def free(self, b):
         return inside_board(b) and not any(overlaps(b, t) for t in self.taken)
 
-    def pack(self, fps, regions, gap=0.5):
+    def pack(self, fps, regions, gap=1.2):
         """Regal-Packen mit Hindernisprüfung: Reihen von oben nach unten."""
         rest = list(fps)
         for (x0, y0, x1, y1) in regions:
