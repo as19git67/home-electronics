@@ -73,7 +73,9 @@ FP_L_7028 = "Inductor_SMD:L_Bourns_SRP7028A_7.3x6.6mm"
 # lib/kicad/esp-hardware.pretty (siehe docs/hauptplatine.md, offene Punkte)
 FP_BQ = "esp-hardware:Texas_RRV0036A_VQFN-36-1EP_5x6mm_P0.5mm"
 FP_LADEKONTAKT = "esp-hardware:Minimo_Ladekontakt_Langloch_1.4x4mm"
-FP_MP2759 = "esp-hardware:MPS_FCQFN-19_3x3mm_Platzhalter"
+FP_MP2759 = "esp-hardware:MPS_FCQFN-19_3x3mm_P0.4mm"
+FP_SHUNT_2512 = "Resistor_SMD:R_Shunt_Vishay_WSK2512_6332Metric_T1.19mm"
+FP_SHUNT_1206 = "Resistor_SMD:R_Shunt_Ohmite_LVK12"
 
 # Variante: Standard BQ25756 (kicad/hauptplatine.*); mit --mp2759 der Lader
 # MP2759A (nur Buck) als Testvariante in kicad/hauptplatine_mp2759.*
@@ -334,12 +336,13 @@ def charger_mp2759(gnd, v3v3, dock_in, vbat, bat_prot, ctl):
     Part("Device", "C_Polarized", tag="chg_c_in_bulk", value="47uF 50V",
          footprint="Capacitor_SMD:CP_Elec_6.3x7.7")[1, 2] += dock_in, gnd
     pmid, sw, bst, csp, vcc = (Net(f"CHG_{n}") for n in ("PMID", "SW", "BST", "CSP", "VCC"))
+    lout, batt_s = Net("CHG_LOUT"), Net("CHG_BATT")
     vcc.drive = POWER
     u["PMID"] += pmid
     u["SW"] += sw
     u["BST"] += bst
     u["CSP"] += csp
-    u["BATT"] += vbat
+    u["BATT"] += batt_s
     u["VCC"] += vcc
     d = Part("Device", "D_Schottky", tag="chg_d_pmid", value="B240A (2 A, 40 V)",
              footprint="Diode_SMD:D_SMA")
@@ -347,10 +350,11 @@ def charger_mp2759(gnd, v3v3, dock_in, vbat, bat_prot, ctl):
     d["K"] += pmid
     cap("chg_c_pmid", "2.2uF 50V", "Capacitor_SMD:C_1206_3216Metric")[1, 2] += pmid, gnd
     cap("chg_c_bst", "100nF 50V")[1, 2] += bst, sw
-    Part("Device", "L", tag="chg_l", value="10uH Isat>5A", footprint=FP_L_7028)[1, 2] += sw, csp
-    r_sns = Part("Device", "R", tag="chg_r_sns", value="20m 1%",
-                 footprint="Resistor_SMD:R_1206_3216Metric")
-    r_sns[1, 2] += csp, vbat
+    Part("Device", "L", tag="chg_l", value="10uH Isat>5A", footprint=FP_L_7028)[1, 2] += sw, lout
+    # RSNS mit Kelvin-Anschluss (4 Pads): Strom über 1/4, CSP/BATT messen an 2/3
+    r_sns = Part("Device", "R_Shunt", tag="chg_r_sns", value="20m 1% (LVK12)",
+                 footprint=FP_SHUNT_1206)
+    r_sns[1, 2, 3, 4] += lout, csp, batt_s, vbat
     cap("chg_c_batt", "10uF 50V", "Capacitor_SMD:C_1206_3216Metric")[1, 2] += vbat, gnd
     cap("chg_c_vcc", "1uF")[1, 2] += vcc, gnd
 
@@ -388,13 +392,16 @@ def charger_mp2759(gnd, v3v3, dock_in, vbat, bat_prot, ctl):
     # Akkustrom (beide Richtungen) am 5-mΩ-Shunt VBAT -> BAT_PROT: INA181A3
     # (Verstärkung 100, Gleichtakt bis 26 V), REF = 1,65 V -> 0 A = 1,65 V,
     # 10 mV/A x 100 ... ±3,3 A Messbereich
-    r_bat = Part("Device", "R", tag="chg_r_bat", value="5m 1W", footprint=FP_R2512)
-    r_bat[1, 2] += vbat, bat_prot
+    # Shunt mit Kelvin-Anschluss (WSK2512, 4 Pads): Messleitungen getrennt
+    r_bat = Part("Device", "R_Shunt", tag="chg_r_bat", value="5m 1W (WSK2512)",
+                 footprint=FP_SHUNT_2512)
+    sp, sn = Net("IBAT_SP"), Net("IBAT_SN")
+    r_bat[1, 2, 3, 4] += vbat, sp, sn, bat_prot
     a = Part("Amplifier_Current", "INA181", tag="u_ibat", value="INA181A3",
              footprint="Package_TO_SOT_SMD:SOT-23-6")
     ref, out = Net("IBAT_REF"), Net("IBAT_OUT")
-    a[3] += vbat        # IN+
-    a[4] += bat_prot    # IN-
+    a[3] += sp          # IN+
+    a[4] += sn          # IN-
     a[6] += v3v3        # V+
     a[2] += gnd
     a[5] += ref
@@ -920,10 +927,10 @@ if MP2759:
     LAYOUT["chg_d_pmid"] = g(286, 40, 0)
     row(["chg_c_pmid", "chg_c_bst", "chg_c_vcc", "chg_c_batt"], 298, 40)
     LAYOUT["chg_l"] = g(304, 54, 90)
-    LAYOUT["chg_r_sns"] = g(316, 62, 90)
+    LAYOUT["chg_r_sns"] = g(322, 64, 0, True)
     row(["chg_r_cell", "chg_r_vb", "chg_r_iset", "chg_r_ilim", "chg_r_ntc1", "chg_r_ntc2"],
         236, 96)
-    LAYOUT["chg_r_bat"] = g(300, 84, 90)
+    LAYOUT["chg_r_bat"] = g(296, 90, 0, True)
     LAYOUT["u_ibat"] = g(306, 100, 0)
     row(["c_ibat", "r_ibat_ref1", "r_ibat_ref2"], 290, 112)
     LAYOUT["r_ibat_f"] = g(322, 98, 90)

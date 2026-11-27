@@ -1,6 +1,6 @@
 # Testvariante: Lader MP2759A statt BQ25756
 
-Stand 27.11.2026. Ziel war zu prüfen, ob sich die Hauptplatine mit dem
+Stand 27.11.2026 (zweiter Durchlauf mit echtem Footprint und Platzierung nach den Datenblatt-Vorgaben). Ziel war zu prüfen, ob sich die Hauptplatine mit dem
 kleineren Lader MP2759A (nur Buck, FETs integriert) besser routen lässt. Die
 Variante liegt neben der BQ25756-Platine und ersetzt sie nicht:
 
@@ -11,29 +11,43 @@ Variante liegt neben der BQ25756-Platine und ersetzt sie nicht:
 | Layout | `sh tools/route_board.sh` | `MINIMO_LADER=mp2759 sh tools/route_board.sh` |
 | Bauteile Ladeschaltung | 47 | 27 (21 Lader + 6 Akkustrommessung) |
 | Bauteile gesamt | 248 | 228 |
-| Fläche der Ladeschaltung (Courtyards) | 651 mm² | 390 mm² |
-| Offene Verbindungen nach Freerouting + Restrouter | 47 | **33** |
-| davon an der Ladeschaltung | ca. 12 | 4 (alle direkt am QFN) |
+| Fläche der Ladeschaltung (Courtyards) | 651 mm² | 399 mm² |
+| Offene Verbindungen nach Freerouting + Restrouter | 47 | **26** (erster Durchlauf: 33) |
+| davon an der Ladeschaltung | ca. 12 | 3 (PMID, VB, CSP) |
 
-Beide Stände sind gleich erzeugt (make_board.py, Freerouting 1.9, finish_board,
-fanout_planes, rest_dump/rest_route/rest_apply). Die übrigen offenen Stellen
-sind dieselben wie bei der BQ-Platine (GND/VDD am STM32-QFP, Kondensatoren an
-den Motortreibern, ein USB-Paar). Die Ladeschaltung sitzt jetzt im Bereich
-x 41–68 mm oben links, der Streifen x 68–86 mm (bisher Leistungsstufe des
-BQ25756) ist frei. Weitere DRC-Meldungen wie bei der BQ-Platine: 10
-Randabstände (BQ: 8), J10/U9 zu nah, Silkscreen.
+Zweiter Durchlauf (nur Variante, `MINIMO_LADER=mp2759` in `tools/make_board.py`):
 
-**Ergebnis:** Alles ist routbar, die Ladeschaltung selbst bis auf die vier
-Anschlüsse direkt am QFN (IN, SW, AGND, BST-Kondensator). Das sind
-Leistungsnetze mit 1 mm Klasse, die am 0,25-mm-Pad nicht verjüngt werden
-können; sie werden in KiCad von Hand als kurze Flächen/Bahnen gelegt.
+- **Footprint** `MPS_FCQFN-19_3x3mm_P0.4mm` nach dem Land Pattern im Datenblatt
+  (S. 21), Pinfolge aus der Unteransicht gespiegelt und gegengeprüft. Link zum
+  Datenblatt: `datasheets/mps/MP2759A.md`.
+- **Platzierung nach Datenblatt-Vorgaben:** Lader, 5 V (LMR33640), 3,3 V
+  (AP63203), die drei DRV8316 und die Abblockkondensatoren des STM32 werden
+  nicht mehr in Regionen gepackt, sondern je Teil direkt an das IC-Pad mit
+  dem gemeinsamen Netz gesetzt (`NEAR` in make_board.py, Reihenfolge =
+  Wichtigkeit: PMID-Kondensator, Eingang, BST, Spule, ...). Der STM32 steht
+  gerade statt um 45° gedreht.
+- **Kelvin-Shunts:** 5 mΩ als WSK2512 und RSNS 20 mΩ als Ohmite LVK12 mit
+  4 Pads, die Messleitungen (IBAT_SP/SN, CHG_CSP/CHG_BATT) sind eigene Netze.
+- **GND-/VBAT-Vias vor dem Routing:** `fanout_planes.py --vorab` setzt 167
+  gesperrte Vias direkt an die Pads, Freerouting routet drumherum.
+- **Ladernetze 0,5 mm** (DOCK_IN, PMID, SW, LOUT) statt 1 mm, passen an die
+  0,25-mm-Pads ohne Verjüngung.
+
+Ergebnis: Die GND/VBAT-Anbindungen sind bis auf eine gelöst. Die 26 offenen
+Stellen liegen jetzt vor allem direkt an den DRV8316 (Ladungspumpe CP/CPH,
+Buck SW_BK, Strommessausgänge, 9 Stück), bei langen PWM-Leitungen vom STM32 zu
+Motor 3 (5) und am Lader (3). Vermutete Ursache an den Treibern: Die
+vorab gesetzten Vias und die eng gesetzten Kondensatoren versperren die
+Pin-Ausgänge. Nächster Schritt wäre, die Vias vom IC weg zu richten und an den
+Treibern mehr Abstand zu lassen; die PWM-Leitungen von Motor 3 auf Timer-Pins
+näher am Treiber legen.
 
 ## Schaltung
 
 - **MP2759A** an DOCK_IN (nach Verpolschutz). Eingang 1 µF + Elko 47 µF/50 V
   (Datenblatt: ab 20 V Pflicht), Schottky B240A von IN nach PMID, PMID 2,2 µF,
-  BST 100 nF, 10 µH (Isat > 5 A, wie Datenblatt), RSNS 20 mΩ zwischen
-  CSP und BATT, BATT 10 µF (zusätzlich der 470-µF-Elko an VBAT, für 5S
+  BST 100 nF, 10 µH (Isat > 5 A, wie Datenblatt), RSNS 20 mΩ (Kelvin,
+  LVK12) zwischen Spule und VBAT, gemessen an CSP und BATT, BATT 10 µF (zusätzlich der 470-µF-Elko an VBAT, für 5S
   verlangt das Datenblatt ≥ 47 µF oder TVS), VCC 1 µF.
 - **Werte** (Stationsnetzteil laut Typenschild 28 V / 1 A / 28 VA, Minimo
   lädt laut Handbuch mit 1–1,5 A):
@@ -64,10 +78,8 @@ können; sie werden in KiCad von Hand als kurze Flächen/Bahnen gelegt.
 
 ## Offene Punkte
 
-- [ ] **Footprint ist ein Platzhalter** (`MPS_FCQFN-19_3x3mm_Platzhalter`):
-      Pinfolge und Pads sind angenommen, weil das Landmuster im Datenblatt
-      (S. 22) nur als Bild vorliegt. Vor einer Bestellung ersetzen, danach
-      neu routen.
+- [x] Footprint nach Datenblatt (S. 21) statt Platzhalter
+- [ ] Restliche 26 offene Verbindungen (siehe oben)
 - [ ] Station unter Last messen: Bei vollem Akku braucht der Lader 22,3–23,4 V
       an den Kontakten (VLIM hält 23 V).
 - [ ] Ausgabe mit 4,15 V/Zelle hängt an der OTP-Variante (Standard 4,15 V,
