@@ -3,10 +3,12 @@
 # Braucht: Python mit pcbnew (KiCad 10) und sexpdata, uv, Java, Freerouting 1.9
 # (Pfad in FREEROUTING), ohne Bildschirm mit xvfb-run davor.
 #   FREEROUTING=~/freerouting-1.9.0.jar sh tools/route_board.sh
+# Testvariante mit Lader MP2759A (kicad/hauptplatine_mp2759.kicad_pcb):
+#   MINIMO_LADER=mp2759 FREEROUTING=... sh tools/route_board.sh
 set -e
 cd "$(dirname "$0")/.."
 K=kicad
-B=$K/hauptplatine
+if [ "${MINIMO_LADER:-}" = mp2759 ]; then B=$K/hauptplatine_mp2759; else B=$K/hauptplatine; fi
 mkdir -p out
 uv run --frozen python -c "import json, hauptplatine as h; json.dump(sorted(h.LAYOUT), open('out/tags.json', 'w'))"
 kicad-cli sch export netlist -o $B.net $B.kicad_sch

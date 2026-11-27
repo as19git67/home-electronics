@@ -31,7 +31,9 @@ import kontur  # noqa: E402
 
 KICAD = ROOT / "kicad"
 LIB = ROOT.parent.parent / "lib" / "kicad"
-PROJECT = "hauptplatine"
+# Variante: MINIMO_LADER=mp2759 -> kicad/hauptplatine_mp2759.* (Lader MP2759A)
+MP2759 = os.environ.get("MINIMO_LADER") == "mp2759"
+PROJECT = "hauptplatine_mp2759" if MP2759 else "hauptplatine"
 FP_SYS = Path(os.environ.get("KICAD_FOOTPRINT_DIR", "/usr/share/kicad/footprints"))
 OX, OY = 20.0, 20.0
 W, H = kontur.W, kontur.H
@@ -159,6 +161,21 @@ GROUPS = [
     (["r_hall_s4", "c_hall_s4"], [(88.0, 92.0, 98.0, 101.0)]),
 ]
 
+if MP2759:
+    # Lader MP2759A: alles im Bereich links neben dem bisherigen Lader, der
+    # Streifen x 68-86 (bisher Leistungsstufe des BQ25756) bleibt frei
+    PLACE["u_chg"] = (56.0, 80.0, 0, "F")
+    _MP_GROUPS = [
+        (["chg_c_pmid", "chg_d_pmid", "chg_c_in", "chg_c_in_bulk", "chg_l", "chg_r_sns",
+          "chg_c_batt", "chg_c_bst", "chg_c_vcc"], [(41.0, 67.0, 68.0, 100.5)]),
+        (["chg_r_cell", "chg_r_vb", "chg_r_iset", "chg_r_ilim", "chg_r_vlim1", "chg_r_vlim2",
+          "chg_q_off", "chg_r_off_pd", "chg_r_ntc1", "chg_r_ntc2"], [(41.0, 67.0, 68.0, 100.5)]),
+        (["u_ibat", "c_ibat", "r_ibat_ref1", "r_ibat_ref2", "r_ibat_f", "c_ibat_f"],
+         [(140.0, 1.0, 172.0, 22.0), (125.0, 18.0, 140.0, 23.0), (92.0, 24.0, 125.0, 54.0)]),
+    ]
+    GROUPS = [gr for gr in GROUPS if not gr[0][0].startswith("chg_")] + _MP_GROUPS
+    # chg_r_bat bleibt in der Akkugruppe
+
 # Bohrungen: Original (kontur.HOLES) und M2,5-Abstandshalter für den Pi
 HOLES = [(x, y, d) for x, y, d, _ in kontur.HOLES] + [(x, y, 2.7) for x, y in PI_HOLES]
 
@@ -167,7 +184,8 @@ HOLES = [(x, y, d) for x, y, d, _ in kontur.HOLES] + [(x, y, 2.7) for x, y in PI
 CLASSES = {
     # Name: (Breite, Via-Durchmesser, Bohrung, Muster)
     "Leistung": (1.0, 1.0, 0.5, ["BAT_RAW", "BAT_FUSED", "BAT_PROT", "DOCK_RAW", "DOCK_IN",
-                                 "CHG_VIN", "CHG_SW1", "CHG_SW2", "BUCK5V_SW", "+5V"]),
+                                 "CHG_VIN", "CHG_SW1", "CHG_SW2", "BUCK5V_SW", "+5V",
+                                 "CHG_PMID", "CHG_SW", "CHG_CSP"]),
     "Mittel": (0.4, 0.8, 0.4, ["VBAT", "+5V_NAV", "M?_OUT?", "M?_SW_BK", "M?_5V_HALL",
                                "BUCK3V3_SW", "+3V3", "USB_VBUS", "CHG_REGN"]),
 }

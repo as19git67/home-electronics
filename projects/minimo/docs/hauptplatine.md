@@ -33,6 +33,9 @@ Ladekontakte ─ TVS ─ P-FET ─ DOCK_IN ─ 5 mΩ ─ BQ25756 ─────
 
 ### Ladekontakte und Lader
 
+> Testvariante mit dem kleineren Lader MP2759A: siehe [lader-mp2759.md](lader-mp2759.md)
+> (`kicad/hauptplatine_mp2759.*`).
+
 - Ladekontakte: die ausgelötete Kontaktplatte des Originals in Langlöchern
   1,4 × 4 mm. TVS SMBJ33A, Verpolschutz mit P-FET (−60 V), Spannung der
   Station über 100k/10k an PD13 (bis 36 V messbar).
