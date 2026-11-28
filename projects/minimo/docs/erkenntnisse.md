@@ -55,6 +55,8 @@ Gardena SILENO minimo 250 komplett entkernen und auf OpenMower (ROS, RTK-GNSS, o
   - Stehende Spule **„104“** (Code in µH → 100 mH), vermutlich **Empfangsspule für den Begrenzungsdraht** → entfällt im Neudesign
   - Zwei längliche THT-Lötstellen links/rechts neben den Säulenhaltern = **Ladekontakte** (bestätigt). Einer läuft am Platinenrand direkt zur **ES3B** (Eingangsdiode, Rückstromsperre Akku → Kontakte).
   - **Ladestation (gemessen 22.11.2026):** Leerlauf **28,4 V DC**. Plus liegt am **linken** Kontakt, gesehen in Einfahrrichtung (hinter dem Mäher stehend, Blick zur Station). Belastet und dauerhaft anliegend oder erst nach Erkennung des Mähers: noch offen. Gegenprobe: Der Kontakt, der zur ES3B läuft, sollte Plus sein.
+  - **Netzteil der Station (Typenschild, 27.11.2026):** **28 V, 1 A, 28 VA.** Der Lader darf also höchstens etwa 1 A aus der Station ziehen. Unter Last nicht gemessen; laut Typenschild hält es bei 1 A noch 28 V.
+  - **Ladestrom des Originals (laut Handbuch des Minimo):** etwa 1–1,5 A. Die nur einseitige Eingangsdiode (ES3B) spricht für einen reinen Abwärtswandler im Original.
   - Rundes Loch, darunter graue strukturierte Kunststofffläche → Funktion offen (Stopptaste? Lichtleiter?)
   - Unterseite: schwarzer Gummirahmen mit zwei Bechern (fluchten mit den Säulenhaltern) und grün oxidierter Metallplatte in der Mitte → Funktion offen; Grünspan deutet auf Feuchtigkeit an dieser Stelle hin
 - **Nahaufnahmen (20.11.2026):**
@@ -255,6 +257,15 @@ Leitgedanke: Der ZED-F9P wird einmal gekauft und wandert nie mehr. Er sitzt auf 
 
 **Pi ↔ STM32:** UART auf GPIO4/5 (Pi 4: UART3, Pi 5: UART2); GPIO0/1 bleiben für die HAT-EEPROM-Kennung frei. Details in [hauptplatine.md](hauptplatine.md).
 
+**Lader: MP2759A statt BQ25756 (Vergleich 26.–27.11.2026, Entscheidung 28.11.2026):**
+Der MP2759A (MPS, nur Buck, FETs integriert, 4–36 V, OVLO 36 V, abs. max. 45 V, 1–6S per Widerstand, bis 3 A, QFN-19 3 × 3 mm) reicht, weil das Netzteil der Station bei 1 A noch 28 V hält. Bei vollem Akku braucht er nur 1,5–2,4 V Abstand zwischen Eingang und Akku, also 22,3–23,4 V an den Kontakten.
+- Wegfall gegenüber dem BQ25756: kein Buck-Boost (bei schwacher Station kein Vollladen), kein I2C und kein ADC (VBAT, IBAT, VAC, IAC, TS), Ladeschluss nur in Stufen (5S: 4,1 / 4,15 / 4,2 V pro Zelle, OTP-Variante), kein MPPT, weniger Spannungsreserve am Eingang (die SMBJ33CA klemmt bei vollem Pulsstrom über 45 V), keine Firmware-Vorlage aus OpenMower v2. Der Verlust von I2C/ADC wiegt wenig: Der BQ wurde nur aus der Station versorgt (nur angedockt erreichbar), alle Werte waren per Widerstand gesetzt, Akku- und Stationsspannung misst der STM32 selbst.
+- Gewinn: rund 20 Bauteile weniger (4 Leistungs-FETs, Eingangsshunt, Bootstrap-Dioden, 1210-Kondensatoren, RC-Filter), etwa 40 % weniger Fläche, kein Layout mit zwei Schaltknoten, einfachere Firmware, NTC/JEITA eingebaut.
+- Folgen für die Schaltung: Eingangsstrombegrenzung auf ca. 1 A (Netzteil 28 V / 1 A, vorher 2 A angenommen), VLIM ca. 23 V, Elko ≥ 47 µF am Eingang (Datenblatt ab 20 V). Der Lader misst Akku- und Systemstrom gemeinsam (das System bleibt am Akku, sonst läge die Systemschiene angedockt auf ca. 28 V), daher beendet die Firmware das Laden über den getrennt gemessenen Akkustrom und zieht dafür VLIM nach GND. Ohne Firmware hält er die Ladeschlussspannung, nach 20 h schaltet der Sicherheitstimer ab.
+- Wie der BQ hat er keine Unterspannungsabschaltung für den Akku (das machen BMS und Firmware). Vorladen unter 3,0 V pro Zelle mit 10/20 % des Ladestroms, unter 2,0 V pro Zelle Erhaltungsladung mit 100 mA, das passt zum Wecken eines abgeschalteten BMS (nicht geprüft).
+- Am Akku kommen bei 28 W Eingang rund 1,0–1,2 A an, abzüglich Pi und STM32 (ca. 5 W). Das passt zu den 1–1,5 A des Originals ohne Pi.
+- Datenblatt: [MP2759A (Farnell)](https://www.farnell.com/datasheets/3632066.pdf), Eval-Board [EV2759A](https://www.mouser.com/pdfDocs/EV2759A-Q-00A.pdf).
+
 Verworfen: ein einzelnes Board mit CM4 (F9P nicht wiederverwendbar, Respin trifft alles); Pi+HAT-Stapel am CAN-Kabel; drei separate Motorboards; Balancer (Pack hat BMS); OLED/Taster; MCP2515; DS3231.
 
 **Platinenstrategie v1 (22.11.2026):** Bei JLCPCB machen die Grundkosten der Bestückung und die teuren Einzelteile den Preis aus, nicht die Stückzahl der billigen Teile. Daher kommt in v1 der Hauptplatine schon alles drauf, was am Ende drauf sein soll (Lader, Motorstufen, MCU, IMU, Pi-Header) – eine große Platine in der Originalkontur. Blöcke lassen sich per Jumper/Lötbrücke freischalten oder abtrennen (z. B. Lader bestückt, aber abschaltbar), Bauteile mit unsicherem Bedarf als DNP-Option. Nur der ZED-F9P sitzt auf der eigenen Nav-Platine, weil er über 100 € kostet und nur einmal gekauft werden soll.
@@ -307,6 +318,7 @@ Offen: freie Höhe. Pi 3 kopfüber auf der Hauptplatine ≈ 20 mm (Buchsen nach 
 - [x] Ladekontakte gefunden: Lötlaschen am vorderen Zapfen, ein Kontakt → ES3B
 - [x] Ladekontaktplatte von der Originalplatine ausgelötet (22.11.2026): wird auf der neuen Hauptplatine wiederverwendet, kein Ersatzteil nötig. Die Langlöcher (1,4 × 4 mm) müssen dazu genau passen.
 - [x] Ladestation: Leerlauf 28,4 V DC, Plus links in Einfahrrichtung
+- [x] Ladestation: Netzteil laut Typenschild 28 V / 1 A / 28 VA; Original lädt laut Handbuch mit 1–1,5 A
 - [ ] Ladestation: Spannung unter Last (z. B. 1 A) und ob sie dauerhaft anliegt oder erst bei angedocktem Mäher; Kontakt zur ES3B als Plus bestätigen
 - [ ] Funktion des grauen Kabels klären
 - [ ] Hauptplatine vermessen: Kontur, Schraubpunkte, Halterpositionen, Steckerpositionen, Loch für die Stopptaste
