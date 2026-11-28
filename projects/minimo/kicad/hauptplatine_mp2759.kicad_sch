@@ -29947,7 +29947,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "SMBJ33CA (bidirektional)"
+		(property "Value" "SMBJ28CA (bidirektional)"
 			(at 642.62 41.91 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -48278,7 +48278,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "80.6k"
+		(property "Value" "88.7k"
 			(at 647.446 245.11 0)
 			(show_name no)
 			(do_not_autoplace no)

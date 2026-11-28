@@ -21108,7 +21108,7 @@
 				)
 			)
 		)
-		(property "Value" "80.6k"
+		(property "Value" "88.7k"
 			(at 0 1.43 0)
 			(layer "F.Fab")
 			(uuid "01688bee-7cbd-454f-87ae-34173a610820")
@@ -35162,7 +35162,7 @@
 				)
 			)
 		)
-		(property "Value" "SMBJ33CA (bidirektional)"
+		(property "Value" "SMBJ28CA (bidirektional)"
 			(at 0 3.1 0)
 			(layer "F.Fab")
 			(uuid "65fb069d-824f-4b53-b17d-f75b13cfedcc")

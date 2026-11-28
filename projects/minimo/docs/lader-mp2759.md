@@ -29,6 +29,10 @@ Dritter Durchlauf (28.11.2026):
 - **6 Lagen getestet** (`MINIMO_LAGEN=6`, In1 GND, In4 VBAT, In2/In3 Signal):
   25 offen, also kaum besser als 4 Lagen mit der alten Platzierung. Nicht
   übernommen.
+- **Weitere Versuche ohne Gewinn:** kurze Verbindungen an den ICs vorab
+  routen und für Freerouting sperren (30 offen), Neulauf mit verschobener
+  Nav-Buchse (26 offen, Freerouting streut von Lauf zu Lauf). Freerouting 2.x
+  lief hier nicht. Übernommen bleibt der Stand mit 18 offen.
 - Rest: 18 offen, davon 9 direkt an den DRV8316 (SW_BK, CPH, 5V_HALL,
   SOx), 3 lange Leitungen STM32 → Motor 2/3 (PWM_B, IA), Rest einzeln.
   Ein Abstandsfehler U9/J10 (Pads 0,1 mm) ist ein Platzierungsfehler und muss
@@ -75,7 +79,7 @@ näher am Treiber legen.
   | Zellen | CELL 165k | 5S |
   | Ladeschluss | VB 64,9k (OTP Standard 4,15 V) | 20,75 V |
   | Ladestrom | ISET 80,6k, RSNS 20 mΩ | 1,19 A |
-  | Eingangsstrom | ILIM 80,6k | 0,99 A |
+  | Eingangsstrom | ILIM 88,7k | 0,90 A (Netzteil 28 V / 1 A) |
   | Eingangsspannung halten | VLIM 182k / 10k | 23,0 V |
   Der Eingangsstrom begrenzt: bei 28 V × 1 A kommen am Akku (20 V) rund
   1,2 A an, abzüglich der Systemlast (Pi, STM32).
@@ -90,10 +94,13 @@ näher am Treiber legen.
 - **NTC** des Laders fest 10k/10k an VCC (normaler Bereich); den Akku-NTC
   wertet weiter der STM32 aus.
 - **STAT → PD4, ~ACOK → PD3** (interne Pull-ups). PF0, PD1, PD7 werden frei.
-- TVS an den Ladekontakten bleibt SMBJ33CA. Das Datenblatt nennt für 28 V
-  Eingang selbst eine 33-V-TVS (1SMA33A), die Klemmspannung bei vollem
-  Pulsstrom liegt aber über den 45 V abs. max. des MP2759A. Für ein
-  Netzteil mit kurzem Kabel vermutlich unkritisch, aber offen.
+- **TVS an den Ladekontakten SMBJ28CA** (in der BQ-Platine weiter SMBJ33CA).
+  Die SMBJ33CA klemmt bei vollem Pulsstrom bis 53 V, der MP2759A verträgt
+  45 V abs. max. Die SMBJ28CA sperrt bis 28 V, bricht ab 31,1 V durch und
+  klemmt bei vollem Pulsstrom bei 45,4 V; bei den kleinen Energien vom
+  Stationsnetzteil bleibt sie deutlich darunter. Die 28,4 V Leerlauf der
+  Station liegen knapp über der Sperrspannung, aber unter dem Durchbruch
+  (nur µA Leckstrom). Gleicher Footprint (SMB).
 
 ## Offene Punkte
 

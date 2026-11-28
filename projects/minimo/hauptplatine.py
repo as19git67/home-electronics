@@ -154,7 +154,11 @@ def dock_input(gnd, dock_in, dock_sense):
     # Station: 28,4 V Leerlauf. SMBJ33CA (bidirektional, Station verpolt
     # angedockt wäre sonst ein Kurzschluss): Sperrspannung 33 V, Klemmung 53 V
     # (BQ25756 abs. max. 85 V)
-    Part("Device", "D_TVS", tag="tvs_dock", value="SMBJ33CA (bidirektional)",
+    # MP2759A (Variante) verträgt nur 45 V abs. max.: SMBJ28CA, Sperrspannung
+    # 28 V, Durchbruch ab 31,1 V, Klemmung 45,4 V erst beim vollen Pulsstrom
+    # (Station: kurzes Kabel, kleine Energie; Lader schaltet ab 36 V ab)
+    Part("Device", "D_TVS", tag="tvs_dock",
+         value="SMBJ28CA (bidirektional)" if MP2759 else "SMBJ33CA (bidirektional)",
          footprint="Diode_SMD:D_SMB")[1, 2] += raw, gnd
     # Verpolschutz: P-FET -60 V, Gate über 47k an GND, Zener begrenzt Ugs
     q = Part("Transistor_FET", "Q_PMOS_GDS", tag="q_dock", value="SQD50P06-15L (-60 V)",
@@ -373,11 +377,11 @@ def charger_mp2759(gnd, v3v3, dock_in, vbat, bat_prot, ctl):
     cap("chg_c_vcc", "1uF")[1, 2] += vcc, gnd
 
     # Einstellung per Widerstand: CELL 165k = 5S, VB 64,9k = 4,15 V/Zelle (OTP
-    # Standard), ISET 80,6k -> 96k/80,6k = 1,19 A, ILIM 80,6k -> 80k/80,6k = 0,99 A.
+    # Standard), ISET 80,6k -> 96k/80,6k = 1,19 A, ILIM 88,7k -> 80k/88,7k = 0,90 A.
     # Das Netzteil der Station liefert nur 28 V / 1 A (28 VA): der Eingangsstrom
     # begrenzt, am Akku kommen bei 20 V rund 1,2 A an (minus Systemlast).
     for nm, tag, val in (("CELL", "cell", "165k"), ("VB", "vb", "64.9k"),
-                         ("ISET", "iset", "80.6k"), ("ILIM", "ilim", "80.6k")):
+                         ("ISET", "iset", "80.6k"), ("ILIM", "ilim", "88.7k")):
         n = Net(f"CHG_{nm}")
         u[nm] += n
         res(f"chg_r_{tag}", val)[1, 2] += n, gnd

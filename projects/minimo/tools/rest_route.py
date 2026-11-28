@@ -141,6 +141,9 @@ for x1, y1, d1, x2, y2, d2 in items:
     net = re.search(r"\[([^\]]+)\]", d1).group(1)
     jobs.append((math.hypot(float(x1) - float(x2), float(y1) - float(y2)), net,
                  (float(x1), float(y1), layers(d1)), (float(x2), float(y2), layers(d2))))
+# REST_MAX_DIST: nur kurze Verbindungen (Vorab-Routing an den IC-Pins vor Freerouting)
+MAXD = float(__import__("os").environ.get("REST_MAX_DIST", "1e9"))
+jobs = [j for j in jobs if j[0] <= MAXD]
 jobs.sort(key=lambda j: j[0])
 print(len(jobs), "offene Verbindungen")
 res = {"segs": [], "vias": [], "failed": []}
