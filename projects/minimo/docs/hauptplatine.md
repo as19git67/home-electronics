@@ -9,7 +9,8 @@ Buchse.
 Schaltung als Code: [`../hauptplatine.py`](../hauptplatine.py)
 (`uv run hauptplatine.py` → ERC, Netzliste und `kicad/hauptplatine.kicad_sch`).
 Die Motorkanäle, der Akkueingang und die 3,3-V-Versorgung kommen unverändert
-aus [`../testplatine.py`](../testplatine.py). Noch kein Layout.
+aus [`../testplatine.py`](../testplatine.py). Layout: automatisch erzeugter
+Startpunkt, 47 Verbindungen von Hand offen (siehe „Layout erzeugen“).
 
 ## Entscheidungen
 
@@ -19,6 +20,10 @@ aus [`../testplatine.py`](../testplatine.py). Noch kein Layout.
 | Lader | **TI BQ25756** (Buck-Boost, 4,2–70 V, 1–14 Zellen, externe FETs) | Station liefert 28,4 V, Akku 15–21 V; BQ2573x scheidet aus (max. 26 V Eingang). OpenMower v2 (xCore, Sabo, YardForce) nutzt dieselbe Familie (BQ2576/BQ2579), die Firmware dort ist eine Vorlage. |
 | IMU | **LSM6DS3TR-C** auf der Hauptplatine, nahe der Radachse | Wie OpenMower v2 (Treiber vorhanden). Auf der Hauptplatine statt auf der Nav-Platine: Kipp- und Anhebeerkennung funktioniert auch ohne Nav-Platine, die Hauptplatine ist fest verschraubt (weniger Schwingung als ein Steckmodul), die Nav-Platine bleibt identisch mit der RTK-Basis an der Wetterstation. Kein Magnetometer (Motoren, Akku und Ströme stören; OpenMower nutzt GNSS-Bewegung und Gyro). Ersetzt den bisher geplanten BMI088. |
 | Mikrocontroller | STM32G474**VET6** (LQFP-100) statt RET6 | Die 64 Pins der Testplatine reichen nicht für Lader, IMU, Pi, USB, Sensoren. Gleiche Familie, gleiche Firmware, Motorpins unverändert. |
+| Ein/Aus | Power-Taster der Original-Folientastatur, Selbsthaltung per Schaltung (PD5 halten, PD6 lesen) | Original schaltet so; Details im Abschnitt „Ein/Aus“. |
+| Hall-Versorgung | Lötbrücke je Kanal: 5 V oder 3,3 V | Sensortyp der Originalmotoren nicht ermittelbar (Anton, 26.11.2026). |
+| Ladeschaltung | bleibt auf der Hauptplatine, nicht auf der USB-Zusatzplatine | siehe „USB-Zusatzplatine“. |
+| Bauteilzahl | 250 → 240 (Lader-Statuswiderstände, Treiber-C, Pi-Links entfallen; Hall-Pull-ups bleiben) | Pull-ups der Lader-Status intern per Firmware; SWD/NRST/BOOT0 direkt zum Pi. |
 | Platinenaufteilung | Hauptplatine mit allem + Nav-Platine (nur F9P) + Pi | wie [erkenntnisse.md](erkenntnisse.md) Abschnitt 3, unverändert |
 
 ## Blöcke
@@ -165,6 +170,24 @@ zu sehen; das 2 × 8-Feld entspricht dem Kabelstecker der Tastatur.
 - SWD-Stiftleiste, Erweiterungsleiste mit PA4 PA5 PC5 PC6 PC9 PD11,
   Status-LED an PF1.
 
+## Abschaltbare Komponenten
+
+- **Pi und Nav-Platine:** 5-V-Wandler LMR33640, EN über PD14 (2N7002).
+- **Lader BQ25756:** ~CE = PD10.
+- **DRV8316 (3x):** EN PB7, nSLEEP PC10, DRVOFF PC11/PD0; der Stopp-Hall geht hart auf DRVOFF.
+- **Dauernd an:** STM32, AP63203 (3,3 V, über die Selbsthaltung geschaltet), IMU, Hall-Schalter, Regen/Summer.
+
+## Firmware-Hinweise
+
+- Interne Pull-ups für Lader ~INT, ~PG, STAT1, STAT2 (PD1, PD3, PD4, PD7).
+- PD5 = PWR_HOLD: nach dem Boot während des Tastendrucks setzen. PD6 = Taster lesen (high = gedrückt, bis 3,9 V bei 21 V, FT-Pin).
+- Pi: GPIO22–25 ohne Pull als Eingang (`gpio=22-25=ip,np` in config.txt), weil SWD/NRST/BOOT0 direkt am STM32 hängen. `gpio-shutdown` auf GPIO6 (PD15), `gpio-poweroff` auf GPIO26 (PD9).
+- Ladeende bei Umstieg auf MP2759A siehe Memory/PR #16 (Eingangsstrom auf ca. 0,9 A, Netzteil der Station 28 V/1 A).
+
+## USB-Zusatzplatine (38,6 x 72,1 mm)
+
+Bewertung (26.11.2026): Die Ladeschaltung (rund 640 mm² Bauteile, mit Routing 1300–1500 mm²) würde auf die Fläche (2780 mm² je Seite) passen, bringt aber Leistungsverbindungen (Ladestrom, Akku) über einen Steckverbinder. Entscheidung: Lader bleibt auf der Hauptplatine, USB nur als Servicezugang. Der BQ25756 lädt nicht aus 5 V USB.
+
 ## Pinbelegung STM32G474VET6
 
 Motorpins wie Testplatine (siehe [testplatine.md](testplatine.md)).
@@ -225,12 +248,20 @@ mussten dem I2C des Laders weichen).
 FREEROUTING=~/freerouting-1.9.0.jar sh tools/route_board.sh
 ```
 
-`tools/make_board.py` platziert alles (Platzierung als Code, Kontur und
-Bohrungen aus `kontur.py`), Freerouting routet (rund eine Stunde),
-`tools/finish_board.py` füllt die Flächen, `tools/fanout_planes.py` bindet
-GND- und VBAT-Pads über kurze Leitungen mit Via an die Innenlagen an, wo
-Freerouting das nicht geschafft hat. Danach wird das Board in KiCad
-weiterbearbeitet; das Skript überschreibt ein vorhandenes Board nur im Ganzen.
+`tools/route_board.sh` fährt die ganze Kette: `tools/make_board.py` platziert
+(Platzierung als Code, Kontur und Bohrungen aus `kontur.py`, `Placer.pack` mit
+1,2 mm Abstand), Freerouting routet (rund eine Stunde; immer von einem
+unverdrahteten Board starten, auf einem schon gerouteten Board hängt es),
+`finish_board.py` füllt die Flächen, `fanout_planes.py` bindet GND/VBAT über
+Vias an die Innenlagen, `remove_shorts.py` entfernt Kurzschlüsse, dann
+schließen `rest_dump.py` / `rest_route.py` / `rest_apply.py` (eigener
+Rasterrouter, 0,1 mm, A*) Reste, `rest_filter.py` entfernt davon Bahnen, die
+DRC-Fehler (Abstand, Bohrung, Kurzschluss) erzeugen. Danach in KiCad von Hand
+weiter; das Skript überschreibt ein vorhandenes Board im Ganzen.
+
+Hinweise: Nach jeder Schaltplan-Erzeugung `kicad-cli sch upgrade --force`
+ausführen, sonst vergleicht die CI gegen das alte Format. Der Schaltplan-Code
+braucht freie LAYOUT-Flächen, sonst scheitert die Gegenprobe.
 
 **Stand des Layouts (23.11.2026, nach Neuplatzierung mit 1,2 mm Bauteilabstand): Startpunkt, nicht fertig.** Platzierung
 und Kontur stehen, rund 90 % der Verbindungen sind geroutet. Der DRC meldet
