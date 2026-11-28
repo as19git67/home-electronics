@@ -1,6 +1,6 @@
 # Testvariante: Lader MP2759A statt BQ25756
 
-Stand 27.11.2026 (zweiter Durchlauf mit echtem Footprint und Platzierung nach den Datenblatt-Vorgaben). Ziel war zu prüfen, ob sich die Hauptplatine mit dem
+Stand 28.11.2026 (dritter Durchlauf: 0603 und aufgelockerte Platzierung). Ziel war zu prüfen, ob sich die Hauptplatine mit dem
 kleineren Lader MP2759A (nur Buck, FETs integriert) besser routen lässt. Die
 Variante liegt neben der BQ25756-Platine und ersetzt sie nicht:
 
@@ -12,8 +12,27 @@ Variante liegt neben der BQ25756-Platine und ersetzt sie nicht:
 | Bauteile Ladeschaltung | 47 | 27 (21 Lader + 6 Akkustrommessung) |
 | Bauteile gesamt | 248 | 228 |
 | Fläche der Ladeschaltung (Courtyards) | 651 mm² | 399 mm² |
-| Offene Verbindungen nach Freerouting + Restrouter | 47 | **26** (erster Durchlauf: 33) |
-| davon an der Ladeschaltung | ca. 12 | 3 (PMID, VB, CSP) |
+| Offene Verbindungen nach Freerouting + Restrouter | 47 | **18** (Durchläufe davor: 33, 26) |
+| Randabstandsfehler | 8 | 0 |
+| davon an der Ladeschaltung | ca. 12 | 1 (PMID) |
+
+Dritter Durchlauf (28.11.2026):
+
+- **Alle Widerstände, Kondensatoren und LEDs in 0603** (nur in der Variante,
+  Elkos, Shunts und Leistungsteile unverändert).
+- **Aufgelockert:** Packabstand 1,8 statt 1,2 mm, Abstand an den IC-Pads
+  0,8 mm, an den DRV8316 1,0 mm. Die Vorgaben an den ICs (NEAR-Reihenfolge,
+  Kelvin, kurze Schleifen) bleiben.
+- **Restrouter** kann jetzt alle Signallagen und fädelt zuletzt mit
+  Mindestmaßen (0,15 mm Bahn/Abstand) aus. Bahnen mit Randfehlern an den
+  Montagelöchern werden entfernt und neu geroutet.
+- **6 Lagen getestet** (`MINIMO_LAGEN=6`, In1 GND, In4 VBAT, In2/In3 Signal):
+  25 offen, also kaum besser als 4 Lagen mit der alten Platzierung. Nicht
+  übernommen.
+- Rest: 18 offen, davon 9 direkt an den DRV8316 (SW_BK, CPH, 5V_HALL,
+  SOx), 3 lange Leitungen STM32 → Motor 2/3 (PWM_B, IA), Rest einzeln.
+  Ein Abstandsfehler U9/J10 (Pads 0,1 mm) ist ein Platzierungsfehler und muss
+  von Hand verschoben werden.
 
 Zweiter Durchlauf (nur Variante, `MINIMO_LADER=mp2759` in `tools/make_board.py`):
 
@@ -79,7 +98,7 @@ näher am Treiber legen.
 ## Offene Punkte
 
 - [x] Footprint nach Datenblatt (S. 21) statt Platzhalter
-- [ ] Restliche 26 offene Verbindungen (siehe oben)
+- [ ] Restliche 18 offene Verbindungen und Abstand U9/J10 (siehe oben)
 - [ ] Station unter Last messen: Bei vollem Akku braucht der Lader 22,3–23,4 V
       an den Kontakten (VLIM hält 23 V).
 - [ ] Ausgabe mit 4,15 V/Zelle hängt an der OTP-Variante (Standard 4,15 V,
