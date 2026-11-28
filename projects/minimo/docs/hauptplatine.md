@@ -21,7 +21,7 @@ Startpunkt, 47 Verbindungen von Hand offen (siehe „Layout erzeugen“).
 | IMU | **LSM6DS3TR-C** auf der Hauptplatine, nahe der Radachse | Wie OpenMower v2 (Treiber vorhanden). Auf der Hauptplatine statt auf der Nav-Platine: Kipp- und Anhebeerkennung funktioniert auch ohne Nav-Platine, die Hauptplatine ist fest verschraubt (weniger Schwingung als ein Steckmodul), die Nav-Platine bleibt identisch mit der RTK-Basis an der Wetterstation. Kein Magnetometer (Motoren, Akku und Ströme stören; OpenMower nutzt GNSS-Bewegung und Gyro). Ersetzt den bisher geplanten BMI088. |
 | Mikrocontroller | STM32G474**VET6** (LQFP-100) statt RET6 | Die 64 Pins der Testplatine reichen nicht für Lader, IMU, Pi, USB, Sensoren. Gleiche Familie, gleiche Firmware, Motorpins unverändert. |
 | Ein/Aus | Power-Taster der Original-Folientastatur, Selbsthaltung per Schaltung (PD5 halten, PD6 lesen) | Original schaltet so; Details im Abschnitt „Ein/Aus“. |
-| Hall-Versorgung | Lötbrücke je Kanal: 5 V oder 3,3 V | Sensortyp der Originalmotoren nicht ermittelbar (Anton, 26.11.2026). |
+| Hall-Versorgung | Lötbrücke je Kanal: 5 V oder 3,3 V | Sensortyp der Originalmotoren nicht ermittelbar (Stand 26.11.2026). |
 | Ladeschaltung | bleibt auf der Hauptplatine, nicht auf der USB-Zusatzplatine | siehe „USB-Zusatzplatine“. |
 | Bauteilzahl | 250 → 240 (Lader-Statuswiderstände, Treiber-C, Pi-Links entfallen; Hall-Pull-ups bleiben) | Pull-ups der Lader-Status intern per Firmware; SWD/NRST/BOOT0 direkt zum Pi. |
 | Platinenaufteilung | Hauptplatine mit allem + Nav-Platine (nur F9P) + Pi | wie [erkenntnisse.md](erkenntnisse.md) Abschnitt 3, unverändert |
@@ -182,7 +182,7 @@ zu sehen; das 2 × 8-Feld entspricht dem Kabelstecker der Tastatur.
 - Interne Pull-ups für Lader ~INT, ~PG, STAT1, STAT2 (PD1, PD3, PD4, PD7).
 - PD5 = PWR_HOLD: nach dem Boot während des Tastendrucks setzen. PD6 = Taster lesen (high = gedrückt, bis 3,9 V bei 21 V, FT-Pin).
 - Pi: GPIO22–25 ohne Pull als Eingang (`gpio=22-25=ip,np` in config.txt), weil SWD/NRST/BOOT0 direkt am STM32 hängen. `gpio-shutdown` auf GPIO6 (PD15), `gpio-poweroff` auf GPIO26 (PD9).
-- Ladeende bei Umstieg auf MP2759A siehe Memory/PR #16 (Eingangsstrom auf ca. 0,9 A, Netzteil der Station 28 V/1 A).
+- Ladeende bei Umstieg auf MP2759A siehe PR #16 (Eingangsstrom auf ca. 0,9 A, Netzteil der Station 28 V/1 A).
 
 ## USB-Zusatzplatine (38,6 x 72,1 mm)
 
