@@ -4,6 +4,10 @@ angebunden hat: kurze Leitung zu einem Via in der Nähe. Es werden nur Stellen
 gewählt, an denen Leitung und Via den Abstand zu fremdem Kupfer einhalten.
 
     python3 tools/fanout_planes.py in.kicad_pcb out.kicad_pcb
+    python3 tools/fanout_planes.py --vorab in.kicad_pcb out.kicad_pcb
+
+--vorab: schon vor dem Autorouter (nur direkt am Pad, bis 1,8 mm), Leitung
+und Via gesperrt, damit Freerouting sie stehen lässt und drumherum routet.
 """
 import math
 import sys
@@ -46,7 +50,9 @@ def blocked(items, p, radius, board):
 
 
 def main():
-    src, out = sys.argv[1:3]
+    vorab = "--vorab" in sys.argv
+    src, out = [a for a in sys.argv[1:] if not a.startswith("--")][:2]
+    radii = (1.0, 1.4, 1.8) if vorab else (1.0, 1.4, 1.8, 2.3, 2.9, 3.6, 4.5, 5.5)
     board = pcbnew.LoadBoard(src)
     board.BuildConnectivity()
     added = failed = 0
@@ -67,7 +73,7 @@ def main():
                 continue
             layer = pad.GetLayer()
             done = False
-            for r in (1.0, 1.4, 1.8, 2.3, 2.9, 3.6, 4.5, 5.5):
+            for r in radii:
                 for k in range(16):
                     a = k * math.pi / 8
                     q = pcbnew.VECTOR2I(pos.x + mm(r * math.cos(a)), pos.y + mm(r * math.sin(a)))
@@ -83,15 +89,19 @@ def main():
                     t.SetWidth(mm(TRACK_W))
                     t.SetLayer(layer)
                     t.SetNet(pad.GetNet())
+                    t.SetLocked(vorab)
                     board.Add(t)
                     v = pcbnew.PCB_VIA(board)
                     v.SetPosition(q)
                     v.SetWidth(mm(VIA_D))
                     v.SetDrill(mm(VIA_DRILL))
                     v.SetNet(pad.GetNet())
+                    v.SetLocked(vorab)
                     board.Add(v)
                     vias.append(v)
                     holes.append(q)
+                    items.append(t)
+                    items.append(v)
                     added += 1
                     done = True
                     break

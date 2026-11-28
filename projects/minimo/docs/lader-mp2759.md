@@ -1,0 +1,113 @@
+# Testvariante: Lader MP2759A statt BQ25756
+
+Stand 28.11.2026 (dritter Durchlauf: 0603 und aufgelockerte Platzierung). Ziel war zu prüfen, ob sich die Hauptplatine mit dem
+kleineren Lader MP2759A (nur Buck, FETs integriert) besser routen lässt. Die
+Variante liegt neben der BQ25756-Platine und ersetzt sie nicht:
+
+| | BQ25756 (Standard) | MP2759A (Testvariante) |
+|---|---|---|
+| Dateien | `kicad/hauptplatine.*` | `kicad/hauptplatine_mp2759.*` |
+| Erzeugen | `uv run hauptplatine.py` | `uv run hauptplatine.py --mp2759` |
+| Layout | `sh tools/route_board.sh` | `MINIMO_LADER=mp2759 sh tools/route_board.sh` |
+| Bauteile Ladeschaltung | 47 | 27 (21 Lader + 6 Akkustrommessung) |
+| Bauteile gesamt | 248 | 228 |
+| Fläche der Ladeschaltung (Courtyards) | 651 mm² | 399 mm² |
+| Offene Verbindungen nach Freerouting + Restrouter | 47 | **18** (Durchläufe davor: 33, 26) |
+| Randabstandsfehler | 8 | 0 |
+| davon an der Ladeschaltung | ca. 12 | 1 (PMID) |
+
+Dritter Durchlauf (28.11.2026):
+
+- **Alle Widerstände, Kondensatoren und LEDs in 0603** (nur in der Variante,
+  Elkos, Shunts und Leistungsteile unverändert).
+- **Aufgelockert:** Packabstand 1,8 statt 1,2 mm, Abstand an den IC-Pads
+  0,8 mm, an den DRV8316 1,0 mm. Die Vorgaben an den ICs (NEAR-Reihenfolge,
+  Kelvin, kurze Schleifen) bleiben.
+- **Restrouter** kann jetzt alle Signallagen und fädelt zuletzt mit
+  Mindestmaßen (0,15 mm Bahn/Abstand) aus. Bahnen mit Randfehlern an den
+  Montagelöchern werden entfernt und neu geroutet.
+- **6 Lagen getestet** (`MINIMO_LAGEN=6`, In1 GND, In4 VBAT, In2/In3 Signal):
+  25 offen, also kaum besser als 4 Lagen mit der alten Platzierung. Nicht
+  übernommen.
+- **Weitere Versuche ohne Gewinn:** kurze Verbindungen an den ICs vorab
+  routen und für Freerouting sperren (30 offen), Neulauf mit verschobener
+  Nav-Buchse (26 offen, Freerouting streut von Lauf zu Lauf). Freerouting 2.x
+  lief hier nicht. Übernommen bleibt der Stand mit 18 offen.
+- Rest: 18 offen, davon 9 direkt an den DRV8316 (SW_BK, CPH, 5V_HALL,
+  SOx), 3 lange Leitungen STM32 → Motor 2/3 (PWM_B, IA), Rest einzeln.
+  Ein Abstandsfehler U9/J10 (Pads 0,1 mm) ist ein Platzierungsfehler und muss
+  von Hand verschoben werden.
+
+Zweiter Durchlauf (nur Variante, `MINIMO_LADER=mp2759` in `tools/make_board.py`):
+
+- **Footprint** `MPS_FCQFN-19_3x3mm_P0.4mm` nach dem Land Pattern im Datenblatt
+  (S. 21), Pinfolge aus der Unteransicht gespiegelt und gegengeprüft. Link zum
+  Datenblatt: `datasheets/mps/MP2759A.md`.
+- **Platzierung nach Datenblatt-Vorgaben:** Lader, 5 V (LMR33640), 3,3 V
+  (AP63203), die drei DRV8316 und die Abblockkondensatoren des STM32 werden
+  nicht mehr in Regionen gepackt, sondern je Teil direkt an das IC-Pad mit
+  dem gemeinsamen Netz gesetzt (`NEAR` in make_board.py, Reihenfolge =
+  Wichtigkeit: PMID-Kondensator, Eingang, BST, Spule, ...). Der STM32 steht
+  gerade statt um 45° gedreht.
+- **Kelvin-Shunts:** 5 mΩ als WSK2512 und RSNS 20 mΩ als Ohmite LVK12 mit
+  4 Pads, die Messleitungen (IBAT_SP/SN, CHG_CSP/CHG_BATT) sind eigene Netze.
+- **GND-/VBAT-Vias vor dem Routing:** `fanout_planes.py --vorab` setzt 167
+  gesperrte Vias direkt an die Pads, Freerouting routet drumherum.
+- **Ladernetze 0,5 mm** (DOCK_IN, PMID, SW, LOUT) statt 1 mm, passen an die
+  0,25-mm-Pads ohne Verjüngung.
+
+Ergebnis: Die GND/VBAT-Anbindungen sind bis auf eine gelöst. Die 26 offenen
+Stellen liegen jetzt vor allem direkt an den DRV8316 (Ladungspumpe CP/CPH,
+Buck SW_BK, Strommessausgänge, 9 Stück), bei langen PWM-Leitungen vom STM32 zu
+Motor 3 (5) und am Lader (3). Vermutete Ursache an den Treibern: Die
+vorab gesetzten Vias und die eng gesetzten Kondensatoren versperren die
+Pin-Ausgänge. Nächster Schritt wäre, die Vias vom IC weg zu richten und an den
+Treibern mehr Abstand zu lassen; die PWM-Leitungen von Motor 3 auf Timer-Pins
+näher am Treiber legen.
+
+## Schaltung
+
+- **MP2759A** an DOCK_IN (nach Verpolschutz). Eingang 1 µF + Elko 47 µF/50 V
+  (Datenblatt: ab 20 V Pflicht), Schottky B240A von IN nach PMID, PMID 2,2 µF,
+  BST 100 nF, 10 µH (Isat > 5 A, wie Datenblatt), RSNS 20 mΩ (Kelvin,
+  LVK12) zwischen Spule und VBAT, gemessen an CSP und BATT, BATT 10 µF (zusätzlich der 470-µF-Elko an VBAT, für 5S
+  verlangt das Datenblatt ≥ 47 µF oder TVS), VCC 1 µF.
+- **Werte** (Stationsnetzteil laut Typenschild 28 V / 1 A / 28 VA, Minimo
+  lädt laut Handbuch mit 1–1,5 A):
+  | Größe | Beschaltung | Wert |
+  |---|---|---|
+  | Zellen | CELL 165k | 5S |
+  | Ladeschluss | VB 64,9k (OTP Standard 4,15 V) | 20,75 V |
+  | Ladestrom | ISET 80,6k, RSNS 20 mΩ | 1,19 A |
+  | Eingangsstrom | ILIM 88,7k | 0,90 A (Netzteil 28 V / 1 A) |
+  | Eingangsspannung halten | VLIM 182k / 10k | 23,0 V |
+  Der Eingangsstrom begrenzt: bei 28 V × 1 A kommen am Akku (20 V) rund
+  1,2 A an, abzüglich der Systemlast (Pi, STM32).
+- **System bleibt am Akku.** Der Lader speist VBAT; sein RSNS misst Akku- und
+  Systemstrom zusammen, die eigene Ladeabschaltung greift deshalb nicht
+  sicher. Die Firmware misst den Akkustrom am vorhandenen 5-mΩ-Shunt
+  (VBAT → BAT_PROT) mit einem **INA181A3** (Verstärkung 100, REF 1,65 V,
+  ±3,3 A, RC 1k/100 nF) an **PC4** (ADC2_IN5) und beendet das Laden.
+  (Der STM32-Opamp scheidet aus: der Shunt liegt auf 15–21 V.)
+- **Laden aus:** 2N7002 zieht VLIM unter 0,8 V, Gate an **PD10** (High = aus,
+  100k Pull-down, wie ~CE beim BQ: ohne Firmware wird geladen).
+- **NTC** des Laders fest 10k/10k an VCC (normaler Bereich); den Akku-NTC
+  wertet weiter der STM32 aus.
+- **STAT → PD4, ~ACOK → PD3** (interne Pull-ups). PF0, PD1, PD7 werden frei.
+- **TVS an den Ladekontakten SMBJ28CA** (in der BQ-Platine weiter SMBJ33CA).
+  Die SMBJ33CA klemmt bei vollem Pulsstrom bis 53 V, der MP2759A verträgt
+  45 V abs. max. Die SMBJ28CA sperrt bis 28 V, bricht ab 31,1 V durch und
+  klemmt bei vollem Pulsstrom bei 45,4 V; bei den kleinen Energien vom
+  Stationsnetzteil bleibt sie deutlich darunter. Die 28,4 V Leerlauf der
+  Station liegen knapp über der Sperrspannung, aber unter dem Durchbruch
+  (nur µA Leckstrom). Gleicher Footprint (SMB).
+
+## Offene Punkte
+
+- [x] Footprint nach Datenblatt (S. 21) statt Platzhalter
+- [ ] Restliche 18 offene Verbindungen und Abstand U9/J10 (siehe oben)
+- [ ] Station unter Last messen: Bei vollem Akku braucht der Lader 22,3–23,4 V
+      an den Kontakten (VLIM hält 23 V).
+- [ ] Ausgabe mit 4,15 V/Zelle hängt an der OTP-Variante (Standard 4,15 V,
+      sonst 4,1 V) – beim Bestellen die Endung prüfen.
+- [ ] Entscheidung BQ25756 oder MP2759A; danach die andere Variante löschen.

@@ -1,5 +1,5 @@
 """Schritt 2 von route_rest: offene Verbindungen aus dem DRC-Bericht mit einem Rasterrouter
-   (A*, zwei Lagen, Durchkontaktierungen) verbinden. Läuft mit normalem Python (numpy).
+   (A*, alle Signallagen, Durchkontaktierungen) verbinden. Läuft mit normalem Python (numpy).
    python3 rest_route.py out/obstacles.json out/drc.rpt out/rest.json"""
 import heapq, json, math, re, sys
 import numpy as np
@@ -7,6 +7,7 @@ import numpy as np
 RES = 0.1
 VIA_D, VIA_DRILL = 0.6, 0.3
 VIA_COST = 25.0
+EXP_MAX = int(__import__("os").environ.get("REST_EXP_MAX", 4_000_000))
 obs = json.load(open(sys.argv[1]))
 allx = [p[0] for e in obs["edge"] for p in e]; ally = [p[1] for e in obs["edge"] for p in e]
 X0, Y0 = min(allx) - 1, min(ally) - 1
@@ -16,7 +17,9 @@ def nid(n):
     if n == "":
         return -2  # ohne Netz: blockiert für alle
     return names.setdefault(n, len(names) + 1)
-occ = [np.zeros((NY, NX), np.int32) for _ in range(2)]
+LNAMES = obs.get("layers", ["F.Cu", "B.Cu"])
+NL = len(LNAMES)
+occ = [np.zeros((NY, NX), np.int32) for _ in range(NL)]
 
 def paint(l, x0, y0, x1, y1, n):
     i0, i1 = max(int(math.floor((x0 - X0) / RES)), 0), min(int(math.ceil((x1 - X0) / RES)) + 1, NX)
@@ -33,18 +36,18 @@ def paint_seg(l, x1, y1, x2, y2, w, n):
         x = x1 + (x2 - x1) * s / k; y = y1 + (y2 - y1) * s / k
         paint(l, x - w / 2, y - w / 2, x + w / 2, y + w / 2, n)
 
-for n, f, bk, x0, y0, x1, y1 in obs["pads"]:
-    for l, on in ((0, f), (1, bk)):
+for n, on_l, x0, y0, x1, y1 in obs["pads"]:
+    for l, on in enumerate(on_l):
         if on:
             paint(l, x0, y0, x1, y1, nid(n))
 for n, l, x1, y1, x2, y2, w in obs["segs"]:
     paint_seg(l, x1, y1, x2, y2, w, nid(n))
 for n, x, y, d in obs["vias"]:
-    for l in (0, 1):
+    for l in range(NL):
         paint(l, x - d / 2, y - d / 2, x + d / 2, y + d / 2, nid(n))
 for ring in obs["edge"]:
     for (xa, ya), (xb, yb) in zip(ring, ring[1:] + ring[:1]):
-        for l in (0, 1):
+        for l in range(NL):
             paint_seg(l, xa, ya, xb, yb, 0.6, -2)
 
 def dilate(m, r):
@@ -70,14 +73,14 @@ def astar(n, net, starts, goals, w, clr):
     rv = int(math.ceil((VIA_D / 2 + clr) / RES))
     blk = []
     other = []
-    for l in (0, 1):
+    for l in range(NL):
         o = (occ[l] != 0) & (occ[l] != n)
         other.append(o)
         bl = dilate(o, r)
         bl &= ~(occ[l] == n)
         blk.append(bl)
-    vblk = dilate(other[0] | other[1], rv) | (occ[0] == -2) | (occ[1] == -2)
-    vblk |= ((occ[0] != 0) & (occ[0] != n)) | ((occ[1] != 0) & (occ[1] != n))
+    anyo = np.logical_or.reduce(other)
+    vblk = dilate(anyo, rv) | np.logical_or.reduce([o == -2 for o in occ]) | anyo
     bk = [b.tobytes() for b in blk]; vb = vblk.tobytes()
     gset = {(l, i, j) for l, i, j in goals}
     gl = list(gset)
@@ -99,7 +102,7 @@ def astar(n, net, starts, goals, w, clr):
                 cur = par[cur]; path.append(cur)
             return path[::-1]
         exp += 1
-        if exp > 4_000_000:
+        if exp > EXP_MAX:
             return None
         l, i, j = cur
         for di, dj, c in nbr:
@@ -115,10 +118,13 @@ def astar(n, net, starts, goals, w, clr):
                 g[nx] = ng; par[nx] = cur
                 heapq.heappush(heap, (ng + hfun(*nx) * 1.3, ng, nx))
         if not vb[j * NX + i]:
-            nx = (1 - l, i, j); ng = gc + VIA_COST
-            if ng < g.get(nx, 1e18):
-                g[nx] = ng; par[nx] = cur
-                heapq.heappush(heap, (ng + hfun(*nx) * 1.3, ng, nx))
+            for nl in range(NL):
+                if nl == l:
+                    continue
+                nx = (nl, i, j); ng = gc + VIA_COST
+                if ng < g.get(nx, 1e18):
+                    g[nx] = ng; par[nx] = cur
+                    heapq.heappush(heap, (ng + hfun(*nx) * 1.3, ng, nx))
     return None
 
 # --- offene Verbindungen aus dem DRC-Bericht
@@ -127,24 +133,30 @@ sec = txt[txt.index("unconnected pads"):] if "unconnected pads" in txt else ""
 items = re.findall(r"\[unconnected_items\][^\n]*\n(?:\s+(?!@)[^\n]*\n)*?\s+@\(([\d.]+) mm, ([\d.]+) mm\): ([^\n]*)\n\s+@\(([\d.]+) mm, ([\d.]+) mm\): ([^\n]*)", sec)
 def layers(desc):
     if "PTH" in desc or "Via" in desc or "F.Cu - B.Cu" in desc:
-        return [0, 1]
-    return [1] if re.search(r"on B\.Cu", desc) else [0]
+        return list(range(NL))
+    m = re.search(r"on ([A-Za-z0-9]+\.Cu)", desc)
+    return [LNAMES.index(m.group(1))] if m and m.group(1) in LNAMES else [0]
 jobs = []
 for x1, y1, d1, x2, y2, d2 in items:
     net = re.search(r"\[([^\]]+)\]", d1).group(1)
     jobs.append((math.hypot(float(x1) - float(x2), float(y1) - float(y2)), net,
                  (float(x1), float(y1), layers(d1)), (float(x2), float(y2), layers(d2))))
+# REST_MAX_DIST: nur kurze Verbindungen (Vorab-Routing an den IC-Pins vor Freerouting)
+MAXD = float(__import__("os").environ.get("REST_MAX_DIST", "1e9"))
+jobs = [j for j in jobs if j[0] <= MAXD]
 jobs.sort(key=lambda j: j[0])
 print(len(jobs), "offene Verbindungen")
 res = {"segs": [], "vias": [], "failed": []}
 for dist, net, a, bpt in jobs:
     n = nid(net); w = width_of(net)
     path = None
-    for clr in (0.2, 0.16):
+    # zuletzt mit Mindestmaßen (0,15 mm Bahn/Abstand) für das Ausfädeln an Feinraster-Pins
+    for ww, clr in ((w, 0.2), (w, 0.16), (0.15, 0.15)):
         st = [(l,) + cell(a[0], a[1]) for l in a[2]]
         go = [(l,) + cell(bpt[0], bpt[1]) for l in bpt[2]]
-        path = astar(n, net, st, go, w, clr)
+        path = astar(n, net, st, go, ww, clr)
         if path:
+            w = ww
             break
     if not path:
         res["failed"].append([net, a, bpt]); print("FEHLT", net, a[:2], bpt[:2], round(dist, 1)); continue
@@ -155,7 +167,7 @@ for dist, net, a, bpt in jobs:
     while k < len(pts) - 1:
         l, x, y = pts[k]
         if pts[k + 1][0] != l:
-            res["vias"].append([net, x, y]); [paint(m, x - VIA_D / 2, y - VIA_D / 2, x + VIA_D / 2, y + VIA_D / 2, n) for m in (0, 1)]
+            res["vias"].append([net, x, y]); [paint(m, x - VIA_D / 2, y - VIA_D / 2, x + VIA_D / 2, y + VIA_D / 2, n) for m in range(NL)]
             k += 1; continue
         e = k + 1
         dx, dy = pts[e][1] - x, pts[e][2] - y
@@ -167,5 +179,6 @@ for dist, net, a, bpt in jobs:
         res["segs"].append([net, l, x, y, pts[e][1], pts[e][2], w]); paint_seg(l, x, y, pts[e][1], pts[e][2], w, n)
         k = e
     print("ok", net, round(dist, 1))
+res["layers"] = LNAMES
 json.dump(res, open(sys.argv[3], "w"))
 print(len(jobs) - len(res["failed"]), "verbunden,", len(res["failed"]), "fehlen")

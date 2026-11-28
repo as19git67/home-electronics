@@ -6,11 +6,13 @@ import pcbnew
 mm = 1e-6
 b = pcbnew.LoadBoard(sys.argv[1])
 F, B = pcbnew.F_Cu, pcbnew.B_Cu
-out = {"pads": [], "segs": [], "vias": [], "edge": []}
+# Signallagen: bei 6 Lagen sind In1/In4 Flächen (GND/VBAT), In2/In3 Signal
+SIG = [F, pcbnew.In2_Cu, pcbnew.In3_Cu, B] if b.GetCopperLayerCount() == 6 else [F, B]
+out = {"layers": [b.GetLayerName(l) for l in SIG], "pads": [], "segs": [], "vias": [], "edge": []}
 for fp in b.GetFootprints():
     for p in fp.Pads():
         bb = p.GetBoundingBox()
-        out["pads"].append([p.GetNetname(), int(p.IsOnLayer(F)), int(p.IsOnLayer(B)),
+        out["pads"].append([p.GetNetname(), [int(p.IsOnLayer(l)) for l in SIG],
                             bb.GetLeft() * mm, bb.GetTop() * mm, bb.GetRight() * mm, bb.GetBottom() * mm])
 for t in b.GetTracks():
     if t.GetClass() == "PCB_VIA":
@@ -18,7 +20,9 @@ for t in b.GetTracks():
         out["vias"].append([t.GetNetname(), p.x * mm, p.y * mm, t.GetWidth(F) * mm])
     else:
         s, e = t.GetStart(), t.GetEnd()
-        out["segs"].append([t.GetNetname(), 0 if t.GetLayer() == F else 1,
+        if t.GetLayer() not in SIG:
+            continue
+        out["segs"].append([t.GetNetname(), SIG.index(t.GetLayer()),
                             s.x * mm, s.y * mm, e.x * mm, e.y * mm, t.GetWidth() * mm])
 ol = pcbnew.SHAPE_POLY_SET()
 b.GetBoardPolygonOutlines(ol, False)

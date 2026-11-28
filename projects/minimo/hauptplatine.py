@@ -47,10 +47,13 @@ tragen; DRVOFF wird auf PD0 zurückgelesen.
 
 Aufruf:
     uv run hauptplatine.py   -> ERC, Netzliste, kicad/hauptplatine.kicad_sch
+    uv run hauptplatine.py --mp2759   -> Testvariante mit Lader MP2759A statt
+        BQ25756, kicad/hauptplatine_mp2759.kicad_sch (docs/lader-mp2759.md)
 Noch kein Layout.
 """
 
 import builtins
+import os
 import sys
 from pathlib import Path
 
@@ -70,6 +73,28 @@ FP_L_7028 = "Inductor_SMD:L_Bourns_SRP7028A_7.3x6.6mm"
 # lib/kicad/esp-hardware.pretty (siehe docs/hauptplatine.md, offene Punkte)
 FP_BQ = "esp-hardware:Texas_RRV0036A_VQFN-36-1EP_5x6mm_P0.5mm"
 FP_LADEKONTAKT = "esp-hardware:Minimo_Ladekontakt_Langloch_1.4x4mm"
+FP_MP2759 = "esp-hardware:MPS_FCQFN-19_3x3mm_P0.4mm"
+FP_SHUNT_2512 = "Resistor_SMD:R_Shunt_Vishay_WSK2512_6332Metric_T1.19mm"
+FP_SHUNT_1206 = "Resistor_SMD:R_Shunt_Ohmite_LVK12"
+
+# Variante: Standard BQ25756 (kicad/hauptplatine.*); mit --mp2759 der Lader
+# MP2759A (nur Buck) als Testvariante in kicad/hauptplatine_mp2759.*
+MP2759 = "--mp2759" in sys.argv or os.environ.get("MINIMO_LADER") == "mp2759"
+NAME = "hauptplatine_mp2759" if MP2759 else "hauptplatine"
+
+# Testvariante: alle Passiven (bisher 0805) und die LED in 0603, damit an den
+# IC-Pins mehr Platz zum Routen bleibt
+FP_LED = "LED_SMD:LED_0603_1608Metric" if MP2759 else "LED_SMD:LED_0805_2012Metric"
+if MP2759:
+    _FP_R603, _FP_C603 = "Resistor_SMD:R_0603_1608Metric", "Capacitor_SMD:C_0603_1608Metric"
+    tp.R.footprint = _FP_R603
+    _cap0805 = tp.cap
+
+    def _cap0603(tag, value, footprint=tp.FP_C):
+        return _cap0805(tag, value, _FP_C603 if footprint == tp.FP_C else footprint)
+
+    tp.cap = _cap0603
+    res, cap = tp.res, tp.cap
 
 
 # ---------------------------------------------------------------------------
@@ -129,7 +154,11 @@ def dock_input(gnd, dock_in, dock_sense):
     # Station: 28,4 V Leerlauf. SMBJ33CA (bidirektional, Station verpolt
     # angedockt wäre sonst ein Kurzschluss): Sperrspannung 33 V, Klemmung 53 V
     # (BQ25756 abs. max. 85 V)
-    Part("Device", "D_TVS", tag="tvs_dock", value="SMBJ33CA (bidirektional)",
+    # MP2759A (Variante) verträgt nur 45 V abs. max.: SMBJ28CA, Sperrspannung
+    # 28 V, Durchbruch ab 31,1 V, Klemmung 45,4 V erst beim vollen Pulsstrom
+    # (Station: kurzes Kabel, kleine Energie; Lader schaltet ab 36 V ab)
+    Part("Device", "D_TVS", tag="tvs_dock",
+         value="SMBJ28CA (bidirektional)" if MP2759 else "SMBJ33CA (bidirektional)",
          footprint="Diode_SMD:D_SMB")[1, 2] += raw, gnd
     # Verpolschutz: P-FET -60 V, Gate über 47k an GND, Zener begrenzt Ugs
     q = Part("Transistor_FET", "Q_PMOS_GDS", tag="q_dock", value="SQD50P06-15L (-60 V)",
@@ -277,6 +306,129 @@ def charger(gnd, v3v3, dock_in, vbat, bat_prot, ctl):
     # (interner Pull-up der Eingänge, siehe docs/hauptplatine.md)
     for nm, key in (("~{INT}", "int"), ("~{PG}", "pg"), ("STAT1", "stat1"), ("STAT2", "stat2")):
         u[nm] += ctl[key]
+
+
+# ---------------------------------------------------------------------------
+# Testvariante: MPS MP2759A (QFN-19 3x3, nur Buck, FETs integriert) – kein
+# KiCad-Symbol. Pins laut Datenblatt MP2759A Rev. 1.0 (Pin-Tabelle).
+# ---------------------------------------------------------------------------
+_MP_PINS = [
+    ("1", "IN", "PWRIN"), ("2", "PMID", "PASSIVE"), ("3", "SW", "PASSIVE"),
+    ("4", "BST", "PASSIVE"), ("5", "PGND", "PWRIN"), ("6", "PGND", "PWRIN"),
+    ("7", "PGND", "PWRIN"), ("8", "STAT", "OPENCOLL"), ("9", "~{ACOK}", "OPENCOLL"),
+    ("10", "CELL", "PASSIVE"), ("11", "VB", "PASSIVE"), ("12", "NTC", "INPUT"),
+    ("13", "ILIM", "PASSIVE"), ("14", "BATT", "INPUT"), ("15", "CSP", "INPUT"),
+    ("16", "AGND", "PWRIN"), ("17", "VCC", "PWROUT"), ("18", "ISET", "PASSIVE"),
+    ("19", "VLIM", "INPUT"),
+]
+MP2759A = Part(
+    name="MP2759A", tool=SKIDL, dest=TEMPLATE, ref_prefix="U", footprint=FP_MP2759,
+    pins=[Pin(num=n, name=nm, func=getattr(Pin.types, f)) for n, nm, f in _MP_PINS],
+)
+MP2759A.sym_sides = {
+    "left": ["1", "19", "9", "8", "10", "11", "13", "18", "12"],
+    "right": ["2", "4", "3", "15", "14", "17"],
+    "bottom": ["5", "6", "7", "16"],
+}
+
+
+def charger_mp2759(gnd, v3v3, dock_in, vbat, bat_prot, ctl):
+    """
+    MP2759A (Buck) lädt aus den Ladekontakten über RSNS 20 mΩ in die
+    Systemschiene VBAT. Das System bleibt am Akku (kein Power-Path des
+    Datenblatts). Werte: 5S, 4,15 V/Zelle (20,75 V), 1,2 A, Eingang 1 A (Netzteil
+    der Station 28 V / 1 A),
+    Eingangsspannung gehalten ab 23 V. Weil der Lader Akku- und Systemstrom
+    zusammen misst, beendet die Firmware das Laden über den Akkustrom
+    (INA181 am 5-mΩ-Shunt zwischen VBAT und BAT_PROT) und zieht dazu VLIM
+    über einen N-FET nach GND (wie ~CE beim BQ25756: High = aus).
+    """
+    u = MP2759A(tag="u_chg", value="MP2759AGQ")
+    for pin in u["PGND"]:
+        pin += gnd
+    u["AGND"] += gnd
+    u["IN"] += dock_in
+    # Eingang: 1 µF keramisch + Elko >= 47 µF (Datenblatt: ab 20 V Pflicht,
+    # dämpft das Einstecken), Schottky 2 A/40 V von IN nach PMID
+    cap("chg_c_in", "1uF 50V", "Capacitor_SMD:C_1206_3216Metric")[1, 2] += dock_in, gnd
+    Part("Device", "C_Polarized", tag="chg_c_in_bulk", value="47uF 50V",
+         footprint="Capacitor_SMD:CP_Elec_6.3x7.7")[1, 2] += dock_in, gnd
+    pmid, sw, bst, csp, vcc = (Net(f"CHG_{n}") for n in ("PMID", "SW", "BST", "CSP", "VCC"))
+    lout, batt_s = Net("CHG_LOUT"), Net("CHG_BATT")
+    vcc.drive = POWER
+    u["PMID"] += pmid
+    u["SW"] += sw
+    u["BST"] += bst
+    u["CSP"] += csp
+    u["BATT"] += batt_s
+    u["VCC"] += vcc
+    d = Part("Device", "D_Schottky", tag="chg_d_pmid", value="B240A (2 A, 40 V)",
+             footprint="Diode_SMD:D_SMA")
+    d["A"] += dock_in
+    d["K"] += pmid
+    cap("chg_c_pmid", "2.2uF 50V", "Capacitor_SMD:C_1206_3216Metric")[1, 2] += pmid, gnd
+    cap("chg_c_bst", "100nF 50V")[1, 2] += bst, sw
+    Part("Device", "L", tag="chg_l", value="10uH Isat>5A", footprint=FP_L_7028)[1, 2] += sw, lout
+    # RSNS mit Kelvin-Anschluss (4 Pads): Strom über 1/4, CSP/BATT messen an 2/3
+    r_sns = Part("Device", "R_Shunt", tag="chg_r_sns", value="20m 1% (LVK12)",
+                 footprint=FP_SHUNT_1206)
+    r_sns[1, 2, 3, 4] += lout, csp, batt_s, vbat
+    cap("chg_c_batt", "10uF 50V", "Capacitor_SMD:C_1206_3216Metric")[1, 2] += vbat, gnd
+    cap("chg_c_vcc", "1uF")[1, 2] += vcc, gnd
+
+    # Einstellung per Widerstand: CELL 165k = 5S, VB 64,9k = 4,15 V/Zelle (OTP
+    # Standard), ISET 80,6k -> 96k/80,6k = 1,19 A, ILIM 88,7k -> 80k/88,7k = 0,90 A.
+    # Das Netzteil der Station liefert nur 28 V / 1 A (28 VA): der Eingangsstrom
+    # begrenzt, am Akku kommen bei 20 V rund 1,2 A an (minus Systemlast).
+    for nm, tag, val in (("CELL", "cell", "165k"), ("VB", "vb", "64.9k"),
+                         ("ISET", "iset", "80.6k"), ("ILIM", "ilim", "88.7k")):
+        n = Net(f"CHG_{nm}")
+        u[nm] += n
+        res(f"chg_r_{tag}", val)[1, 2] += n, gnd
+    # VLIM: 1,2 V x (1 + 182k/10k) = 23,0 V, darunter wird der Ladestrom
+    # zurückgenommen; der FET zieht VLIM < 0,8 V -> Laden aus
+    vlim = Net("CHG_VLIM")
+    u["VLIM"] += vlim
+    res("chg_r_vlim1", "182k")[1, 2] += dock_in, vlim
+    res("chg_r_vlim2", "10k")[1, 2] += vlim, gnd
+    q = Part("Transistor_FET", "Q_NMOS_GSD", tag="chg_q_off", value="2N7002",
+             footprint=FP_SOT23)
+    q["D"] += vlim
+    q["S"] += gnd
+    q["G"] += ctl["off"]
+    res("chg_r_off_pd", "100k")[1, 2] += ctl["off"], gnd
+    # NTC fest auf 50 % VCC (normaler Bereich); der Akku-NTC geht an den
+    # Mikrocontroller, der bei Über-/Untertemperatur abschaltet
+    ntc = Net("CHG_NTC")
+    u["NTC"] += ntc
+    res("chg_r_ntc1", "10k")[1, 2] += vcc, ntc
+    res("chg_r_ntc2", "10k")[1, 2] += ntc, gnd
+    # STAT, ~ACOK: Open-Drain, Pull-ups im Mikrocontroller
+    u["STAT"] += ctl["stat"]
+    u["~{ACOK}"] += ctl["acok"]
+
+    # Akkustrom (beide Richtungen) am 5-mΩ-Shunt VBAT -> BAT_PROT: INA181A3
+    # (Verstärkung 100, Gleichtakt bis 26 V), REF = 1,65 V -> 0 A = 1,65 V,
+    # 10 mV/A x 100 ... ±3,3 A Messbereich
+    # Shunt mit Kelvin-Anschluss (WSK2512, 4 Pads): Messleitungen getrennt
+    r_bat = Part("Device", "R_Shunt", tag="chg_r_bat", value="5m 1W (WSK2512)",
+                 footprint=FP_SHUNT_2512)
+    sp, sn = Net("IBAT_SP"), Net("IBAT_SN")
+    r_bat[1, 2, 3, 4] += vbat, sp, sn, bat_prot
+    a = Part("Amplifier_Current", "INA181", tag="u_ibat", value="INA181A3",
+             footprint="Package_TO_SOT_SMD:SOT-23-6")
+    ref, out = Net("IBAT_REF"), Net("IBAT_OUT")
+    a[3] += sp          # IN+
+    a[4] += sn          # IN-
+    a[6] += v3v3        # V+
+    a[2] += gnd
+    a[5] += ref
+    a[1] += out
+    cap("c_ibat", "100nF")[1, 2] += v3v3, gnd
+    res("r_ibat_ref1", "10k")[1, 2] += v3v3, ref
+    res("r_ibat_ref2", "10k")[1, 2] += ref, gnd
+    res("r_ibat_f", "1k")[1, 2] += out, ctl["ibat"]
+    cap("c_ibat_f", "100nF")[1, 2] += ctl["ibat"], gnd
 
 
 # ---------------------------------------------------------------------------
@@ -594,9 +746,18 @@ def build():
 
     dock_sense = Net("DOCK_SENSE")
     dock_input(gnd, dock_in, dock_sense)
-    ctl = {k: Net(f"CHG_{k.upper()}") for k in ("scl", "sda", "int", "pg", "stat1", "stat2")}
-    ctl["ce"] = Net("CHG_nCE")
-    charger(gnd, v3v3, dock_in, vbat, bat_prot, ctl)
+    if MP2759:
+        ctl = {"stat": Net("CHG_STAT"), "acok": Net("CHG_nACOK"), "off": Net("CHG_OFF"),
+               "ibat": Net("IBAT_SENSE")}
+        charger_mp2759(gnd, v3v3, dock_in, vbat, bat_prot, ctl)
+        chg_pins = {"PD3": ctl["acok"], "PD4": ctl["stat"], "PD10": ctl["off"],
+                    "PC4": ctl["ibat"]}     # PC4 = ADC2_IN5
+    else:
+        ctl = {k: Net(f"CHG_{k.upper()}") for k in ("scl", "sda", "int", "pg", "stat1", "stat2")}
+        ctl["ce"] = Net("CHG_nCE")
+        charger(gnd, v3v3, dock_in, vbat, bat_prot, ctl)
+        chg_pins = {"PC4": ctl["scl"], "PF0": ctl["sda"], "PD1": ctl["int"], "PD3": ctl["pg"],
+                    "PD4": ctl["stat1"], "PD7": ctl["stat2"], "PD10": ctl["ce"]}
 
     pi_pwr_off, pg_5v = Net("PI_PWR_OFF"), Net("5V_PG")
     supply_5v(vbat, v5, v3v3, gnd, pi_pwr_off, pg_5v)
@@ -647,7 +808,7 @@ def build():
 
     led = Net("LED")
     led_part = Part("Device", "LED", tag="led", value="grün",
-                    footprint="LED_SMD:LED_0805_2012Metric")
+                    footprint=FP_LED)
     led_a = Net("LED_A")
     res("r_led", "1k")[1, 2] += v3v3, led_a
     led_part["A"] += led_a
@@ -683,8 +844,7 @@ def build():
         "PB7": en, "PC10": nsleep, "PC11": drvoff_mcu, "PD0": drvoff,
         "PC12": nfault[0], "PD2": nfault[1], "PC13": nfault[2],
         # Lader
-        "PC4": ctl["scl"], "PF0": ctl["sda"], "PD1": ctl["int"], "PD3": ctl["pg"],
-        "PD4": ctl["stat1"], "PD7": ctl["stat2"], "PD10": ctl["ce"],
+        **chg_pins,
         # IMU
         "PE12": s["imu_sck"], "PE13": s["imu_miso"], "PE14": s["imu_mosi"],
         "PE11": s["imu_cs"], "PE7": s["imu_int1"], "PE9": s["imu_int2"],
@@ -777,23 +937,42 @@ LAYOUT.update({
 })
 row(["r_dock_hi", "r_dock_lo", "c_dock_sense"], 292, 16)
 note(240, 6, "Ladekontakte (Station 28,4 V): TVS, Verpolschutz, Messung")
-LAYOUT["u_chg"] = g(266, 64, 0, "A")
-col(["chg_r_ac", "chg_r_acp", "chg_r_acn", "chg_r_uv1", "chg_r_uv2", "chg_r_uv3"], 244, 34)
-row(["chg_c_vac", "chg_c_acp", "chg_c_acn", "chg_c_acd"], 232, 62, dx=5)
-row(["chg_r_ichg_f", "chg_r_ichg", "chg_c_ichg", "chg_r_ilim_f", "chg_r_ilim",
-     "chg_c_ilim", "chg_r_fsw", "chg_r_ts1", "chg_r_ts2", "chg_r_ce"], 236, 96)
-row(["chg_r_scl", "chg_r_sda"],
-    236, 108)
-row(["chg_q1", "chg_q2", "chg_q3", "chg_q4"], 280, 38, dx=12)
-LAYOUT["chg_l"] = g(300, 30, 90)
-row(["chg_c_bt1", "chg_c_bt2", "chg_c_regn"], 284, 50)
-LAYOUT["chg_d_bt1"] = g(312, 48, 0)
-LAYOUT["chg_d_bt2"] = g(312, 54, 0)
-row(["chg_c_in1", "chg_c_in2", "chg_c_in_hf", "chg_c_out1", "chg_c_out2", "chg_c_out_hf"],
-    284, 62)
-col(["chg_r_bat", "chg_r_srp", "chg_r_srn", "chg_r_fb1", "chg_r_fb2"], 300, 72)
-row(["chg_c_srp", "chg_c_srn", "chg_c_srd"], 310, 76)
-note(234, 28, "Lader BQ25756 (Buck-Boost, 5S, 1,5 A, Ladeschluss 20,66 V, ohne Firmware lauffähig)")
+if MP2759:
+    LAYOUT["u_chg"] = g(270, 66, 0, "A")
+    row(["chg_c_in", "chg_c_in_bulk", "chg_r_vlim1", "chg_r_vlim2"], 236, 40)
+    LAYOUT["chg_q_off"] = g(262, 40, 0)
+    LAYOUT["chg_r_off_pd"] = g(272, 40, 0)
+    LAYOUT["chg_d_pmid"] = g(286, 40, 0)
+    row(["chg_c_pmid", "chg_c_bst", "chg_c_vcc", "chg_c_batt"], 298, 40)
+    LAYOUT["chg_l"] = g(304, 54, 90)
+    LAYOUT["chg_r_sns"] = g(322, 64, 0, True)
+    row(["chg_r_cell", "chg_r_vb", "chg_r_iset", "chg_r_ilim", "chg_r_ntc1", "chg_r_ntc2"],
+        236, 96)
+    LAYOUT["chg_r_bat"] = g(296, 90, 0, True)
+    LAYOUT["u_ibat"] = g(306, 100, 0)
+    row(["c_ibat", "r_ibat_ref1", "r_ibat_ref2"], 290, 112)
+    LAYOUT["r_ibat_f"] = g(322, 98, 90)
+    LAYOUT["c_ibat_f"] = g(330, 104, 0)
+    note(234, 28, "Lader MP2759A (Testvariante: Buck, 5S, 1,2 A, Eingang 1 A, Ladeschluss 20,75 V, Eingang ab 23 V gehalten)")
+    note(286, 76, "Akkustrom: INA181A3 am 5-mOhm-Shunt -> PC4")
+else:
+    LAYOUT["u_chg"] = g(266, 64, 0, "A")
+    col(["chg_r_ac", "chg_r_acp", "chg_r_acn", "chg_r_uv1", "chg_r_uv2", "chg_r_uv3"], 244, 34)
+    row(["chg_c_vac", "chg_c_acp", "chg_c_acn", "chg_c_acd"], 232, 62, dx=5)
+    row(["chg_r_ichg_f", "chg_r_ichg", "chg_c_ichg", "chg_r_ilim_f", "chg_r_ilim",
+         "chg_c_ilim", "chg_r_fsw", "chg_r_ts1", "chg_r_ts2", "chg_r_ce"], 236, 96)
+    row(["chg_r_scl", "chg_r_sda"],
+        236, 108)
+    row(["chg_q1", "chg_q2", "chg_q3", "chg_q4"], 280, 38, dx=12)
+    LAYOUT["chg_l"] = g(300, 30, 90)
+    row(["chg_c_bt1", "chg_c_bt2", "chg_c_regn"], 284, 50)
+    LAYOUT["chg_d_bt1"] = g(312, 48, 0)
+    LAYOUT["chg_d_bt2"] = g(312, 54, 0)
+    row(["chg_c_in1", "chg_c_in2", "chg_c_in_hf", "chg_c_out1", "chg_c_out2", "chg_c_out_hf"],
+        284, 62)
+    col(["chg_r_bat", "chg_r_srp", "chg_r_srn", "chg_r_fb1", "chg_r_fb2"], 300, 72)
+    row(["chg_c_srp", "chg_c_srn", "chg_c_srd"], 310, 76)
+    note(234, 28, "Lader BQ25756 (Buck-Boost, 5S, 1,5 A, Ladeschluss 20,66 V, ohne Firmware lauffähig)")
 
 # 5 V für Pi und Nav-Platine
 LAYOUT["u_5v"] = g(256, 128, 0)
@@ -845,21 +1024,22 @@ if __name__ == "__main__":
     ERC()
     out = HERE / "out"
     out.mkdir(exist_ok=True)
-    generate_netlist(file_=str(out / "hauptplatine.net"))
-    print(f"Netzliste: {out / 'hauptplatine.net'}")
+    generate_netlist(file_=str(out / f"{NAME}.net"))
+    print(f"Netzliste: {out / NAME}.net")
 
     KICAD_DIR.mkdir(exist_ok=True)
     write_lib_tables(KICAD_DIR)
-    if write_project_file(KICAD_DIR, "hauptplatine"):
-        print("KiCad-Projekt angelegt: kicad/hauptplatine.kicad_pro")
-    sch = KICAD_DIR / "hauptplatine.kicad_sch"
-    write_schematic(builtins.default_circuit, LAYOUT, NOTES, sch, "hauptplatine",
-                    title="minimo – Hauptplatine", paper="A1", source="hauptplatine.py")
-    print("Schaltplan: kicad/hauptplatine.kicad_sch")
+    if write_project_file(KICAD_DIR, NAME):
+        print(f"KiCad-Projekt angelegt: kicad/{NAME}.kicad_pro")
+    sch = KICAD_DIR / f"{NAME}.kicad_sch"
+    title = "minimo – Hauptplatine" + (" (Testvariante Lader MP2759A)" if MP2759 else "")
+    write_schematic(builtins.default_circuit, LAYOUT, NOTES, sch, NAME,
+                    title=title, paper="A1", source="hauptplatine.py")
+    print(f"Schaltplan: kicad/{NAME}.kicad_sch")
     result = verify_with_kicad(builtins.default_circuit, sch)
     if result is None:
         print("Hinweis: Gegenprobe mit KiCad übersprungen (kicad-cli nicht gefunden)")
     elif result:
-        print("Gegenprobe mit KiCad: hauptplatine stimmt")
+        print(f"Gegenprobe mit KiCad: {NAME} stimmt")
     else:
-        raise SystemExit("FEHLER: hauptplatine – Schaltplan weicht von der Schaltung ab!")
+        raise SystemExit(f"FEHLER: {NAME} – Schaltplan weicht von der Schaltung ab!")
