@@ -161,11 +161,16 @@ GROUPS = [
     (["r_hall_s4", "c_hall_s4"], [(88.0, 92.0, 98.0, 101.0)]),
 ]
 
-NEAR = []   # (tag, Anker): Teil so nah wie möglich an das Pad des Ankers mit gemeinsamem Netz
+PACK_GAP = 1.2   # Abstand beim Packen der Gruppen (mm)
+NEAR_GAP = 0.6
+NEAR = []   # (tag, Anker[, Abstand]): Teil so nah wie möglich an das Pad des Ankers mit gemeinsamem Netz
 if MP2759:
     # Testvariante Lader MP2759A, dazu Platzierung nach den Layoutvorgaben der
     # Datenblätter: Leistungsbauteile (Lader, 5 V, 3,3 V, DRV8316) und die
     # Abblockkondensatoren des STM32 sitzen direkt an den Pins ihres ICs.
+    # 0603 und aufgelockert: übrige Teile mit mehr Abstand, an den ICs bleibt
+    # die Anordnung nach Datenblatt, aber mit etwas Luft für die Pin-Ausgänge
+    PACK_GAP, NEAR_GAP = 1.8, 0.8
     PLACE["u_chg"] = (55.0, 82.0, 0, "F")
     PLACE["u_5v"] = (97.0, 15.0, 0, "F")
     PLACE["u_3v3"] = (44.0, 15.0, 0, "F")
@@ -188,14 +193,16 @@ if MP2759:
     NEAR += [(t, "mcu") for t in ("c_vdd1", "c_vdd2", "c_vdd3", "c_vdd4", "c_vdd5", "c_vdda_hf",
                                   "c_vdda", "c_vdd_bulk", "c_nrst", "r_boot0")]
     for _n in (1, 2, 3):
-        NEAR += [(f"m{_n}_{t}", f"m{_n}_drv") for t in (
+        NEAR += [(f"m{_n}_{t}", f"m{_n}_drv", 1.0) for t in (
             "c_vm_hf", "c_vm", "c_cp", "c_fly", "c_avdd", "l_bk", "c_bk", "c_vref")]
-    _near_tags = {t for t, _ in NEAR}
+    _near_tags = {n[0] for n in NEAR}
     _MP_GROUPS = [
         (["u_ibat", "c_ibat", "r_ibat_ref1", "r_ibat_ref2", "r_ibat_f", "c_ibat_f"],
          [(125.0, 1.0, 140.0, 23.0), (140.0, 1.0, 172.0, 22.0), (92.0, 24.0, 125.0, 54.0)]),
     ]
     GROUPS = [gr for gr in GROUPS if not gr[0][0].startswith("chg_")] + _MP_GROUPS
+    GROUPS = [(tags_, regions + [(36.0, 22.0, 58.0, 43.0), (84.0, 22.0, 126.0, 30.0)]
+               if "u_usb_esd" in tags_ else regions) for tags_, regions in GROUPS]
     GROUPS = [([t for t in tags_ if t not in _near_tags and t not in PLACE], regions)
               for tags_, regions in GROUPS]
     # chg_r_bat bleibt in der Akkugruppe
@@ -219,6 +226,8 @@ if MP2759:
     CLASSES["Lader"] = (0.5, 0.8, 0.4, ["DOCK_IN", "CHG_PMID", "CHG_SW", "CHG_LOUT"])
     CLASSES["Leistung"] = (CLASSES["Leistung"][0], CLASSES["Leistung"][1], CLASSES["Leistung"][2],
                            [n for n in CLASSES["Leistung"][3] if n not in CLASSES["Lader"][3]])
+LAGEN = 6 if os.environ.get("MINIMO_LAGEN") == "6" else 4
+PLANES = (pcbnew.In1_Cu, pcbnew.In4_Cu) if LAGEN == 6 else (pcbnew.In1_Cu, pcbnew.In2_Cu)
 SIGNAL = (0.2, 0.6, 0.3)
 CLEARANCE = 0.15
 ZONE_INSET = 0.4
@@ -484,8 +493,10 @@ def main():
     tag_of = {sym_uuid(t): t for t in tags}
 
     board = pcbnew.BOARD()
-    board.SetCopperLayerCount(4)
-    for layer in (pcbnew.In1_Cu, pcbnew.In2_Cu):
+    # Lagen: 4 (F, In1 GND, In2 VBAT, B) oder mit MINIMO_LAGEN=6
+    # (F, In1 GND, In2/In3 Signale, In4 VBAT, B)
+    board.SetCopperLayerCount(LAGEN)
+    for layer in PLANES:
         board.SetLayerType(layer, pcbnew.LT_POWER)
     nets = {}
     for name in sorted(set(pin_net.values())):
@@ -521,13 +532,15 @@ def main():
         placer.add(fp)
     placed = set(FIXED_PADS) | set(PLACE)
     claimed = set()
-    for tag, anchor in NEAR:
-        placer.near(by_tag[tag], by_tag[anchor], claimed)
+    for tag, anchor, *gap in NEAR:
+        placer.near(by_tag[tag], by_tag[anchor], claimed, *(gap or [NEAR_GAP]))
         placed.add(tag)
     for tags_, regions in GROUPS:
         if not tags_:
             continue
-        left = placer.pack([by_tag[t] for t in tags_], regions)
+        left = placer.pack([by_tag[t] for t in tags_], regions, gap=PACK_GAP)
+        if left and PACK_GAP > 1.2:      # enge Bereiche: mit dem alten Abstand
+            left = placer.pack(left, regions, gap=1.2)
         placed |= set(tags_)
         if left:
             raise SystemExit("Kein Platz für: " + ", ".join(f.GetReference() for f in left))
@@ -538,7 +551,7 @@ def main():
     add_outline(board)
 
     # Flächen auf den Innenlagen: In1 GND, In2 VBAT
-    for layer, net in ((pcbnew.In1_Cu, "GND"), (pcbnew.In2_Cu, "/VBAT")):
+    for layer, net in zip(PLANES, ("GND", "/VBAT")):
         z = pcbnew.ZONE(board)
         z.SetLayer(layer)
         z.SetNet(nets[net])

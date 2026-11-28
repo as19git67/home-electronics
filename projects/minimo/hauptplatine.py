@@ -82,6 +82,20 @@ FP_SHUNT_1206 = "Resistor_SMD:R_Shunt_Ohmite_LVK12"
 MP2759 = "--mp2759" in sys.argv or os.environ.get("MINIMO_LADER") == "mp2759"
 NAME = "hauptplatine_mp2759" if MP2759 else "hauptplatine"
 
+# Testvariante: alle Passiven (bisher 0805) und die LED in 0603, damit an den
+# IC-Pins mehr Platz zum Routen bleibt
+FP_LED = "LED_SMD:LED_0603_1608Metric" if MP2759 else "LED_SMD:LED_0805_2012Metric"
+if MP2759:
+    _FP_R603, _FP_C603 = "Resistor_SMD:R_0603_1608Metric", "Capacitor_SMD:C_0603_1608Metric"
+    tp.R.footprint = _FP_R603
+    _cap0805 = tp.cap
+
+    def _cap0603(tag, value, footprint=tp.FP_C):
+        return _cap0805(tag, value, _FP_C603 if footprint == tp.FP_C else footprint)
+
+    tp.cap = _cap0603
+    res, cap = tp.res, tp.cap
+
 
 # ---------------------------------------------------------------------------
 # TI BQ25756 (RRV, VQFN-36) – kein KiCad-Symbol. Pins laut Datenblatt SLUSEN5,
@@ -790,7 +804,7 @@ def build():
 
     led = Net("LED")
     led_part = Part("Device", "LED", tag="led", value="grün",
-                    footprint="LED_SMD:LED_0805_2012Metric")
+                    footprint=FP_LED)
     led_a = Net("LED_A")
     res("r_led", "1k")[1, 2] += v3v3, led_a
     led_part["A"] += led_a

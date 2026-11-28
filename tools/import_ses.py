@@ -39,7 +39,8 @@ def main():
         d = float(kids(kids(ps, "shape")[0], "circle")[0][2]) / per_mm
         vias[name] = d
 
-    layers = {"F.Cu": pcbnew.F_Cu, "B.Cu": pcbnew.B_Cu}
+    layers = {"F.Cu": pcbnew.F_Cu, "B.Cu": pcbnew.B_Cu,
+              **{f"In{i}.Cu": getattr(pcbnew, f"In{i}_Cu") for i in range(1, 31)}}
     n_w = n_v = 0
     for net in kids(kids(routes, "network_out")[0], "net"):
         name = S(net[1])
