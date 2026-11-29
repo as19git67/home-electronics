@@ -9,7 +9,8 @@ import heapq, json, math, re, sys
 import numpy as np
 
 RES = float(__import__("os").environ.get("REST_RES", "0.1"))  # Raster in mm
-VIA_D, VIA_DRILL = 0.6, 0.3
+VIA_D = float(__import__("os").environ.get("REST_VIA_D", "0.6"))  # Via-Durchmesser (Bohrung 0,3)
+VIA_DRILL = 0.3
 VIA_COST = 25.0
 RIPUP = __import__("os").environ.get("REST_RIPUP") == "1"
 RIP_COST = float(__import__("os").environ.get("REST_RIP_COST", "3"))  # Aufpreis je Rasterschritt über fremde Bahn
@@ -193,13 +194,18 @@ for x1, y1, d1, x2, y2, d2 in items:
 MAXD = float(__import__("os").environ.get("REST_MAX_DIST", "1e9"))
 jobs = [j for j in jobs if j[0] <= MAXD]
 jobs.sort(key=lambda j: j[0])
+# REST_PRIO: Verbindungen mit einem Endpunkt nahe x,y zuerst (gezielte Nacharbeit)
+_prio = __import__("os").environ.get("REST_PRIO")
+if _prio:
+    _px, _py = map(float, _prio.split(","))
+    jobs.sort(key=lambda j: min(math.hypot(j[2][0] - _px, j[2][1] - _py), math.hypot(j[3][0] - _px, j[3][1] - _py)) > 0.05)
 print(len(jobs), "offene Verbindungen")
 res = {"segs": [], "vias": [], "failed": []}
 for dist, net, a, bpt in jobs:
     n = nid(net); w = width_of(net)
     path = None
     # zuletzt mit Mindestmaßen (0,15 mm Bahn/Abstand) für das Ausfädeln an Feinraster-Pins
-    for ww, clr in ((w, 0.2), (w, 0.16), (0.15, 0.15)):
+    for ww, clr in ((w, 0.2), (w, 0.18), (0.15, 0.17)):
         st = [(l,) + cell(a[0], a[1]) for l in a[2]]
         go = [(l,) + cell(bpt[0], bpt[1]) for l in bpt[2]]
         path = astar(n, net, st, go, ww, clr)
@@ -208,7 +214,7 @@ for dist, net, a, bpt in jobs:
             break
     ripped = False
     if not path and RIPUP:
-        ww, clr = w, 0.16
+        ww, clr = w, 0.18
         path = astar(n, net, st, go, ww, clr, rip=True)
         if path:
             w = ww; ripped = True

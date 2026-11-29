@@ -12,7 +12,7 @@ Variante liegt neben der BQ25756-Platine und ersetzt sie nicht:
 | Bauteile Ladeschaltung | 47 | 27 (21 Lader + 6 Akkustrommessung) |
 | Bauteile gesamt | 248 | 228 |
 | Fläche der Ladeschaltung (Courtyards) | 651 mm² | 399 mm² |
-| Offene Verbindungen nach Freerouting + Restrouter | 47 | **12** (Durchläufe davor: 33, 26, 18) |
+| Offene Verbindungen nach Freerouting + Restrouter | 47 | **11** (Durchläufe davor: 33, 26, 18, 12) |
 | Randabstandsfehler | 8 | 0 |
 | davon an der Ladeschaltung | ca. 12 | 1 (PMID) |
 
@@ -47,8 +47,14 @@ Dritter Durchlauf (28.11.2026):
   - `tools/move_fp.py`: U9 (Hall der Stopptaste) 0,3 mm von J10 weg, die
     Bahnen an den Pads ziehen mit. Abstandsfehler behoben, die Courtyards
     überlappen weiter (Gehäuse der liegenden Micro-Fit-Buchse über dem SOT).
-- **Rest: 12 offen.** An den DRV8316: DRV_EN zwischen den INLx-Pins von U5
-  (jeder zweite Pin, 2), Ladungspumpe CP/CPH (3), Buck SW_BK zur Spule (3),
+- **Gezielte Nacharbeit (`tools/local_rip.py`, 29.11.2026):** je offene
+  Stelle die fremden Bahnen im Umkreis 0,8–1,8 mm wegräumen, die Stelle zuerst
+  und dann die weggeräumten Netze neu routen (Raster 0,025 mm, Via 0,5 mm),
+  nur übernehmen, wenn weniger offen und keine neuen DRC-Fehler. Ergebnis:
+  DRV_EN an U5 teilweise gelöst, 12 → 11. Sehr langsam (rund 2 h für eine
+  Runde über alle Stellen).
+- **Rest: 11 offen.** An den DRV8316: DRV_EN zwischen den INLx-Pins von U5
+  (1), Ladungspumpe CP/CPH (3), Buck SW_BK zur Spule (3),
   SOB_RAW (1). Lader: PMID (1). Lange Leitungen STM32 → Motor 2/3: M2_IA,
   M3_PWM_B (2).
 - **Hall-Versorgung aus +5V statt aus dem DRV8316-Buck (29.11.2026 getestet,
@@ -129,7 +135,7 @@ näher am Treiber legen.
 ## Offene Punkte
 
 - [x] Footprint nach Datenblatt (S. 21) statt Platzhalter
-- [ ] Restliche 12 offene Verbindungen (siehe oben), Courtyard U9/J10 prüfen
+- [ ] Restliche 11 offene Verbindungen von Hand in KiCad (interaktiver Router), Courtyard U9/J10 prüfen
 - [ ] Station unter Last messen: Bei vollem Akku braucht der Lader 22,3–23,4 V
       an den Kontakten (VLIM hält 23 V).
 - [ ] Ausgabe mit 4,15 V/Zelle hängt an der OTP-Variante (Standard 4,15 V,
