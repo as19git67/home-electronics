@@ -1,6 +1,6 @@
 # Testvariante: Lader MP2759A statt BQ25756
 
-Stand 28.11.2026 (dritter Durchlauf: 0603 und aufgelockerte Platzierung). Ziel war zu prüfen, ob sich die Hauptplatine mit dem
+Stand 29.11.2026 (Nacharbeit am dritten Durchlauf: GND-Pins ans Thermal-Pad, Rip-up). Ziel war zu prüfen, ob sich die Hauptplatine mit dem
 kleineren Lader MP2759A (nur Buck, FETs integriert) besser routen lässt. Die
 Variante liegt neben der BQ25756-Platine und ersetzt sie nicht:
 
@@ -12,7 +12,7 @@ Variante liegt neben der BQ25756-Platine und ersetzt sie nicht:
 | Bauteile Ladeschaltung | 47 | 27 (21 Lader + 6 Akkustrommessung) |
 | Bauteile gesamt | 248 | 228 |
 | Fläche der Ladeschaltung (Courtyards) | 651 mm² | 399 mm² |
-| Offene Verbindungen nach Freerouting + Restrouter | 47 | **18** (Durchläufe davor: 33, 26) |
+| Offene Verbindungen nach Freerouting + Restrouter | 47 | **12** (Durchläufe davor: 33, 26, 18) |
 | Randabstandsfehler | 8 | 0 |
 | davon an der Ladeschaltung | ca. 12 | 1 (PMID) |
 
@@ -33,10 +33,29 @@ Dritter Durchlauf (28.11.2026):
   routen und für Freerouting sperren (30 offen), Neulauf mit verschobener
   Nav-Buchse (26 offen, Freerouting streut von Lauf zu Lauf). Freerouting 2.x
   lief hier nicht. Übernommen bleibt der Stand mit 18 offen.
-- Rest: 18 offen, davon 9 direkt an den DRV8316 (SW_BK, CPH, 5V_HALL,
-  SOx), 3 lange Leitungen STM32 → Motor 2/3 (PWM_B, IA), Rest einzeln.
-  Ein Abstandsfehler U9/J10 (Pads 0,1 mm) ist ein Platzierungsfehler und muss
-  von Hand verschoben werden.
+- **Nacharbeit 29.11.2026 (18 → 12 offen):**
+  - `tools/gnd_ep.py`: Die GND-Pins der DRV8316 (U5–U7) und des MP2759A (U2)
+    gehen mit einem kurzen Stich nach innen ins Thermal-Pad, statt mit einem
+    eigenen Via nach außen. Das spart 25 Vias direkt an den Pinreihen, dort
+    passen jetzt die Ausgänge der Nachbarpins (u. a. alle 5V_HALL).
+  - `rest_route.py`: feineres Raster (`REST_RES=0.05`), Suche nur im Fenster
+    um die Endpunkte (`REST_WIN`), Pads ohne Aufrundung um eine Zelle. Mit
+    `REST_RIPUP=1` darf der Router fremde Bahnen gegen Aufpreis kreuzen und
+    räumt sie weg (höchstens `REST_RIP_MAX`); `rest_apply.py` entfernt sie,
+    die nächste Runde verbindet neu. Brachte hier nach Rücknahme schlechter
+    Runden keinen weiteren Gewinn.
+  - `tools/move_fp.py`: U9 (Hall der Stopptaste) 0,3 mm von J10 weg, die
+    Bahnen an den Pads ziehen mit. Abstandsfehler behoben, die Courtyards
+    überlappen weiter (Gehäuse der liegenden Micro-Fit-Buchse über dem SOT).
+- **Rest: 12 offen.** An den DRV8316: DRV_EN zwischen den INLx-Pins von U5
+  (jeder zweite Pin, 2), Ladungspumpe CP/CPH (3), Buck SW_BK zur Spule (3),
+  SOB_RAW (1). Lader: PMID (1). Lange Leitungen STM32 → Motor 2/3: M2_IA,
+  M3_PWM_B (2).
+- **Ideen für den Rest (Schaltungsänderung, nicht umgesetzt):** Hall-Versorgung
+  aus der 5-V-Schiene statt aus dem DRV8316-Buck (spart je Treiber Spule,
+  Kondensator und die SW_BK-Leitung, 3 offene weniger, vorher im Datenblatt
+  prüfen, wie der Buck stillgelegt wird); PWM/ADC-Pins am STM32 so tauschen,
+  dass M2_IA und M3_PWM_B auf der Treiberseite des Gehäuses liegen.
 
 Zweiter Durchlauf (nur Variante, `MINIMO_LADER=mp2759` in `tools/make_board.py`):
 
@@ -105,7 +124,7 @@ näher am Treiber legen.
 ## Offene Punkte
 
 - [x] Footprint nach Datenblatt (S. 21) statt Platzhalter
-- [ ] Restliche 18 offene Verbindungen und Abstand U9/J10 (siehe oben)
+- [ ] Restliche 12 offene Verbindungen (siehe oben), Courtyard U9/J10 prüfen
 - [ ] Station unter Last messen: Bei vollem Akku braucht der Lader 22,3–23,4 V
       an den Kontakten (VLIM hält 23 V).
 - [ ] Ausgabe mit 4,15 V/Zelle hängt an der OTP-Variante (Standard 4,15 V,

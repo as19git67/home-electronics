@@ -9,6 +9,11 @@ r = json.load(open(sys.argv[2]))
 LOCK = os.environ.get("REST_LOCK") == "1"  # Vorab-Routing: für Freerouting fest
 LAY = [b.GetLayerID(n) for n in r.get("layers", ["F.Cu", "B.Cu"])]
 nets = b.GetNetInfo().NetsByName()
+# Rip-up: von rest_route.py weggeräumte Bahnen (UUIDs) zuerst entfernen
+rip = set(r.get("rip", []))
+for t in list(b.GetTracks()):
+    if t.m_Uuid.AsString() in rip:
+        b.Remove(t)
 def pt(x, y):
     return pcbnew.VECTOR2I(int(round(x * mm)), int(round(y * mm)))
 for net, l, x1, y1, x2, y2, w in r["segs"]:
@@ -22,4 +27,4 @@ for net, x, y in r["vias"]:
     v.SetPosition(pt(x, y)); v.SetWidth(int(0.6 * mm)); v.SetDrill(int(0.3 * mm))
     v.SetViaType(pcbnew.VIATYPE_THROUGH); v.SetNet(nets[net]); v.SetLocked(LOCK); b.Add(v)
 b.Save(sys.argv[3])
-print(len(r["segs"]), "Bahnen,", len(r["vias"]), "Vias hinzugefügt")
+print(len(r["segs"]), "Bahnen,", len(r["vias"]), "Vias hinzugefügt,", len(rip), "Bahnen weggeräumt")

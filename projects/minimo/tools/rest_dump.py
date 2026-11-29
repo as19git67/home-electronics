@@ -23,7 +23,8 @@ for t in b.GetTracks():
         if t.GetLayer() not in SIG:
             continue
         out["segs"].append([t.GetNetname(), SIG.index(t.GetLayer()),
-                            s.x * mm, s.y * mm, e.x * mm, e.y * mm, t.GetWidth() * mm])
+                            s.x * mm, s.y * mm, e.x * mm, e.y * mm, t.GetWidth() * mm,
+                            t.m_Uuid.AsString()])
 ol = pcbnew.SHAPE_POLY_SET()
 b.GetBoardPolygonOutlines(ol, False)
 for i in range(ol.OutlineCount()):
