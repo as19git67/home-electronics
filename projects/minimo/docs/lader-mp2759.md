@@ -51,11 +51,16 @@ Dritter Durchlauf (28.11.2026):
   (jeder zweite Pin, 2), Ladungspumpe CP/CPH (3), Buck SW_BK zur Spule (3),
   SOB_RAW (1). Lader: PMID (1). Lange Leitungen STM32 → Motor 2/3: M2_IA,
   M3_PWM_B (2).
-- **Ideen für den Rest (Schaltungsänderung, nicht umgesetzt):** Hall-Versorgung
-  aus der 5-V-Schiene statt aus dem DRV8316-Buck (spart je Treiber Spule,
-  Kondensator und die SW_BK-Leitung, 3 offene weniger, vorher im Datenblatt
-  prüfen, wie der Buck stillgelegt wird); PWM/ADC-Pins am STM32 so tauschen,
-  dass M2_IA und M3_PWM_B auf der Treiberseite des Gehäuses liegen.
+- **Hall-Versorgung aus +5V statt aus dem DRV8316-Buck (29.11.2026 getestet,
+  nicht übernommen):** Der Buck lässt sich in der Hardware-Variante
+  (DRV8316CT) nicht abschalten. Laut TI muss er auch ungenutzt bestückt sein,
+  mit 22 Ω statt Spule und 22 µF, sonst meldet er BUCK_UV und nFAULT geht auf
+  Low ([TI-E2E-FAQ](https://e2e.ti.com/support/motor-drivers-group/motor-drivers/f/motor-drivers-forum/1100639/faq-integrated-buck-regulators-in-the-8316-family)).
+  So umgesetzt (22 Ω 0603, Hall-Lötbrücken an +5V) und neu geroutet: 22 offen
+  statt 12, weil die neue +5V-Verteilung zu den drei Motoren dazukommt und
+  Freerouting von Lauf zu Lauf stark streut. Daher bleibt die Spule.
+- **Weitere Idee (nicht umgesetzt):** PWM/ADC-Pins am STM32 so tauschen, dass
+  M2_IA und M3_PWM_B auf der Treiberseite des Gehäuses liegen.
 
 Zweiter Durchlauf (nur Variante, `MINIMO_LADER=mp2759` in `tools/make_board.py`):
 
