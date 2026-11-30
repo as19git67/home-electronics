@@ -22857,6 +22857,16 @@
 		)
 		(uuid "11b32b45-5025-5c71-9d16-f34464cfb1b9")
 	)
+	(label "M3_nFAULT"
+		(at 472.44 337.82 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "11b98c1a-9885-5d6d-b6ce-be2e56d8512b")
+	)
 	(label "PWR_RAW"
 		(at 1117.6 110.49 90)
 		(effects
@@ -22866,6 +22876,16 @@
 			(justify left bottom)
 		)
 		(uuid "11bd2249-853d-5c19-8eee-e9b9082a2474")
+	)
+	(label "M3_IA"
+		(at 472.44 309.88 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "11fd5592-652e-5827-9f30-cf6bd864aa4e")
 	)
 	(label "EXT_PC6"
 		(at 472.44 322.58 0)
@@ -23117,6 +23137,16 @@
 		)
 		(uuid "1e608c02-6b1a-58ca-a6a6-25e919460cef")
 	)
+	(label "M2_H2"
+		(at 472.44 223.52 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "1f11a905-96b6-53e8-b1d7-48143ee30cee")
+	)
 	(label "HALL_S4"
 		(at 314.96 436.88 0)
 		(effects
@@ -23146,16 +23176,6 @@
 			(justify left bottom)
 		)
 		(uuid "2122a0d6-cbcf-55c5-9b81-93f750fc710a")
-	)
-	(label "M1_IB"
-		(at 472.44 309.88 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "21832d4e-2078-5de9-949d-fe5100d59676")
 	)
 	(label "CHG_CSP"
 		(at 812.8 160.02 180)
@@ -23246,6 +23266,16 @@
 			(justify right bottom)
 		)
 		(uuid "27055859-5342-5c83-bd7e-88d8728139d6")
+	)
+	(label "M1_H2"
+		(at 472.44 264.16 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "27167218-c702-5866-bac3-6c504b95c10d")
 	)
 	(label "M3_SOB_RAW"
 		(at 55.88 332.74 0)
@@ -23427,16 +23457,6 @@
 		)
 		(uuid "2cefdb58-f6fa-5461-8b11-77b71ad7b688")
 	)
-	(label "M1_nFAULT"
-		(at 472.44 337.82 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "2d98e102-1231-5de0-9953-f9eb68258933")
-	)
 	(label "BAT_NTC"
 		(at 312.42 43.18 180)
 		(effects
@@ -23466,6 +23486,16 @@
 			(justify right bottom)
 		)
 		(uuid "2f3110cd-d6d0-52b8-9da8-7d65a88c39b9")
+	)
+	(label "M3_PWM_C"
+		(at 472.44 246.38 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "30e0a63b-a3ba-57a7-a36f-e7f11ed00640")
 	)
 	(label "CHG_ISET"
 		(at 629.92 237.49 90)
@@ -23506,16 +23536,6 @@
 			(justify left bottom)
 		)
 		(uuid "3318091c-7fbb-5b6f-8417-08681050e443")
-	)
-	(label "M2_PWM_C"
-		(at 472.44 287.02 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "336c1c88-7702-597d-9d0c-77fa05f9b54c")
 	)
 	(label "DOCK_GATE"
 		(at 721.36 34.29 90)
@@ -23606,16 +23626,6 @@
 			(justify right bottom)
 		)
 		(uuid "3751f9e1-553d-55d7-9b62-0f5106179808")
-	)
-	(label "M3_IA"
-		(at 472.44 228.6 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "37c2f68c-7cef-5214-83fe-25122cb497f3")
 	)
 	(label "CHG_PMID"
 		(at 720.09 101.6 180)
@@ -23977,6 +23987,16 @@
 		)
 		(uuid "49a37dfd-1d63-5ea9-be61-301ebd0791d7")
 	)
+	(label "M2_H3"
+		(at 472.44 226.06 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "49c7227b-96ed-5b2d-96c1-20e9c5f0aae0")
+	)
 	(label "VBAT"
 		(at 802.64 95.25 90)
 		(effects
@@ -24016,16 +24036,6 @@
 			(justify left bottom)
 		)
 		(uuid "4d312067-f8e8-51cf-b0fa-20438503a261")
-	)
-	(label "M1_PWM_C"
-		(at 472.44 246.38 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "4e448be4-6fba-5e02-ab40-ce8d26bd8db6")
 	)
 	(label "M2_HALL_VCC"
 		(at 289.56 190.5 0)
@@ -24116,16 +24126,6 @@
 			(justify left bottom)
 		)
 		(uuid "519271fc-63b6-5d9d-b52a-3b64d211c3f4")
-	)
-	(label "M2_IA"
-		(at 472.44 314.96 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "5255212d-83f5-50fc-9935-199d4ff2a82e")
 	)
 	(label "HALL_STOP"
 		(at 421.64 251.46 180)
@@ -24246,16 +24246,6 @@
 			(justify left bottom)
 		)
 		(uuid "574d09d6-a1a2-50dd-86bc-a32a5e4a20f6")
-	)
-	(label "M1_H3"
-		(at 472.44 289.56 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "57a14b79-5749-595c-b1ed-cf6ae30c982e")
 	)
 	(label "BUCK5V_FB"
 		(at 734.06 364.49 90)
@@ -24417,16 +24407,6 @@
 		)
 		(uuid "5f1fa910-77ce-5d28-911f-ab523ff0eef3")
 	)
-	(label "M3_nFAULT"
-		(at 472.44 340.36 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "5f929aa7-0832-5307-82d2-fcffe1dd961c")
-	)
 	(label "M1_CP"
 		(at 90.17 27.94 180)
 		(effects
@@ -24436,6 +24416,16 @@
 			(justify right bottom)
 		)
 		(uuid "60051e58-3929-52bf-9220-d9e5f8567424")
+	)
+	(label "M2_PWM_A"
+		(at 472.44 327.66 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "61088408-2d94-585b-8550-f93b54599674")
 	)
 	(label "PWR_BTN_SENSE"
 		(at 1066.8 110.49 90)
@@ -24597,6 +24587,16 @@
 		)
 		(uuid "684debdc-2ccd-53c6-9909-5ef4370bfe67")
 	)
+	(label "M1_IC"
+		(at 472.44 314.96 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6852e21f-215e-5fea-9bcf-8b7a58e17637")
+	)
 	(label "USB_CC1"
 		(at 177.8 516.89 90)
 		(effects
@@ -24637,15 +24637,15 @@
 		)
 		(uuid "6a77d99f-3d46-57ac-9721-ff79e3bb64ba")
 	)
-	(label "M2_IC"
-		(at 472.44 297.18 0)
+	(label "M3_H1"
+		(at 472.44 259.08 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "6c7d9c42-98f7-530d-bb66-34547181f38d")
+		(uuid "6b7e470f-3d7d-53fa-95bc-a7aa8c7e5e20")
 	)
 	(label "USB_VBUS_SENSE"
 		(at 421.64 266.7 180)
@@ -24837,6 +24837,16 @@
 		)
 		(uuid "735c29cf-f816-5a9a-aca9-187d9c559d7c")
 	)
+	(label "M1_IA"
+		(at 472.44 238.76 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "736b16cc-3fd7-5f04-8e98-ddc84a4c21ea")
+	)
 	(label "HALL_S4"
 		(at 421.64 261.62 180)
 		(effects
@@ -24856,6 +24866,16 @@
 			(justify right bottom)
 		)
 		(uuid "74261bcc-879d-5750-aef7-c5bbaf2cd8c1")
+	)
+	(label "M3_IC"
+		(at 472.44 307.34 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "7493cfc3-40c4-5a4c-8b27-7e1a3de7f6b8")
 	)
 	(label "M1_5V_HALL"
 		(at 251.46 121.92 180)
@@ -24967,16 +24987,6 @@
 		)
 		(uuid "7a508a3a-ac07-5675-9639-326b15f724c2")
 	)
-	(label "M3_PWM_A"
-		(at 472.44 269.24 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "7b0077ba-6117-593d-858c-5dac935d92a6")
-	)
 	(label "PWR_COLL"
 		(at 1120.14 109.22 90)
 		(effects
@@ -24986,16 +24996,6 @@
 			(justify left bottom)
 		)
 		(uuid "7d848549-2d5e-5da0-849a-6fc0e4e05f1b")
-	)
-	(label "M2_PWM_A"
-		(at 472.44 279.4 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "7f1e4677-ef3a-5da6-bcb9-123fc5930ee2")
 	)
 	(label "DRVOFF"
 		(at 25.4 309.88 180)
@@ -25087,16 +25087,6 @@
 		)
 		(uuid "81e9a029-b436-5bad-8602-1f300ea7b329")
 	)
-	(label "M1_H2"
-		(at 472.44 271.78 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "82af7a9c-905f-55a2-b25c-460d0aa9bc71")
-	)
 	(label "HALL_S1"
 		(at 208.28 436.88 0)
 		(effects
@@ -25156,6 +25146,16 @@
 			(justify left bottom)
 		)
 		(uuid "84de1f11-0650-5cb7-abf1-d5854ce2b2fc")
+	)
+	(label "M1_H3"
+		(at 472.44 276.86 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "84e0c3aa-0aa7-58d7-aa5d-5e53b99217b9")
 	)
 	(label "PWR_RAW"
 		(at 855.98 157.48 180)
@@ -25297,6 +25297,16 @@
 		)
 		(uuid "8b3dbdc5-39b0-563d-a607-10f1d92b6e9f")
 	)
+	(label "M3_IB"
+		(at 472.44 266.7 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "8bad590e-e8e4-5ea2-9b2f-ac42576846ad")
+	)
 	(label "M2_CPL"
 		(at 55.88 180.34 0)
 		(effects
@@ -25337,6 +25347,16 @@
 		)
 		(uuid "8ce33216-4c93-51a4-9c11-cb1951f522e5")
 	)
+	(label "M2_IB"
+		(at 472.44 294.64 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "8cedb73a-a931-5ccd-bcf6-2092186a4803")
+	)
 	(label "M1_CP"
 		(at 55.88 50.8 0)
 		(effects
@@ -25356,16 +25376,6 @@
 			(justify right bottom)
 		)
 		(uuid "8e36ab14-e3d2-5632-89b6-67a9bd10296e")
-	)
-	(label "M3_IC"
-		(at 472.44 294.64 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "8ec4d44a-00c9-59d8-af97-277efa2d0b55")
 	)
 	(label "PWR_COLL"
 		(at 1041.4 110.49 90)
@@ -25457,16 +25467,6 @@
 		)
 		(uuid "9187babe-55fe-53a2-9029-94f591414761")
 	)
-	(label "M3_PWM_B"
-		(at 472.44 312.42 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "91c738c5-4c0e-56f5-b793-80602a8ee8d3")
-	)
 	(label "M3_OUTC"
 		(at 55.88 325.12 0)
 		(effects
@@ -25476,16 +25476,6 @@
 			(justify left bottom)
 		)
 		(uuid "92082c63-a56f-5415-9939-8a6d9369c591")
-	)
-	(label "M2_H1"
-		(at 472.44 274.32 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "92103212-bbc5-59df-8385-8872d6618b2f")
 	)
 	(label "BUCK5V_SW"
 		(at 662.94 322.58 0)
@@ -25547,15 +25537,15 @@
 		)
 		(uuid "958efb1b-3f16-561e-8917-70b6ef6d30c3")
 	)
-	(label "M2_H2"
-		(at 472.44 276.86 0)
+	(label "M3_PWM_B"
+		(at 472.44 243.84 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "95c843b6-c2cb-5b41-982a-084848c316d5")
+		(uuid "95ce064a-8fdc-5291-8ba6-ca545625612c")
 	)
 	(label "CHG_VCC"
 		(at 660.4 237.49 90)
@@ -25647,26 +25637,6 @@
 		)
 		(uuid "97253e9f-7604-5581-9e8a-4cb73e52cdc5")
 	)
-	(label "M3_H1"
-		(at 472.44 220.98 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "97ed6939-3c99-5068-b0c1-b41b414f3487")
-	)
-	(label "M1_IA"
-		(at 472.44 307.34 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "986fe1ca-79f2-5f6b-af8f-1b4ce1fdc049")
-	)
 	(label "VBAT"
 		(at 1120.14 124.46 270)
 		(effects
@@ -25726,6 +25696,16 @@
 			(justify left bottom)
 		)
 		(uuid "9ae9ce28-5df5-5f5f-b5f9-46fa9aa01380")
+	)
+	(label "M3_H2"
+		(at 472.44 289.56 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9b9d7759-1751-5086-928d-9571aae013ea")
 	)
 	(label "CHG_PMID"
 		(at 756.92 95.25 90)
@@ -25857,6 +25837,16 @@
 		)
 		(uuid "a080a789-daf0-5dc3-bd10-18678bd13402")
 	)
+	(label "M2_PWM_C"
+		(at 472.44 269.24 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a0882fa1-3af3-5977-8f0c-deb2941a3020")
+	)
 	(label "5V_PG"
 		(at 797.56 377.19 270)
 		(effects
@@ -25947,6 +25937,16 @@
 		)
 		(uuid "a5377a9b-c604-5c4d-bb19-45f095fa63d0")
 	)
+	(label "M1_H1"
+		(at 472.44 274.32 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a5c7140b-c45d-567b-9787-2bf277a8b4be")
+	)
 	(label "M2_SOC_RAW"
 		(at 55.88 210.82 0)
 		(effects
@@ -25996,6 +25996,16 @@
 			(justify right bottom)
 		)
 		(uuid "a799dcfc-8f6c-57f9-a340-5f81a632086f")
+	)
+	(label "M3_PWM_A"
+		(at 472.44 241.3 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a858876d-be5c-5204-9823-91b6813c7ea0")
 	)
 	(label "CHG_VLIM"
 		(at 668.02 93.98 90)
@@ -26087,6 +26097,16 @@
 		)
 		(uuid "ac481db8-2b27-58a5-8d3f-716d86d60b43")
 	)
+	(label "M1_PWM_B"
+		(at 472.44 279.4 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ac6f92b3-18ac-54aa-84c8-0d68cd25bb2b")
+	)
 	(label "M1_CPH"
 		(at 90.17 38.1 180)
 		(effects
@@ -26177,15 +26197,15 @@
 		)
 		(uuid "b1c710eb-5a13-5143-b027-8a7eedf9ca22")
 	)
-	(label "M3_PWM_C"
-		(at 472.44 327.66 0)
+	(label "M3_H3"
+		(at 472.44 271.78 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "b37317d0-06a9-55fc-b74e-9e633c67ceae")
+		(uuid "b26fafeb-c8f9-5488-a308-26776186d3ca")
 	)
 	(label "USB_DP"
 		(at 129.54 533.4 180)
@@ -26196,6 +26216,16 @@
 			(justify right bottom)
 		)
 		(uuid "b4888435-332b-56e1-9d61-c0c9627730d8")
+	)
+	(label "M2_IC"
+		(at 472.44 236.22 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b5aac6fe-d9f5-5799-bcd7-c82e4a4e8ef9")
 	)
 	(label "M2_OUTB"
 		(at 289.56 193.04 0)
@@ -26227,6 +26257,16 @@
 		)
 		(uuid "b857b930-f456-5ce7-89db-54bb4c6c595c")
 	)
+	(label "M1_PWM_C"
+		(at 472.44 287.02 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b8d87c4b-119e-5ffa-8973-a8b6daf6641e")
+	)
 	(label "BAT_PROT"
 		(at 314.96 125.73 90)
 		(effects
@@ -26246,16 +26286,6 @@
 			(justify right bottom)
 		)
 		(uuid "b9c7baf7-3251-50af-8bbb-c75609389233")
-	)
-	(label "M3_H2"
-		(at 472.44 223.52 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "bb7c03fa-a951-52e9-8001-348a19a81353")
 	)
 	(label "M3_H1"
 		(at 203.2 344.17 90)
@@ -26277,16 +26307,6 @@
 		)
 		(uuid "bc8b43a7-626c-5518-9ca6-1b8d2b26cea7")
 	)
-	(label "M1_IC"
-		(at 472.44 266.7 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "bc97c858-08a6-5b9f-b986-dfc781db2fa4")
-	)
 	(label "M2_MODE"
 		(at 102.87 182.88 0)
 		(effects
@@ -26296,16 +26316,6 @@
 			(justify left bottom)
 		)
 		(uuid "bce6e26a-bd60-5d13-8323-75cee00d91e8")
-	)
-	(label "M2_nFAULT"
-		(at 421.64 294.64 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "bd017712-5610-5989-8f24-7bed452394f9")
 	)
 	(label "M3_OUTB"
 		(at 289.56 317.5 0)
@@ -26437,16 +26447,6 @@
 		)
 		(uuid "c146dead-6585-5c6b-a4bc-43ab5c742c37")
 	)
-	(label "M3_H3"
-		(at 472.44 226.06 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "c16d566b-55a6-56d6-892e-c4c5ef8139d3")
-	)
 	(label "M2_OUTA"
 		(at 55.88 193.04 0)
 		(effects
@@ -26497,16 +26497,6 @@
 		)
 		(uuid "c270b3f0-404d-5186-acf1-44f89fc497a9")
 	)
-	(label "M2_IB"
-		(at 472.44 238.76 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "c2872d8e-b693-5c42-83a4-b752a49d3ea4")
-	)
 	(label "M3_AVDD"
 		(at 55.88 307.34 0)
 		(effects
@@ -26546,16 +26536,6 @@
 			(justify right bottom)
 		)
 		(uuid "c39724e9-62dd-59b9-9e7f-e11b68732284")
-	)
-	(label "M1_H1"
-		(at 472.44 259.08 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "c3c86e4d-9c36-5e61-8c74-f1fe52cbb31f")
 	)
 	(label "VBAT"
 		(at 629.92 364.49 90)
@@ -26597,16 +26577,6 @@
 		)
 		(uuid "c526dd8b-3567-5f0a-b750-13dcc8af0628")
 	)
-	(label "M3_IB"
-		(at 472.44 236.22 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "c75538c2-a64d-5e2c-afa0-7c140805591e")
-	)
 	(label "M2_IB"
 		(at 102.87 213.36 0)
 		(effects
@@ -26647,6 +26617,16 @@
 		)
 		(uuid "c7e86f53-a526-55f9-8aa1-72386db7032b")
 	)
+	(label "M2_H1"
+		(at 472.44 220.98 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c8bc42cd-1941-571e-9bd5-0328ed38a934")
+	)
 	(label "M1_H1_RAW"
 		(at 289.56 68.58 0)
 		(effects
@@ -26656,6 +26636,16 @@
 			(justify left bottom)
 		)
 		(uuid "c9550781-298f-5afb-9e67-313121594202")
+	)
+	(label "M1_IB"
+		(at 472.44 297.18 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c95c8539-fd52-5d19-9fd6-0989b5c32203")
 	)
 	(label "BAT_PROT"
 		(at 482.6 34.29 90)
@@ -26686,16 +26676,6 @@
 			(justify right bottom)
 		)
 		(uuid "cc9398fd-4cec-5d29-b265-5cf5c6d5bf55")
-	)
-	(label "M2_H3"
-		(at 472.44 264.16 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "ccc69123-19f8-56cc-be6e-bbe89c992204")
 	)
 	(label "IMU_INT2"
 		(at 421.64 269.24 180)
@@ -26806,16 +26786,6 @@
 			(justify left bottom)
 		)
 		(uuid "d25323dc-5c04-5429-8bed-425ef1303e4a")
-	)
-	(label "M2_PWM_B"
-		(at 472.44 325.12 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "d2be02ec-86ff-572c-92a5-4fa4e384a4f5")
 	)
 	(label "M3_H3"
 		(at 238.76 344.17 90)
@@ -27027,6 +26997,16 @@
 		)
 		(uuid "dc3b24d6-223f-5a07-9dc0-aafa60517982")
 	)
+	(label "M2_PWM_B"
+		(at 472.44 312.42 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "dc50a7fa-c5f5-5d81-a549-6df2ba852cdd")
+	)
 	(label "EXT_PD11"
 		(at 421.64 317.5 180)
 		(effects
@@ -27116,16 +27096,6 @@
 			(justify left bottom)
 		)
 		(uuid "df848029-39d7-5d16-9010-9d147fb9e8df")
-	)
-	(label "M1_PWM_B"
-		(at 472.44 243.84 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "dfc32bd1-8c2d-557b-8a31-6419727be3ad")
 	)
 	(label "M3_OUTA"
 		(at 55.88 317.5 0)
@@ -27297,6 +27267,16 @@
 		)
 		(uuid "e712ef78-bb17-565b-a61a-ef5fb0ca2bde")
 	)
+	(label "M1_PWM_A"
+		(at 472.44 325.12 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e7186458-0739-5012-a707-dddcc07e34ba")
+	)
 	(label "M1_H2"
 		(at 220.98 95.25 90)
 		(effects
@@ -27366,6 +27346,16 @@
 			(justify left bottom)
 		)
 		(uuid "ea7fd373-27e2-515e-bb65-0318301f948b")
+	)
+	(label "M2_IA"
+		(at 472.44 228.6 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "eb153df4-cb9b-53fd-8a91-44f5364cc466")
 	)
 	(label "BAT_NTC"
 		(at 472.44 302.26 0)
@@ -27497,6 +27487,16 @@
 		)
 		(uuid "f4269775-ac32-57bd-b557-057318d31969")
 	)
+	(label "M2_nFAULT"
+		(at 472.44 340.36 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f56a0eb1-dc74-5eb6-9eab-11d0acdc24ce")
+	)
 	(label "M3_OUTC"
 		(at 55.88 327.66 0)
 		(effects
@@ -27597,6 +27597,16 @@
 		)
 		(uuid "f934b87d-9e8b-52ea-82ec-d8d88f5ebd0b")
 	)
+	(label "M1_nFAULT"
+		(at 421.64 294.64 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "f9efd274-907c-5665-92f9-32878c784e09")
+	)
 	(label "M2_HALL_VCC"
 		(at 259.08 252.73 270)
 		(effects
@@ -27666,16 +27676,6 @@
 			(justify right bottom)
 		)
 		(uuid "fdaa84d5-1758-5e95-8a04-9a2ea7870263")
-	)
-	(label "M1_PWM_A"
-		(at 472.44 241.3 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "fe5c44b0-2eae-5034-9651-76f458c917c7")
 	)
 	(label "DOCK_IN"
 		(at 741.68 34.29 90)

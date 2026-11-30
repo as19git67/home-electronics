@@ -33,6 +33,9 @@ KICAD = ROOT / "kicad"
 LIB = ROOT.parent.parent / "lib" / "kicad"
 # Variante: MINIMO_LADER=mp2759 -> kicad/hauptplatine_mp2759.* (Lader MP2759A)
 MP2759 = os.environ.get("MINIMO_LADER") == "mp2759"
+# Treiber: Beschaltung als fester Baustein (tools/drv_block.py); mit
+# MINIMO_DRV_BLOCK=0 wie bisher frei an den Treiber gesetzt
+DRV_BLOCK = MP2759 and os.environ.get("MINIMO_DRV_BLOCK", "1") != "0"
 PROJECT = "hauptplatine_mp2759" if MP2759 else "hauptplatine"
 FP_SYS = Path(os.environ.get("KICAD_FOOTPRINT_DIR", "/usr/share/kicad/footprints"))
 OX, OY = 20.0, 20.0
@@ -175,6 +178,11 @@ if MP2759:
     PLACE["u_5v"] = (97.0, 15.0, 0, "F")
     PLACE["u_3v3"] = (44.0, 15.0, 0, "F")
     PLACE["mcu"] = (72.0, 42.0, 0, "F")          # gerade statt 45° (Ausgänge, Abblockung)
+    # Stoppsensor 0,3 mm nach rechts: sonst zu dicht an der Nav-Buchse
+    PLACE["u_hall_stop"] = (PLACE["u_hall_stop"][0] + 0.3, *PLACE["u_hall_stop"][1:])
+    if DRV_BLOCK:
+        # Spule des Bausteins nicht auf die Pi-Bohrung
+        PLACE["m3_drv"] = (178.0, 67.8, 0, "F")
     PLACE["j_pwr"] = (72.84, 20.05, 0, "F")     # Folienstecker wie bisher
     NEAR += [(t, "u_chg") for t in (
         "chg_c_pmid", "chg_d_pmid", "chg_c_in", "chg_c_bst", "chg_l", "chg_c_vcc",
@@ -192,10 +200,17 @@ if MP2759:
     NEAR += [("c_3v3_out1", "l_3v3"), ("c_3v3_out2", "l_3v3")]
     NEAR += [(t, "mcu") for t in ("c_vdd1", "c_vdd2", "c_vdd3", "c_vdd4", "c_vdd5", "c_vdda_hf",
                                   "c_vdda", "c_vdd_bulk", "c_nrst", "r_boot0")]
-    for _n in (1, 2, 3):
-        NEAR += [(f"m{_n}_{t}", f"m{_n}_drv", 1.0) for t in (
-            "c_vm_hf", "c_vm", "c_cp", "c_fly", "c_avdd", "l_bk", "c_bk", "c_vref")]
+    if not DRV_BLOCK:
+        for _n in (1, 2, 3):
+            NEAR += [(f"m{_n}_{t}", f"m{_n}_drv", 1.0) for t in (
+                "c_vm_hf", "c_vm", "c_cp", "c_fly", "c_avdd", "l_bk", "c_bk", "c_vref")]
     _near_tags = {n[0] for n in NEAR}
+    if DRV_BLOCK:
+        _block_tags = {f"m{_n}_{t}" for _n in (1, 2, 3) for t in (
+            "c_vm_hf", "c_vm", "c_cp", "c_fly", "c_avdd", "l_bk", "c_bk", "c_vref")}
+        _block_tags |= {f"chg_{t}" for t in ("c_in", "d_pmid", "c_pmid", "c_bst", "l", "r_sns")}
+        NEAR = [n for n in NEAR if n[0] not in _block_tags]
+        _near_tags |= _block_tags
     _MP_GROUPS = [
         (["u_ibat", "c_ibat", "r_ibat_ref1", "r_ibat_ref2", "r_ibat_f", "c_ibat_f"],
          [(125.0, 1.0, 140.0, 23.0), (140.0, 1.0, 172.0, 22.0), (92.0, 24.0, 125.0, 54.0)]),
@@ -448,6 +463,30 @@ def add_outline(board):
         board.Add(c)
 
 
+def add_hole_keepouts(board, margin=0.45):
+    """Sperrflächen um die Bohrungen: Freerouting kennt die Kreise auf
+    Edge.Cuts nicht und legt sonst Bahnen zu dicht daran."""
+    for x, y, d in HOLES:
+        z = pcbnew.ZONE(board)
+        z.SetIsRuleArea(True)
+        z.SetDoNotAllowTracks(True)
+        z.SetDoNotAllowVias(True)
+        z.SetDoNotAllowPads(False)
+        z.SetDoNotAllowFootprints(False)
+        z.SetDoNotAllowZoneFills(False)
+        z.SetLayerSet(pcbnew.LSET.AllCuMask(LAGEN))
+        ol = z.Outline()
+        ol.NewOutline()
+        r = d / 2 + margin
+        for k in range(16):
+            a = 2 * math.pi * k / 16
+            # Polygon außen um den Kreis (Sehnen nicht nach innen)
+            rr = r / math.cos(math.pi / 16)
+            px, py = pt(x + rr * math.cos(a), y + rr * math.sin(a)).x, pt(x + rr * math.cos(a), y + rr * math.sin(a)).y
+            ol.Append(px, py)
+        board.Add(z)
+
+
 def outline_points(inset):
     """Kontur als Polygon, um inset nach innen versetzt (für Flächen)."""
     i = inset
@@ -531,6 +570,37 @@ def main():
         fp.SetPosition(pt(x, y))
         placer.add(fp)
     placed = set(FIXED_PADS) | set(PLACE)
+    if MP2759 and DRV_BLOCK:
+        import drv_block
+        blocks = [(f"m{n}_drv", f"m{n}_", drv_block.DRV) for n in (1, 2, 3)]
+        blocks.append(("u_chg", "chg_", drv_block.CHG))
+        blocks.append(("u_imu", "imu_", drv_block.IMU))
+        for anchor, prefix, spec in blocks:
+            parts = {k: by_tag[prefix + k] for k in spec["parts"]}
+            items = drv_block.apply(board, by_tag[anchor], parts, spec)
+            for fp in parts.values():
+                placer.add(fp)
+            for it in items:
+                b = it.GetBoundingBox()
+                (x0, y0), (x1, y1) = from_pt(b.GetOrigin()), from_pt(b.GetEnd())
+                placer.taken.append((min(x0, x1) - 0.2, min(y0, y1) - 0.2,
+                                     max(x0, x1) + 0.2, max(y0, y1) + 0.2))
+            placed |= {prefix + k for k in parts}
+        # Fan-out am STM32: alle Signalpins direkt am Pin auf ein Via (sonst
+        # schließen die Nachbarn einzelne Pins ein); MINIMO_MCU_FANOUT=motor|0
+        fan = os.environ.get("MINIMO_MCU_FANOUT", "all")
+        if fan != "0":
+            import re as _re
+            # +3V3 ist keine Fläche: VDD-Pins ebenfalls mit Via
+            skip = {"GND", "/NRST", "/BOOT0"}
+            pat = _re.compile(r"^/?(M\d_|\+3V3$)") if fan == "motor" else _re.compile(".")
+            items = drv_block.qfp_fanout(board, by_tag["mcu"],
+                                         lambda n: n not in skip and bool(pat.match(n)))
+            for it in items:
+                b = it.GetBoundingBox()
+                (x0, y0), (x1, y1) = from_pt(b.GetOrigin()), from_pt(b.GetEnd())
+                placer.taken.append((min(x0, x1) - 0.2, min(y0, y1) - 0.2,
+                                     max(x0, x1) + 0.2, max(y0, y1) + 0.2))
     claimed = set()
     for tag, anchor, *gap in NEAR:
         placer.near(by_tag[tag], by_tag[anchor], claimed, *(gap or [NEAR_GAP]))
@@ -549,6 +619,8 @@ def main():
         raise SystemExit(f"Ohne Position: {sorted(missing)}")
 
     add_outline(board)
+    if MP2759:
+        add_hole_keepouts(board)
 
     # Flächen auf den Innenlagen: In1 GND, In2 VBAT
     for layer, net in zip(PLANES, ("GND", "/VBAT")):

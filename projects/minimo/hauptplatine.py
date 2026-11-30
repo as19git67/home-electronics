@@ -30,6 +30,7 @@ Pinbelegung STM32G474VET6 (LQFP-100), Motorpins wie Testplatine:
     M1 Mähmotor     TIM1  PA8  PA9  PA10   TIM2 PA15 PB3  PB10   PC0  PC1  PB1
     M2 Rad links    TIM8  PB6  PC7  PB9    TIM3 PB4  PB5  PB0    PC3  PA7  PB13
     M3 Rad rechts   TIM20 PB2  PC2  PC8    TIM5 PA0  PA1  PA2    PA3  PA6  PB12
+    (MP2759-Variante: Pinsätze und Phasen getauscht, siehe docs/pinbelegung-mp2759.md)
     Akku: Spannung PB14, NTC PB15, Kennung PB11; Ladekontakte PD13 (ADC3_IN10)
     Treiber: EN PB7, nSLEEP PC10, DRVOFF setzen PC11, lesen PD0,
              nFAULT PC12/PD2/PC13
@@ -53,6 +54,7 @@ Noch kein Layout.
 """
 
 import builtins
+import json
 import os
 import sys
 from pathlib import Path
@@ -698,6 +700,22 @@ def power_switch(vbat, v3v3, gnd, en, pwr_hold, pwr_sense):
 # ---------------------------------------------------------------------------
 # Mikrocontroller (LQFP-100)
 # ---------------------------------------------------------------------------
+MOTOR_PIN_SETS = [
+    {"pwm": ("PA8", "PA9", "PA10"), "hall": ("PA15", "PB3", "PB10"), "cs": ("PC0", "PC1", "PB1")},
+    {"pwm": ("PB6", "PC7", "PB9"), "hall": ("PB4", "PB5", "PB0"), "cs": ("PC3", "PA7", "PB13")},
+    {"pwm": ("PB2", "PC2", "PC8"), "hall": ("PA0", "PA1", "PA2"), "cs": ("PA3", "PA6", "PB12")},
+]
+NFAULT_PINS = ("PC12", "PD2", "PC13")
+PIN_SWAP_FILE = Path(__file__).parent / "kicad" / "pin_swap_mp2759.json"
+
+
+def motor_pin_swap():
+    """Pin-Tausch der Motoren (nur MP2759-Variante, Datei von tools/pin_swap.py)."""
+    if MP2759 and PIN_SWAP_FILE.exists() and os.environ.get("MINIMO_PIN_SWAP", "1") != "0":
+        return json.loads(PIN_SWAP_FILE.read_text())
+    return {"sets": [0, 1, 2], "perm": {}, "nfault": [0, 1, 2]}
+
+
 def mcu(v3v3, gnd, sig):
     u = Part("MCU_ST_STM32G4", "STM32G474VETx", tag="mcu", value="STM32G474VET6",
              footprint="Package_QFP:LQFP-100_14x14mm_P0.5mm")
@@ -818,6 +836,22 @@ def build():
                footprint="Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical")
     swd[1, 2, 3, 4, 5] += v3v3, s["swdio"], s["swclk"], s["nrst"], gnd
 
+    # STM32-Pins der Motoren: drei Pinsätze (Timer PWM, Timer Hall, ADC) und
+    # nFAULT. Bei der MP2759-Variante legt tools/pin_swap.py fest, welcher Satz
+    # zu welchem Motor gehört und in welcher Reihenfolge die Phasen liegen
+    # (kürzere, weniger gekreuzte Leitungen). Tabelle für die Firmware:
+    # docs/pinbelegung-mp2759.md
+    swap = motor_pin_swap()
+    sigs = {"pwm": pwm, "hall": hall, "cs": cs}
+    motor_sig = {}
+    for i in (1, 2, 3):
+        pset = MOTOR_PIN_SETS[swap["sets"][i - 1]]
+        for t, nets in sigs.items():
+            perm = swap["perm"].get(f"m{i}_{t}", [0, 1, 2])
+            for k, pin in enumerate(pset[t]):
+                motor_sig[pin] = nets[i][perm[k]]
+        motor_sig[NFAULT_PINS[swap["nfault"][i - 1]]] = nfault[i - 1]
+
     ext_pins = ("PA4", "PA5", "PC5", "PC6", "PC9", "PD11")
     ext = {p: Net(f"EXT_{p}") for p in ext_pins}
     jx = Part("Connector_Generic", "Conn_01x08", tag="j_ext", value="Erweiterung",
@@ -828,21 +862,12 @@ def build():
     jx[8] += gnd
 
     sig = {
-        # Motoren (wie Testplatine)
-        "PA8": pwm[1][0], "PA9": pwm[1][1], "PA10": pwm[1][2],
-        "PA15": hall[1][0], "PB3": hall[1][1], "PB10": hall[1][2],
-        "PC0": cs[1][0], "PC1": cs[1][1], "PB1": cs[1][2],
-        "PB6": pwm[2][0], "PC7": pwm[2][1], "PB9": pwm[2][2],
-        "PB4": hall[2][0], "PB5": hall[2][1], "PB0": hall[2][2],
-        "PC3": cs[2][0], "PA7": cs[2][1], "PB13": cs[2][2],
-        "PB2": pwm[3][0], "PC2": pwm[3][1], "PC8": pwm[3][2],
-        "PA0": hall[3][0], "PA1": hall[3][1], "PA2": hall[3][2],
-        "PA3": cs[3][0], "PA6": cs[3][1], "PB12": cs[3][2],
+        # Motoren (wie Testplatine, bei der MP2759-Variante getauscht, siehe unten)
+        **motor_sig,
         # Akku und Ladekontakte
         "PB14": vbat_sense, "PB15": bat_ntc, "PB11": bat_id, "PD13": dock_sense,
         # Treiber
         "PB7": en, "PC10": nsleep, "PC11": drvoff_mcu, "PD0": drvoff,
-        "PC12": nfault[0], "PD2": nfault[1], "PC13": nfault[2],
         # Lader
         **chg_pins,
         # IMU
