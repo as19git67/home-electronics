@@ -27,7 +27,9 @@ $KPY tools/make_board.py $B.net out/tags.json --force
 # GND-/VBAT-Pads schon vor dem Routing mit Via an die Innenlagen (gesperrt)
 $KPY tools/fanout_planes.py --vorab $B.kicad_pcb $B.kicad_pcb
 $KPY -c "import pcbnew; b=pcbnew.LoadBoard('$B.kicad_pcb'); pcbnew.ExportSpecctraDSN(b, 'out/board.dsn')"
-java -jar "${FREEROUTING:?Pfad zu freerouting-1.9.0.jar}" -de out/board.dsn -do out/board.ses -mp ${FR_PASSES:-25}   # dauert rund eine Stunde
+# MP2759-Variante: 40 Durchgänge (mit 25 blieb nach dem Umbau von J10 eine Leitung offen)
+PASSES=25; [ "${MINIMO_LADER:-}" = mp2759 ] && PASSES=40
+java -jar "${FREEROUTING:?Pfad zu freerouting-1.9.0.jar}" -de out/board.dsn -do out/board.ses -mp ${FR_PASSES:-$PASSES}   # dauert rund eine Stunde
 $KPY ../../tools/import_ses.py $B.kicad_pcb out/board.ses out/routed.kicad_pcb
 $KPY tools/finish_board.py out/routed.kicad_pcb out/finished.kicad_pcb
 $KPY tools/fanout_planes.py out/finished.kicad_pcb out/final.kicad_pcb
@@ -57,6 +59,8 @@ if [ "${MINIMO_LADER:-}" = mp2759 ]; then
     drc $R out/drc.rpt
     $KPY tools/rest_cleanup.py dangling $R out/drc.rpt
   done
+  drc $R out/drc.rpt
+  $KPY tools/rest_cleanup.py thermal $R out/drc.rpt
   cp $R $B.kicad_pcb
   rm -f $B.net out/board.dsn out/board.ses out/routed.kicad_pcb out/routed.kicad_pro out/finished.kicad_pcb
   exit 0

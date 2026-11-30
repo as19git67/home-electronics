@@ -180,6 +180,8 @@ if MP2759:
     PLACE["mcu"] = (72.0, 42.0, 0, "F")          # gerade statt 45° (Ausgänge, Abblockung)
     # Stoppsensor 0,3 mm nach rechts: sonst zu dicht an der Nav-Buchse
     PLACE["u_hall_stop"] = (PLACE["u_hall_stop"][0] + 0.3, *PLACE["u_hall_stop"][1:])
+    # Nav-Buchse stehend (Kabel von oben): rechts neben den Stoppsensor
+    PLACE["j_nav"] = (121.5, 94.8, 180, "F")
     if DRV_BLOCK:
         # Bausteine M2/M3 aus der Sperrzone der Pi-Bohrungen
         PLACE["m3_drv"] = (178.0, 65.0, 0, "F")
@@ -622,7 +624,7 @@ def main():
         if fan != "0":
             import re as _re
             # +3V3 ist keine Fläche: VDD-Pins ebenfalls mit Via
-            skip = {"GND", "/NRST", "/BOOT0"}
+            skip = {"GND", "/NRST"}
             pat = _re.compile(r"^/?(M\d_|\+3V3$)") if fan == "motor" else _re.compile(".")
             items = drv_block.qfp_fanout(board, by_tag["mcu"],
                                          lambda n: n not in skip and bool(pat.match(n)))

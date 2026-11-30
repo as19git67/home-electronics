@@ -16,6 +16,21 @@ Variante liegt neben der BQ25756-Platine und ersetzt sie nicht:
 | Randabstandsfehler | 8 | 0 |
 | davon an der Ladeschaltung | ca. 12 | 0 |
 
+Sechster Durchlauf (30.11.2026), Nav-Buchse:
+
+- **J10 stehend** (Micro-Fit 3.0 2×2, Molex 43045-0412 statt liegend
+  43045-0400): Die liegende Buchse zeigte zur Längsseite und war im
+  eingebauten Zustand nicht steckbar. Jetzt wird das Kabel von oben gesteckt.
+  J10 sitzt rechts neben dem Stoppsensor U9, damit ist auch die
+  Courtyard-Überlappung U9/J10 weg.
+- Fan-out jetzt auch für BOOT0 am STM32, Freerouting mit 40 statt 25
+  Durchgängen (sonst 1 bis 3 offen am STM32).
+- `rest_cleanup.py thermal`: Pads, deren Wärmefallen-Stege nur in eine von
+  Vias abgeschnittene Flächeninsel führen (DRC starved_thermal, hier ein
+  GND-Pin des Pi-Steckers), werden voll an die Fläche angebunden.
+- Ergebnis: **0 offen, keine DRC-Fehler**. Warnungen: Silk, 3 JP-Attribute,
+  6 lose Enden an Stichen.
+
 Fünfter Durchlauf (30.11.2026), Einbau im Gehäuse:
 
 - **Verbinder an die freie Schmalseite:** Im Mäher sind beide Längsseiten
@@ -193,7 +208,7 @@ näher am Treiber legen.
 
 - [x] Footprint nach Datenblatt (S. 21) statt Platzhalter
 - [x] Alle Verbindungen automatisch geroutet (30.11.2026)
-- [ ] Courtyard U9/J10 prüfen (Gehäuse der liegenden Micro-Fit-Buchse über dem SOT)
+- [x] Courtyard U9/J10: erledigt, J10 ist jetzt stehend und sitzt neben U9
 - [ ] Firmware: Pinbelegung nach [pinbelegung-mp2759.md](pinbelegung-mp2759.md)
 - [ ] Station unter Last messen: Bei vollem Akku braucht der Lader 22,3–23,4 V
       an den Kontakten (VLIM hält 23 V).

@@ -522,8 +522,12 @@ def raspberry_pi(v5, gnd, s):
 
 def nav_connector(v5, gnd, nav_tx, nav_rx):
     """Kabel zur Nav-Platine, Belegung wie J9 der Wetterstation."""
+    # MP2759-Variante: stehend, damit das Kabel im eingebauten Zustand von
+    # oben steckbar ist (liegend zeigte die Öffnung zur Längsseite)
+    fp = ("Connector_Molex:Molex_Micro-Fit_3.0_43045-0412_2x02_P3.00mm_Vertical" if MP2759
+          else "Connector_Molex:Molex_Micro-Fit_3.0_43045-0400_2x02_P3.00mm_Horizontal")
     j = Part("Connector_Generic", "Conn_02x02_Odd_Even", tag="j_nav", value="Nav-Platine",
-             footprint="Connector_Molex:Molex_Micro-Fit_3.0_43045-0400_2x02_P3.00mm_Horizontal")
+             footprint=fp)
     v5_nav = Net("+5V_NAV")
     v5_nav.drive = POWER
     Part("Device", "Polyfuse", tag="f_nav", value="0.5A",

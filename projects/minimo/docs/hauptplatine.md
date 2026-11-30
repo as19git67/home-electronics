@@ -112,7 +112,8 @@ der Standard-Pull-down NRST und BOOT0 schwach auf Low.
 
 ### Nav-Platine
 
-Micro-Fit 3.0 2×2 wie J9 der Wetterstation: 1 +5 V über PTC 0,5 A,
+Micro-Fit 3.0 2×2 wie J9 der Wetterstation (in der MP2759-Variante stehend, Kabel
+von oben steckbar): 1 +5 V über PTC 0,5 A,
 2 TX (Pi → F9P), 3 GND, 4 RX (F9P → Pi).
 
 ### Ein/Aus (Power-Taster mit Selbsthaltung)
