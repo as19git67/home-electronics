@@ -8,6 +8,9 @@ Hilfen für die Restrunden (route_board.sh, MP2759-Variante):
         # Bahnen von Freerouting bleiben stehen
     python3 rest_cleanup.py dangling board.kicad_pcb drc.rpt
         # lose Enden (ungenutzte Fan-out-Vias und Stiche der Bausteine) entfernen
+    python3 rest_cleanup.py thermal board.kicad_pcb drc.rpt
+        # Pads mit starved_thermal (Stege nur in eine Flächeninsel, die Vias
+        # ringsum abschneiden) voll an die Fläche anbinden
 """
 import json
 import re
@@ -83,6 +86,20 @@ def main():
         print(f"dangling: {len(rm)} von {len(cand)} entfernt")
         pcbnew.ZONE_FILLER(b).Fill(b.Zones())
         b.Save(board)
+        return
+    if cmd == "thermal":
+        n = 0
+        for blk in re.split(r"\n(?=\[)", open(sys.argv[3]).read()):
+            if not blk.startswith("[starved_thermal]"):
+                continue
+            for num, ref in re.findall(r"[Pp]ad (\S+) \[[^\]]*\] of (\S+)", blk)[:1]:
+                for p in b.FindFootprintByReference(ref).Pads():
+                    if p.GetNumber() == num:
+                        p.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
+                        n += 1
+        pcbnew.ZONE_FILLER(b).Fill(b.Zones())
+        b.Save(board)
+        print(f"thermal: {n} Pads voll angebunden")
         return
     for t in rm:
         b.Remove(t)
