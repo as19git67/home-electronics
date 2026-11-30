@@ -1,6 +1,6 @@
 # Testvariante: Lader MP2759A statt BQ25756
 
-Stand 28.11.2026 (dritter Durchlauf: 0603 und aufgelockerte Platzierung). Ziel war zu prüfen, ob sich die Hauptplatine mit dem
+Stand 30.11.2026: vollständig geroutet, ohne Handarbeit (feste Layout-Bausteine, Pin-Tausch am STM32, Fan-out). Ziel war zu prüfen, ob sich die Hauptplatine mit dem
 kleineren Lader MP2759A (nur Buck, FETs integriert) besser routen lässt. Die
 Variante liegt neben der BQ25756-Platine und ersetzt sie nicht:
 
@@ -12,9 +12,44 @@ Variante liegt neben der BQ25756-Platine und ersetzt sie nicht:
 | Bauteile Ladeschaltung | 47 | 27 (21 Lader + 6 Akkustrommessung) |
 | Bauteile gesamt | 248 | 228 |
 | Fläche der Ladeschaltung (Courtyards) | 651 mm² | 399 mm² |
-| Offene Verbindungen nach Freerouting + Restrouter | 47 | **18** (Durchläufe davor: 33, 26) |
+| Offene Verbindungen nach Freerouting + Restrouter | 47 | **0** (Durchläufe davor: 33, 26, 18, 12, 11) |
 | Randabstandsfehler | 8 | 0 |
-| davon an der Ladeschaltung | ca. 12 | 1 (PMID) |
+| davon an der Ladeschaltung | ca. 12 | 0 |
+
+Vierter Durchlauf (30.11.2026), Ziel: 100 % automatisch, damit Änderungen an
+der Schaltung keine Handarbeit im Layout nach sich ziehen:
+
+- **Feste Layout-Bausteine** (`tools/drv_block.py`): Für den DRV8316 ist die
+  Beschaltung einmal festgelegt (C_FLY, C_CP, C_VM, Buck-Spule und C_BK,
+  C_VREF, C_AVDD) samt Pin-Ausgängen und Vias: INHx auf Vias, INLx als Kamm
+  auf F.Cu mit Via für DRV_EN, SOx nach oben, OUTx paarweise zusammen,
+  nSLEEP/nFAULT/DRVOFF je auf ein Via, GND-Pins ins Thermal-Pad.
+  `make_board.py` setzt den Baustein für alle drei Treiber und sperrt ihn.
+  Ebenso für den MP2759A: C_IN, Schottky, C_PMID, C_BST, Spule und Shunt
+  fest, IN/PMID/SW/BST/PGND kurz am IC, Kelvin-Leitungen CSP/BATT über B.Cu.
+  Dazu VDD/VDDIO der IMU unter dem Gehäuse verbunden.
+- **Pin-Tausch am STM32** (`tools/pin_swap.py`): wählt an einer platzierten
+  Platine, welcher der drei Pinsätze (PWM-Timer, Hall-Timer, ADC) zu welchem
+  Motor gehört, die Reihenfolge der Phasen und die nFAULT-Pins, so dass die
+  Luftlinien kurz sind und sich wenig kreuzen (194 → 140 Kreuzungen).
+  Ergebnis in `kicad/pin_swap_mp2759.json`, `hauptplatine.py` liest es.
+  Tabelle für die Firmware: [pinbelegung-mp2759.md](pinbelegung-mp2759.md).
+- **Fan-out am STM32:** jeder Signalpin bekommt einen kurzen Steg auf ein
+  Via, abwechselnd in zwei Reihen. Vorher blieb von Lauf zu Lauf genau ein
+  eingeschlossener Pin offen (M3_IB, +3V3). Ungenutzte Vias entfernt
+  `tools/rest_cleanup.py dangling` am Ende wieder.
+- **Sperrflächen um die Bohrungen:** Freerouting kennt die Kreise auf
+  Edge.Cuts nicht und legte Bahnen zu dicht daran; deren Entfernen hatte
+  zuvor neue offene Stellen erzeugt.
+- **Restrunden:** nach jeder Runde des Rasterrouters werden nur noch dessen
+  eigene neue Bahnen mit DRC-Fehler entfernt (`rest_cleanup.py rmnew`).
+- U9 sitzt jetzt direkt 0,3 mm weiter rechts (statt `move_fp.py` danach).
+- Verlauf: 11 → 4 (Treiber-Baustein) → 5/3 (Lader-Baustein, Sperrflächen)
+  → 1 → **0** (Fan-out am STM32). Freerouting 2.1 lokal getestet: nach 2 h
+  und 150 Durchgängen noch rund 90 offen, daher weiter 1.9.
+- DRC: keine Fehler. Warnungen wie bisher (Silk, Courtyard U9/J10,
+  2 PTH im Courtyard, 3 JP-Attribute) und 9 lose Enden an Stichen, an die
+  der Router mitten auf der Bahn angeschlossen hat.
 
 Dritter Durchlauf (28.11.2026):
 
@@ -33,10 +68,40 @@ Dritter Durchlauf (28.11.2026):
   routen und für Freerouting sperren (30 offen), Neulauf mit verschobener
   Nav-Buchse (26 offen, Freerouting streut von Lauf zu Lauf). Freerouting 2.x
   lief hier nicht. Übernommen bleibt der Stand mit 18 offen.
-- Rest: 18 offen, davon 9 direkt an den DRV8316 (SW_BK, CPH, 5V_HALL,
-  SOx), 3 lange Leitungen STM32 → Motor 2/3 (PWM_B, IA), Rest einzeln.
-  Ein Abstandsfehler U9/J10 (Pads 0,1 mm) ist ein Platzierungsfehler und muss
-  von Hand verschoben werden.
+- **Nacharbeit 29.11.2026 (18 → 12 offen):**
+  - `tools/gnd_ep.py`: Die GND-Pins der DRV8316 (U5–U7) und des MP2759A (U2)
+    gehen mit einem kurzen Stich nach innen ins Thermal-Pad, statt mit einem
+    eigenen Via nach außen. Das spart 25 Vias direkt an den Pinreihen, dort
+    passen jetzt die Ausgänge der Nachbarpins (u. a. alle 5V_HALL).
+  - `rest_route.py`: feineres Raster (`REST_RES=0.05`), Suche nur im Fenster
+    um die Endpunkte (`REST_WIN`), Pads ohne Aufrundung um eine Zelle. Mit
+    `REST_RIPUP=1` darf der Router fremde Bahnen gegen Aufpreis kreuzen und
+    räumt sie weg (höchstens `REST_RIP_MAX`); `rest_apply.py` entfernt sie,
+    die nächste Runde verbindet neu. Brachte hier nach Rücknahme schlechter
+    Runden keinen weiteren Gewinn.
+  - `tools/move_fp.py`: U9 (Hall der Stopptaste) 0,3 mm von J10 weg, die
+    Bahnen an den Pads ziehen mit. Abstandsfehler behoben, die Courtyards
+    überlappen weiter (Gehäuse der liegenden Micro-Fit-Buchse über dem SOT).
+- **Gezielte Nacharbeit (`tools/local_rip.py`, 29.11.2026):** je offene
+  Stelle die fremden Bahnen im Umkreis 0,8–1,8 mm wegräumen, die Stelle zuerst
+  und dann die weggeräumten Netze neu routen (Raster 0,025 mm, Via 0,5 mm),
+  nur übernehmen, wenn weniger offen und keine neuen DRC-Fehler. Ergebnis:
+  DRV_EN an U5 teilweise gelöst, 12 → 11. Sehr langsam (rund 2 h für eine
+  Runde über alle Stellen).
+- **Rest: 11 offen.** An den DRV8316: DRV_EN zwischen den INLx-Pins von U5
+  (1), Ladungspumpe CP/CPH (3), Buck SW_BK zur Spule (3),
+  SOB_RAW (1). Lader: PMID (1). Lange Leitungen STM32 → Motor 2/3: M2_IA,
+  M3_PWM_B (2).
+- **Hall-Versorgung aus +5V statt aus dem DRV8316-Buck (29.11.2026 getestet,
+  nicht übernommen):** Der Buck lässt sich in der Hardware-Variante
+  (DRV8316CT) nicht abschalten. Laut TI muss er auch ungenutzt bestückt sein,
+  mit 22 Ω statt Spule und 22 µF, sonst meldet er BUCK_UV und nFAULT geht auf
+  Low ([TI-E2E-FAQ](https://e2e.ti.com/support/motor-drivers-group/motor-drivers/f/motor-drivers-forum/1100639/faq-integrated-buck-regulators-in-the-8316-family)).
+  So umgesetzt (22 Ω 0603, Hall-Lötbrücken an +5V) und neu geroutet: 22 offen
+  statt 12, weil die neue +5V-Verteilung zu den drei Motoren dazukommt und
+  Freerouting von Lauf zu Lauf stark streut. Daher bleibt die Spule.
+- **Weitere Idee:** PWM/ADC-Pins am STM32 tauschen, umgesetzt im vierten
+  Durchlauf.
 
 Zweiter Durchlauf (nur Variante, `MINIMO_LADER=mp2759` in `tools/make_board.py`):
 
@@ -105,7 +170,9 @@ näher am Treiber legen.
 ## Offene Punkte
 
 - [x] Footprint nach Datenblatt (S. 21) statt Platzhalter
-- [ ] Restliche 18 offene Verbindungen und Abstand U9/J10 (siehe oben)
+- [x] Alle Verbindungen automatisch geroutet (30.11.2026)
+- [ ] Courtyard U9/J10 prüfen (Gehäuse der liegenden Micro-Fit-Buchse über dem SOT)
+- [ ] Firmware: Pinbelegung nach [pinbelegung-mp2759.md](pinbelegung-mp2759.md)
 - [ ] Station unter Last messen: Bei vollem Akku braucht der Lader 22,3–23,4 V
       an den Kontakten (VLIM hält 23 V).
 - [ ] Ausgabe mit 4,15 V/Zelle hängt an der OTP-Variante (Standard 4,15 V,

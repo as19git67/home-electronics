@@ -60,6 +60,7 @@ def main():
         pads = [p for fp in board.GetFootprints() for p in fp.Pads()
                 if p.GetNetname() == net and p.GetAttribute() == pcbnew.PAD_ATTRIB_SMD]
         vias = [t for t in board.GetTracks() if t.GetClass() == "PCB_VIA" and t.GetNetname() == net]
+        tracks = [t for t in board.GetTracks() if t.GetClass() == "PCB_TRACK" and t.GetNetname() == net]
         items = foreign_items(board, net)
         holes = [v.GetPosition() for v in board.GetTracks() if v.GetClass() == "PCB_VIA"]
         holes += [p_.GetPosition() for fp in board.GetFootprints() for p_ in fp.Pads()
@@ -70,6 +71,10 @@ def main():
             near = [v for v in vias if tomm(math.hypot(v.GetPosition().x - pos.x,
                                                        v.GetPosition().y - pos.y)) < 1.2]
             if near:
+                continue
+            # Pads eines festen Bausteins (gesperrte Leitung am Pad) sind schon angebunden
+            if any(t.IsLocked() and (pad.HitTest(t.GetStart()) or pad.HitTest(t.GetEnd()))
+                   for t in tracks if t.GetNetCode() == pad.GetNetCode()):
                 continue
             layer = pad.GetLayer()
             done = False
