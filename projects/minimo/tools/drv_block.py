@@ -282,6 +282,14 @@ def apply(board, drv, parts, spec=DRV, lock=True):
 IMU = {"parts": {}, "ep": False, "fit_pads": ("1", "5", "8", "12"), "vias": [],
        "tracks": [((U, "5"), 0.2, [(-0.5, 0.912), (-0.5, 1.55), (1.45, 1.55), (1.45, 0.75)])]}
 
+# USB-C (HRO TYPE-C-31-M-12): die doppelten D+/D- Pads sind verschränkt
+# (B7 A6 A7 B6). D- unter dem Gehäuse (Mundseite) verbinden, D+ auf der
+# Innenseite; damit bleibt A7 eingeschlossen und der Router nimmt B7.
+# Ohne den Baustein blieb ein D+-Pad offen.
+USB = {"parts": {}, "ep": False, "fit_pads": ("A5", "B5", "A8", "B8"), "vias": [],
+       "tracks": [((U, "A7"), 0.2, [(0.25, -3.6), (0.25, -2.85), (-0.75, -2.85), (-0.75, -3.6)]),
+                  ((U, "A6"), 0.2, [(-0.25, -4.5), (-0.25, -5.3), (0.75, -5.3), (0.75, -4.5)])]}
+
 
 def qfp_fanout(board, fp, want, lock=True, row_a=0.55, row_b=1.4, via_d=0.5, drill=0.3):
     """Fan-out eines QFP: ausgewählte Signalpins (want(netname) -> bool)

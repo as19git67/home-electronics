@@ -169,7 +169,8 @@ zu sehen; das 2 × 8-Feld entspricht dem Kabelstecker der Tastatur.
 - **Summer** (Magnetsummer 3,6 V) über 2N7002 an PD12 (TIM4_CH1).
 - **USB-C** nur für die Entwicklung am Desktop (STM32 USB FS, Takt aus
   HSI48 mit CRS, kein Quarz). VBUS versorgt nichts, wird nur über 10k/20k
-  an PE8 erkannt. ESD USBLC6-2SC6.
+  an PE8 erkannt. ESD USBLC6-2SC6. In der MP2759-Variante an der Schmalseite
+  gegenüber der Lasche, damit sie im eingebauten Zustand erreichbar ist.
 - SWD-Stiftleiste, Erweiterungsleiste mit PA4 PA5 PC5 PC6 PC9 PD11,
   Status-LED an PF1.
 
