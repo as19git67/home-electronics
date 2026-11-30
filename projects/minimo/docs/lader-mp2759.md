@@ -1,6 +1,6 @@
 # Testvariante: Lader MP2759A statt BQ25756
 
-Stand 30.11.2026: vollständig geroutet, ohne Handarbeit (feste Layout-Bausteine, Pin-Tausch am STM32, Fan-out). Ziel war zu prüfen, ob sich die Hauptplatine mit dem
+Stand 30.11.2026: vollständig geroutet, ohne Handarbeit (feste Layout-Bausteine, Pin-Tausch am STM32, Fan-out); Verbinder an der zugänglichen Schmalseite. Ziel war zu prüfen, ob sich die Hauptplatine mit dem
 kleineren Lader MP2759A (nur Buck, FETs integriert) besser routen lässt. Die
 Variante liegt neben der BQ25756-Platine und ersetzt sie nicht:
 
@@ -15,6 +15,28 @@ Variante liegt neben der BQ25756-Platine und ersetzt sie nicht:
 | Offene Verbindungen nach Freerouting + Restrouter | 47 | **0** (Durchläufe davor: 33, 26, 18, 12, 11) |
 | Randabstandsfehler | 8 | 0 |
 | davon an der Ladeschaltung | ca. 12 | 0 |
+
+Fünfter Durchlauf (30.11.2026), Einbau im Gehäuse:
+
+- **Verbinder an die freie Schmalseite:** Im Mäher sind beide Längsseiten
+  und die Lasche nicht zugänglich. Der Verbinder der Folientastatur (J2,
+  Molex 200528-0160, FFC 16-polig, 1,0 mm, liegend, Kabel von außen) und die
+  USB-C-Buchse (J12, HRO TYPE-C-31-M-12, liegend) sitzen jetzt an der
+  Schmalseite gegenüber der Lasche, beide mit der Öffnung zum Rand. TVS und
+  ESD-Schutz liegen direkt daneben.
+- **Sperrzone um die Pi-Bohrungen:** Der Abstandshalter (M2,5, Sechskant
+  5 mm, über Eck 5,8 mm) braucht rund 3 mm Radius. Bauteile halten 3,3 mm,
+  Kupfer 3,1 mm Abstand zur Bohrungsmitte. `make_board.py` bricht ab, wenn
+  ein Courtyard in eine Sperrzone ragt (`check_hole_clearance`). Davon
+  betroffen waren L6 und C61 am Lader sowie U6/C49 (Treiber M2), die
+  Treiber-Bausteine M2 und M3 sind deshalb verschoben.
+- **Fan-out an der IMU** wie am STM32, sonst waren CS, MISO und INT2 von den
+  Motorleitungen eingeschlossen.
+- **Baustein USB-C:** die doppelten D+/D−-Pads sind fest verbunden (D−
+  unter dem Gehäuse, D+ auf der Innenseite), sonst blieb ein D+-Pad offen.
+- Ergebnis: wieder **0 offene Verbindungen, keine DRC-Fehler**. Warnungen wie
+  im vierten Durchlauf (Silk, Courtyard U9/J10, 2 PTH im Courtyard,
+  3 JP-Attribute) und 6 lose Enden an Stichen.
 
 Vierter Durchlauf (30.11.2026), Ziel: 100 % automatisch, damit Änderungen an
 der Schaltung keine Handarbeit im Layout nach sich ziehen:

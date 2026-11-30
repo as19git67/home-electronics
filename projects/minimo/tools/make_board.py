@@ -181,9 +181,13 @@ if MP2759:
     # Stoppsensor 0,3 mm nach rechts: sonst zu dicht an der Nav-Buchse
     PLACE["u_hall_stop"] = (PLACE["u_hall_stop"][0] + 0.3, *PLACE["u_hall_stop"][1:])
     if DRV_BLOCK:
-        # Spule des Bausteins nicht auf die Pi-Bohrung
-        PLACE["m3_drv"] = (178.0, 67.8, 0, "F")
-    PLACE["j_pwr"] = (72.84, 20.05, 0, "F")     # Folienstecker wie bisher
+        # Bausteine M2/M3 aus der Sperrzone der Pi-Bohrungen
+        PLACE["m3_drv"] = (178.0, 65.0, 0, "F")
+        PLACE["m2_drv"] = (178.0, 35.0, 180, "F")
+    # Folienstecker und USB-C an die Schmalseite gegenüber der Lasche: nur dort
+    # sind sie im eingebauten Zustand erreichbar (Steckseite zum Rand)
+    PLACE["j_pwr"] = (W - 4.45, 48.0, 90, "F")
+    PLACE["j_usb"] = (W - 3.6, 26.0, 90, "F")
     NEAR += [(t, "u_chg") for t in (
         "chg_c_pmid", "chg_d_pmid", "chg_c_in", "chg_c_bst", "chg_l", "chg_c_vcc",
         "chg_r_iset", "chg_r_ilim", "chg_r_cell", "chg_r_vb", "chg_r_vlim2", "chg_r_ntc2")]
@@ -216,14 +220,25 @@ if MP2759:
          [(125.0, 1.0, 140.0, 23.0), (140.0, 1.0, 172.0, 22.0), (92.0, 24.0, 125.0, 54.0)]),
     ]
     GROUPS = [gr for gr in GROUPS if not gr[0][0].startswith("chg_")] + _MP_GROUPS
-    GROUPS = [(tags_, regions + [(36.0, 22.0, 58.0, 43.0), (84.0, 22.0, 126.0, 30.0)]
-               if "u_usb_esd" in tags_ else regions) for tags_, regions in GROUPS]
+    # Schutz/Filter an Folienstecker und USB-C jetzt an der Schmalseite
+    _near_edge = {"u_usb_esd": [(186.5, 12.0, 194.5, 40.0), (176.0, 8.0, 194.5, 24.0)],
+                  "d_pwr_tvs": [(186.5, 36.0, 193.5, 62.0), (176.0, 74.0, 194.0, 90.0)]}
+    GROUPS = [(tags_, _near_edge.get(tags_[0], regions)) for tags_, regions in GROUPS]
     GROUPS = [([t for t in tags_ if t not in _near_tags and t not in PLACE], regions)
               for tags_, regions in GROUPS]
     # chg_r_bat bleibt in der Akkugruppe
 
 # Bohrungen: Original (kontur.HOLES) und M2,5-Abstandshalter für den Pi
 HOLES = [(x, y, d) for x, y, d, _ in kontur.HOLES] + [(x, y, 2.7) for x, y in PI_HOLES]
+# Pi-Abstandshalter M2,5 (Sechskant 5 mm, über Eck 5,8 mm) und Schraubenkopf:
+# um diese Bohrungen keine Bauteile (Radius 3,3 mm) und kein Kupfer (3,1 mm)
+PI_KEEPOUT_PARTS, PI_KEEPOUT_CU = 3.3, 3.1
+
+
+def hole_radius(x, y, d, parts=True):
+    if MP2759 and (x, y) in PI_HOLES:
+        return PI_KEEPOUT_PARTS if parts else PI_KEEPOUT_CU
+    return d / 2 + (0.8 if parts else 0.45)
 
 # Netzklassen: Breite für Freerouting; finish_board.py verbreitert danach
 # die Leistungsnetze dort, wo Platz ist.
@@ -355,7 +370,7 @@ class Placer:
     def __init__(self):
         self.taken = []
         for x, y, d in HOLES:
-            r = d / 2 + 0.8
+            r = hole_radius(x, y, d)
             self.taken.append((x - r, y - r, x + r, y + r))
 
     def add(self, fp):
@@ -463,7 +478,21 @@ def add_outline(board):
         board.Add(c)
 
 
-def add_hole_keepouts(board, margin=0.45):
+def check_hole_clearance(by_tag):
+    """Kein Courtyard in der Sperrzone einer Bohrung (auch feste Bausteine)."""
+    bad = []
+    for tag, fp in by_tag.items():
+        x0, y0, x1, y1 = bbox_mm(fp)
+        for x, y, d in HOLES:
+            r = hole_radius(x, y, d)
+            cx, cy = min(max(x, x0), x1), min(max(y, y0), y1)
+            if math.hypot(cx - x, cy - y) < r and not tag.startswith(("j_", "m1_j", "m2_j", "m3_j")):
+                bad.append(f"{fp.GetReference()} ({tag}) an Bohrung ({x:.1f}, {y:.1f})")
+    if bad:
+        raise SystemExit("Bauteile in der Sperrzone: " + "; ".join(bad))
+
+
+def add_hole_keepouts(board):
     """Sperrflächen um die Bohrungen: Freerouting kennt die Kreise auf
     Edge.Cuts nicht und legt sonst Bahnen zu dicht daran."""
     for x, y, d in HOLES:
@@ -477,7 +506,7 @@ def add_hole_keepouts(board, margin=0.45):
         z.SetLayerSet(pcbnew.LSET.AllCuMask(LAGEN))
         ol = z.Outline()
         ol.NewOutline()
-        r = d / 2 + margin
+        r = hole_radius(x, y, d, parts=False)
         for k in range(16):
             a = 2 * math.pi * k / 16
             # Polygon außen um den Kreis (Sehnen nicht nach innen)
@@ -575,6 +604,7 @@ def main():
         blocks = [(f"m{n}_drv", f"m{n}_", drv_block.DRV) for n in (1, 2, 3)]
         blocks.append(("u_chg", "chg_", drv_block.CHG))
         blocks.append(("u_imu", "imu_", drv_block.IMU))
+        blocks.append(("j_usb", "usb_", drv_block.USB))
         for anchor, prefix, spec in blocks:
             parts = {k: by_tag[prefix + k] for k in spec["parts"]}
             items = drv_block.apply(board, by_tag[anchor], parts, spec)
@@ -596,6 +626,10 @@ def main():
             pat = _re.compile(r"^/?(M\d_|\+3V3$)") if fan == "motor" else _re.compile(".")
             items = drv_block.qfp_fanout(board, by_tag["mcu"],
                                          lambda n: n not in skip and bool(pat.match(n)))
+            # IMU ebenso: ihre Pins liegen zwischen den Motorleitungen und
+            # wurden sonst eingeschlossen (CS, MISO, INT2 offen)
+            items += drv_block.qfp_fanout(board, by_tag["u_imu"],
+                                          lambda n: n.lstrip("/").startswith("IMU_"))
             for it in items:
                 b = it.GetBoundingBox()
                 (x0, y0), (x1, y1) = from_pt(b.GetOrigin()), from_pt(b.GetEnd())
@@ -614,6 +648,8 @@ def main():
         placed |= set(tags_)
         if left:
             raise SystemExit("Kein Platz für: " + ", ".join(f.GetReference() for f in left))
+    if MP2759:
+        check_hole_clearance(by_tag)
     missing = set(by_tag) - placed
     if missing:
         raise SystemExit(f"Ohne Position: {sorted(missing)}")
