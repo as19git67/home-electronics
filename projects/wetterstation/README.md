@@ -127,7 +127,7 @@ und Pin 3 (GND), rechts Pin 2 und Pin 4:
 | J6 Sensorkopf (I²C A) | 43045-0402 (2×2) | +3,3 V | SDA | GND | SCL |
 | J7 SMT50 | 43045-0402 (2×2) | +5 V (PTC) | ADC1 Feuchte | GND | ADC2 Temperatur |
 | J8 Windkopf (I²C B) | 43045-0402 (2×2) | +3,3 V (PTC) | SDA | GND | SCL |
-| J9 GNSS-Basis (UART2) | 43045-0402 (2×2) | +5 V (PTC 200 mA) | TX (ESP → F9P RXD2) | GND | RX (F9P TXD2 → ESP) |
+| J9 GNSS-Basis (UART2) | 43045-0402 (2×2) | +5 V (PTC 200 mA) | TX (ESP → F9P RXD1) | GND | RX (F9P TXD1 → ESP) |
 
 J10–J15 gehören zur Gartenbewässerung (bei der Wetterstation unbestückt),
 Belegung im [README der Bewässerung](../gartenbewaesserung/README.md).
@@ -270,7 +270,7 @@ Nav-Platine des Mähroboters, oder ein fertiges Modul) hängt an J9:
 - **F9P einmalig konfigurieren** (u-center, im Flash speichern): Betrieb als
   Basis mit fester Position (*Fixed Mode*, Koordinaten aus einem
   mehrstündigen Survey-in oder besser aus einer Nachbearbeitung, z. B. über
-  einen Korrekturdienst); UART2 mit 115200 Baud, Ausgabe nur RTCM3:
+  einen Korrekturdienst); UART1 (auf der Nav-Platine am Stecker) mit 115200 Baud, Ausgabe nur RTCM3:
   1005 (Antennenposition, alle 10 s), 1074, 1084, 1094, 1124 (MSM4 GPS,
   GLONASS, Galileo, BeiDou) und 1230 (GLONASS-Code-Phase-Bias), je 1 Hz.
   Das sind etwa 1–2 kB/s.

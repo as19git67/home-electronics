@@ -250,7 +250,7 @@ Leitgedanke: Der ZED-F9P wird einmal gekauft und wandert nie mehr. Er sitzt auf 
 | 4 | RX F9P → Host (UBX/NMEA raus bzw. RTCM an der Basis) |
 
 - Ein UART genügt: Der F9P nimmt RTCM auf derselben Schnittstelle an, auf der er Positionen ausgibt (wie bei OpenMower üblich). Im Mäher geht der UART zum Pi (PL011, GPIO14/15, Bluetooth per Overlay aus).
-- Datenpegel 3,3 V. Auf der Nav-Platine liegt der UART des F9P; welcher (UART1 oder UART2), legt der Nav-Schaltplan fest.
+- Datenpegel 3,3 V. Auf der Nav-Platine liegt **UART1** des F9P am Stecker (alle Protokolle; UART2 nur auf Lötpunkten), siehe [navplatine.md](navplatine.md).
 - Nicht nach außen geführt: TIMEPULSE (PPS), RESET, SAFEBOOT → als Lötpunkte/Testpads auf der Nav-Platine (SAFEBOOT nur zur Wiederherstellung).
 - **Kein Kompass:** Magnetometer neben drei BLDC-Motoren, Akku und Motorströmen wäre stark gestört; die Fahrtrichtung kommt aus GNSS-Bewegung und Gyro.
 - **IMU auf der Hauptplatine statt auf der Nav-Platine:** Kipp- und Anhebeerkennung muss auch ohne Nav-Platine funktionieren; die Hauptplatine ist fest mit dem Chassis verschraubt (weniger Schwingung als ein Steckmodul); die IMU kostet wenig und muss nicht geschont werden.
