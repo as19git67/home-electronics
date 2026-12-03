@@ -32,7 +32,7 @@ OX, OY = 100.0, 100.0          # Platinenmitte auf dem Blatt
 BOARD_W, BOARD_H, CORNER_R = 52.0, 40.0, 2.0
 HOLE_X, HOLE_Y = 22.5, 16.5    # M3-Löcher in den Ecken
 
-U_X, U_Y = -6.0, 0.0           # ZED-F9P (17 x 22 mm), RF_IN = Pad 2 links oben
+U_X, U_Y = -5.8, 0.0           # ZED-F9P (17 x 22 mm), RF_IN = Pad 2 links oben
 RF_Y = U_Y - 6.05              # Höhe von RF_IN
 SMA_X = -BOARD_W / 2 + 2.54    # Footprint-Ursprung: 2,54 mm innerhalb der Kante
 LED_Y = 12.9
@@ -42,11 +42,11 @@ PLACE = {
     "gnss":      (U_X, U_Y, 0),
     "sma":       (SMA_X, RF_Y, 180),
     # HF-Pfad auf einer Linie: SMA -> 47 pF -> RF_IN; Bias-T und ESD daneben
-    "c_dc":      (-16.8, RF_Y, 0),
+    "c_dc":      (-16.3, RF_Y, 0),
     "esd_ant":   (-18.9, RF_Y - 1.6, 90),
     "l_bias":    (-18.9, RF_Y + 1.6, 90),
-    "c_bias":    (-18.9, RF_Y + 4.0, 90),
-    "r_bias":    (-16.8, RF_Y + 5.5, 0),
+    "c_bias":    (-18.9, RF_Y + 4.9, 90),
+    "r_bias":    (-16.4, RF_Y + 5.5, 0),
     # Host-Stecker oben rechts (stehend, Kabel von oben)
     "j_host":    (10.5, -16.5, 0),
     # USB-C an der rechten Kante (Öffnung nach rechts)
@@ -434,8 +434,9 @@ def main():
         for k in range(-3, 3):
             add_via(board, gnd, U_X + 1.05 + 2.1 * i, U_Y + 1.05 + 2.1 * k)
     # Via-Zaun entlang der HF-Leitung (beidseits, 1 mm Abstand zur Mitte)
-    for x in (-15.2,):
-        for dy in (-1.0, 1.0):
+    # (u-blox: HF-Leitung beidseits mit Masse-Vias einfassen, RF_IN umgeben)
+    for x, d in ((-20.0, 1.4), (-16.3, 1.35), (-14.9, 1.1)):
+        for dy in (-d, d):
             add_via(board, gnd, x, RF_Y + dy)
 
     print("GND-Vias vorab:", fanout_gnd(board, gnd, by_tag))

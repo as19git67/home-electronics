@@ -7375,7 +7375,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 279.4 132.08 90)
 			(hide yes)
 			(show_name no)
@@ -9637,7 +9637,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 289.56 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -9661,6 +9661,17 @@
 		)
 		(property "Description" ""
 			(at 289.56 116.84 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 289.56 116.84 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10787,7 +10798,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "120nH LQW15ANR12J00"
+		(property "Value" "120nH LQW18ANR12J00"
 			(at 301.622 113.03 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10798,7 +10809,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Inductor_SMD:L_0402_1005Metric"
+		(property "Footprint" "Inductor_SMD:L_0603_1608Metric"
 			(at 299.72 111.76 0)
 			(hide yes)
 			(show_name no)
@@ -11520,7 +11531,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 279.4 101.6 90)
 			(hide yes)
 			(show_name no)

@@ -48,8 +48,6 @@ NAME = "navplatine"
 
 FP_R = "Resistor_SMD:R_0603_1608Metric"
 FP_C = "Capacitor_SMD:C_0603_1608Metric"
-FP_C0402 = "Capacitor_SMD:C_0402_1005Metric"
-FP_R0402 = "Resistor_SMD:R_0402_1005Metric"
 FP_C0805 = "Capacitor_SMD:C_0805_2012Metric"
 FP_LED = "LED_SMD:LED_0603_1608Metric"
 FP_SOD123 = "Diode_SMD:D_SOD-123"
@@ -200,11 +198,11 @@ def build():
     sma[2] += gnd
     tvs = part("Device", "D_TVS", "esd_ant", "PESD0402-140", "Diode_SMD:D_0402_1005Metric")
     tvs[1, 2] += ant, gnd
-    cap("c_dc", "47pF C0G", ant, rf_in, FP_C0402)
-    part("Device", "L", "l_bias", "120nH LQW15ANR12J00",
-         "Inductor_SMD:L_0402_1005Metric")[1, 2] += bias, ant
-    res("r_bias", "10", vcc_rf, bias, FP_R0402)
-    cap("c_bias", "100nF", bias, gnd, FP_C0402)
+    cap("c_dc", "47pF C0G", ant, rf_in)
+    part("Device", "L", "l_bias", "120nH LQW18ANR12J00",
+         "Inductor_SMD:L_0603_1608Metric")[1, 2] += bias, ant
+    res("r_bias", "10", vcc_rf, bias)
+    cap("c_bias", "100nF", bias, gnd)
     gnss["RF_IN"] += rf_in
     gnss["VCC_RF"] += vcc_rf
 

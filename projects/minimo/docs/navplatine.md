@@ -65,14 +65,15 @@ versorgt läuft die ganze Platine samt Antenne.
   bzw. Dach. U.FL wäre kleiner, ist aber mechanisch empfindlich und hält im
   vibrierenden Mäher schlechter.
 - **Bias-T** aus VCC_RF (= 3,3 V): 10 Ω Strombegrenzung, 120 nH (Murata
-  LQW15ANR12J00, für L1+L2 von u-blox empfohlen), 100 nF; die Antenne bekommt
+  LQW18ANR12J00, 0603-Version der von u-blox für L1+L2 empfohlenen LQW15ANR12J00), 100 nF; die Antenne bekommt
   3,3 V. 47 pF C0G als Koppelkondensator vor RF_IN, ESD-Diode PESD0402-140
-  (0,25 pF) an der Buchse.
+  (0,25 pF) an der Buchse. Alle Passiven in 0603, nur die ESD-Diode ist 0402
+  (in 0603 nicht erhältlich).
 - Keine Antennenüberwachung: ANT_DETECT, ANT_OFF, ANT_SHORT_N bleiben offen
   (offenes ANT_DETECT meldet „Antenne angeschlossen“).
 - HF-Leitung: koplanar mit Masse auf In1, Breite 0,35 mm (50 Ω bei JLCPCB
   4 Lagen, 0,21 mm Prepreg, er ≈ 4,4; Annahme Aufbau JLC04161H-7628), Abstand zur
-  Massefläche 0,3 mm, Via-Zaun beidseits. Die Strecke Buchse–RF_IN ist ca.
+  Massefläche 0,3 mm, Masse-Vias beidseits (je 3, an RF_IN direkt neben den GND-Pads 1 und 3). **Bei der Bestellung Lagenaufbau JLC04161H-7628 wählen**, sonst stimmt die Impedanz nicht. Die Strecke Buchse–RF_IN ist ca.
   7 mm lang.
 
 ## Pufferzelle
@@ -121,6 +122,6 @@ ebenfalls, startet dann aber kalt.
 
 - [ ] Einbauort und Befestigung im Mäher (Lochbild anpassen, sobald bekannt)
 - [ ] Antennentyp bestätigen (aktiv, 3,3 V, SMA)
-- [ ] LCSC-Nummern für ZED-F9P, SMA-Buchse, MS621FE, PESD0402-140, LQW15ANR12J00,
+- [ ] LCSC-Nummern für ZED-F9P, SMA-Buchse, MS621FE, PESD0402-140, LQW18ANR12J00,
       BAT54WS, LEDs ergänzen (bisher nur sichere Basisteile)
 - [ ] Wetterstation: F9P an J9 auf UART1 konfigurieren (nicht UART2)
