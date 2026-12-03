@@ -1,0 +1,457 @@
+"""
+Erzeugt die Nav-Platine kicad/navplatine.kicad_pcb (4 Lagen) aus der Netzliste:
+Kontur, alle Bauteile an festen Positionen, GND-Fläche auf In1,
+GND-Vias im Massefeld unter dem ZED-F9P (gesperrt). Danach routet Freerouting
+(siehe tools/route_nav.sh), finish_nav_board.py füllt die Flächen.
+
+Läuft mit dem Python von KiCad (Modul pcbnew), getestet mit KiCad 10:
+    python3 tools/make_nav_board.py kicad/navplatine.net [--force]
+
+Koordinaten: mm, Ursprung = Platinenmitte, +y nach unten (KiCad).
+Links die SMA-Buchse (Kante), daneben der F9P (RF_IN links oben), rechts
+Stecker zum Host (oben), USB-C (rechte Kante), Versorgung und Pufferzelle,
+unten LEDs und die Lötpunkte. Kleinteile werden in feste Bereiche gepackt.
+"""
+import json
+import math
+import os
+import sys
+import uuid
+from pathlib import Path
+
+import pcbnew
+import sexpdata
+
+ROOT = Path(__file__).resolve().parent.parent
+KICAD = ROOT / "kicad"
+LIB = ROOT.parent.parent / "lib" / "kicad"
+PROJECT = "navplatine"
+FP_SYS = Path(os.environ.get("KICAD_FOOTPRINT_DIR", "/usr/share/kicad/footprints"))
+OX, OY = 100.0, 100.0          # Platinenmitte auf dem Blatt
+
+BOARD_W, BOARD_H, CORNER_R = 52.0, 40.0, 2.0
+HOLE_X, HOLE_Y = 22.5, 16.5    # M3-Löcher in den Ecken
+
+U_X, U_Y = -6.0, 0.0           # ZED-F9P (17 x 22 mm), RF_IN = Pad 2 links oben
+RF_Y = U_Y - 6.05              # Höhe von RF_IN
+SMA_X = -BOARD_W / 2 + 2.54    # Footprint-Ursprung: 2,54 mm innerhalb der Kante
+LED_Y = 12.9
+
+# Feste Positionen: tag -> (x, y, Drehung)
+PLACE = {
+    "gnss":      (U_X, U_Y, 0),
+    "sma":       (SMA_X, RF_Y, 180),
+    # HF-Pfad auf einer Linie: SMA -> 47 pF -> RF_IN; Bias-T und ESD daneben
+    "c_dc":      (-16.8, RF_Y, 0),
+    "esd_ant":   (-18.9, RF_Y - 1.6, 90),
+    "l_bias":    (-18.9, RF_Y + 1.6, 90),
+    "c_bias":    (-18.9, RF_Y + 4.0, 90),
+    "r_bias":    (-16.8, RF_Y + 5.5, 0),
+    # Host-Stecker oben rechts (stehend, Kabel von oben)
+    "j_host":    (10.5, -16.5, 0),
+    # USB-C an der rechten Kante (Öffnung nach rechts)
+    "usb":       (BOARD_W / 2 - 3.7, -1.0, 90),
+    # Abblockung direkt an VCC (Pads 33/34)
+    "c_vcc_hf":  (5.8, 0.4, 90),
+    "c_vcc":     (6.0, 3.8, 90),
+    # Pufferzelle unten rechts
+    "bt":        (14.0, 5.5, 90),
+    # Anzeigen (eine Reihe unter dem F9P) und Lötpunkte am unteren Rand
+    "r_led_pwr": (-15.0, LED_Y, 0),
+    "led_pwr":   (-11.8, LED_Y, 0),
+    "r_led_rtk": (-8.6, LED_Y, 180),
+    "led_rtk":   (-5.4, LED_Y, 180),
+    "r_led_tp":  (-2.2, LED_Y, 0),
+    "led_tp":    (1.0, LED_Y, 0),
+    "j_test":    (-15.5, 17.4, 90),
+    "hole1":     (-HOLE_X, -HOLE_Y, 0),
+    "hole2":     (HOLE_X, -HOLE_Y, 0),
+    "hole3":     (-HOLE_X, HOLE_Y, 0),
+    "hole4":     (HOLE_X, HOLE_Y, 0),
+}
+
+# Kleinteile werden in diese Bereiche gepackt (x0, y0, x1, y1), der Reihe nach
+GROUPS = [
+    # UART-Schutz über dem F9P (TXD/RXD liegen oben rechts am Modul)
+    (["r_rxd1", "r_txd1", "esd_host", "c_in", "d_in"], [(-12.0, -18.4, 5.8, -11.7)]),
+    # USB: Schutz, CC, V_USB-Regler zwischen F9P und Buchse
+    (["esd_usb", "c_usb_in", "ldo_usb", "c_usb_out", "r_vusb", "r_cc1", "r_cc2"],
+     [(7.4, -9.0, 16.8, 4.0), (5.2, -9.0, 16.8, -1.6)]),
+    # Versorgung und Pufferzelle
+    (["ldo", "c_ldo_in", "c_ldo_out", "d_usb", "d_bckp", "r_bckp"],
+     [(7.4, 4.6, 10.2, 14.4), (5.0, 15.0, 18.6, 19.4), (5.4, 6.0, 10.2, 14.4)]),
+]
+
+# Jedes GND-Pad (außer am F9P, die hängen am Massefeld darunter) bekommt vor dem Routing einen
+# kurzen Stich mit Via zu den Masselagen (gesperrt). Freerouting muss GND dann
+# nicht mehr verlegen; die Außenlagen-Flächen kommen erst danach.
+FANOUT_SKIP = {"gnss"}
+STUB_LENS = (1.0, 1.3, 1.7)
+
+# Netzklassen: HF 50 Ohm (koplanar mit Masse auf In1, JLC 4 Lagen 7628:
+# 0,21 mm Prepreg -> ca. 0,35 mm Breite), Versorgung 0,4 mm, Rest 0,2 mm
+RF_NETS = ["ANT", "RF_IN"]
+RF_WIDTH, RF_CLEAR = 0.35, 0.3
+POWER_NETS = ["+5V_IN", "VBUS", "VIN", "+3V3", "VCC_RF", "ANT_BIAS"]
+POWER_WIDTH = 0.4
+SIGNAL_WIDTH = 0.2
+ZONE_INSET = 0.4
+
+
+def mm(v):
+    return pcbnew.FromMM(v)
+
+
+def pt(x, y):
+    return pcbnew.VECTOR2I(mm(OX + x), mm(OY + y))
+
+
+def sym_uuid(tag):
+    return str(uuid.uuid5(uuid.NAMESPACE_URL, "/".join(["sym", PROJECT, tag])))
+
+
+def parse_netlist(path):
+    data = sexpdata.loads(Path(path).read_text())
+    S = lambda x: x.value() if isinstance(x, sexpdata.Symbol) else x  # noqa: E731
+    kid = lambda n, name: next((c for c in n if isinstance(c, list) and S(c[0]) == name), None)  # noqa: E731
+    comps, nets = {}, {}
+    for c in kid(data, "components")[1:]:
+        ref = kid(c, "ref")[1]
+        comps[ref] = {
+            "value": kid(c, "value")[1],
+            "footprint": kid(c, "footprint")[1] if kid(c, "footprint") else "",
+            "tstamp": kid(c, "tstamps")[1] if kid(c, "tstamps") else kid(c, "tstamp")[1],
+            "fields": {S(f[1][1]): f[2] for f in (kid(c, "fields") or [])[1:]
+                       if isinstance(f, list) and S(f[0]) == "field" and len(f) > 2
+                       and S(f[1][1]) == "LCSC"},
+            "dnp": any(isinstance(x, list) and S(x[0]) == "property" and kid(x, "name")[1] == "dnp"
+                       for x in c),
+        }
+    for n in kid(data, "nets")[1:]:
+        name = kid(n, "name")[1]
+        for node in n:
+            if isinstance(node, list) and S(node[0]) == "node":
+                nets[(kid(node, "ref")[1], kid(node, "pin")[1])] = name
+    return comps, nets
+
+
+def load_fp(fpid):
+    lib, name = fpid.split(":", 1)
+    libdir = LIB / f"{lib}.pretty" if lib == "esp-hardware" else FP_SYS / f"{lib}.pretty"
+    fp = pcbnew.FootprintLoad(str(libdir), name)
+    if fp is None:
+        raise SystemExit(f"Footprint nicht gefunden: {fpid} ({libdir})")
+    fp.SetFPID(pcbnew.LIB_ID(lib, name))
+    return fp
+
+
+def outline_points(inset=0.0):
+    w, h, r = BOARD_W / 2 - inset, BOARD_H / 2 - inset, max(CORNER_R - inset, 0.1)
+    pts = []
+    for cx, cy, a0 in ((w - r, -h + r, -90), (w - r, h - r, 0), (-w + r, h - r, 90), (-w + r, -h + r, 180)):
+        for k in range(7):
+            a = math.radians(a0 + k * 15)
+            pts.append((cx + r * math.cos(a), cy + r * math.sin(a)))
+    return pts
+
+
+def add_outline(board):
+    w, h, r = BOARD_W / 2, BOARD_H / 2, CORNER_R
+    for a, b in (((-w + r, -h), (w - r, -h)), ((w, -h + r), (w, h - r)),
+                 ((w - r, h), (-w + r, h)), ((-w, h - r), (-w, -h + r))):
+        seg = pcbnew.PCB_SHAPE(board)
+        seg.SetShape(pcbnew.SHAPE_T_SEGMENT)
+        seg.SetStart(pt(*a))
+        seg.SetEnd(pt(*b))
+        seg.SetLayer(pcbnew.Edge_Cuts)
+        seg.SetWidth(mm(0.1))
+        board.Add(seg)
+    for cx, cy, sx, sy in ((w - r, -h + r, w - r, -h), (w - r, h - r, w, h - r),
+                           (-w + r, h - r, -w + r, h), (-w + r, -h + r, -w, -h + r)):
+        arc = pcbnew.PCB_SHAPE(board)
+        arc.SetShape(pcbnew.SHAPE_T_ARC)
+        arc.SetCenter(pt(cx, cy))
+        arc.SetStart(pt(sx, sy))
+        arc.SetArcAngleAndEnd(pcbnew.EDA_ANGLE(90, pcbnew.DEGREES_T))
+        arc.SetLayer(pcbnew.Edge_Cuts)
+        arc.SetWidth(mm(0.1))
+        board.Add(arc)
+
+
+def add_zone(board, net, layer, pts, prio=0):
+    z = pcbnew.ZONE(board)
+    z.SetLayer(layer)
+    z.SetNet(net)
+    z.SetAssignedPriority(prio)
+    z.SetLocalClearance(mm(0.25))
+    z.SetMinThickness(mm(0.2))
+    z.SetThermalReliefGap(mm(0.25))
+    z.SetThermalReliefSpokeWidth(mm(0.3))
+    z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL)
+    z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
+    ol = z.Outline()
+    ol.NewOutline()
+    for x, y in pts:
+        ol.Append(mm(OX + x), mm(OY + y))
+    board.Add(z)
+    return z
+
+
+def add_via(board, net, x, y, size=0.6, drill=0.3):
+    v = pcbnew.PCB_VIA(board)
+    v.SetPosition(pt(x, y))
+    v.SetWidth(mm(size))
+    v.SetDrill(mm(drill))
+    v.SetNet(net)
+    v.SetLocked(True)
+    board.Add(v)
+
+
+def courtyard(fp):
+    cy = fp.GetCourtyard(pcbnew.F_CrtYd)
+    return cy.BBox() if cy.OutlineCount() else fp.GetBoundingBox(False)
+
+
+def pack(fps, regions, gap=0.5):
+    """Regal-Packen: links nach rechts, Zeile für Zeile."""
+    queue = list(fps)
+    for (x0, y0, x1, y1) in regions:
+        cx, cy, row_h = x0, y0, 0.0
+        rest = []
+        for fp in queue:
+            fp.SetPosition(pt(0, 0))
+            bb = courtyard(fp)
+            w, h = pcbnew.ToMM(bb.GetWidth()), pcbnew.ToMM(bb.GetHeight())
+            offx = OX - pcbnew.ToMM(bb.GetX())
+            offy = OY - pcbnew.ToMM(bb.GetY())
+            if cx + w > x1:
+                cx, cy, row_h = x0, cy + row_h + gap, 0.0
+            if cy + h > y1 or w > x1 - x0:
+                rest.append(fp)
+                continue
+            fp.SetPosition(pt(cx + offx, cy + offy))
+            cx += w + gap
+            row_h = max(row_h, h)
+        queue = rest
+        if not queue:
+            return []
+    return queue
+
+
+def fanout_gnd(board, gnd, by_tag):
+    """GND-Pads mit Stich und Via anbinden. Richtung zuerst vom Bauteil weg,
+    sonst quer dazu; nur wo Via und Stich frei von fremden Pads sind."""
+    clear = mm(0.25)
+    others = [p for f in board.GetFootprints() for p in f.Pads()]
+    vias = []
+    edge = board.GetBoardEdgesBoundingBox()
+
+    def free(pos, r, own):
+        if not (edge.GetLeft() + mm(0.6) < pos.x < edge.GetRight() - mm(0.6)
+                and edge.GetTop() + mm(0.6) < pos.y < edge.GetBottom() - mm(0.6)):
+            return False
+        for p in others:
+            if p.GetNetCode() == gnd.GetNetCode() and p is own:
+                continue
+            bb = p.GetBoundingBox()
+            bb.Inflate(r + clear)
+            if bb.Contains(pos):
+                if p.GetNetCode() != gnd.GetNetCode() or p.GetAttribute() == pcbnew.PAD_ATTRIB_NPTH:
+                    return False
+        for v in vias:
+            if math.hypot(v.x - pos.x, v.y - pos.y) < mm(0.6) + clear:
+                return False
+        return True
+
+    def hole_free(pos):
+        for f in board.GetFootprints():
+            for p in f.Pads():
+                if p.GetAttribute() == pcbnew.PAD_ATTRIB_NPTH or p.HasHole():
+                    if math.hypot(p.GetPosition().x - pos.x, p.GetPosition().y - pos.y) <                             max(p.GetSize().x, p.GetSize().y) / 2 + mm(0.6):
+                        return False
+        return True
+
+    n = 0
+    done_pos = set()
+    for tag, fp in sorted(by_tag.items()):
+        if tag in FANOUT_SKIP:
+            continue
+        for pad in fp.Pads():
+            if pad.GetNetCode() != gnd.GetNetCode() or pad.GetAttribute() != pcbnew.PAD_ATTRIB_SMD:
+                continue
+            a, c = pad.GetPosition(), fp.GetPosition()
+            if (a.x, a.y) in done_pos:      # gestapelte Pads (USB-C A1/B12)
+                continue
+            dx, dy = a.x - c.x, a.y - c.y
+            if math.hypot(dx, dy) < mm(0.05):
+                dx, dy = 0, -1
+            nrm = math.hypot(dx, dy)
+            dirs = [(dx / nrm, dy / nrm), (-dy / nrm, dx / nrm), (dy / nrm, -dx / nrm)]
+            done = False
+            for ux, uy in dirs:
+                for L in STUB_LENS:
+                    b = pcbnew.VECTOR2I(int(a.x + ux * mm(L)), int(a.y + uy * mm(L)))
+                    mids = [pcbnew.VECTOR2I(int(a.x + ux * mm(L) * k / 4), int(a.y + uy * mm(L) * k / 4))
+                            for k in (2, 3)]
+                    if free(b, mm(0.3), pad) and hole_free(b) and all(free(m, mm(0.15), pad) for m in mids):
+                        t = pcbnew.PCB_TRACK(board)
+                        t.SetStart(a)
+                        t.SetEnd(b)
+                        t.SetWidth(mm(0.3))
+                        t.SetLayer(pcbnew.F_Cu)
+                        t.SetNet(gnd)
+                        t.SetLocked(True)
+                        board.Add(t)
+                        add_via(board, gnd, pcbnew.ToMM(b.x) - OX, pcbnew.ToMM(b.y) - OY)
+                        vias.append(b)
+                        n += 1
+                        done_pos.add((a.x, a.y))
+                        done = True
+                        break
+                if done:
+                    break
+            if not done:
+                print(f"WARNUNG: kein Platz für GND-Via an {fp.GetReference()} Pad {pad.GetNumber()}")
+    return n
+
+
+def write_netclasses():
+    pro = KICAD / f"{PROJECT}.kicad_pro"
+    data = json.loads(pro.read_text())
+
+    def cls(name, width, clear, via, drill, prio):
+        return {"name": name, "clearance": clear, "track_width": width,
+                "via_diameter": via, "via_drill": drill,
+                "microvia_diameter": 0.3, "microvia_drill": 0.1,
+                "diff_pair_width": 0.2, "diff_pair_gap": 0.25, "diff_pair_via_gap": 0.25,
+                "wire_width": 6, "bus_width": 12, "line_style": 0,
+                "pcb_color": "rgba(0, 0, 0, 0.000)", "schematic_color": "rgba(0, 0, 0, 0.000)",
+                "priority": prio}
+    data["net_settings"] = {
+        "classes": [cls("Default", SIGNAL_WIDTH, 0.15, 0.6, 0.3, 2147483647),
+                    cls("Versorgung", POWER_WIDTH, 0.15, 0.6, 0.3, 1),
+                    cls("HF", RF_WIDTH, RF_CLEAR, 0.6, 0.3, 0)],
+        "meta": {"version": 4},
+        "netclass_patterns": [{"netclass": "Versorgung", "pattern": n} for n in POWER_NETS]
+                             + [{"netclass": "HF", "pattern": n} for n in RF_NETS],
+    }
+    # Vollständige Platineneinstellungen als Vorlage (eine nur teilweise
+    # ausgefüllte design_settings ignoriert KiCad), dann die eigenen Grenzen
+    ds = data.setdefault("board", {}).setdefault("design_settings", {})
+    if "defaults" not in ds:
+        tmpl = json.loads((KICAD / "hauptplatine_mp2759.kicad_pro").read_text())
+        data["board"]["design_settings"] = ds = tmpl["board"]["design_settings"]
+    # Fertigungsgrenzen JLCPCB (4 Lagen)
+    rules = ds.setdefault("rules", {})
+    rules.update({"min_clearance": 0.127, "min_track_width": 0.127, "min_via_diameter": 0.45,
+                  "min_through_hole_diameter": 0.2, "min_copper_edge_clearance": 0.3,
+                  "min_hole_to_hole": 0.25})
+    pro.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
+
+
+def main():
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    out = Path(args[1]) if len(args) > 1 else KICAD / f"{PROJECT}.kicad_pcb"
+    if out.exists() and "--force" not in sys.argv:
+        raise SystemExit(f"{out} existiert schon – wird nicht überschrieben (--force).")
+    comps, pin_net = parse_netlist(args[0] if args else KICAD / f"{PROJECT}.net")
+    tag_of = {sym_uuid(t): t for t in list(PLACE) + [t for ts, _ in GROUPS for t in ts]}
+
+    board = pcbnew.BOARD()
+    board.SetCopperLayerCount(4)
+    # In1 = durchgehende Masse (Bezug für die HF-Leitung): keine Leiterbahnen
+    board.SetLayerType(pcbnew.In1_Cu, pcbnew.LT_POWER)
+    nets = {}
+    for name in sorted(set(pin_net.values())):
+        ni = pcbnew.NETINFO_ITEM(board, name)
+        board.Add(ni)
+        nets[name] = ni
+
+    by_tag = {}
+    for ref, c in sorted(comps.items()):
+        tag = tag_of.get(c["tstamp"].strip("/"))
+        if not tag:
+            raise SystemExit(f"Keine Position für {ref} ({c['tstamp']})")
+        fp = load_fp(c["footprint"])
+        fp.SetReference(ref)
+        fp.SetValue(c["value"])
+        for fname, fval in c["fields"].items():
+            fp.SetField(fname, fval)
+            fp.GetField(fname).SetVisible(False)
+        fp.SetAttributes(fp.GetAttributes() & ~pcbnew.FP_EXCLUDE_FROM_BOM)
+        fp.SetPath(pcbnew.KIID_PATH(f"/{c['tstamp'].strip('/')}"))
+        fp.SetDNP(c["dnp"])
+        board.Add(fp)
+        for pad in fp.Pads():
+            name = pin_net.get((ref, pad.GetNumber()))
+            if name:
+                pad.SetNet(nets[name])
+        if tag in PLACE:
+            x, y, rot = PLACE[tag]
+            fp.SetPosition(pt(x, y))
+            fp.SetOrientationDegrees(rot)
+        # Bestückungsdruck klein halten
+        ref_t = fp.Reference()
+        ref_t.SetTextSize(pcbnew.VECTOR2I(mm(0.8), mm(0.8)))
+        ref_t.SetTextThickness(mm(0.12))
+        by_tag[tag] = fp
+
+    for tags, regions in GROUPS:
+        left = pack([by_tag[t] for t in tags], regions)
+        if left:
+            raise SystemExit("Kein Platz für: " + ", ".join(f.GetReference() for f in left))
+
+    add_outline(board)
+    gnd = nets["GND"]
+    zone = outline_points(ZONE_INSET)
+    # Vor dem Routing nur die Massefläche In1: Freerouting bindet dann jedes
+    # GND-Pad per Via an. Die Flächen auf F.Cu, In2 und B.Cu legt erst
+    # finish_nav_board.py an.
+    add_zone(board, gnd, pcbnew.In1_Cu, zone)
+    # Massefeld unter dem F9P (F.Cu, nur innerhalb der Pad-Reihen) mit den
+    # Vias unten verbindet die 48 inneren GND-Pads mit In1
+    add_zone(board, gnd, pcbnew.F_Cu, [(U_X + x, U_Y + y) for x, y in
+                                       ((-7.0, -9.45), (7.0, -9.45), (7.0, 9.45), (-7.0, 9.45))], prio=1)
+
+    # Unter dem F9P auf der Oberseite keine Leiterbahnen (nur Massefeld)
+    ka = pcbnew.ZONE(board)
+    ka.SetIsRuleArea(True)
+    ka.SetLayer(pcbnew.F_Cu)
+    ka.SetDoNotAllowTracks(True)
+    ka.SetDoNotAllowVias(False)
+    ka.SetDoNotAllowPads(False)
+    ka.SetDoNotAllowZoneFills(False)
+    ka.SetDoNotAllowFootprints(False)
+    ka.SetZoneName("Keine Bahnen unter dem F9P")
+    ol = ka.Outline()
+    ol.NewOutline()
+    for x, y in ((-6.4, -8.9), (6.4, -8.9), (6.4, 8.9), (-6.4, 8.9)):
+        ol.Append(mm(OX + U_X + x), mm(OY + U_Y + y))
+    board.Add(ka)
+
+    # Massefeld unter dem F9P: Vias zwischen den Masse-Pads (Raster 2,1 mm)
+    for i in range(-2, 2):
+        for k in range(-3, 3):
+            add_via(board, gnd, U_X + 1.05 + 2.1 * i, U_Y + 1.05 + 2.1 * k)
+    # Via-Zaun entlang der HF-Leitung (beidseits, 1 mm Abstand zur Mitte)
+    for x in (-15.2,):
+        for dy in (-1.0, 1.0):
+            add_via(board, gnd, x, RF_Y + dy)
+
+    print("GND-Vias vorab:", fanout_gnd(board, gnd, by_tag))
+
+    txt = pcbnew.PCB_TEXT(board)
+    txt.SetText("minimo Nav (ZED-F9P)")
+    txt.SetLayer(pcbnew.B_SilkS)
+    txt.SetMirrored(True)
+    txt.SetPosition(pt(0.0, 0.0))
+    txt.SetTextSize(pcbnew.VECTOR2I(mm(1.5), mm(1.5)))
+    board.Add(txt)
+
+    board.Save(str(out))
+    write_netclasses()
+    print("Board geschrieben:", out)
+
+
+if __name__ == "__main__":
+    main()

@@ -484,8 +484,8 @@ def gnss_link(v5, v3v3, gnd, tx, rx):
       versorgen die aktive Antenne (zusammen ca. 150 mA)
     - Datenleitungen 3,3 V, PRTR5V0U2X gegen ESD vom Kabel
     - 10k Pull-up an RX: ohne gestecktes Modul kein Rauschen am Eingang
-    Stecker J9 (Micro-Fit 2x2): 1 +5 V, 2 TX (ESP -> F9P RXD2), 3 GND,
-    4 RX (F9P TXD2 -> ESP).
+    Stecker J9 (Micro-Fit 2x2): 1 +5 V, 2 TX (ESP -> F9P RXD1), 3 GND,
+    4 RX (F9P TXD1 -> ESP), UART1 des F9P wie auf der Nav-Platine.
     """
     v_gnss = Net("+5V_GNSS")
     ptc = Part("Device", "Polyfuse", tag="ptc_gnss", value="PTC 200mA", footprint=FP_1206_FUSE)
