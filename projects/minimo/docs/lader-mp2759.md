@@ -183,7 +183,7 @@ näher am Treiber legen.
   | Ladeschluss | VB 64,9k (OTP Standard 4,15 V) | 20,75 V |
   | Ladestrom | ISET 80,6k, RSNS 20 mΩ | 1,19 A |
   | Eingangsstrom | ILIM 88,7k | 0,90 A (Netzteil 28 V / 1 A) |
-  | Eingangsspannung halten | VLIM 182k / 10k | 23,0 V |
+  | Eingangsspannung halten | VLIM 187k / 10k | 23,6 V (über 20,75 V + 2,4 V Reserve) |
   Der Eingangsstrom begrenzt: bei 28 V × 1 A kommen am Akku (20 V) rund
   1,2 A an, abzüglich der Systemlast (Pi, STM32).
 - **System bleibt am Akku.** Der Lader speist VBAT; sein RSNS misst Akku- und
@@ -194,7 +194,8 @@ näher am Treiber legen.
   (Der STM32-Opamp scheidet aus: der Shunt liegt auf 15–21 V.)
 - **Laden aus:** 2N7002 zieht VLIM unter 0,8 V, Gate an **PD10** (High = aus,
   100k Pull-down, wie ~CE beim BQ: ohne Firmware wird geladen).
-- **NTC** des Laders fest 10k/10k an VCC (normaler Bereich); den Akku-NTC
+- **NTC** des Laders fest 10k/13k an VCC (57 %, mittig zwischen VWARM 48 % und
+  VCOOL 66 %); den Akku-NTC
   wertet weiter der STM32 aus.
 - **STAT → PD4, ~ACOK → PD3** (interne Pull-ups). PF0, PD1, PD7 werden frei.
 - **TVS an den Ladekontakten SMBJ28CA** (in der BQ-Platine weiter SMBJ33CA).
@@ -211,8 +212,8 @@ näher am Treiber legen.
 - [x] Alle Verbindungen automatisch geroutet (30.11.2026)
 - [x] Courtyard U9/J10: erledigt, J10 ist jetzt stehend und sitzt neben U9
 - [ ] Firmware: Pinbelegung nach [pinbelegung-mp2759.md](pinbelegung-mp2759.md)
-- [ ] Station unter Last messen: Bei vollem Akku braucht der Lader 22,3–23,4 V
-      an den Kontakten (VLIM hält 23 V).
+- [ ] Station unter Last messen: Bei vollem Akku braucht der Lader 23,3–24,0 V
+      an den Kontakten (VLIM hält 23,6 V).
 - [ ] Ausgabe mit 4,15 V/Zelle hängt an der OTP-Variante (Standard 4,15 V,
       sonst 4,1 V) – beim Bestellen die Endung prüfen.
 - [x] Entscheidung BQ25756 oder MP2759A: MP2759A, BQ25756-Platine gelöscht.

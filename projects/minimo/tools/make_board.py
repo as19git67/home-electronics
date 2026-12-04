@@ -196,18 +196,26 @@ NEAR += [("chg_r_sns", "chg_l"), ("chg_c_batt", "chg_r_sns"), ("chg_c_in_bulk", 
 NEAR += [(t, "u_5v") for t in (
     "c_5v_in_hf", "c_5v_in1", "c_5v_in2", "c_5v_bst", "l_5v", "c_5v_vcc", "r_5v_fb2",
     "r_5v_pg", "r_5v_en_lo")]
-NEAR += [("c_5v_out1", "l_5v"), ("c_5v_out2", "l_5v"), ("c_5v_out3", "l_5v"),
+NEAR += [("c_5v_out1", "l_5v"), ("c_5v_out2", "l_5v"), ("c_5v_out3", "l_5v"), ("c_5v_out4", "l_5v"),
          ("c_5v_bulk", "l_5v"), ("r_5v_fb1", "r_5v_fb2"), ("r_5v_en_hi", "r_5v_en_lo"),
          ("q_5v_off", "r_5v_en_lo"), ("r_5v_off_pd", "q_5v_off")]
 NEAR += [(t, "u_3v3") for t in ("c_3v3_in_hf", "c_3v3_in", "c_3v3_bst", "l_3v3")]
 NEAR += [("c_3v3_out1", "l_3v3"), ("c_3v3_out2", "l_3v3")]
 NEAR += [(t, "mcu") for t in ("c_vdd1", "c_vdd2", "c_vdd3", "c_vdd4", "c_vdd5", "c_vdda_hf",
-                              "c_vdda", "c_vdd_bulk", "c_nrst", "r_boot0")]
+                              "c_vdda", "c_vdd_bulk", "c_nrst", "r_boot0", "fb_vdda",
+                              "c_mcu_vbat")]
+# Datenblatt DRV8316: je VM-Pin 100 nF; die zwei zusätzlichen sitzen neben dem Baustein
+for _n in (1, 2, 3):
+    NEAR += [(f"m{_n}_c_vm_hf{i}", f"m{_n}_drv", 1.0) for i in (2, 3)]
+# Nach dem Packen der Gruppen: Abblockkondensatoren an ihre IC, deren Lage erst
+# die Gruppe festlegt (INA181, USBLC6)
+NEAR_LATE = [("c_ibat", "u_ibat"), ("r_ibat_f", "u_ibat"), ("c_ibat_f", "r_ibat_f"),
+             ("c_usb_vbus", "u_usb_esd")]
 if not DRV_BLOCK:
     for _n in (1, 2, 3):
         NEAR += [(f"m{_n}_{t}", f"m{_n}_drv", 1.0) for t in (
             "c_vm_hf", "c_vm", "c_cp", "c_fly", "c_avdd", "l_bk", "c_bk", "c_vref")]
-_near_tags = {n[0] for n in NEAR}
+_near_tags = {n[0] for n in NEAR + NEAR_LATE}
 if DRV_BLOCK:
     _block_tags = {f"m{_n}_{t}" for _n in (1, 2, 3) for t in (
         "c_vm_hf", "c_vm", "c_cp", "c_fly", "c_avdd", "l_bk", "c_bk", "c_vref")}
@@ -243,10 +251,14 @@ def hole_radius(x, y, d, parts=True):
 # die Leistungsnetze dort, wo Platz ist.
 CLASSES = {
     # Name: (Breite, Via-Durchmesser, Bohrung, Muster)
-    "Leistung": (1.0, 1.0, 0.5, ["BAT_RAW", "BAT_FUSED", "BAT_PROT", "DOCK_RAW", "DOCK_IN",
+    # 1,5 mm: Akku (Summe aller Motoren) und 5 V / 4 A für Pi und Nav-Platine
+    "Leistung": (1.5, 1.0, 0.5, ["BAT_RAW", "BAT_FUSED", "BAT_PROT", "DOCK_RAW", "DOCK_IN",
                                  "CHG_VIN", "CHG_SW1", "CHG_SW2", "BUCK5V_SW", "+5V",
                                  "CHG_PMID", "CHG_SW", "CHG_CSP"]),
-    "Mittel": (0.4, 0.8, 0.4, ["VBAT", "+5V_NAV", "M?_OUT?", "M?_SW_BK", "M?_5V_HALL",
+    # Motorphasen 0,8 mm (vorher 0,4 mm, etwa 1,5 A): 0,8 mm auf 35 µm Außenlage
+    # trägt etwa 2,5 A bei 20 K Erwärmung (IPC-2152); Spitzen bis zur OCP sind kurz
+    "Motor": (0.8, 1.0, 0.5, ["M?_OUT?"]),
+    "Mittel": (0.4, 0.8, 0.4, ["VBAT", "+5V_NAV", "M?_SW_BK", "M?_5V_HALL",
                                "BUCK3V3_SW", "+3V3", "USB_VBUS", "CHG_REGN"]),
 }
 # Leistungsnetze des Laders 0,5 mm: passen ohne Verjüngung an die
@@ -646,6 +658,9 @@ def main():
         placed |= set(tags_)
         if left:
             raise SystemExit("Kein Platz für: " + ", ".join(f.GetReference() for f in left))
+    for tag, anchor, *gap in NEAR_LATE:
+        placer.near(by_tag[tag], by_tag[anchor], claimed, *(gap or [NEAR_GAP]))
+        placed.add(tag)
     check_hole_clearance(by_tag)
     missing = set(by_tag) - placed
     if missing:
