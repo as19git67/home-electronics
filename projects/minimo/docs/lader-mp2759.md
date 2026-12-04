@@ -1,14 +1,15 @@
-# Testvariante: Lader MP2759A statt BQ25756
+# Lader MP2759A (Hauptplatine)
 
 Stand 30.11.2026: vollständig geroutet, ohne Handarbeit (feste Layout-Bausteine, Pin-Tausch am STM32, Fan-out); Verbinder an der zugänglichen Schmalseite. Ziel war zu prüfen, ob sich die Hauptplatine mit dem
-kleineren Lader MP2759A (nur Buck, FETs integriert) besser routen lässt. Die
-Variante liegt neben der BQ25756-Platine und ersetzt sie nicht:
+kleineren Lader MP2759A (nur Buck, FETs integriert) besser routen lässt.
+Entschieden am 28.11.2026: MP2759A. Die BQ25756-Platine ist am 04.12.2026
+entfernt worden (in der Git-Historie bis Commit fff7f2d). Vergleich beim Entwurf:
 
-| | BQ25756 (Standard) | MP2759A (Testvariante) |
+| | BQ25756 (entfernt) | MP2759A |
 |---|---|---|
-| Dateien | `kicad/hauptplatine.*` | `kicad/hauptplatine_mp2759.*` |
-| Erzeugen | `uv run hauptplatine.py` | `uv run hauptplatine.py --mp2759` |
-| Layout | `sh tools/route_board.sh` | `MINIMO_LADER=mp2759 sh tools/route_board.sh` |
+| Dateien | (entfernt) | `kicad/hauptplatine_mp2759.*` |
+| Erzeugen | (entfernt) | `uv run hauptplatine.py` |
+| Layout | (entfernt) | `sh tools/route_board.sh` |
 | Bauteile Ladeschaltung | 47 | 27 (21 Lader + 6 Akkustrommessung) |
 | Bauteile gesamt | 248 | 228 |
 | Fläche der Ladeschaltung (Courtyards) | 651 mm² | 399 mm² |
@@ -214,4 +215,4 @@ näher am Treiber legen.
       an den Kontakten (VLIM hält 23 V).
 - [ ] Ausgabe mit 4,15 V/Zelle hängt an der OTP-Variante (Standard 4,15 V,
       sonst 4,1 V) – beim Bestellen die Endung prüfen.
-- [ ] Entscheidung BQ25756 oder MP2759A; danach die andere Variante löschen.
+- [x] Entscheidung BQ25756 oder MP2759A: MP2759A, BQ25756-Platine gelöscht.

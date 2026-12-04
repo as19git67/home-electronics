@@ -1,35 +1,17 @@
 """
-minimo – Testplatine für die Motoransteuerung (SKiDL)
-=====================================================
+minimo – gemeinsame Schaltungsbausteine (SKiDL)
+===============================================
 
-Tischaufbau, liegt neben dem geöffneten Mäher und wird mit den Original-
-steckern von Akku und Motoren verbunden. Ziel: FOC-Ansteuerung der drei
-BLDC-Motoren mit Hall-Sensoren erproben und die echten Motorströme messen.
-Kein Lader (kommt mit der Hauptplatine, wenn die Stationsspannung bekannt ist).
+Bausteine, die hauptplatine.py und navplatine.py verwenden. Entstanden aus
+der Testplatine (Tischaufbau), die durch die Hauptplatine überholt ist.
 
 - Akku 5S (15-21 V): Sicherung, Verpolschutz (P-FET), TVS, Pufferelko,
-  Spannungsteiler, NTC- und Kennwiderstand-Eingang
-- 3,3 V für den Mikrocontroller: AP63203WU (Buck, Festspannung)
-- STM32G474RET6 (LQFP-64): FOC für alle drei Motoren
-- 3x TI DRV8316CT (VQFN-40): Endstufe mit integrierten FETs, 3x-PWM-Modus,
-  drei integrierte Strommessverstärker; der eingebaute Buck (5,0 V) versorgt
-  die Hall-Sensoren des jeweiligen Motors
-- Not-Aus: Taster (und Stecker für einen externen Taster) zieht DRVOFF aller
-  drei Treiber auf High, unabhängig von der Firmware
-- SWD (1x5) und UART (1x6, Reihenfolge wie das FT232-Modul) zum Desktop/Pi
-
-Pinbelegung STM32G474RET6 (LQFP-64):
-                    PWM (INHA/B/C)         Hall H1/H2/H3 (Hall-Interface)  Strom SOA/SOB/SOC
-    M1 Mähmotor     TIM1  PA8  PA9  PA10   TIM2 PA15 PB3  PB10             PC0  PC1  PB1   (ADC1/2/3)
-    M2 Rad links    TIM8  PB6  PC7  PB9    TIM3 PB4  PB5  PB0              PC3  PA7  PB13  (ADC1/2/3)
-    M3 Rad rechts   TIM20 PB2  PC2  PC8    TIM5 PA0  PA1  PA2              PA3  PA6  PB12  (ADC1/2/4)
-
-    Akku: Spannung PB14 (ADC1_IN5), NTC PB15 (ADC2_IN15), Kennwiderstand PB11 (ADC1_IN14)
-    Treiber: EN (alle INLx) PB7, nSLEEP PC10, DRVOFF (über Diode) PC11,
-             DRVOFF lesen PF0, nFAULT M1/M2/M3 PC12/PD2/PC13
-    UART zum Pi/Desktop: USART1 TX PC4, RX PC5
-    SWD PA13/PA14, NRST, BOOT0 (PB8) über 10k auf GND, LED PF1
-    Frei (Stiftleiste J_EXT): PA4 PA5 PA11 PA12 PC6 PC9 – später IMU (SPI1) o. Ä.
+  Spannungsteiler, NTC- und Kennwiderstand-Eingang (power_input, battery_sense)
+- 3,3 V: AP63203WU (Buck, Festspannung) (logic_supply)
+- Motorkanal: TI DRV8316CT (VQFN-40), 3x-PWM-Modus, drei integrierte
+  Strommessverstärker; der eingebaute Buck (5,0 V) versorgt die Hall-Sensoren
+  des jeweiligen Motors (motor_channel)
+- Schaltplan-Raster g(), Anordnung der Motorkanäle und des Akkuteils
 
 DRV8316CT-Konfiguration (Pins, laut Datenblatt SLVSF16):
     MODE   47k nach AVDD  -> Modus 3: 3x PWM, Strommessverstärker aktiv
@@ -49,12 +31,6 @@ der Originalstecker abgeleitet, siehe kontur.py / docs/kontur_1zu1.pdf):
 Akkustecker (Mini-Fit Jr. 5566-04A): 1 gelb A Kennung 3,9 kΩ, 2 rot +, 3 gelb B NTC, 4 schwarz -
 
 Motor- und Akkustecker: Molex Mini-Fit Jr. (4,2 mm), bestätigt.
-
-Aufruf:
-    uv run testplatine.py      -> ERC, Netzliste (out/testplatine.net) und
-                                  Schaltplan kicad/testplatine.kicad_sch
-
-Noch kein Layout.
 """
 
 import os
@@ -75,7 +51,7 @@ for _v in ("KICAD10_SYMBOL_DIR", "KICAD9_SYMBOL_DIR", "KICAD8_SYMBOL_DIR",
 import builtins  # noqa: E402
 
 from skidl import (  # noqa: E402
-    ERC, POWER, SKIDL, TEMPLATE, Net, Part, Pin, generate_netlist,
+    POWER, SKIDL, TEMPLATE, Net, Part, Pin,
 )
 
 NC = builtins.NC  # von SKiDL beim Import angelegt (No-Connect)
@@ -340,144 +316,6 @@ def motor_channel(n, label, vbat, v3v3, gnd, pwm, hall, cs, en, nsleep, drvoff,
 
 
 # ---------------------------------------------------------------------------
-# Mikrocontroller
-# ---------------------------------------------------------------------------
-def mcu(v3v3, gnd, sig):
-    u = Part("MCU_ST_STM32G4", "STM32G474RETx", tag="mcu", value="STM32G474RET6",
-             footprint="Package_QFP:LQFP-64_10x10mm_P0.5mm")
-    for pin in u["VDD"]:
-        pin += v3v3
-    for pin in u["VSS"]:
-        pin += gnd
-    u["VBAT"] += v3v3
-    u["VDDA"] += v3v3
-    u["VREF+"] += v3v3
-    u["VSSA"] += gnd
-    for i in range(4):
-        cap(f"c_vdd{i+1}", "100nF")[1, 2] += v3v3, gnd
-    cap("c_vdd_bulk", "4.7uF")[1, 2] += v3v3, gnd
-    cap("c_vdda", "1uF")[1, 2] += v3v3, gnd
-    cap("c_vdda_hf", "100nF")[1, 2] += v3v3, gnd
-
-    nrst, boot0 = Net("NRST"), Net("BOOT0")
-    u["PG10"] += nrst
-    cap("c_nrst", "100nF")[1, 2] += nrst, gnd
-    u["PB8"] += boot0
-    res("r_boot0", "10k")[1, 2] += boot0, gnd
-
-    for pin_name, net in sig.items():
-        u[pin_name] += net
-    used = set(sig) | {"VDD", "VSS", "VBAT", "VDDA", "VREF+", "VSSA", "PG10", "PB8"}
-    for pin in u.pins:
-        if pin.name not in used:
-            pin += NC
-    return u, nrst
-
-
-def build():
-    gnd, vbat, v3v3 = Net("GND"), Net("VBAT"), Net("+3V3")
-    for n in (gnd, vbat, v3v3):
-        n.drive = POWER
-    bat_id, bat_ntc, vbat_sense = Net("BAT_ID"), Net("BAT_NTC"), Net("VBAT_SENSE")
-
-    power_input(vbat, gnd, bat_id, bat_ntc)
-    logic_supply(vbat, v3v3, gnd)
-    battery_sense(vbat, v3v3, gnd, vbat_sense, bat_id, bat_ntc)
-
-    # Gemeinsame Treibersignale
-    en, nsleep, drvoff = Net("DRV_EN"), Net("DRV_nSLEEP"), Net("DRVOFF")
-    drvoff_mcu, nfault = Net("DRVOFF_MCU"), [Net(f"M{i}_nFAULT") for i in (1, 2, 3)]
-    res("r_en_pd", "100k")[1, 2] += en, gnd            # nach Reset: Phasen aus
-    res("r_nsleep_pd", "100k")[1, 2] += nsleep, gnd    # nach Reset: Treiber schlafen
-    res("r_drvoff_pd", "10k")[1, 2] += drvoff, gnd
-
-    # Not-Aus: Taster auf der Platine und Stecker für externen Taster (Schließer)
-    # ziehen DRVOFF direkt auf 3,3 V. Der Mikrocontroller kann zusätzlich über
-    # eine Schottky-Diode abschalten, aber nicht gegen den Taster einschalten.
-    sw = Part("Switch", "SW_Push", tag="sw_stop", value="NOT-AUS",
-              footprint="Button_Switch_THT:SW_PUSH_6mm")
-    sw[1, 2] += v3v3, drvoff
-    j_stop = Part("Connector_Generic", "Conn_01x02", tag="j_stop", value="Not-Aus extern",
-                  footprint="Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")
-    j_stop[1, 2] += v3v3, drvoff
-    d = Part("Device", "D_Schottky", tag="d_drvoff", value="BAT54 / SOD-123",
-             footprint="Diode_SMD:D_SOD-123")
-    d["A"] += drvoff_mcu
-    d["K"] += drvoff
-
-    pwm = {
-        1: [Net(f"M1_PWM_{x}") for x in "ABC"],
-        2: [Net(f"M2_PWM_{x}") for x in "ABC"],
-        3: [Net(f"M3_PWM_{x}") for x in "ABC"],
-    }
-    hall = {i: [Net(f"M{i}_H{k}") for k in (1, 2, 3)] for i in (1, 2, 3)}
-    cs = {i: [Net(f"M{i}_I{x}") for x in "ABC"] for i in (1, 2, 3)}
-
-    motor_channel(1, "Mähmotor", vbat, v3v3, gnd, pwm[1], hall[1], cs[1], en, nsleep,
-                  drvoff, nfault[0], gain_low=True, pins10=True)
-    motor_channel(2, "Rad links", vbat, v3v3, gnd, pwm[2], hall[2], cs[2], en, nsleep,
-                  drvoff, nfault[1], gain_low=False)
-    motor_channel(3, "Rad rechts", vbat, v3v3, gnd, pwm[3], hall[3], cs[3], en, nsleep,
-                  drvoff, nfault[2], gain_low=False)
-
-    uart_tx, uart_rx, led = Net("UART_TX"), Net("UART_RX"), Net("LED")
-    swdio, swclk = Net("SWDIO"), Net("SWCLK")
-    ext = {name: Net(f"EXT_{name}") for name in ("PA4", "PA5", "PA11", "PA12", "PC6", "PC9")}
-    sig = {
-        # M1 Mähmotor
-        "PA8": pwm[1][0], "PA9": pwm[1][1], "PA10": pwm[1][2],
-        "PA15": hall[1][0], "PB3": hall[1][1], "PB10": hall[1][2],
-        "PC0": cs[1][0], "PC1": cs[1][1], "PB1": cs[1][2],
-        # M2 Rad links
-        "PB6": pwm[2][0], "PC7": pwm[2][1], "PB9": pwm[2][2],
-        "PB4": hall[2][0], "PB5": hall[2][1], "PB0": hall[2][2],
-        "PC3": cs[2][0], "PA7": cs[2][1], "PB13": cs[2][2],
-        # M3 Rad rechts
-        "PB2": pwm[3][0], "PC2": pwm[3][1], "PC8": pwm[3][2],
-        "PA0": hall[3][0], "PA1": hall[3][1], "PA2": hall[3][2],
-        "PA3": cs[3][0], "PA6": cs[3][1], "PB12": cs[3][2],
-        # Akku
-        "PB14": vbat_sense, "PB15": bat_ntc, "PB11": bat_id,
-        # Treiber
-        "PB7": en, "PC10": nsleep, "PC11": drvoff_mcu, "PF0": drvoff,
-        "PC12": nfault[0], "PD2": nfault[1], "PC13": nfault[2],
-        # Kommunikation, Debug, LED
-        "PC4": uart_tx, "PC5": uart_rx, "PA13": swdio, "PA14": swclk, "PF1": led,
-        **ext,
-    }
-    _, nrst = mcu(v3v3, gnd, sig)
-
-    # Status-LED gegen 3,3 V, Pin zieht auf GND
-    led_part = Part("Device", "LED", tag="led", value="grün", footprint="LED_SMD:LED_0805_2012Metric")
-    r_led = res("r_led", "1k")
-    led_a = Net("LED_A")
-    r_led[1, 2] += v3v3, led_a
-    led_part["A"] += led_a
-    led_part["K"] += led
-
-    # SWD 1x5: 3V3, SWDIO, SWCLK, NRST, GND (passt zu ST-LINK-V2-Klonen)
-    swd = Part("Connector_Generic", "Conn_01x05", tag="j_swd", value="SWD",
-               footprint="Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical")
-    swd[1, 2, 3, 4, 5] += v3v3, swdio, swclk, nrst, gnd
-
-    # UART 1x6 in der Reihenfolge des FT232-Moduls (VCCIO, GND, TXD, RXD, RTS#, CTS#)
-    # -> Kabel 1:1. Modul-TXD -> UART_RX, Modul-RXD -> UART_TX. VCCIO/RTS/CTS frei.
-    uart = Part("Connector_Generic", "Conn_01x06", tag="j_uart", value="FT232 1:1",
-                footprint="Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical")
-    uart[1] += NC
-    uart[2, 3, 4] += gnd, uart_rx, uart_tx
-    uart[5] += NC
-    uart[6] += NC
-
-    # Erweiterung: freie Pins + 3V3/GND (später IMU an SPI1: PA5 SCK, PA4 NSS ...)
-    jx = Part("Connector_Generic", "Conn_01x08", tag="j_ext", value="Erweiterung",
-              footprint="Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical")
-    jx[1] += v3v3
-    jx[2, 3, 4, 5, 6, 7] += [ext[k] for k in ("PA4", "PA5", "PA11", "PA12", "PC6", "PC9")]
-    jx[8] += gnd
-
-
-# ---------------------------------------------------------------------------
 # Schaltplan-Anordnung: tag -> (x, y, Drehung[, gespiegelt][, Beschriftung])
 # Zweipolige Teile: Drehung 0 = Pin 1 oben (R/C/L), 90 = Pin 1 links;
 # Dioden: 0 = Pin 1 (Kathode) links, 270 = Pin 1 oben.
@@ -541,77 +379,4 @@ LAYOUT = {
     "c_ntc":       g(152, 52, 0),
     "r_id_pu":     g(161, 52, 0),
     "c_id":        g(167, 52, 0),
-    # Mikrocontroller
-    "mcu":         g(176, 90, 0, "LT"),
-    "c_vdd1":      g(150, 126, 0),
-    "c_vdd2":      g(156, 126, 0),
-    "c_vdd3":      g(162, 126, 0),
-    "c_vdd4":      g(168, 126, 0),
-    "c_vdd_bulk":  g(174, 126, 0),
-    "c_vdda":      g(180, 126, 0),
-    "c_vdda_hf":   g(186, 126, 0),
-    "c_nrst":      g(194, 126, 0),
-    "r_boot0":     g(202, 126, 0),
-    # Anschlüsse und LED (rechts vom Mikrocontroller)
-    "j_swd":       g(218, 74, 0),
-    "j_uart":      g(218, 88, 0),
-    "j_ext":       g(218, 104, 0),
-    "r_led":       g(204, 116, 90),
-    "led":         g(212, 116, 180),
-    # Treibersignale und Not-Aus (unten)
-    "r_en_pd":     g(150, 146, 0),
-    "r_nsleep_pd": g(158, 146, 0),
-    "r_drvoff_pd": g(166, 146, 0),
-    "sw_stop":     g(182, 141, 0),
-    "j_stop":      g(198, 141, 0),
-    "d_drvoff":    g(214, 141, 0),
 }
-for _n, _ in CHANNELS:
-    LAYOUT.update(channel_layout(_n, 4, CH_Y[_n]))
-
-
-def _note(x, y, text, size=2):
-    return (*g(x, y), text, size)
-
-
-NOTES = [
-    *(_note(5, CH_Y[n] - 1, f"Motorkanal {t}: DRV8316CT") for n, t in CHANNELS),
-    _note(120, 6, "Akku 5S (15-21 V): Sicherung, Verpolschutz, TVS"),
-    _note(120, 25, "3,3 V für den Mikrocontroller (AP63203WU)"),
-    _note(120, 43, "Akku: Spannung, NTC, Kennwiderstand"),
-    _note(146, 63, "STM32G474RET6 (FOC für alle drei Motoren)"),
-    _note(146, 116, "Abblockkondensatoren, Reset, BOOT0"),
-    _note(146, 136, "Treiber-Freigabe und Not-Aus"),
-    _note(146, 156, "Not-Aus zieht DRVOFF aller Treiber auf 3,3 V, unabhängig von der Firmware.\n"
-                    "Der Mikrocontroller kann über D3 zusätzlich abschalten, aber nicht einschalten.", 1.27),
-    _note(205, 63, "SWD, UART, Erweiterung"),
-]
-
-
-if __name__ == "__main__":
-    from kicad_schematic import (verify_with_kicad, write_lib_tables, write_project_file,
-                                 write_schematic)
-
-    build()
-    ERC()
-    out = HERE / "out"
-    out.mkdir(exist_ok=True)
-    generate_netlist(file_=str(out / "testplatine.net"))
-    print(f"Netzliste: {out / 'testplatine.net'}")
-
-    KICAD_DIR.mkdir(exist_ok=True)
-    write_lib_tables(KICAD_DIR)
-    if write_project_file(KICAD_DIR, "testplatine"):
-        print("KiCad-Projekt angelegt: kicad/testplatine.kicad_pro")
-    sch = KICAD_DIR / "testplatine.kicad_sch"
-    write_schematic(builtins.default_circuit, LAYOUT, NOTES, sch, "testplatine",
-                    title="minimo – Testplatine Motoransteuerung", paper="A2",
-                    source="testplatine.py")
-    print("Schaltplan: kicad/testplatine.kicad_sch")
-    result = verify_with_kicad(builtins.default_circuit, sch)
-    if result is None:
-        print("Hinweis: Gegenprobe mit KiCad übersprungen (kicad-cli nicht gefunden)")
-    elif result:
-        print("Gegenprobe mit KiCad: testplatine stimmt")
-    else:
-        raise SystemExit("FEHLER: testplatine – Schaltplan weicht von der Schaltung ab!")

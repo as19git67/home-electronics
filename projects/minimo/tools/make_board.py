@@ -1,11 +1,11 @@
 """
-Erzeugt kicad/hauptplatine.kicad_pcb: Kontur der Originalplatine (kontur.py),
+Erzeugt kicad/hauptplatine_mp2759.kicad_pcb: Kontur der Originalplatine (kontur.py),
 Bohrungen, 4 Lagen, alle Bauteile platziert. Danach routet Freerouting (siehe
 route_board.sh) und finish_board.py legt Flächen an und verbreitert die
 Leistungsleitungen.
 
 Läuft mit dem Python von KiCad 10 (Modul pcbnew):
-    python3 tools/make_board.py kicad/hauptplatine.net out/tags.json [--force]
+    python3 tools/make_board.py kicad/hauptplatine_mp2759.net out/tags.json [--force]
 
 Koordinaten hier wie in kontur.py: mm, Blick auf die Bauteilseite (F.Cu),
 Lasche links, Ursprung unten links, y nach oben. pt() rechnet in KiCad um.
@@ -31,12 +31,10 @@ import kontur  # noqa: E402
 
 KICAD = ROOT / "kicad"
 LIB = ROOT.parent.parent / "lib" / "kicad"
-# Variante: MINIMO_LADER=mp2759 -> kicad/hauptplatine_mp2759.* (Lader MP2759A)
-MP2759 = os.environ.get("MINIMO_LADER") == "mp2759"
 # Treiber: Beschaltung als fester Baustein (tools/drv_block.py); mit
 # MINIMO_DRV_BLOCK=0 wie bisher frei an den Treiber gesetzt
-DRV_BLOCK = MP2759 and os.environ.get("MINIMO_DRV_BLOCK", "1") != "0"
-PROJECT = "hauptplatine_mp2759" if MP2759 else "hauptplatine"
+DRV_BLOCK = os.environ.get("MINIMO_DRV_BLOCK", "1") != "0"
+PROJECT = "hauptplatine_mp2759"
 FP_SYS = Path(os.environ.get("KICAD_FOOTPRINT_DIR", "/usr/share/kicad/footprints"))
 OX, OY = 20.0, 20.0
 W, H = kontur.W, kontur.H
@@ -167,68 +165,67 @@ GROUPS = [
 PACK_GAP = 1.2   # Abstand beim Packen der Gruppen (mm)
 NEAR_GAP = 0.6
 NEAR = []   # (tag, Anker[, Abstand]): Teil so nah wie möglich an das Pad des Ankers mit gemeinsamem Netz
-if MP2759:
-    # Testvariante Lader MP2759A, dazu Platzierung nach den Layoutvorgaben der
-    # Datenblätter: Leistungsbauteile (Lader, 5 V, 3,3 V, DRV8316) und die
-    # Abblockkondensatoren des STM32 sitzen direkt an den Pins ihres ICs.
-    # 0603 und aufgelockert: übrige Teile mit mehr Abstand, an den ICs bleibt
-    # die Anordnung nach Datenblatt, aber mit etwas Luft für die Pin-Ausgänge
-    PACK_GAP, NEAR_GAP = 1.8, 0.8
-    PLACE["u_chg"] = (55.0, 82.0, 0, "F")
-    PLACE["u_5v"] = (97.0, 15.0, 0, "F")
-    PLACE["u_3v3"] = (44.0, 15.0, 0, "F")
-    PLACE["mcu"] = (72.0, 42.0, 0, "F")          # gerade statt 45° (Ausgänge, Abblockung)
-    # Stoppsensor 0,3 mm nach rechts: sonst zu dicht an der Nav-Buchse
-    PLACE["u_hall_stop"] = (PLACE["u_hall_stop"][0] + 0.3, *PLACE["u_hall_stop"][1:])
-    # Nav-Buchse stehend (Kabel von oben): rechts neben den Stoppsensor
-    PLACE["j_nav"] = (121.5, 94.8, 180, "F")
-    if DRV_BLOCK:
-        # Bausteine M2/M3 aus der Sperrzone der Pi-Bohrungen
-        PLACE["m3_drv"] = (178.0, 65.0, 0, "F")
-        PLACE["m2_drv"] = (178.0, 35.0, 180, "F")
-    # Folienstecker und USB-C an die Schmalseite gegenüber der Lasche: nur dort
-    # sind sie im eingebauten Zustand erreichbar (Steckseite zum Rand)
-    PLACE["j_pwr"] = (W - 4.45, 48.0, 90, "F")
-    PLACE["j_usb"] = (W - 3.6, 26.0, 90, "F")
-    NEAR += [(t, "u_chg") for t in (
-        "chg_c_pmid", "chg_d_pmid", "chg_c_in", "chg_c_bst", "chg_l", "chg_c_vcc",
-        "chg_r_iset", "chg_r_ilim", "chg_r_cell", "chg_r_vb", "chg_r_vlim2", "chg_r_ntc2")]
-    NEAR += [("chg_r_sns", "chg_l"), ("chg_c_batt", "chg_r_sns"), ("chg_c_in_bulk", "chg_c_in"),
-             ("chg_r_vlim1", "chg_r_vlim2"), ("chg_q_off", "chg_r_vlim2"),
-             ("chg_r_off_pd", "chg_q_off"), ("chg_r_ntc1", "chg_r_ntc2")]
-    NEAR += [(t, "u_5v") for t in (
-        "c_5v_in_hf", "c_5v_in1", "c_5v_in2", "c_5v_bst", "l_5v", "c_5v_vcc", "r_5v_fb2",
-        "r_5v_pg", "r_5v_en_lo")]
-    NEAR += [("c_5v_out1", "l_5v"), ("c_5v_out2", "l_5v"), ("c_5v_out3", "l_5v"),
-             ("c_5v_bulk", "l_5v"), ("r_5v_fb1", "r_5v_fb2"), ("r_5v_en_hi", "r_5v_en_lo"),
-             ("q_5v_off", "r_5v_en_lo"), ("r_5v_off_pd", "q_5v_off")]
-    NEAR += [(t, "u_3v3") for t in ("c_3v3_in_hf", "c_3v3_in", "c_3v3_bst", "l_3v3")]
-    NEAR += [("c_3v3_out1", "l_3v3"), ("c_3v3_out2", "l_3v3")]
-    NEAR += [(t, "mcu") for t in ("c_vdd1", "c_vdd2", "c_vdd3", "c_vdd4", "c_vdd5", "c_vdda_hf",
-                                  "c_vdda", "c_vdd_bulk", "c_nrst", "r_boot0")]
-    if not DRV_BLOCK:
-        for _n in (1, 2, 3):
-            NEAR += [(f"m{_n}_{t}", f"m{_n}_drv", 1.0) for t in (
-                "c_vm_hf", "c_vm", "c_cp", "c_fly", "c_avdd", "l_bk", "c_bk", "c_vref")]
-    _near_tags = {n[0] for n in NEAR}
-    if DRV_BLOCK:
-        _block_tags = {f"m{_n}_{t}" for _n in (1, 2, 3) for t in (
-            "c_vm_hf", "c_vm", "c_cp", "c_fly", "c_avdd", "l_bk", "c_bk", "c_vref")}
-        _block_tags |= {f"chg_{t}" for t in ("c_in", "d_pmid", "c_pmid", "c_bst", "l", "r_sns")}
-        NEAR = [n for n in NEAR if n[0] not in _block_tags]
-        _near_tags |= _block_tags
-    _MP_GROUPS = [
-        (["u_ibat", "c_ibat", "r_ibat_ref1", "r_ibat_ref2", "r_ibat_f", "c_ibat_f"],
-         [(125.0, 1.0, 140.0, 23.0), (140.0, 1.0, 172.0, 22.0), (92.0, 24.0, 125.0, 54.0)]),
-    ]
-    GROUPS = [gr for gr in GROUPS if not gr[0][0].startswith("chg_")] + _MP_GROUPS
-    # Schutz/Filter an Folienstecker und USB-C jetzt an der Schmalseite
-    _near_edge = {"u_usb_esd": [(186.5, 12.0, 194.5, 40.0), (176.0, 8.0, 194.5, 24.0)],
-                  "d_pwr_tvs": [(186.5, 36.0, 193.5, 62.0), (176.0, 74.0, 194.0, 90.0)]}
-    GROUPS = [(tags_, _near_edge.get(tags_[0], regions)) for tags_, regions in GROUPS]
-    GROUPS = [([t for t in tags_ if t not in _near_tags and t not in PLACE], regions)
-              for tags_, regions in GROUPS]
-    # chg_r_bat bleibt in der Akkugruppe
+# Lader MP2759A, dazu Platzierung nach den Layoutvorgaben der
+# Datenblätter: Leistungsbauteile (Lader, 5 V, 3,3 V, DRV8316) und die
+# Abblockkondensatoren des STM32 sitzen direkt an den Pins ihres ICs.
+# 0603 und aufgelockert: übrige Teile mit mehr Abstand, an den ICs bleibt
+# die Anordnung nach Datenblatt, aber mit etwas Luft für die Pin-Ausgänge
+PACK_GAP, NEAR_GAP = 1.8, 0.8
+PLACE["u_chg"] = (55.0, 82.0, 0, "F")
+PLACE["u_5v"] = (97.0, 15.0, 0, "F")
+PLACE["u_3v3"] = (44.0, 15.0, 0, "F")
+PLACE["mcu"] = (72.0, 42.0, 0, "F")          # gerade statt 45° (Ausgänge, Abblockung)
+# Stoppsensor 0,3 mm nach rechts: sonst zu dicht an der Nav-Buchse
+PLACE["u_hall_stop"] = (PLACE["u_hall_stop"][0] + 0.3, *PLACE["u_hall_stop"][1:])
+# Nav-Buchse stehend (Kabel von oben): rechts neben den Stoppsensor
+PLACE["j_nav"] = (121.5, 94.8, 180, "F")
+if DRV_BLOCK:
+    # Bausteine M2/M3 aus der Sperrzone der Pi-Bohrungen
+    PLACE["m3_drv"] = (178.0, 65.0, 0, "F")
+    PLACE["m2_drv"] = (178.0, 35.0, 180, "F")
+# Folienstecker und USB-C an die Schmalseite gegenüber der Lasche: nur dort
+# sind sie im eingebauten Zustand erreichbar (Steckseite zum Rand)
+PLACE["j_pwr"] = (W - 4.45, 48.0, 90, "F")
+PLACE["j_usb"] = (W - 3.6, 26.0, 90, "F")
+NEAR += [(t, "u_chg") for t in (
+    "chg_c_pmid", "chg_d_pmid", "chg_c_in", "chg_c_bst", "chg_l", "chg_c_vcc",
+    "chg_r_iset", "chg_r_ilim", "chg_r_cell", "chg_r_vb", "chg_r_vlim2", "chg_r_ntc2")]
+NEAR += [("chg_r_sns", "chg_l"), ("chg_c_batt", "chg_r_sns"), ("chg_c_in_bulk", "chg_c_in"),
+         ("chg_r_vlim1", "chg_r_vlim2"), ("chg_q_off", "chg_r_vlim2"),
+         ("chg_r_off_pd", "chg_q_off"), ("chg_r_ntc1", "chg_r_ntc2")]
+NEAR += [(t, "u_5v") for t in (
+    "c_5v_in_hf", "c_5v_in1", "c_5v_in2", "c_5v_bst", "l_5v", "c_5v_vcc", "r_5v_fb2",
+    "r_5v_pg", "r_5v_en_lo")]
+NEAR += [("c_5v_out1", "l_5v"), ("c_5v_out2", "l_5v"), ("c_5v_out3", "l_5v"),
+         ("c_5v_bulk", "l_5v"), ("r_5v_fb1", "r_5v_fb2"), ("r_5v_en_hi", "r_5v_en_lo"),
+         ("q_5v_off", "r_5v_en_lo"), ("r_5v_off_pd", "q_5v_off")]
+NEAR += [(t, "u_3v3") for t in ("c_3v3_in_hf", "c_3v3_in", "c_3v3_bst", "l_3v3")]
+NEAR += [("c_3v3_out1", "l_3v3"), ("c_3v3_out2", "l_3v3")]
+NEAR += [(t, "mcu") for t in ("c_vdd1", "c_vdd2", "c_vdd3", "c_vdd4", "c_vdd5", "c_vdda_hf",
+                              "c_vdda", "c_vdd_bulk", "c_nrst", "r_boot0")]
+if not DRV_BLOCK:
+    for _n in (1, 2, 3):
+        NEAR += [(f"m{_n}_{t}", f"m{_n}_drv", 1.0) for t in (
+            "c_vm_hf", "c_vm", "c_cp", "c_fly", "c_avdd", "l_bk", "c_bk", "c_vref")]
+_near_tags = {n[0] for n in NEAR}
+if DRV_BLOCK:
+    _block_tags = {f"m{_n}_{t}" for _n in (1, 2, 3) for t in (
+        "c_vm_hf", "c_vm", "c_cp", "c_fly", "c_avdd", "l_bk", "c_bk", "c_vref")}
+    _block_tags |= {f"chg_{t}" for t in ("c_in", "d_pmid", "c_pmid", "c_bst", "l", "r_sns")}
+    NEAR = [n for n in NEAR if n[0] not in _block_tags]
+    _near_tags |= _block_tags
+_MP_GROUPS = [
+    (["u_ibat", "c_ibat", "r_ibat_ref1", "r_ibat_ref2", "r_ibat_f", "c_ibat_f"],
+     [(125.0, 1.0, 140.0, 23.0), (140.0, 1.0, 172.0, 22.0), (92.0, 24.0, 125.0, 54.0)]),
+]
+GROUPS = [gr for gr in GROUPS if not gr[0][0].startswith("chg_")] + _MP_GROUPS
+# Schutz/Filter an Folienstecker und USB-C jetzt an der Schmalseite
+_near_edge = {"u_usb_esd": [(186.5, 12.0, 194.5, 40.0), (176.0, 8.0, 194.5, 24.0)],
+              "d_pwr_tvs": [(186.5, 36.0, 193.5, 62.0), (176.0, 74.0, 194.0, 90.0)]}
+GROUPS = [(tags_, _near_edge.get(tags_[0], regions)) for tags_, regions in GROUPS]
+GROUPS = [([t for t in tags_ if t not in _near_tags and t not in PLACE], regions)
+          for tags_, regions in GROUPS]
+# chg_r_bat bleibt in der Akkugruppe
 
 # Bohrungen: Original (kontur.HOLES) und M2,5-Abstandshalter für den Pi
 HOLES = [(x, y, d) for x, y, d, _ in kontur.HOLES] + [(x, y, 2.7) for x, y in PI_HOLES]
@@ -238,7 +235,7 @@ PI_KEEPOUT_PARTS, PI_KEEPOUT_CU = 3.3, 3.1
 
 
 def hole_radius(x, y, d, parts=True):
-    if MP2759 and (x, y) in PI_HOLES:
+    if (x, y) in PI_HOLES:
         return PI_KEEPOUT_PARTS if parts else PI_KEEPOUT_CU
     return d / 2 + (0.8 if parts else 0.45)
 
@@ -252,12 +249,11 @@ CLASSES = {
     "Mittel": (0.4, 0.8, 0.4, ["VBAT", "+5V_NAV", "M?_OUT?", "M?_SW_BK", "M?_5V_HALL",
                                "BUCK3V3_SW", "+3V3", "USB_VBUS", "CHG_REGN"]),
 }
-if MP2759:
-    # Leistungsnetze des Laders 0,5 mm: passen ohne Verjüngung an die
-    # 0,25-mm-Pads des MP2759A (1,2 A Ladestrom, 1 A Eingang)
-    CLASSES["Lader"] = (0.5, 0.8, 0.4, ["DOCK_IN", "CHG_PMID", "CHG_SW", "CHG_LOUT"])
-    CLASSES["Leistung"] = (CLASSES["Leistung"][0], CLASSES["Leistung"][1], CLASSES["Leistung"][2],
-                           [n for n in CLASSES["Leistung"][3] if n not in CLASSES["Lader"][3]])
+# Leistungsnetze des Laders 0,5 mm: passen ohne Verjüngung an die
+# 0,25-mm-Pads des MP2759A (1,2 A Ladestrom, 1 A Eingang)
+CLASSES["Lader"] = (0.5, 0.8, 0.4, ["DOCK_IN", "CHG_PMID", "CHG_SW", "CHG_LOUT"])
+CLASSES["Leistung"] = (CLASSES["Leistung"][0], CLASSES["Leistung"][1], CLASSES["Leistung"][2],
+                       [n for n in CLASSES["Leistung"][3] if n not in CLASSES["Lader"][3]])
 LAGEN = 6 if os.environ.get("MINIMO_LAGEN") == "6" else 4
 PLANES = (pcbnew.In1_Cu, pcbnew.In4_Cu) if LAGEN == 6 else (pcbnew.In1_Cu, pcbnew.In2_Cu)
 SIGNAL = (0.2, 0.6, 0.3)
@@ -601,7 +597,7 @@ def main():
         fp.SetPosition(pt(x, y))
         placer.add(fp)
     placed = set(FIXED_PADS) | set(PLACE)
-    if MP2759 and DRV_BLOCK:
+    if DRV_BLOCK:
         import drv_block
         blocks = [(f"m{n}_drv", f"m{n}_", drv_block.DRV) for n in (1, 2, 3)]
         blocks.append(("u_chg", "chg_", drv_block.CHG))
@@ -650,15 +646,13 @@ def main():
         placed |= set(tags_)
         if left:
             raise SystemExit("Kein Platz für: " + ", ".join(f.GetReference() for f in left))
-    if MP2759:
-        check_hole_clearance(by_tag)
+    check_hole_clearance(by_tag)
     missing = set(by_tag) - placed
     if missing:
         raise SystemExit(f"Ohne Position: {sorted(missing)}")
 
     add_outline(board)
-    if MP2759:
-        add_hole_keepouts(board)
+    add_hole_keepouts(board)
 
     # Flächen auf den Innenlagen: In1 GND, In2 VBAT
     for layer, net in zip(PLANES, ("GND", "/VBAT")):
