@@ -151,7 +151,7 @@ def charger_mp2759(gnd, v3v3, dock_in, vbat, bat_prot, ctl):
     Systemschiene VBAT. Das System bleibt am Akku (kein Power-Path des
     Datenblatts). Werte: 5S, 4,15 V/Zelle (20,75 V), 1,2 A, Eingang 1 A (Netzteil
     der Station 28 V / 1 A),
-    Eingangsspannung gehalten ab 23 V. Weil der Lader Akku- und Systemstrom
+    Eingangsspannung gehalten ab 23,6 V. Weil der Lader Akku- und Systemstrom
     zusammen misst, beendet die Firmware das Laden über den Akkustrom
     (INA181 am 5-mΩ-Shunt zwischen VBAT und BAT_PROT) und zieht dazu VLIM
     über einen N-FET nach GND (High = aus).
@@ -198,11 +198,12 @@ def charger_mp2759(gnd, v3v3, dock_in, vbat, bat_prot, ctl):
         n = Net(f"CHG_{nm}")
         u[nm] += n
         res(f"chg_r_{tag}", val)[1, 2] += n, gnd
-    # VLIM: 1,2 V x (1 + 182k/10k) = 23,0 V, darunter wird der Ladestrom
+    # VLIM: 1,2 V x (1 + 187k/10k) = 23,6 V (23,3-24,0 V über die Referenz),
+    # Datenblatt: über V_BATT + V_HDRM (20,75 V + 2,4 V max.); darunter wird der Ladestrom
     # zurückgenommen; der FET zieht VLIM < 0,8 V -> Laden aus
     vlim = Net("CHG_VLIM")
     u["VLIM"] += vlim
-    res("chg_r_vlim1", "182k")[1, 2] += dock_in, vlim
+    res("chg_r_vlim1", "187k")[1, 2] += dock_in, vlim
     res("chg_r_vlim2", "10k")[1, 2] += vlim, gnd
     q = Part("Transistor_FET", "Q_NMOS_GSD", tag="chg_q_off", value="2N7002",
              footprint=FP_SOT23)
@@ -210,12 +211,13 @@ def charger_mp2759(gnd, v3v3, dock_in, vbat, bat_prot, ctl):
     q["S"] += gnd
     q["G"] += ctl["off"]
     res("chg_r_off_pd", "100k")[1, 2] += ctl["off"], gnd
-    # NTC fest auf 50 % VCC (normaler Bereich); der Akku-NTC geht an den
+    # NTC fest auf 13/23 = 57 % VCC, mittig im Normalbereich (VWARM 48 %,
+    # VCOOL 66 %); der Akku-NTC geht an den
     # Mikrocontroller, der bei Über-/Untertemperatur abschaltet
     ntc = Net("CHG_NTC")
     u["NTC"] += ntc
     res("chg_r_ntc1", "10k")[1, 2] += vcc, ntc
-    res("chg_r_ntc2", "10k")[1, 2] += ntc, gnd
+    res("chg_r_ntc2", "13k")[1, 2] += ntc, gnd
     # STAT, ~ACOK: Open-Drain, Pull-ups im Mikrocontroller
     u["STAT"] += ctl["stat"]
     u["~{ACOK}"] += ctl["acok"]
@@ -273,15 +275,16 @@ def supply_5v(vbat, v5, v3v3, gnd, pwr_off, pg):
     res("r_5v_off_pd", "100k")[1, 2] += pwr_off, gnd
     cap("c_5v_in1", "10uF 50V", FP_C1210)[1, 2] += vbat, gnd
     cap("c_5v_in2", "10uF 50V", FP_C1210)[1, 2] += vbat, gnd
-    cap("c_5v_in_hf", "100nF 50V")[1, 2] += vbat, gnd
+    cap("c_5v_in_hf", "220nF 50V")[1, 2] += vbat, gnd
     cap("c_5v_bst", "100nF")[1, 2] += bst, sw
     cap("c_5v_vcc", "1uF")[1, 2] += vcc, gnd
-    Part("Device", "L", tag="l_5v", value="6.8uH Isat>6A", footprint=FP_L_7028)[1, 2] += sw, v5
+    Part("Device", "L", tag="l_5v", value="6.8uH Isat>=7A", footprint=FP_L_7028)[1, 2] += sw, v5
     # FB: 1,0 V x (1 + 100k/24,3k) = 5,12 V (Reserve für Kabel und Steckverbinder)
     res("r_5v_fb1", "100k")[1, 2] += v5, fb
     res("r_5v_fb2", "24.3k")[1, 2] += fb, gnd
-    for i in range(1, 4):
-        cap(f"c_5v_out{i}", "22uF 10V", "Capacitor_SMD:C_1206_3216Metric")[1, 2] += v5, gnd
+    # Datenblatt Tabelle 9-2 (5 V, 400 kHz): 4 x 22 µF, mind. 16 V
+    for i in range(1, 5):
+        cap(f"c_5v_out{i}", "22uF 16V", "Capacitor_SMD:C_1206_3216Metric")[1, 2] += v5, gnd
     Part("Device", "C_Polarized", tag="c_5v_bulk", value="220uF 10V",
          footprint="Capacitor_SMD:CP_Elec_6.3x7.7")[1, 2] += v5, gnd
 
@@ -450,6 +453,7 @@ def usb(gnd, dm, dp, vbus_sense):
         pin += dm
     esd["GND"] += gnd
     esd["VBUS"] += vbus
+    cap("c_usb_vbus", "100nF")[1, 2] += vbus, gnd     # Datenblatt USBLC6: VBUS abblocken
     # 5 V -> 3,3 V
     res("r_usb_vbus_hi", "10k")[1, 2] += vbus, vbus_sense
     res("r_usb_vbus_lo", "20k")[1, 2] += vbus_sense, gnd
@@ -536,15 +540,22 @@ def mcu(v3v3, gnd, sig):
         pin += v3v3
     for pin in u["VSS"]:
         pin += gnd
+    # VBAT ohne Batterie an VDD mit 100 nF (AN5093); VDDA/VREF+ über eine
+    # Ferritperle getrennt, weil die ADCs die Motorströme messen
     u["VBAT"] += v3v3
-    u["VDDA"] += v3v3
-    u["VREF+"] += v3v3
+    v3v3a = Net("+3V3A")
+    v3v3a.drive = POWER
+    u["VDDA"] += v3v3a
+    u["VREF+"] += v3v3a
+    Part("Device", "FerriteBead_Small", tag="fb_vdda", value="BLM18PG221SN1 (220R, 1,4 A)",
+         footprint="Inductor_SMD:L_0603_1608Metric")[1, 2] += v3v3, v3v3a
+    cap("c_mcu_vbat", "100nF")[1, 2] += v3v3, gnd
     u["VSSA"] += gnd
     for i in range(5):
         cap(f"c_vdd{i+1}", "100nF")[1, 2] += v3v3, gnd
     cap("c_vdd_bulk", "4.7uF")[1, 2] += v3v3, gnd
-    cap("c_vdda", "1uF")[1, 2] += v3v3, gnd
-    cap("c_vdda_hf", "100nF")[1, 2] += v3v3, gnd
+    cap("c_vdda", "1uF")[1, 2] += v3v3a, gnd
+    cap("c_vdda_hf", "100nF")[1, 2] += v3v3a, gnd
     nrst, boot0 = sig.pop("NRST"), sig.pop("BOOT0")
     u["PG10"] += nrst
     cap("c_nrst", "100nF")[1, 2] += nrst, gnd
@@ -739,7 +750,7 @@ note(120, 43, "Akku: Spannung, NTC, Kennwiderstand")
 # Mikrocontroller (Mitte)
 LAYOUT["mcu"] = g(176, 112, 0, "LT")
 row([f"c_vdd{i}" for i in range(1, 6)] + ["c_vdd_bulk", "c_vdda", "c_vdda_hf", "c_nrst",
-                                           "r_boot0"], 140, 166)
+                                           "r_boot0", "fb_vdda", "c_mcu_vbat"], 140, 166)
 note(150, 66, "STM32G474VET6 (LQFP-100)")
 note(138, 160, "Abblockkondensatoren, Reset, BOOT0")
 LAYOUT["j_swd"] = g(226, 76, 0)
@@ -783,7 +794,7 @@ LAYOUT["u_ibat"] = g(306, 100, 0)
 row(["c_ibat", "r_ibat_ref1", "r_ibat_ref2"], 290, 112)
 LAYOUT["r_ibat_f"] = g(322, 98, 90)
 LAYOUT["c_ibat_f"] = g(330, 104, 0)
-note(234, 28, "Lader MP2759A (Buck, 5S, 1,2 A, Eingang 1 A, Ladeschluss 20,75 V, Eingang ab 23 V gehalten)")
+note(234, 28, "Lader MP2759A (Buck, 5S, 1,2 A, Eingang 1 A, Ladeschluss 20,75 V, Eingang ab 23,6 V gehalten)")
 note(286, 76, "Akkustrom: INA181A3 am 5-mOhm-Shunt -> PC4")
 
 # 5 V für Pi und Nav-Platine
@@ -793,7 +804,7 @@ LAYOUT["q_5v_off"] = g(276, 146, 0)
 LAYOUT["c_5v_bst"] = g(278, 122, 90)
 LAYOUT["c_5v_vcc"] = g(284, 132, 0)
 LAYOUT["l_5v"] = g(294, 126, 90)
-row(["r_5v_fb1", "r_5v_fb2", "c_5v_out1", "c_5v_out2", "c_5v_out3",
+row(["r_5v_fb1", "r_5v_fb2", "c_5v_out1", "c_5v_out2", "c_5v_out3", "c_5v_out4",
      "c_5v_bulk", "r_5v_pg"], 284, 146, dx=5)
 note(234, 116, "5,1 V / 4 A für Pi und Nav-Platine (LMR33640), Mikrocontroller kann abschalten")
 
@@ -824,7 +835,8 @@ LAYOUT.update({"bz": g(170, 204, 0), "d_bz": g(180, 204, 270), "q_bz": g(190, 21
 note(164, 196, "Summer")
 LAYOUT.update({"j_usb": g(20, 210, 0), "u_usb_esd": g(54, 210, 0),
                "r_usb_cc1": g(70, 206, 0), "r_usb_cc2": g(76, 206, 0),
-               "r_usb_vbus_hi": g(84, 206, 0), "r_usb_vbus_lo": g(90, 206, 0)})
+               "r_usb_vbus_hi": g(84, 206, 0), "r_usb_vbus_lo": g(90, 206, 0),
+               "c_usb_vbus": g(96, 206, 0)})
 note(4, 196, "USB-C (Entwicklung am Desktop, STM32 USB FS)")
 
 

@@ -179,7 +179,9 @@ def logic_supply(vbat, v3v3, gnd, en=None):
     cap("c_3v3_in", "10uF 50V", FP_C1210)[1, 2] += vbat, gnd
     cap("c_3v3_in_hf", "100nF 50V")[1, 2] += vbat, gnd
     cap("c_3v3_bst", "100nF")[1, 2] += bst, sw
-    lbuck = Part("Device", "L", tag="l_3v3", value="6.8uH", footprint=FP_L_4040)
+    # Datenblatt DS41326 Tabelle 2: AP63203 (feste 3,3 V, interne Kompensation)
+    # mit 3,9 µH, C1 10 µF, C2 2 x 22 µF, C3 100 nF
+    lbuck = Part("Device", "L", tag="l_3v3", value="3.9uH Isat>=2.7A", footprint=FP_L_4040)
     lbuck[1, 2] += sw, v3v3
     cap("c_3v3_out1", "22uF 10V")[1, 2] += v3v3, gnd
     cap("c_3v3_out2", "22uF 10V")[1, 2] += v3v3, gnd
@@ -220,10 +222,13 @@ def motor_channel(n, label, vbat, v3v3, gnd, pwm, hall, cs, en, nsleep, drvoff,
     u["CPL"] += cpl
     u["AVDD"] += avdd
     cap(f"{p}_c_cp", "1uF 16V")[1, 2] += cp, vbat
-    cap(f"{p}_c_fly", "47nF 50V")[1, 2] += cph, cpl
-    cap(f"{p}_c_avdd", "1uF")[1, 2] += avdd, gnd
+    # C_FLY: Nennspannung mind. 2x Pinspannung (CPH bis etwa VM + 5 V) -> 100 V
+    cap(f"{p}_c_fly", "47nF 100V X7R")[1, 2] += cph, cpl
+    cap(f"{p}_c_avdd", "1uF 10V X7R")[1, 2] += avdd, gnd
     cap(f"{p}_c_vm", "10uF 50V", FP_C1210)[1, 2] += vbat, gnd
-    cap(f"{p}_c_vm_hf", "100nF 50V")[1, 2] += vbat, gnd
+    # Datenblatt Tabelle 6-1: je VM-Pin 100 nF (drei VM-Pins) plus Elko/Bulk
+    for i in ("", "2", "3"):
+        cap(f"{p}_c_vm_hf{i}", "100nF 50V")[1, 2] += vbat, gnd
 
     # Eingebauter Buck, 5,0 V (VSEL offen): versorgt die Hall-Sensoren
     v5_hall, sw_bk = Net(f"M{n}_5V_HALL"), Net(f"M{n}_SW_BK")
@@ -233,7 +238,8 @@ def motor_channel(n, label, vbat, v3v3, gnd, pwm, hall, cs, en, nsleep, drvoff,
     u["VSEL_BK"] += NC
     l_bk = Part("Device", "L", tag=f"{p}_l_bk", value="47uH", footprint=FP_L_4040)
     l_bk[1, 2] += sw_bk, v5_hall
-    cap(f"{p}_c_bk", "1uF 16V")[1, 2] += v5_hall, gnd
+    # Datenblatt: alle Buck-Kennwerte gelten mit C_BK = 22 µF
+    cap(f"{p}_c_bk", "22uF 10V X5R")[1, 2] += v5_hall, gnd
 
     # Konfiguration
     mode = Net(f"M{n}_MODE")
@@ -245,8 +251,9 @@ def motor_channel(n, label, vbat, v3v3, gnd, pwm, hall, cs, en, nsleep, drvoff,
         u["GAIN"] += gnd                                  # 0,15 V/A
     else:
         u["GAIN"] += NC                                   # 0,30 V/A
-    u["VREF"] += v3v3
-    cap(f"{p}_c_vref", "100nF")[1, 2] += v3v3, gnd
+    # VREF darf nicht über AVDD liegen (AVDD 3,1-3,465 V): VREF an AVDD
+    u["VREF"] += avdd
+    cap(f"{p}_c_vref", "100nF")[1, 2] += avdd, gnd
 
     # Steuerung
     u["INHA"] += pwm[0]
@@ -344,6 +351,8 @@ def channel_layout(n, ox, oy, hall_jumper=False):
         lay[f"{p}_{t}"] = g(ox + 48 + 7 * i, oy + 12, 0)
     for i, t in enumerate(reihe2):
         lay[f"{p}_{t}"] = g(ox + 48 + 7 * i, oy + 32, 0)
+    for i, t in enumerate(["c_vm_hf2", "c_vm_hf3"]):
+        lay[f"{p}_{t}"] = g(ox + 48 + 7 * i, oy + 42, 0)
     lay[f"{p}_j"] = g(ox + 106, oy + 18, 0, "A")
     if hall_jumper:
         lay[f"{p}_jp_hall"] = g(ox + 98, oy + 40, 0)
