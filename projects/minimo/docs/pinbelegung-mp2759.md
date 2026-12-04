@@ -1,7 +1,7 @@
-# Pinbelegung Motoren, MP2759-Variante
+# Pinbelegung Motoren, Hauptplatine
 
 Erzeugt von `tools/pin_swap.py` (nicht von Hand ändern). Die Pins sind gegenüber
-der Testplatine getauscht, damit die Platine vollständig routbar wird. Die
+der ursprünglichen Belegung getauscht, damit die Platine vollständig routbar wird. Die
 Firmware muss diese Tabelle übernehmen. Reihenfolge je Spalte: Phase A B C,
 Hall H1 H2 H3, Strom IA IB IC.
 

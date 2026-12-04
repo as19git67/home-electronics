@@ -39,7 +39,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
-import testplatine as tp  # noqa: E402  (setzt Pfade und KiCad-Symbolverzeichnis)
+import bausteine as tp  # noqa: E402  (setzt Pfade und KiCad-Symbolverzeichnis)
 from skidl import ERC, POWER, Net, Part, generate_netlist  # noqa: E402
 
 NC = builtins.NC

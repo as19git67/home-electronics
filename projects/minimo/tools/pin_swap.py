@@ -150,10 +150,10 @@ def doc(cfg):
         rows.append(f"| {MOTORS[n - 1]} | {TIMERS[si][0]}: {cells[0]} | {TIMERS[si][1]}: {cells[1]} "
                     f"| {cells[2]} | {NFAULT[cfg['nfault'][n - 1]]} |")
     return "\n".join([
-        "# Pinbelegung Motoren, MP2759-Variante",
+        "# Pinbelegung Motoren, Hauptplatine",
         "",
         "Erzeugt von `tools/pin_swap.py` (nicht von Hand ändern). Die Pins sind gegenüber",
-        "der Testplatine getauscht, damit die Platine vollständig routbar wird. Die",
+        "der ursprünglichen Belegung getauscht, damit die Platine vollständig routbar wird. Die",
         "Firmware muss diese Tabelle übernehmen. Reihenfolge je Spalte: Phase A B C,",
         "Hall H1 H2 H3, Strom IA IB IC.",
         "",

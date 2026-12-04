@@ -6,11 +6,17 @@ braucht. Nur der ZED-F9P sitzt auf der eigenen Nav-Platine (teuer, wird nur
 einmal gekauft), der Raspberry Pi steckt kopfüber auf einer 40-poligen
 Buchse.
 
+> **Stand 04.12.2026:** Lader ist der **MP2759A** (Entscheidung 28.11.2026),
+> die Platine mit BQ25756 ist entfernt. Gültig für Lader, Layout und
+> Pinbelegung des Laders ist [lader-mp2759.md](lader-mp2759.md), für die
+> Motorpins [pinbelegung-mp2759.md](pinbelegung-mp2759.md). Abschnitte zum
+> BQ25756 unten sind nur noch die Begründung von damals.
+
 Schaltung als Code: [`../hauptplatine.py`](../hauptplatine.py)
-(`uv run hauptplatine.py` → ERC, Netzliste und `kicad/hauptplatine.kicad_sch`).
-Die Motorkanäle, der Akkueingang und die 3,3-V-Versorgung kommen unverändert
-aus [`../testplatine.py`](../testplatine.py). Layout: automatisch erzeugter
-Startpunkt, 47 Verbindungen von Hand offen (siehe „Layout erzeugen“).
+(`uv run hauptplatine.py` → ERC, Netzliste und `kicad/hauptplatine_mp2759.kicad_sch`).
+Die Motorkanäle, der Akkueingang und die 3,3-V-Versorgung kommen aus
+[`../bausteine.py`](../bausteine.py). Layout: vollautomatisch mit
+`tools/route_board.sh` (0 offen, keine DRC-Fehler).
 
 ## Entscheidungen
 
@@ -38,8 +44,8 @@ Ladekontakte ─ TVS ─ P-FET ─ DOCK_IN ─ 5 mΩ ─ BQ25756 ─────
 
 ### Ladekontakte und Lader
 
-> Testvariante mit dem kleineren Lader MP2759A: siehe [lader-mp2759.md](lader-mp2759.md)
-> (`kicad/hauptplatine_mp2759.*`).
+> Umgesetzt ist der Lader MP2759A: siehe [lader-mp2759.md](lader-mp2759.md).
+> Die folgenden Punkte zum BQ25756 sind überholt.
 
 - Ladekontakte: die ausgelötete Kontaktplatte des Originals in Langlöchern
   1,4 × 4 mm. TVS SMBJ33A, Verpolschutz mit P-FET (−60 V), Spannung der
@@ -195,7 +201,7 @@ Bewertung (26.11.2026): Die Ladeschaltung (rund 640 mm² Bauteile, mit Routing 1
 
 ## Pinbelegung STM32G474VET6
 
-Motorpins wie Testplatine (siehe [testplatine.md](testplatine.md)).
+Motorpins: siehe [pinbelegung-mp2759.md](pinbelegung-mp2759.md) (getauscht für das Routing).
 
 | Funktion | Pin |
 |---|---|
@@ -283,11 +289,8 @@ Hand geprüft und nachgezogen.
 
 ## Offene Punkte nach dem ersten Layout
 
-- [x] Footprints `Texas_RRV0036A_VQFN-36-1EP_5x6mm_P0.5mm` (BQ25756) und
-      `Minimo_Ladekontakt_Langloch_1.4x4mm` angelegt. **Der BQ25756-Footprint
-      ist aus dem TI-Landmuster QFND780 übernommen, aber nicht gegen die
-      Zeichnung geprüft (Pin-1-Ecke, Seitenzuordnung) – vor der Bestellung
-      prüfen.**
+- [x] Footprint `Minimo_Ladekontakt_Langloch_1.4x4mm` angelegt (der
+      BQ25756-Footprint ist mit der BQ-Platine entfernt).
 - [ ] Ladestation unter Last messen (Spannungseinbruch, Strombegrenzung):
       ILIM 2 A und ACUV 15 V gegebenenfalls anpassen
 - [ ] Polarität der Säulen-Sensoren (Magnet nah/fern beim Anheben) klären;

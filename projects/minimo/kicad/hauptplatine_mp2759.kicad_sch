@@ -5,7 +5,7 @@
 	(uuid "8e7e8e47-7a91-511b-bc80-8b3729da8e7b")
 	(paper "A1")
 	(title_block
-		(title "minimo – Hauptplatine (Testvariante Lader MP2759A)")
+		(title "minimo – Hauptplatine")
 		(comment 1 "Erzeugt aus hauptplatine.py - Änderungen im Code machen, nicht hier")
 	)
 	(lib_symbols
@@ -13837,6 +13837,18 @@
 			(embedded_fonts no)
 		)
 	)
+	(text "Lader MP2759A (Buck, 5S, 1,2 A, Eingang 1 A, Ladeschluss 20,75 V, Eingang ab 23 V gehalten)"
+		(exclude_from_sim no)
+		(at 594.36 71.12 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "1a18c50e-de15-5f80-9220-726e1917e689")
+	)
 	(text "Nav-Platine (wie J9 Wetterstation)"
 		(exclude_from_sim no)
 		(at 574.04 406.4 0)
@@ -13896,18 +13908,6 @@
 			(justify left bottom)
 		)
 		(uuid "423a333c-5eba-53ff-bdde-2831230a8f7d")
-	)
-	(text "Lader MP2759A (Testvariante: Buck, 5S, 1,2 A, Eingang 1 A, Ladeschluss 20,75 V, Eingang ab 23 V gehalten)"
-		(exclude_from_sim no)
-		(at 594.36 71.12 0)
-		(effects
-			(font
-				(size 2 2)
-				(bold yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "49583700-e6d7-54e2-9eba-28a8ad4e72cd")
 	)
 	(text "Regensensor"
 		(exclude_from_sim no)
