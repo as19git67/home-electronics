@@ -43,7 +43,7 @@ speichern).
 - +5 V vom Stecker **oder** vom USB-C, je über eine Schottky-Diode (B5819W,
   ca. 0,3 V) auf `VIN`; beide gleichzeitig schaden nicht.
 - **AP2112K-3.3** (600 mA, LDO): F9P braucht im Mittel unter 100 mA, die aktive
-  Antenne 5–20 mA. Abblockung 10 µF + 100 nF direkt an VCC (Pads 33/34), keine
+  Antenne 5–20 mA. Abblockung 10 µF + 1 µF direkt an VCC (Pads 33/34; u-blox: 1 µF direkt am Pin), keine
   Spule/Ferrit zwischen LDO und VCC (u-blox).
 - Belastung am Host: unter 150 mA. Die Hauptplatine sichert J10 mit 0,5 A ab,
   die Wetterstation J9 mit 200 mA.
@@ -64,24 +64,32 @@ versorgt läuft die ganze Platine samt Antenne.
   (z. B. u-blox ANN-MB). Annahme: Antennenkabel mit SMA-Stecker vom Gehäusedeckel
   bzw. Dach. U.FL wäre kleiner, ist aber mechanisch empfindlich und hält im
   vibrierenden Mäher schlechter.
-- **Bias-T** aus VCC_RF (= 3,3 V): 10 Ω Strombegrenzung, 120 nH (Murata
-  LQW15ANR12J00, für L1+L2 von u-blox empfohlen), 100 nF; die Antenne bekommt
-  3,3 V. 47 pF C0G als Koppelkondensator vor RF_IN, ESD-Diode PESD0402-140
-  (0,25 pF) an der Buchse.
+- **Bias-T** aus VCC_RF (= 3,3 V) wie in der u-blox-Referenz (Integration Manual
+  R16, Bild 45 / Tabelle 42): 10 Ω Strombegrenzung, Drossel **47 nH Murata
+  LQG15HS47NJ02** direkt am Knoten RF_IN/Antenne, 100 nF; die Antenne bekommt
+  3,3 V. Kein Koppelkondensator vor RF_IN (die Referenz hat keinen). ESD-Diode
+  PESD0402-140 (0,25 pF) an der Buchse. Drossel und ESD-Diode sind 0402: u-blox
+  verlangt für die Drossel ≥ 300 mA und > 500 Ω bei 1–1,8 GHz, das erfüllt
+  das genannte Teil (0402); eine 0603-Spule mit diesen Werten ist nicht belegt.
+  Alle anderen Passiven sind 0603.
 - Keine Antennenüberwachung: ANT_DETECT, ANT_OFF, ANT_SHORT_N bleiben offen
   (offenes ANT_DETECT meldet „Antenne angeschlossen“).
 - HF-Leitung: koplanar mit Masse auf In1, Breite 0,35 mm (50 Ω bei JLCPCB
   4 Lagen, 0,21 mm Prepreg, er ≈ 4,4; Annahme Aufbau JLC04161H-7628), Abstand zur
-  Massefläche 0,3 mm, Via-Zaun beidseits. Die Strecke Buchse–RF_IN ist ca.
+  Massefläche 0,3 mm, Masse-Vias beidseits (je 4, an RF_IN direkt neben den GND-Pads 1 und 3).
+  Die HF-Bahn legt `make_nav_board.py` vorab als gerade, gesperrte Bahn von der
+  Buchse zu RF_IN, mit kurzen Stichen zu ESD-Diode und Drossel. **Bei der Bestellung Lagenaufbau JLC04161H-7628 wählen**, sonst stimmt die Impedanz nicht. Die Strecke Buchse–RF_IN ist ca.
   7 mm lang.
 
 ## Pufferzelle
 
 **MS621FE** (Seiko, aufladbar, 3 V) an V_BCKP, geladen aus 3,3 V über BAT54WS
-und 1 kΩ (ca. 3,0 V Ladeschluss). Hält Uhrzeit, Almanach und Bahndaten, wenn
+und 1 kΩ (ca. 3,0 V Ladeschluss), dazu 2,2 µF an V_BCKP (u-blox: mindestens
+2 µF). Hält Uhrzeit, Almanach und Bahndaten, wenn
 der Mäher aus ist (die 5-V-Schiene ist dann abgeschaltet): der F9P startet warm
 und hat schneller wieder einen RTK-Fix. Ohne Zelle (nicht bestückt) läuft er
-ebenfalls, startet dann aber kalt.
+ebenfalls, startet dann aber kalt. Die kleine Zelle überbrückt nur einige Tage
+(grobe Schätzung, Pufferstrom laut Datenblatt prüfen).
 
 ## Anzeigen und Lötpunkte
 
@@ -109,11 +117,20 @@ ebenfalls, startet dann aber kalt.
   GND also nicht. Die Massefläche auf F.Cu, In2 und B.Cu entsteht erst nach dem
   Routing; Masseinseln ohne Via bekommen eins (`finish_nav_board.py`).
 - Unter dem F9P liegen auf F.Cu keine Leiterbahnen (Sperrfläche), nur das Massefeld.
+  Die vier Ecken des Moduls (dort sitzt die Pin-1-Markierung, eine Masseöffnung)
+  sind auf F.Cu auch für Vias gesperrt (u-blox: kein Signal unter der Markierung).
+  Auf In2 dürfen Signale unter dem Modul laufen: u-blox verlangt darunter nur eine
+  Massefläche, und die liefert In1 durchgehend.
+- Netzklassen: HF 0,35 mm (Netz `/ANT`), Versorgung 0,4 mm, Rest 0,2 mm. Die
+  Muster brauchen den vollen Netznamen mit `/` (bis PR #23 griffen sie nicht,
+  alle Bahnen waren 0,2 mm).
+- Footprint `RF_GPS:ublox_ZED` gegen das Handbuch geprüft: Lage der Pads stimmt
+  (Spalte 7,5 statt 7,45 mm, innerhalb der Toleranz).
 - Ergebnis: 0 offene Verbindungen, keine DRC-Fehler; Warnungen nur für den
   Bestückungsdruck (überlappende Referenzen, Druck über Kupfer/Kante).
 - Kleinteile werden per Skript in feste Bereiche gepackt; alles reproduzierbar mit
   `FREEROUTING=~/freerouting-2.1.0.jar KPY=<python mit pcbnew> sh tools/route_nav.sh`
-  (Freerouting 2.1 ohne GUI und mit abgeschalteter Nutzungsstatistik, Dauer ca. 7 min;
+  (Freerouting 2.1 ohne GUI und mit abgeschalteter Nutzungsstatistik, Dauer 1–7 min;
   Freerouting fragt beim Start nur die neueste Version bei GitHub ab).
 - `kicad/navplatine.kicad_dru`: Die SMA-Buchse (Kantenmontage) darf bis an die Kante reichen, sonst gilt 0,3 mm.
 
@@ -121,6 +138,6 @@ ebenfalls, startet dann aber kalt.
 
 - [ ] Einbauort und Befestigung im Mäher (Lochbild anpassen, sobald bekannt)
 - [ ] Antennentyp bestätigen (aktiv, 3,3 V, SMA)
-- [ ] LCSC-Nummern für ZED-F9P, SMA-Buchse, MS621FE, PESD0402-140, LQW15ANR12J00,
+- [ ] LCSC-Nummern für ZED-F9P, SMA-Buchse, MS621FE, PESD0402-140, LQG15HS47NJ02,
       BAT54WS, LEDs ergänzen (bisher nur sichere Basisteile)
 - [ ] Wetterstation: F9P an J9 auf UART1 konfigurieren (nicht UART2)
