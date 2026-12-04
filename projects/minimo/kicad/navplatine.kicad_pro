@@ -73,15 +73,15 @@
     "netclass_patterns": [
       {
         "netclass": "Versorgung",
-        "pattern": "+5V_IN"
+        "pattern": "/+5V_IN"
       },
       {
         "netclass": "Versorgung",
-        "pattern": "VBUS"
+        "pattern": "/VBUS"
       },
       {
         "netclass": "Versorgung",
-        "pattern": "VIN"
+        "pattern": "/VIN"
       },
       {
         "netclass": "Versorgung",
@@ -89,19 +89,15 @@
       },
       {
         "netclass": "Versorgung",
-        "pattern": "VCC_RF"
+        "pattern": "/VCC_RF"
       },
       {
         "netclass": "Versorgung",
-        "pattern": "ANT_BIAS"
+        "pattern": "/ANT_BIAS"
       },
       {
         "netclass": "HF",
-        "pattern": "ANT"
-      },
-      {
-        "netclass": "HF",
-        "pattern": "RF_IN"
+        "pattern": "/ANT"
       }
     ]
   },

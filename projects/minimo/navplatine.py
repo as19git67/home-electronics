@@ -185,25 +185,27 @@ def build():
     cap("c_ldo_in", "1uF", vin, gnd)
     cap("c_ldo_out", "10uF", v3v3, gnd, FP_C0805)
     cap("c_vcc", "10uF", v3v3, gnd, FP_C0805)       # direkt an VCC des F9P
-    cap("c_vcc_hf", "100nF", v3v3, gnd)
+    cap("c_vcc_hf", "1uF", v3v3, gnd)        # u-blox: 1 µF direkt an VCC
     led_pwr_a = Net("LED_PWR")
     res("r_led_pwr", "1k", v3v3, led_pwr_a)
     led("led_pwr", "grün", led_pwr_a, gnd)
 
     # --- Antenne (Bias-T aus VCC_RF) --------------------------------------
-    ant, rf_in, vcc_rf, bias = Net("ANT"), Net("RF_IN"), Net("VCC_RF"), Net("ANT_BIAS")
+    # wie u-blox-Referenz (Integration Manual R16, Bild 45 / Tabelle 42): kein
+    # Koppelkondensator, die Drossel speist direkt am Knoten RF_IN/Antenne ein
+    ant, vcc_rf, bias = Net("ANT"), Net("VCC_RF"), Net("ANT_BIAS")
     sma = part("Connector", "Conn_Coaxial", "sma", "SMA (Antenne)",
                "Connector_Coaxial:SMA_Amphenol_132289_EdgeMount")
     sma[1] += ant
     sma[2] += gnd
     tvs = part("Device", "D_TVS", "esd_ant", "PESD0402-140", "Diode_SMD:D_0402_1005Metric")
     tvs[1, 2] += ant, gnd
-    cap("c_dc", "47pF C0G", ant, rf_in)
-    part("Device", "L", "l_bias", "120nH LQW18ANR12J00",
-         "Inductor_SMD:L_0603_1608Metric")[1, 2] += bias, ant
+    # u-blox-Vorgabe: 47 nH, >= 300 mA, Z > 500 Ohm bei 1-1,8 GHz (nur 0402)
+    part("Device", "L", "l_bias", "47nH LQG15HS47NJ02",
+         "Inductor_SMD:L_0402_1005Metric")[1, 2] += bias, ant
     res("r_bias", "10", vcc_rf, bias)
     cap("c_bias", "100nF", bias, gnd)
-    gnss["RF_IN"] += rf_in
+    gnss["RF_IN"] += ant
     gnss["VCC_RF"] += vcc_rf
 
     # --- Pufferzelle -------------------------------------------------------
@@ -216,6 +218,7 @@ def build():
     bt = part("Device", "Battery_Cell", "bt", "MS621FE", "Battery:BatteryHolder_Seiko_MS621F")
     bt["+"] += v_bckp
     bt["-"] += gnd
+    cap("c_bckp", "2.2uF", v_bckp, gnd)        # u-blox: >= 2 µF an V_BCKP
     gnss["V_BCKP"] += v_bckp
 
     # --- Anzeigen ----------------------------------------------------------
@@ -263,7 +266,6 @@ LAYOUT = {
     # Antenne rechts vom F9P (RF_IN oben rechts)
     "sma":        g(132, 52, 0, True),
     "esd_ant":    g(124, 58, 0),
-    "c_dc":       g(110, 52, 90),
     "l_bias":     g(118, 44, 0),
     "r_bias":     g(110, 40, 90),
     "c_bias":     g(114, 46, 0),
@@ -296,6 +298,7 @@ LAYOUT = {
     "d_bckp":     g(100, 18, 0),
     "r_bckp":     g(110, 18, 90),
     "bt":         g(114, 24, 0),
+    "c_bckp":     g(122, 24, 0),
     # Anzeigen und Lötpunkte rechts unten
     "r_led_rtk":  g(108, 70, 90),
     "led_rtk":    g(116, 70, 180),

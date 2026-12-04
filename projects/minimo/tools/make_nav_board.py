@@ -41,8 +41,7 @@ LED_Y = 12.9
 PLACE = {
     "gnss":      (U_X, U_Y, 0),
     "sma":       (SMA_X, RF_Y, 180),
-    # HF-Pfad auf einer Linie: SMA -> 47 pF -> RF_IN; Bias-T und ESD daneben
-    "c_dc":      (-16.3, RF_Y, 0),
+    # HF-Pfad auf einer Linie: SMA -> RF_IN (ohne Koppel-C); Bias-T und ESD daneben
     "esd_ant":   (-18.9, RF_Y - 1.6, 90),
     "l_bias":    (-18.9, RF_Y + 1.6, 90),
     "c_bias":    (-18.9, RF_Y + 4.9, 90),
@@ -78,8 +77,9 @@ GROUPS = [
     (["esd_usb", "c_usb_in", "ldo_usb", "c_usb_out", "r_vusb", "r_cc1", "r_cc2"],
      [(7.4, -9.0, 16.8, 4.0), (5.2, -9.0, 16.8, -1.6)]),
     # Versorgung und Pufferzelle
-    (["ldo", "c_ldo_in", "c_ldo_out", "d_usb", "d_bckp", "r_bckp"],
-     [(7.4, 4.6, 10.2, 14.4), (5.0, 15.0, 18.6, 19.4), (5.4, 6.0, 10.2, 14.4)]),
+    (["ldo", "c_ldo_in", "c_ldo_out", "d_usb", "d_bckp", "r_bckp", "c_bckp"],
+     [(7.4, 4.6, 10.2, 14.4), (5.0, 15.0, 18.6, 19.4), (5.4, 6.0, 10.2, 14.4),
+      (17.9, 4.6, 25.4, 12.8)]),
 ]
 
 # Jedes GND-Pad (außer am F9P, die hängen am Massefeld darunter) bekommt vor dem Routing einen
@@ -90,9 +90,10 @@ STUB_LENS = (1.0, 1.3, 1.7)
 
 # Netzklassen: HF 50 Ohm (koplanar mit Masse auf In1, JLC 4 Lagen 7628:
 # 0,21 mm Prepreg -> ca. 0,35 mm Breite), Versorgung 0,4 mm, Rest 0,2 mm
-RF_NETS = ["ANT", "RF_IN"]
+# (Netznamen aus dem Schaltplan mit "/" davor, Versorgungssymbole ohne)
+RF_NETS = ["/ANT"]
 RF_WIDTH, RF_CLEAR = 0.35, 0.3
-POWER_NETS = ["+5V_IN", "VBUS", "VIN", "+3V3", "VCC_RF", "ANT_BIAS"]
+POWER_NETS = ["/+5V_IN", "/VBUS", "/VIN", "+3V3", "/VCC_RF", "/ANT_BIAS"]
 POWER_WIDTH = 0.4
 SIGNAL_WIDTH = 0.2
 ZONE_INSET = 0.4
@@ -205,6 +206,22 @@ def add_via(board, net, x, y, size=0.6, drill=0.3):
     v.SetNet(net)
     v.SetLocked(True)
     board.Add(v)
+
+
+def add_track(board, net, a, b, width):
+    t = pcbnew.PCB_TRACK(board)
+    t.SetStart(pt(*a))
+    t.SetEnd(pt(*b))
+    t.SetWidth(mm(width))
+    t.SetLayer(pcbnew.F_Cu)
+    t.SetNet(net)
+    t.SetLocked(True)
+    board.Add(t)
+
+
+def pad_xy(fp, num):
+    p = next(p for p in fp.Pads() if p.GetNumber() == num)
+    return pcbnew.ToMM(p.GetPosition().x) - OX, pcbnew.ToMM(p.GetPosition().y) - OY
 
 
 def courtyard(fp):
@@ -428,6 +445,24 @@ def main():
     for x, y in ((-6.4, -8.9), (6.4, -8.9), (6.4, 8.9), (-6.4, 8.9)):
         ol.Append(mm(OX + U_X + x), mm(OY + U_Y + y))
     board.Add(ka)
+    # Ecken des F9P (Pin-1-Markierung ist eine Masseöffnung an der Unterseite):
+    # dort keine Bahnen und keine Vias auf F.Cu
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            ca = pcbnew.ZONE(board)
+            ca.SetIsRuleArea(True)
+            ca.SetLayer(pcbnew.F_Cu)
+            ca.SetDoNotAllowTracks(True)
+            ca.SetDoNotAllowVias(True)
+            ca.SetDoNotAllowPads(False)
+            ca.SetDoNotAllowZoneFills(False)
+            ca.SetDoNotAllowFootprints(False)
+            ca.SetZoneName("F9P-Ecke frei")
+            ol = ca.Outline()
+            ol.NewOutline()
+            for x, y in ((7.4, 8.0), (8.7, 8.0), (8.7, 11.2), (7.4, 11.2)):
+                ol.Append(mm(OX + U_X + sx * x), mm(OY + U_Y + sy * y))
+            board.Add(ca)
 
     # Massefeld unter dem F9P: Vias zwischen den Masse-Pads (Raster 2,1 mm)
     for i in range(-2, 2):
@@ -435,9 +470,20 @@ def main():
             add_via(board, gnd, U_X + 1.05 + 2.1 * i, U_Y + 1.05 + 2.1 * k)
     # Via-Zaun entlang der HF-Leitung (beidseits, 1 mm Abstand zur Mitte)
     # (u-blox: HF-Leitung beidseits mit Masse-Vias einfassen, RF_IN umgeben)
-    for x, d in ((-20.0, 1.4), (-16.3, 1.35), (-14.9, 1.1)):
+    for x, d in ((-20.0, 1.4), (-17.6, 1.0), (-16.3, 1.0), (-14.9, 1.1)):
         for dy in (-d, d):
             add_via(board, gnd, x, RF_Y + dy)
+
+    # HF-Leitung vorab als gerade 50-Ohm-Bahn SMA -> RF_IN, mit kurzen Stichen zu
+    # ESD-Diode und Bias-Drossel (gesperrt, Freerouting lässt sie liegen)
+    ant = next(p for p in by_tag["gnss"].Pads() if p.GetNumber() == "2").GetNet()
+    sma_xy, rf_xy = pad_xy(by_tag["sma"], "1"), pad_xy(by_tag["gnss"], "2")
+    add_track(board, ant, sma_xy, rf_xy, RF_WIDTH)
+    for tag in ("esd_ant", "l_bias"):
+        fp = by_tag[tag]
+        p = next(p for p in fp.Pads() if p.GetNetCode() == ant.GetNetCode())
+        x, y = pad_xy(fp, p.GetNumber())
+        add_track(board, ant, (x, RF_Y), (x, y), RF_WIDTH)
 
     print("GND-Vias vorab:", fanout_gnd(board, gnd, by_tag))
 
