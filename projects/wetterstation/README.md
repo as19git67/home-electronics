@@ -23,7 +23,7 @@ KiCad-Schaltpläne. Gemeinsam genutzt (siehe [README im Wurzelverzeichnis](../..
 **Stand:** Schaltpläne aller drei Platinen (ERC und Gegenprobe mit KiCad ohne
 Fehler), ESPHome-Konfiguration und eine erste, vollständig geroutete
 Hauptplatine für das Hutschienengehäuse (siehe „Platine“) und das fertige
-Layout des Sensorkopfs. Der Windkopf hat noch kein Layout.
+Layout des Sensorkopfs. Der Windkopf bekommt kein Layout (der VEML7700 sitzt schon im Windrad); Schaltplan und Footprint bleiben als Referenz.
 
 ## Aufbau
 
@@ -77,20 +77,22 @@ Nacharbeiten** in KiCad.
   `esp-hardware:ESP32-WROOM-32UE_Via0.3` (KiCad-Footprint
   `RF_Module:ESP32-WROOM-32UE`, Wärmevias auf 0,3 mm aufgebohrt); gleiche Pinbelegung wie der 32E, eine
   LCSC-Nummer ist noch nicht hinterlegt.
-- Zwei M3-Löcher für die Schraubdome (Ø 3 mm, außen Ø 4,8 mm): 7 mm vom
+- Vier M3-Löcher für die Schraubdome (Ø 3 mm, außen Ø 4,8 mm): H1/H2 7 mm vom
   linken / 16 mm vom unteren und 7 mm vom rechten / 16 mm vom oberen Rand
-  der Innenwand. Sind die Dome spiegelverkehrt, in `tools/make_board.py`
-  (`PLACE`, `hole1`/`hole2`) tauschen.
+  der Innenwand, H3/H4 dieselben Maße gespiegelt (andere Diagonale). Ohne
+  Gehäusezeichnung ist offen, welche Lesart stimmt; benutzt werden nur zwei.
 - `tools/make_board.py` – Kontur, Löcher, Platzierung, Netzklassen
-  (5-V-Zweig 0,5 mm, Lastpfad 24 V der Bewässerung 0,8 mm, sonst 0,25 mm). Läuft mit dem Python von KiCad 10
+  (+5 V und +3,3 V 0,5 mm, Lastpfad 24 V der Bewässerung 0,8 mm, sonst
+  0,25 mm; BMP390, ADS1115 und 74LVC2G17 hängen an +3V3_S hinter einer
+  Ferritperle, weil ihre feinen Pads keine 0,5-mm-Leitung vertragen). Läuft mit dem Python von KiCad 10
   (Modul `pcbnew`) und überschreibt ein Board nur mit `--force`.
 - `tools/route_board.sh` – alles neu erzeugen und mit Freerouting 1.9
-  routen, Übernahme mit `../../tools/import_ses.py`, danach
+  routen (lokal, ohne Cloud-Dienst), Übernahme mit `../../tools/import_ses.py`, danach
   `tools/finish_board.py` (GND-Flächen auf beiden Lagen, Inseln mit Vias
   angebunden). Überschreibt das Board.
 - Stand (mit den Teilen der Gartenbewässerung): alle Verbindungen geroutet
   (Freerouting, 300 Durchgänge, Optimierung bis unter 1 % Verbesserung;
-  dauert hier gut 15 Minuten), DRC ohne Fehler (nur Hinweise zum
+  dauert je nach Lauf 15 bis 50 Minuten), DRC ohne Fehler (nur Hinweise zum
   Bestückungsdruck und zu Wärmefallen mit einem Steg).
 - Bestückungsvarianten: Die Footprints tragen DNP und Variante
   „Bewaesserung“ aus der Netzliste, z. B.
@@ -162,8 +164,10 @@ Booten auf low, das ist für beide der richtige Pegel. ESPHome: [`wetterstation.
 Platine.
 
 - J1 → Sicherung 1 A (1206) → TVS SMBJ5.0CA → Schottky SS34 (Verpolschutz,
-  ca. 0,35 V Abfall) → VIN → 0-Ω-Brücke R1 → +5 V → 47 µF → AP7361C-33E (3,3 V / 1 A, Dropout ca. 0,36 V
-  bei 1 A, wie beim Badheizkörper).
+  ca. 0,35 V Abfall) → VIN → 0-Ω-Brücke R1 → +5 V → 47 µF → AP7361C-33E (3,3 V / 1 A, Dropout ca. 0,34 V
+  bei 1 A, wie beim Badheizkörper). Am Modul 22 µF + 100 nF wie in der
+  Peripherieschaltung von Espressif; Barometer, ADC und Schmitt-Trigger
+  über Ferritperle (+3V3_S, 1 µF).
 - Bei der Gartenbewässerung kommen an J1 24 V; statt R1 ist dann der
   Buck-Wandler LMR16006YQ5 bestückt (siehe dort).
 - **Kabel**: Die WLAN-Spitzen (bis ca. 0,5 A) dürfen die 5 V nicht unter
@@ -211,8 +215,7 @@ BMP390, ADS1115 und SHT45 auf Bus A nicht.
 - Längere Kabel gehen so nicht zuverlässig; dafür wäre ein differentieller
   Treiber (z. B. PCA9615 an beiden Enden) nötig.
 - VEML7700-TT: eigener Footprint `esp-hardware:Vishay_VEML7700-TT`
-  (Padmaße wie im SparkFun-Footprint; **vor der Bestellung mit der
-  Maßzeichnung im Vishay-Datenblatt abgleichen**). Lichtfenster nach oben
+  (Padmaße mit dem Pad-Vorschlag „Top View“ im Vishay-Datenblatt abgeglichen). Lichtfenster nach oben
   unter eine klare, UV-beständige Abdeckung (z. B. PMMA), nicht hinter
   getöntem Kunststoff.
 
@@ -236,9 +239,8 @@ kleinen **Sensorkopf** in einem belüfteten Strahlungsschutz
 Luftdruck misst der **BMP390** auf der Hauptplatine (I²C 0x76, relativ
 ±0,03 hPa): Druck hängt nicht von der Gehäusewärme ab, der Sensor misst also
 auch im Verteiler richtig. Eigener Footprint
-`esp-hardware:Bosch_BMP390_LGA-10_2x2mm` (Padmaße wie in mehreren
-übereinstimmenden offenen KiCad-Bibliotheken; **vor der Bestellung mit dem
-Landing Pattern im Bosch-Datenblatt abgleichen**). Die Öffnung im Deckel
+`esp-hardware:Bosch_BMP390_LGA-10_2x2mm` (Padmaße mit Abb. 26 im
+Bosch-Datenblatt abgeglichen). Die Öffnung im Deckel
 frei lassen, beim Lackieren abdecken. Der Verteiler darf nicht luftdicht
 sein (Druckausgleichselement, verhindert auch Kondenswasser).
 
@@ -301,11 +303,7 @@ Bedrahtet bzw. von Hand: Micro-Fit-Leisten (Hauptplatine), Schraubklemmen
 
 ## Offene Punkte
 
-- J9 (GNSS-Basis) ist im Schaltplan, aber noch nicht im Layout: Lage in
-  `tools/make_board.py` (`PLACE["j_gnss"]`, neben J7 oben rechts) prüfen,
-  dann `tools/route_board.sh` (KiCad 10, Freerouting).
-
-- Lage der Schraubdome (nicht gespiegelt?) und Bauhöhe am Gehäuse prüfen.
-- Layout des Windkopfs.
-- Footprints VEML7700-TT (Windkopf) und BMP390 gegen die Herstellerzeichnungen prüfen.
+- Welche Diagonale der Schraubdome passt und Bauhöhe am Gehäuse prüfen.
+- Abgleich mit den Datenblättern: [`docs/datenblatt-abgleich.md`](docs/datenblatt-abgleich.md)
+  (Footprints BMP390 und VEML7700 geprüft).
 - Umrechnungsfaktoren von Windmesser und Regenwippe der konkreten Geber.

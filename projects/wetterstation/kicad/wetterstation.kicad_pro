@@ -337,6 +337,10 @@
       },
       {
         "netclass": "Versorgung",
+        "pattern": "+3V3"
+      },
+      {
+        "netclass": "Versorgung",
         "pattern": "/BUCK_SW"
       },
       {

@@ -1,6 +1,6 @@
 (footprint "Vishay_VEML7700-TT" (version 20221018) (generator pcbnew)
   (layer "F.Cu")
-  (descr "Vishay VEML7700-TT (Top View), Gehaeuse 6,8 x 2,35 x 3,0 mm, 4 Anschluesse im Raster 1,27 mm an einer Laengsseite. Pins: 1 SCL, 2 VDD, 3 GND, 4 SDA. Padmasse wie im Footprint der SparkFun-KiCad-Bibliothek (VEML7700-TT, CC BY-SA 4.0), Pad 0,7 x 1,6 mm - vor der Bestellung mit der Massszeichnung im Vishay-Datenblatt (Dok. 84286) abgleichen. Lichtfenster oben, Sensor frei nach oben ausrichten.")
+  (descr "Vishay VEML7700-TT (Top View), Gehaeuse 6,8 x 2,35 x 3,0 mm, 4 Anschluesse im Raster 1,27 mm an einer Laengsseite. Pins: 1 SCL, 2 VDD, 3 GND, 4 SDA. Pad 0,7 x 1,6 mm, Raster 1,27 mm wie das Proposed pad layout (Top View) im Vishay-Datenblatt 84286 Rev. 1.8, S. 10 (urspruenglich aus der SparkFun-KiCad-Bibliothek, CC BY-SA 4.0). Lichtfenster oben, Sensor frei nach oben ausrichten.")
   (tags "VEML7700 ambient light sensor Vishay I2C")
   (attr smd)
   (fp_text reference "REF**" (at 0 -2.4) (layer "F.SilkS")

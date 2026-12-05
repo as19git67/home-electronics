@@ -44,7 +44,7 @@ BOARD_W, BOARD_H, CORNER_R = 98.0, 81.0, 2.0
 # --------------------------------------------------------------------------
 MF_Y = -BOARD_H / 2 + 9.2          # Pin-1-Reihe der oberen Stecker
 PLACE = {
-    "j_wk":   (-40.0, MF_Y, 0),       # Windkopf, I²C B (2x2)
+    "j_wk":   (-38.3, MF_Y, 0),       # Windkopf, I²C B (2x2), Platz für Loch H3
     "j_wind": (-27.0, MF_Y, 0),       # Windmesser (2x1)
     "j_rain": (-17.0, MF_Y, 0),       # Regenwippe (2x1)
     "j_th":   (-3.0, MF_Y, 0),        # Sensorkopf, I²C A (2x2)
@@ -65,18 +65,23 @@ PLACE = {
     # 7 mm von links / 16 mm von unten und 7 mm von rechts / 16 mm von oben
     "hole1":  (-49.5 + 7.0, 41.0 - 16.0, 0),
     "hole2":  (49.5 - 7.0, -41.0 + 16.0, 0),
+    # dieselben Maße gespiegelt gelesen (andere Diagonale), falls die Dome
+    # spiegelverkehrt sitzen; es werden nur zwei Löcher benutzt
+    "hole3":  (-49.5 + 7.0, -41.0 + 16.0, 0),
+    "hole4":  (49.5 - 7.0, 41.0 - 16.0, 0),
 }
 
 # Kleinteile werden in diese Bereiche gepackt (x0, y0, x1, y1), der Reihe nach
 GROUPS = [
     # Windkopf-Bus B (unter J8)
-    (["ptc_wk", "esd_wk", "r_sda_b", "r_scl_b"], [(-44.0, -25.5, -33.0, -12.0)]),
+    # (links bleibt Platz für das Loch H3)
+    (["ptc_wk", "esd_wk", "r_sda_b", "r_scl_b"], [(-38.2, -25.5, -31.2, -10.5)]),
     # Reed-Eingänge (unter Windmesser/Regenwippe)
     (["esd_reed", "schmitt", "c_schmitt", "r_pu_wind", "r_s_wind", "c_wind",
       "r_pu_rain", "r_s_rain", "c_rain"],
      [(-31.0, -25.5, -10.0, -14.0)]),
     # Bus A, BMP390 (weit weg von Regler und ESP32), Sensorkopf
-    (["esd_th", "r_sda_a", "r_scl_a", "bmp", "c_bmp", "c_bmp_io"],
+    (["esd_th", "r_sda_a", "r_scl_a", "fb_3v3s", "c_3v3s", "bmp", "c_bmp", "c_bmp_io"],
      [(-8.0, -25.5, 10.0, -16.0)]),
     # ADS1115, SMT50
     (["ptc_smt", "esd_smt", "ads", "c_ads", "r_ain0", "c_ain0", "r_ain1", "c_ain1",
@@ -86,13 +91,13 @@ GROUPS = [
     (["ptc_gnss", "esd_gnss", "r_gnss_rx"], [(39.0, -21.0, 48.0, -10.5)]),
     # ESP32: VDD/EN-Pins liegen oben rechts am Modul
     (["c_esp_vdd", "c_esp_bulk", "r_en", "c_en"], [(26.0, -9.0, 41.0, -2.6)]),
-    (["r_io0", "led", "r_led"], [(16.0, 19.5, 40.0, 24.0)]),
+    (["r_io0", "led", "r_led"], [(16.0, 19.5, 37.5, 24.0)]),   # rechts Loch H4
     # Einspeisung und 3,3-V-Regler unten links (über den unteren Steckern)
     (["f_in", "tvs_in", "d_rev", "c_vin", "r_bypass", "ldo_3v3", "c_5v_bulk", "c_5v_hf",
       "c_ldo_in", "c_ldo_out"],
      [(-33.0, 9.0, -6.0, 26.0)]),
     # Bewässerung: Buck 24 V -> 5 V links
-    (["buck", "c_buck_in", "c_buck_cb", "l_buck", "d_buck", "c_buck_out"],
+    (["buck", "c_buck_in", "r_buck_shdn", "c_buck_cb", "l_buck", "d_buck", "c_buck_out"],
      [(-47.0, -9.0, -35.0, 19.0)]),
     # Relaistreiber und 1-Wire in der Mitte
     (["uln", "r_ow", "ptc_ow", "esd_ow"], [(-33.0, -9.0, -8.0, 7.0)]),
@@ -117,9 +122,10 @@ GND_VIAS = [("bmp", "3", -0.9, 0.0)]
 ZONE_INSET = 0.5
 
 # Breitere Leitungen für die Versorgung (Freerouting übernimmt die Netzklasse)
-# +5V-Zweig 0,5 mm; +3V3 führt an Pads mit 0,5 mm Raster (BMP390, ADS1115),
-# SMT50 und Windkopf brauchen nur wenige mA.
-POWER_NETS = ["+5V", "/BUCK_SW", "/VAC_IN", "/VAC", "/VAC_RET", "/VENTIL1", "/VENTIL2", "/VENTIL3",
+# +5V und +3V3 0,5 mm (Espressif: Versorgung des Moduls mind. 20 mil). Die
+# Bausteine mit 0,5-/0,65-mm-Raster (BMP390, ADS1115, 74LVC2G17) hängen an
+# +3V3_S hinter einer Ferritperle und werden mit 0,25 mm angeschlossen.
+POWER_NETS = ["+5V", "+3V3", "/BUCK_SW", "/VAC_IN", "/VAC", "/VAC_RET", "/VENTIL1", "/VENTIL2", "/VENTIL3",
               "/VENTIL4"]
 POWER_WIDTH = 0.5
 # Lastpfad der Bewässerung (24 V bis 3 A an J1, je Ausgang bis 1,5 A): 0,8 mm

@@ -1,6 +1,6 @@
 (footprint "Bosch_BMP390_LGA-10_2x2mm" (version 20221018) (generator pcbnew)
   (layer "F.Cu")
-  (descr "Bosch BMP390, LGA-10 mit Metalldeckel, 2,0 x 2,0 x 0,75 mm. Pins: 1 VDDIO, 2 SCK, 3 VSS, 4 SDI, 5 SDO, 6 CSB, 7 INT, 8 VSS, 9 VSS, 10 VDD (Draufsicht gegen den Uhrzeigersinn, Pin 1 oben rechts an der Seite mit zwei Pads). Pads 0,25 x 0,275 mm wie in mehreren uebereinstimmenden offenen KiCad-Bibliotheken - vor der Bestellung mit dem Landing Pattern im Bosch-Datenblatt (Kap. 7.2) abgleichen. Oeffnung im Deckel nicht abdecken, kein Kupfer unter dem Gehaeuse ausser den Pads.")
+  (descr "Bosch BMP390, LGA-10 mit Metalldeckel, 2,0 x 2,0 x 0,75 mm. Pins: 1 VDDIO, 2 SCK, 3 VSS, 4 SDI, 5 SDO, 6 CSB, 7 INT, 8 VSS, 9 VSS, 10 VDD (Draufsicht gegen den Uhrzeigersinn, Pin 1 oben rechts an der Seite mit zwei Pads). Pads 0,275 x 0,25 mm (seitlich) bzw. 0,25 x 0,275 mm, Raster 0,5 mm, abgeglichen mit Abb. 26 im Bosch-Datenblatt BST-BMP390-DS002 (Unterseite = Landing Pattern, Kap. 7.2). Oeffnung im Deckel nicht abdecken, kein Kupfer unter dem Gehaeuse ausser den Pads.")
   (tags "BMP390 pressure sensor Bosch LGA")
   (attr smd)
   (fp_text reference "REF**" (at 0 -1.9) (layer "F.SilkS")
