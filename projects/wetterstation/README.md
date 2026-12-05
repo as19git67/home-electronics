@@ -58,7 +58,11 @@ KiCad.
 
 Die CI baut das Projekt wie alle anderen (`ci.conf`): Schaltplan-PDFs,
 ERC/DRC-Berichte, Gerber, Bilder und JLCPCB-Listen der Hauptplatine liegen
-als Artefakt am Workflow-Lauf.
+als Artefakt am Workflow-Lauf. Für die Hauptplatine gibt es dazu je
+Bestückungsvariante (`wetterstation/varianten/Wetterstation/` und
+`…/Bewaesserung/`) ein eigenes Schaltplan-PDF, in dem die nicht bestückten
+Bauteile durchgestrichen sind, eine Stückliste und JLCPCB-Listen. Die Dateien
+aus `fabrication-toolkit/` gelten nur für den Standard-Stand (Wetterstation).
 
 ## Platine (Hauptplatine)
 

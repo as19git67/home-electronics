@@ -378,7 +378,11 @@ def write_schematic(circuit, layout, notes, out_path: Path, project: str,
         f"  (uuid {root_uuid})\n"
         f'  (paper "{paper}")\n'
         f"  (title_block (title {_q(title)}) (rev \"\")"
-        f' (comment 1 "Erzeugt aus {source} - Änderungen im Code machen, nicht hier"))\n'
+        f' (comment 1 "Erzeugt aus {source} - Änderungen im Code machen, nicht hier")'
+        # ${VARIANT}: Name der gewählten Bestückungsvariante (KiCad 10), beim
+        # Standard-Stand leer bzw. per kicad-cli -D VARIANT=... gesetzt
+        + (' (comment 2 "Bestückungsvariante: ${VARIANT}")' if variants else "")
+        + ")\n"
         f"  (lib_symbols\n{lib_txt}\n  )\n"
         + "\n".join(items)
         + '\n  (sheet_instances (path "/" (page "1")))\n)\n'

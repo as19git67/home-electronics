@@ -11,6 +11,13 @@
 #   BOARDS     Projektnamen in kicad/ (Standard: alle kicad/*.kicad_pro)
 #   BOM_CHECK  "datei:board" – eingecheckte JLCPCB-Stückliste gegen die erzeugte prüfen
 #   GERBER_LAYERS  Lagen für die Gerber (Standard: 2 Lagen, siehe unten)
+#   STANDARD_VARIANT  Name des Standard-Stands, wenn der Schaltplan
+#              Bestückungsvarianten hat (Standard: "Standard")
+#
+# Bestückungsvarianten (KiCad 10, Design Variants) werden aus dem Schaltplan
+# gelesen. Dann entsteht je Variante (Standard-Stand eingeschlossen) ein Ordner
+# <platine>/varianten/<variante>/ mit Schaltplan-PDF (nicht bestückte Bauteile
+# durchgestrichen), Stückliste und JLCPCB-Stückliste/Bestückdaten.
 #
 # Umgebung: FT_DIR = Checkout des Plugins „Fabrication Toolkit“ (in der CI
 # gesetzt). Dann läuft es für jede Platine über seine Kommandozeile, mit den
@@ -26,7 +33,7 @@ OUT=$(mkdir -p "${2:-$REPO/out/$NAME}" && cd "${2:-$REPO/out/$NAME}" && pwd)
 SUMMARY=${GITHUB_STEP_SUMMARY:-/dev/null}
 find "$OUT" -mindepth 1 -delete
 
-GENERATE="" GENERATED="" BOARDS="" BOM_CHECK=""
+GENERATE="" GENERATED="" BOARDS="" BOM_CHECK="" STANDARD_VARIANT="Standard"
 GERBER_LAYERS="F.Cu,B.Cu,F.Paste,B.Paste,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts"
 [ -f "$PROJ/ci.conf" ] && . "$PROJ/ci.conf"
 cd "$PROJ"
@@ -104,8 +111,37 @@ for b in $BOARDS; do
   if [ -f "kicad/$b.kicad_pro" ]; then cp "kicad/$b.kicad_pro" "$d/kicad-aktuell/"; fi
 
   if [ -f "kicad/$b.kicad_sch" ]; then
-    kicad-cli sch export pdf -o "$d/$b-schaltplan.pdf" "kicad/$b.kicad_sch"
+    kicad-cli sch export pdf -D "VARIANT=$STANDARD_VARIANT" -o "$d/$b-schaltplan.pdf" "kicad/$b.kicad_sch"
     kicad-cli sch erc --format report --severity-all -o "$d/$b-erc.rpt" "kicad/$b.kicad_sch" || true
+    varianten=$(python3 - "kicad/$b.kicad_sch" <<'PY'
+import re, sys
+text = open(sys.argv[1], encoding="utf-8").read()
+print(" ".join(sorted(set(re.findall(r'\(variant\s+\(name "([^"\s]+)"\)', text)))))
+PY
+)
+    if [ -n "$varianten" ]; then
+      echo "== $NAME: Bestückungsvarianten für $b: $STANDARD_VARIANT (Standard) $varianten"
+      echo "$b: je Bestückungsvariante Schaltplan-PDF und Stücklisten in \`$b/varianten/\` ($STANDARD_VARIANT, $varianten)." >> "$SUMMARY"
+      for v in "" $varianten; do
+        label=${v:-$STANDARD_VARIANT}
+        vd="$d/varianten/$label"
+        mkdir -p "$vd"
+        if [ -n "$v" ]; then set -- --variant "$v"; else set --; fi
+        # ${VARIANT} im Schriftfeld: beim Standard-Stand leer, daher setzen
+        kicad-cli sch export pdf "$@" -D "VARIANT=$label" -o "$vd/$b-$label-schaltplan.pdf" "kicad/$b.kicad_sch" >/dev/null
+        kicad-cli sch export bom "$@" --exclude-dnp --group-by "Value,Footprint,LCSC" \
+          --fields 'Reference,Value,Footprint,LCSC,${QUANTITY}' --labels 'Referenz,Wert,Footprint,LCSC,Anzahl' \
+          -o "$vd/$b-$label-stueckliste.csv" "kicad/$b.kicad_sch" >/dev/null
+        if [ -f "kicad/$b.kicad_pcb" ]; then
+          if [ -n "$v" ]; then
+            python3 "$REPO/tools/export_jlcpcb.py" "kicad/$b.kicad_pcb" "$vd" "$v"
+          else
+            python3 "$REPO/tools/export_jlcpcb.py" "kicad/$b.kicad_pcb" "$vd"
+            for k in bom cpl; do mv "$vd/$b-$k-jlcpcb.csv" "$vd/$b-$label-$k-jlcpcb.csv"; done
+          fi
+        fi
+      done
+    fi
   fi
   [ -f "kicad/$b.kicad_pcb" ] || continue
   kicad-cli pcb drc --schematic-parity --format report --severity-all -o "$d/$b-drc.rpt" "kicad/$b.kicad_pcb" || true
