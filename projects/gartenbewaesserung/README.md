@@ -100,11 +100,15 @@ Teile sind bei der Bewässerung nicht bestückt.
 
 ## Schaltungsteile
 
-**Versorgung 24 V.** LMR16006YQ5 (TI, 4–60 V Eingang, 0,6 A, feste 5 V,
-0,7 MHz, SOT-23-6) mit 22 µH, Freilaufdiode B360 und 22 µF; reicht für den
-ESP32 mit WLAN-Spitzen (ca. 0,5 A an 5 V) und die Sensoren. 60 V
-Eingangsspannung, damit die TVS-Diode (SMBJ28CA, klemmt bei Spitzen bis gut
-40 V) den Regler sicher schützt. An VIN zusätzlich 10 µF/50 V. Bei einer
+**Versorgung 24 V.** LMR16006YQ5 (TI LMR16006Y-Q1, bestellbar als
+LMR16006YQ5DDCRQ1: 4–40 V Eingang, Spitzen bis 65 V, 0,6 A, feste 5 V,
+2,1 MHz, SOT-23-6) mit 6,8 µH (Sättigungsstrom mind. 1,6 A), Freilaufdiode
+B360, 22 µF am Ausgang, 2,2 µF/50 V am Eingang und SHDN über 100 kΩ an VIN,
+alles wie im Datenblatt. Reicht für den ESP32 mit WLAN-Spitzen (ca. 0,5 A an
+5 V) und die Sensoren. Die TVS-Diode SMBJ28CA klemmt Spitzen bei gut 45 V,
+also unter den 65 V, die der Regler kurzzeitig verträgt. An VIN zusätzlich
+10 µF/50 V. Abgleich mit den Datenblättern:
+[`../wetterstation/docs/datenblatt-abgleich.md`](../wetterstation/docs/datenblatt-abgleich.md). Bei einer
 GNSS-Basis an J9 (bei der Bewässerung nicht vorgesehen) würde der Buck knapp.
 
 **Relais (ULN2003A).** Für 24-V-Koppelrelais auf der Hutschiene (Spule

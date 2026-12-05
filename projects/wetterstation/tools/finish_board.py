@@ -35,7 +35,9 @@ def remove_dangling(board):
 
 
 def stitch_islands(board):
-    """GND-Inseln auf F.Cu ohne Via/THT-Pad mit je einem Via zur B.Cu-Fläche verbinden."""
+    """GND-Inseln ohne Via mit je einem Via zur Fläche der anderen Lage verbinden
+    (auf beiden Lagen; eine Insel, die nur an einem THT-Pad hängt, gilt sonst
+    im DRC als „starved thermal“)."""
     import math
     mm = pcbnew.FromMM
     gnd = board.FindNet("GND")
@@ -43,12 +45,15 @@ def stitch_islands(board):
     zB = [z for z in board.Zones() if not z.GetIsRuleArea() and z.GetLayer() == pcbnew.B_Cu][0]
     fF, fB = zF.GetFilledPolysList(pcbnew.F_Cu), zB.GetFilledPolysList(pcbnew.B_Cu)
 
-    def has_via(o):
+    def has_via(o, layer):
         for t in board.GetTracks():
             if t.GetClass() == "PCB_VIA" and t.GetNetCode() == gnd.GetNetCode() and o.PointInside(t.GetPosition()):
                 return True
-        return any(p.GetNetCode() == gnd.GetNetCode() and p.GetAttribute() == pcbnew.PAD_ATTRIB_PTH
-                   and o.PointInside(p.GetPosition()) for f in board.GetFootprints() for p in f.Pads())
+        # auf F.Cu verbindet ein THT-Pad die Insel mit B.Cu; auf B.Cu reicht das
+        # nicht, wenn die Insel nur an diesem Pad hängt
+        return layer == pcbnew.F_Cu and any(
+            p.GetNetCode() == gnd.GetNetCode() and p.GetAttribute() == pcbnew.PAD_ATTRIB_PTH
+            and o.PointInside(p.GetPosition()) for f in board.GetFootprints() for p in f.Pads())
 
     def inner(ps, pt, r):
         return ps.Contains(pt) and all(
@@ -56,9 +61,12 @@ def stitch_islands(board):
             for k in range(16))
 
     added = 0
-    for i in range(fF.OutlineCount()):
-        o = fF.Outline(i)
-        if has_via(o):
+    islands = [(fF.Outline(i), pcbnew.F_Cu) for i in range(fF.OutlineCount())]
+    if fB.OutlineCount() > 1:     # B.Cu: alles außer der Hauptfläche
+        big = max(range(fB.OutlineCount()), key=lambda i: fB.Outline(i).Area())
+        islands += [(fB.Outline(i), pcbnew.B_Cu) for i in range(fB.OutlineCount()) if i != big]
+    for o, layer in islands:
+        if has_via(o, layer):
             continue
         bb, done = o.BBox(), False
         y = bb.GetTop()
@@ -94,7 +102,9 @@ def main():
         z.SetAssignedPriority(prio)
         z.SetLocalClearance(pcbnew.FromMM(0.3))
         z.SetMinThickness(pcbnew.FromMM(0.25))
-        z.SetPadConnection(pcbnew.ZONE_CONNECTION_THERMAL)
+        # SMD-Pads voll angebunden (sonst bleibt an engen Stellen nur ein Steg),
+        # THT-Pads mit Wärmefalle
+        z.SetPadConnection(pcbnew.ZONE_CONNECTION_THT_THERMAL)
         z.SetThermalReliefGap(pcbnew.FromMM(0.3))
         z.SetThermalReliefSpokeWidth(pcbnew.FromMM(0.4))
         z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)

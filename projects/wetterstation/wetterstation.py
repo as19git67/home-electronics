@@ -207,7 +207,8 @@ def power_input(vin, v5, v3v3, gnd):
     Sicherung -> TVS (Spitzen vom Kabel) -> Schottky SS34 gegen Verpolung
     (~0,35 V Abfall) = VIN.
     Wetterstation: 0-Ω-Brücke VIN -> +5 V, Buck unbestückt.
-    Bewässerung: Buck LMR16006YQ5 (4–60 V, 0,6 A, fest 5 V, 0,7 MHz) VIN -> +5 V,
+    Bewässerung: Buck LMR16006YQ5 (TI SNVSAC1: 4–40 V, Spitzen bis 65 V, 0,6 A,
+      fest 5 V, 2,1 MHz; bestellbar als LMR16006YQ5DDCRQ1) VIN -> +5 V,
       Brücke unbestückt; Sicherung 3 A, TVS SMBJ28CA statt SMBJ5.0CA.
     +5 V -> 47 µF Puffer -> AP7361C-33E (3,3 V / 1 A, Dropout ~0,36 V bei 1 A).
     5-V-Kabel kurz halten bzw. >= 0,75 mm², sonst sackt die Spannung bei den
@@ -233,11 +234,16 @@ def power_input(vin, v5, v3v3, gnd):
     r_br = resistor("r_bypass", "0R", FP_R1206)
     r_br[1, 2] += vin, v5
 
-    # Bewässerung: Buck-Wandler 24 V -> 5 V (Werte nach Datenblatt LMR16006Y)
+    # Bewässerung: Buck-Wandler 24 V -> 5 V (Werte nach Datenblatt LMR16006Y-Q1,
+    # SNVSAC1: Cin 2,2 µF 50 V, CBOOT 100 nF, Spule 6,8 µH / 1,6 A, Diode 0,5–1 A
+    # mit 25 % Reserve über VIN max., SHDN über 100k an VIN)
     buck = Part("Regulator_Switching", "LMR16006YQ5", tag="buck", value="LMR16006YQ5")
-    sw, cb = Net("BUCK_SW"), Net("BUCK_CB")
+    buck.fields["MPN"] = "LMR16006YQ5DDCRQ1"
+    sw, cb, shdn = Net("BUCK_SW"), Net("BUCK_CB"), Net("BUCK_SHDN")
     buck["VIN"] += vin
-    buck["~{SHDN}"] += vin       # immer an
+    buck["~{SHDN}"] += shdn      # immer an, laut Datenblatt über 100k an VIN
+    r_sh = resistor("r_buck_shdn", "100k")
+    r_sh[1, 2] += vin, shdn
     buck["GND"] += gnd
     buck["SW"] += sw
     buck["CB"] += cb
@@ -249,7 +255,7 @@ def power_input(vin, v5, v3v3, gnd):
     d_fw = Part("Diode", "B360", tag="d_buck", value="B360", footprint="Diode_SMD:D_SMA")
     d_fw["A"] += gnd
     d_fw["K"] += sw
-    ind = Part("Device", "L", tag="l_buck", value="22uH 1.5A",
+    ind = Part("Device", "L", tag="l_buck", value="6.8uH Isat>=1.6A",
                footprint="Inductor_SMD:L_Changjiang_FNR5040S")
     ind[1, 2] += sw, v5
     c_bout = cap("c_buck_out", "22uF", FP_C0805)
@@ -273,7 +279,8 @@ def power_input(vin, v5, v3v3, gnd):
 def esp32_module(v5, v3v3, gnd, gpio):
     """
     ESP32-WROOM-32UE (wie der 32E beim Badheizkörper, aber mit U.FL-Buchse für
-    eine externe Antenne; gleiche Pins): EN 10k + 1 µF, IO0 10k Pull-up,
+    eine externe Antenne; gleiche Pins): 3V3 mit 22 µF + 100 nF und EN 10k + 1 µF
+    wie die Peripherieschaltung im Espressif-Datenblatt (v2.1, S. 39), IO0 10k Pull-up,
     Programmierleiste 1:1 zum Waveshare-FT232-Modul, Zusatzanschluss
     5 V / frei / GND / IO0 zum Flashen ohne Netzteil. Strapping-Pins
     IO2, IO5, IO12, IO15 bleiben frei. U.FL-Buchse zur Platinenkante.
@@ -300,7 +307,7 @@ def esp32_module(v5, v3v3, gnd, gpio):
 
     c_vdd = cap("c_esp_vdd", "100nF")
     c_vdd[1, 2] += v3v3, gnd
-    c_bulk = cap("c_esp_bulk", "10uF", FP_C0805)
+    c_bulk = cap("c_esp_bulk", "22uF", FP_C0805)   # Espressif: 22 µF + 100 nF an 3V3
     c_bulk[1, 2] += v3v3, gnd
     r_en = resistor("r_en", "10k")
     r_en[1, 2] += v3v3, en
@@ -321,6 +328,20 @@ def esp32_module(v5, v3v3, gnd, gpio):
     boot[3, 4] += gnd, io0
 
 
+def sensor_supply(v3v3, v3s, gnd):
+    """
+    +3V3_S für die Bausteine mit 0,5-/0,65-mm-Raster (BMP390, ADS1115,
+    74LVC2G17) über eine Ferritperle: Die Hauptleitung +3V3 kann so breit
+    geführt werden, wie Espressif es für die Modulversorgung verlangt
+    (mind. 20 mil), und Barometer und ADC bekommen eine ruhigere Versorgung.
+    """
+    fb = Part("Device", "FerriteBead_Small", tag="fb_3v3s", value="BLM18PG221SN1",
+              footprint="Inductor_SMD:L_0603_1608Metric")
+    fb[1, 2] += v3v3, v3s
+    c = cap("c_3v3s", "1uF")
+    c[1, 2] += v3s, gnd
+
+
 def status_led(gpio, gnd):
     """Grüne LED an GPIO4 (high = an), ca. 1 mA – reicht im Gehäuse zur Kontrolle."""
     r = resistor("r_led", "1k")
@@ -330,7 +351,7 @@ def status_led(gpio, gnd):
     r[2].net.name = "LED_A"
 
 
-def reed_inputs(v3v3, gnd, wind_line, out_wind, out_rain):
+def reed_inputs(v3v3, v3s, gnd, wind_line, out_wind, out_rain):
     """
     Reed-Kontakte schalten nach GND. Je Eingang:
       10k Pull-up an der Leitung (Kontaktstrom ~0,3 mA), 1k in Reihe,
@@ -349,10 +370,10 @@ def reed_inputs(v3v3, gnd, wind_line, out_wind, out_rain):
     esd("esd_reed", wind_line, rain_line, v3v3, gnd)
 
     u = LVC2G17(tag="schmitt", value="74LVC2G17")
-    u["VCC"] += v3v3
+    u["VCC"] += v3s
     u["GND"] += gnd
     c_u = cap("c_schmitt", "100nF")
-    c_u[1, 2] += v3v3, gnd
+    c_u[1, 2] += v3s, gnd
     for name, line, inp, out in (("wind", wind_line, "1A", "1Y"), ("rain", rain_line, "2A", "2Y")):
         r_pu = resistor(f"r_pu_{name}", "10k")
         r_pu[1, 2] += v3v3, line
@@ -366,7 +387,7 @@ def reed_inputs(v3v3, gnd, wind_line, out_wind, out_rain):
     u["2Y"] += out_rain
 
 
-def i2c_local(v3v3, gnd, sda, scl):
+def i2c_local(v3v3, v3s, gnd, sda, scl):
     """
     I²C-Bus A (100 kHz): BMP390 und ADS1115 auf der Platine, Sensorkopf über
     ein kurzes Kabel (bis ca. 2 m, 4 Adern). 4,7k Pull-ups, ESD am Stecker.
@@ -379,9 +400,9 @@ def i2c_local(v3v3, gnd, sda, scl):
     # Luftdruck: im Gehäuse unkritisch (Druck hängt nicht von der Gehäusewärme ab),
     # Gehäuse braucht aber einen Druckausgleich (Membranventil).
     bmp = BMP390(tag="bmp", value="BMP390")
-    bmp["VDD"] += v3v3
-    bmp["VDDIO"] += v3v3
-    bmp["CSB"] += v3v3          # CSB high = I²C
+    bmp["VDD"] += v3s
+    bmp["VDDIO"] += v3s
+    bmp["CSB"] += v3s           # CSB high = I²C
     bmp["SDO"] += gnd           # Adresse 0x76
     for gp in bmp["VSS"]:
         gp += gnd
@@ -390,14 +411,14 @@ def i2c_local(v3v3, gnd, sda, scl):
     bmp["INT"] += NC  # noqa: F821
     for tag in ("c_bmp", "c_bmp_io"):   # je 100 nF an VDD und VDDIO (Datenblatt)
         c = cap(tag, "100nF")
-        c[1, 2] += v3v3, gnd
+        c[1, 2] += v3s, gnd
 
     j = microfit("j_th", "2x2", "Sensorkopf")
     j[1, 2, 3, 4] += v3v3, sda, gnd, scl
     esd("esd_th", sda, scl, v3v3, gnd)
 
 
-def adc_smt50(v5, v3v3, gnd, sda, scl):
+def adc_smt50(v5, v3v3, v3s, gnd, sda, scl):
     """
     TRUEBNER SMT50: Versorgung 3,3–30 V (~3 mA), Ausgänge 0–3 V,
     Ausgangswiderstand 10 kΩ, nach 300 ms stabil.
@@ -421,14 +442,14 @@ def adc_smt50(v5, v3v3, gnd, sda, scl):
     esd("esd_smt", moist, temp, v3v3, gnd)
 
     ads = Part("Analog_ADC", "ADS1115IDGS", tag="ads", value="ADS1115")
-    ads["VDD"] += v3v3
+    ads["VDD"] += v3s
     ads["GND"] += gnd
     ads["ADDR"] += gnd            # Adresse 0x48
     ads["SDA"] += sda
     ads["SCL"] += scl
     ads[2] += NC  # noqa: F821   ALERT/RDY
     c = cap("c_ads", "100nF")
-    c[1, 2] += v3v3, gnd
+    c[1, 2] += v3s, gnd
 
     def rc(tag, src, dst):
         r = resistor(f"r_{tag}", "1k")
@@ -652,8 +673,10 @@ def onewire(v3v3, gnd, dq):
 
 
 def mounting_holes():
-    # Zwei Schraubdome im Hutschienengehäuse (diagonal, Ø 3 mm, außen Ø 4,8 mm)
-    for i in range(1, 3):
+    # Schraubdome im Hutschienengehäuse (diagonal, Ø 3 mm, außen Ø 4,8 mm).
+    # Ob die Maße gespiegelt gelesen wurden, ist offen: Löcher für beide
+    # Diagonalen (H1/H2 wie gemessen, H3/H4 gespiegelt), es werden zwei benutzt.
+    for i in range(1, 5):
         Part("Mechanical", "MountingHole", tag=f"hole{i}", value="Befestigung",
              footprint="MountingHole:MountingHole_3.2mm_M3")
 
@@ -662,8 +685,9 @@ def build_main():
     gnd = Net("GND")
     v5 = Net("+5V")
     v3v3 = Net("+3V3")
+    v3s = Net("+3V3_S")
     vin = Net("VIN")
-    for n in (gnd, v5, v3v3, vin):
+    for n in (gnd, v5, v3v3, v3s, vin):
         n.drive = POWER
     sda_a, scl_a = Net("IO21_SDA_A"), Net("IO22_SCL_A")
     sda_b, scl_b = Net("IO32_SDA_B"), Net("IO33_SCL_B")
@@ -685,10 +709,11 @@ def build_main():
         "IO25": outs[0], "IO27": ow,
         "IO2": ac[0], "IO12": ac[1],
     })
+    sensor_supply(v3v3, v3s, gnd)
     status_led(led, gnd)
-    reed_inputs(v3v3, gnd, wind_line, wind, rain)
-    i2c_local(v3v3, gnd, sda_a, scl_a)
-    ain3 = adc_smt50(v5, v3v3, gnd, sda_a, scl_a)
+    reed_inputs(v3v3, v3s, gnd, wind_line, wind, rain)
+    i2c_local(v3v3, v3s, gnd, sda_a, scl_a)
+    ain3 = adc_smt50(v5, v3v3, v3s, gnd, sda_a, scl_a)
     windkopf_link(v3v3, gnd, sda_b, scl_b)
     gnss_link(v5, v3v3, gnd, gnss_tx, gnss_rx)
     relay_driver(vin, gnd, relays)
@@ -815,8 +840,12 @@ MAIN_LAYOUT = {
     "ldo_3v3":   g(66, 18, 0, "A"),
     "c_ldo_in":  g(57, 21, 0),
     "c_ldo_out": g(76, 21, 0),
+    "fb_3v3s":   g(84, 18, 90, "A"),
+    "c_3v3s":    g(90, 21, 0),
     "hole1":     g(206, 152, 0, "R"),
     "hole2":     g(212, 152, 0, "R"),
+    "hole3":     g(218, 152, 0, "R"),
+    "hole4":     g(224, 152, 0, "R"),
     # Reed-Eingänge (links Mitte)
     "j_wind":     g(8, 41, 0, True, "A"),
     "j_rain":     g(8, 47, 0, True, "A"),
@@ -881,6 +910,7 @@ MAIN_LAYOUT = {
     "c_buck_cb":  g(203, 17, 0),
     "d_buck":     g(206, 27, 90, "A"),
     "l_buck":     g(213, 20, 90, "A"),
+    "r_buck_shdn": g(184, 28, 0),
     "c_buck_out": g(221, 24, 0),
     # Relais
     "uln":        g(192, 52, 0, "A"),
@@ -929,7 +959,7 @@ MAIN_LAYOUT = {
 # „Bewaesserung“ nennt nur die Abweichungen.
 # ---------------------------------------------------------------------------
 IRRIGATION_ONLY = [
-    "buck", "c_buck_in", "c_buck_cb", "d_buck", "l_buck", "c_buck_out",
+    "buck", "c_buck_in", "c_buck_cb", "d_buck", "l_buck", "c_buck_out", "r_buck_shdn",
     "uln", "j_rel",
     "r_pd_out1", "drv_out1", "c_drv_out1", "r_g_out1", "r_gs_out1", "q_out1", "d_out1",
     "j_out",
