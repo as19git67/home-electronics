@@ -48,14 +48,6 @@ volatile uint32_t* ccr(TIM_TypeDef* t, uint8_t ch) {
   }
 }
 
-void set_af(board::Pin p, uint8_t af) {
-  GPIO_TypeDef* g = gpio::port(p);
-  const uint32_t idx = p.n >> 3, sh = (p.n & 7u) * 4;
-  g->AFR[idx] = (g->AFR[idx] & ~(0xFu << sh)) | (uint32_t{af} << sh);
-  g->OSPEEDR |= 2u << (2 * p.n);  // schnell
-  gpio::set_mode(p, 2);
-}
-
 void pwm_init(const Channel& c) {
   TIM_TypeDef* t = c.tim;
   t->CR1 = 0;
@@ -79,6 +71,7 @@ uint8_t read_hall(const board::Motor& m) {
 }
 
 uint32_t g_now_us = 0;
+volatile uint32_t g_ticks = 0;
 
 }  // namespace
 
@@ -89,9 +82,9 @@ void motor_hw::init() {
 
   for (int i = 0; i < motors::kCount; ++i) {
     const board::Motor& m = *kBoard[i];
-    for (board::Pin p : m.hall) gpio::input(p, gpio::Pull::kUp);  // Hall-Ausgänge Open-Drain (ANNAHME)
+    for (board::Pin p : m.hall) gpio::input(p, gpio::Pull::kNone);  // 4,7k Pull-ups auf der Platine
     pwm_init(kCh[i]);
-    for (int ph = 0; ph < 3; ++ph) set_af(m.pwm[ph], kCh[i].af[ph]);
+    for (int ph = 0; ph < 3; ++ph) gpio::alternate(m.pwm[ph], kCh[i].af[ph]);
   }
 
   // Treiber wecken: der Abwärtswandler im DRV8316 versorgt die Hall-Sensoren.
@@ -108,9 +101,12 @@ void motor_hw::init() {
   TIM6->CR1 = TIM_CR1_CEN;
 }
 
+uint32_t motor_hw::tick_count() { return g_ticks; }
+
 extern "C" void TIM6_DAC_IRQHandler() {
   TIM6->SR = ~TIM_SR_UIF;
   g_now_us += kTickUs;
+  g_ticks = g_ticks + 1;
   uint8_t hall[motors::kCount];
   bool fault[motors::kCount];
   float duty[motors::kCount][3];

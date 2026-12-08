@@ -2,6 +2,7 @@
 #include "board.hpp"
 #include "gpio.hpp"
 #include "hal.hpp"
+#include "hal_target.hpp"
 
 namespace {
 // ANNAHME (offen, siehe docs/hauptplatine.md): In Ruhe sitzt der Magnet der
@@ -34,3 +35,13 @@ void hal::set_motors_allowed(bool allowed) {
     gpio::write(board::kDrvEnable, false);
   }
 }
+
+namespace {
+volatile bool g_power_off = false;
+}
+
+void hal::set_charger_enabled(bool enabled) { gpio::write(board::kChgOff, !enabled); }
+
+void hal::request_power_off() { g_power_off = true; }
+
+bool hal_target::power_off_requested() { return g_power_off; }

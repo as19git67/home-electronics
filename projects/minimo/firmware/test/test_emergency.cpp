@@ -103,6 +103,20 @@ static void service_not_ready_nicht_von_ros_loeschbar() {
   CHECK(l.motors_allowed());
 }
 
+static void kippen_meldet_lift_mit_sperre() {
+  Logic l;
+  l.high_level(0, 0, kHighLevel);
+  l.update(10, kFree);
+  CHECK(l.motors_allowed());
+  l.update(20, {false, 0, true});
+  CHECK(l.reasons() == (kLift | kLatch));
+  l.update(30, kFree);
+  CHECK(l.reasons() == kLatch);
+  l.high_level(40, 0, kLatch);
+  l.update(50, kFree);
+  CHECK(l.motors_allowed());
+}
+
 int main() {
   ohne_ros_keine_motoren();
   heartbeat_gibt_frei_und_timeout_sperrt();
@@ -111,6 +125,7 @@ int main() {
   anheben_entprellt();
   ros_meldet_eigenen_notaus();
   service_not_ready_nicht_von_ros_loeschbar();
+  kippen_meldet_lift_mit_sperre();
   if (failures) {
     std::printf("%d Fehler\n", failures);
     return EXIT_FAILURE;

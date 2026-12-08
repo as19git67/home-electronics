@@ -9,6 +9,8 @@
 // - ROS sendet etwa alle 0,5 s [add, clear]; bleibt das 1 s aus (oder kam
 //   noch nie), gilt TIMEOUT_HIGH_LEVEL.
 // - Physische Gründe (STOP, LIFT, LIFT_MULTIPLE) setzen zusätzlich LATCH.
+// - Kippen (IMU, sensors::Tilt) meldet LIFT: v2 kennt keinen eigenen Grund
+//   dafür, und für ROS ist beides "Mäher nicht auf dem Boden".
 //   Der Grund selbst verschwindet, wenn der Sensor wieder frei ist, LATCH
 //   bleibt, bis ROS ihn löscht (clear enthält LATCH).
 // - SERVICE_NOT_READY kann ROS nicht löschen.
@@ -39,6 +41,7 @@ constexpr uint32_t kLiftDelayUs = 100'000;
 struct Sensors {
   bool stop;            // Stopptaste (Hall PE2) oder DRVOFF von außen (Not-Aus-Stecker)
   uint8_t lifted;       // Zahl der Säulen-Sensoren, die Anheben melden
+  bool tilted = false;  // IMU: zu stark gekippt (bereits entprellt)
 };
 
 class Logic {
@@ -62,6 +65,7 @@ class Logic {
     uint16_t physical = 0;
     if (s.stop) physical |= kStop;
     if (lift_confirmed) physical |= s.lifted >= 2 ? (kLift | kLiftMultiple) : kLift;
+    if (s.tilted) physical |= kLift;
     constexpr uint16_t kPhysical = kStop | kLift | kLiftMultiple;
     apply(physical ? static_cast<uint16_t>(physical | kLatch) : 0,
           static_cast<uint16_t>(kPhysical & ~physical));

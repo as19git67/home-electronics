@@ -6,6 +6,8 @@ add_executable(minimo-firmware
   src/target/sio_uart.cpp
   src/target/hal_target.cpp
   src/target/motor_hw.cpp
+  src/target/analog_hw.cpp
+  src/target/imu_hw.cpp
   ${cmsis_device_g4_SOURCE_DIR}/Source/Templates/system_stm32g4xx.c
   ${cmsis_device_g4_SOURCE_DIR}/Source/Templates/gcc/startup_stm32g474xx.s)
 

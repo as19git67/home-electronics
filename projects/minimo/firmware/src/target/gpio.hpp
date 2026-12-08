@@ -52,4 +52,21 @@ inline void input(board::Pin p, Pull pull) {
   set_mode(p, 0);
 }
 
+// Alternativfunktion (schnelle Flanken), z. B. Timer- oder SPI-Pins
+inline void alternate(board::Pin p, uint8_t af) {
+  clock_on(p);
+  GPIO_TypeDef* g = port(p);
+  const uint32_t idx = p.n >> 3, sh = (p.n & 7u) * 4;
+  g->AFR[idx] = (g->AFR[idx] & ~(0xFu << sh)) | (uint32_t{af} << sh);
+  g->OSPEEDR |= 2u << (2 * p.n);
+  set_mode(p, 2);
+}
+
+// Analogeingang (ADC)
+inline void analog(board::Pin p) {
+  clock_on(p);
+  set_pull(p, Pull::kNone);
+  set_mode(p, 3);
+}
+
 }  // namespace gpio

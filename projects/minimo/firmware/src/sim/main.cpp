@@ -2,7 +2,12 @@
 // des xbot_framework. Sensoren kommen zeilenweise über stdin:
 //   stop 0|1      Stopptaste
 //   lift <n>      Zahl der angehobenen Säulen
-// Auf stdout steht jede Änderung der Motorfreigabe ("motors 0|1").
+//   dock 0|1      auf der Ladestation
+//   bat <V>       Akkuspannung setzen
+//   temp <°C>     Akkutemperatur
+//   tilt <Grad>   Neigung (IMU)
+// Auf stdout steht jede Änderung der Motorfreigabe ("motors 0|1") und der
+// Tiefentladeschutz ("poweroff").
 // Die drei Motoren sind durch motor::Model nachgebildet; ein eigener Thread
 // ruft den Regeltakt wie der Timer-Interrupt auf dem STM32 mit 10 kHz auf.
 #include <chrono>
@@ -16,6 +21,9 @@
 
 #include "diff_drive_service.hpp"
 #include "emergency_service.hpp"
+#include "imu_service.hpp"
+#include "power_service.hpp"
+#include "sensors.hpp"
 #include "hal_sim.hpp"
 #include "motor_model.hpp"
 #include "motors.hpp"
@@ -46,6 +54,17 @@ void motor_loop() {
   }
 }
 
+void sensor_loop() {
+  uint32_t now_us = 0;
+  auto next = std::chrono::steady_clock::now();
+  for (;;) {
+    now_us += sensors::kPeriodUs;
+    sensors::update(now_us);
+    next += std::chrono::microseconds(sensors::kPeriodUs);
+    std::this_thread::sleep_until(next);
+  }
+}
+
 }  // namespace
 
 int main(int argc, char** argv) {
@@ -55,9 +74,14 @@ int main(int argc, char** argv) {
   static EmergencyService emergency{1};
   static DiffDriveService diff_drive{2};
   static MowerService mower{3};
+  static ImuService imu{4};
+  static PowerService power{5};
   emergency.start();
   diff_drive.start();
   mower.start();
+  imu.start();
+  power.start();
+  std::thread(sensor_loop).detach();
   std::thread(motor_loop).detach();
   if (!xbot::service::Io::start(bind_ip)) {
     std::fprintf(stderr, "Io::start(%s) fehlgeschlagen\n", bind_ip);
@@ -67,10 +91,14 @@ int main(int argc, char** argv) {
   std::fflush(stdout);
 
   std::string cmd;
-  int value = 0;
+  float value = 0;
   while (std::cin >> cmd >> value) {
     if (cmd == "stop") sim::set_stop(value != 0);
     if (cmd == "lift") sim::set_lifted(static_cast<uint8_t>(value));
+    if (cmd == "dock") sim::set_docked(value != 0);
+    if (cmd == "bat") sim::set_battery_voltage(value);
+    if (cmd == "temp") sim::set_battery_temp(value);
+    if (cmd == "tilt") sim::set_tilt_deg(value);
   }
   // Ohne Aufräumen beenden: die Dienst-Threads laufen noch.
   std::fflush(stdout);

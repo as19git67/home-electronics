@@ -4,6 +4,7 @@
 #include <xbot-service/portable/system.hpp>
 
 #include "motors.hpp"
+#include "sensors.hpp"
 
 namespace {
 constexpr uint32_t kCmdTimeoutUs = 10'000'000;  // wie fw-openmower-v2
@@ -28,6 +29,7 @@ void MowerService::OnMowerSpeedChanged(const float& new_value) {
 }
 
 uint32_t MowerService::OnLoop(uint32_t now_micros, uint32_t) {
+  if (!IsRunning()) return kPublishUs;  // erst nach der Konfiguration durch ROS senden
   if (have_cmd_ && now_micros - last_cmd_us_ > kCmdTimeoutUs) {
     motors::set_target(motors::kMower, 0);
     have_cmd_ = false;
@@ -36,11 +38,11 @@ uint32_t MowerService::OnLoop(uint32_t now_micros, uint32_t) {
   const float rpm = std::fabs(m.speed) * 60.0f / (6.0f * motors::kMowerPolePairs);
   StartTransaction();
   SendMowerStatus(static_cast<uint8_t>(m.status));
-  SendRainDetected(0);  // Regensensor (PE10) folgt
+  SendRainDetected(0);  // Der Minimo hat keinen Regensensor
   SendMowerRunning(m.status == motor::Status::kRunning ? 1 : 0);
   SendMowerESCTemperature(0.0f);
   SendMowerMotorTemperature(0.0f);
-  SendMowerMotorCurrent(0.0f);
+  SendMowerMotorCurrent(sensors::motor_current(motors::kMower));
   SendMowerMotorRPM(rpm);
   CommitTransaction();
   return kPublishUs;

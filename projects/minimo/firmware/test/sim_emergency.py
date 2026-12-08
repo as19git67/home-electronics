@@ -22,6 +22,7 @@ class Sim:
     def __init__(self, exe):
         self.p = subprocess.Popen([exe, BIND], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
         self.motors = None
+        self.lines = []
         # Der Dienst kann schon vor "bereit" die erste Motorfreigabe melden.
         for line in self.p.stdout:
             if line.startswith("motors"):
@@ -34,6 +35,7 @@ class Sim:
 
     def _read(self):
         for line in self.p.stdout:
+            self.lines.append(line.strip())
             if line.startswith("motors"):
                 self.motors = int(line.split()[1])
 

@@ -21,3 +21,8 @@ add_executable(test_motor test_motor.cpp)
 target_include_directories(test_motor PRIVATE ../include)
 target_compile_options(test_motor PRIVATE -Wall -Wextra -Werror)
 add_test(NAME motor COMMAND test_motor)
+
+add_executable(test_charge test_charge.cpp)
+target_include_directories(test_charge PRIVATE ../include)
+target_compile_options(test_charge PRIVATE -Wall -Wextra -Werror)
+add_test(NAME charge COMMAND test_charge)
