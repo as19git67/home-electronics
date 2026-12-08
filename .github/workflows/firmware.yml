@@ -1,0 +1,61 @@
+# Firmware des Minimo (projects/minimo/firmware): Pinbelegung gegen die
+# Hardware prüfen, Logiktests auf dem PC, Build für den STM32G474 und
+# elf/bin/map als Artefakt.
+name: Firmware
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "projects/minimo/firmware/**"
+      - "projects/minimo/hauptplatine.py"
+      - "projects/minimo/docs/pinbelegung-mp2759.md"
+      - ".github/workflows/firmware.yml"
+  pull_request:
+    paths:
+      - "projects/minimo/firmware/**"
+      - "projects/minimo/hauptplatine.py"
+      - "projects/minimo/docs/pinbelegung-mp2759.md"
+      - ".github/workflows/firmware.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: firmware-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  minimo:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: projects/minimo/firmware
+    steps:
+      - uses: actions/checkout@v4
+      - name: Werkzeuge
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q gcc-arm-none-eabi libnewlib-arm-none-eabi libstdc++-arm-none-eabi-newlib
+          arm-none-eabi-gcc --version | head -1
+      - name: Pinbelegung gegen Hardware
+        run: python3 tools/check_pins.py
+      - name: Logiktests (PC)
+        run: |
+          cmake -S test -B build-test
+          cmake --build build-test
+          ctest --test-dir build-test --output-on-failure
+      - name: Build STM32G474
+        run: |
+          cmake -S . -B build -DCMAKE_TOOLCHAIN_FILE=cmake/arm-none-eabi.cmake -DCMAKE_BUILD_TYPE=MinSizeRel
+          cmake --build build
+      - name: Ergebnisse hochladen
+        uses: actions/upload-artifact@v4
+        with:
+          name: minimo-firmware
+          path: |
+            projects/minimo/firmware/build/minimo-firmware.elf
+            projects/minimo/firmware/build/minimo-firmware.bin
+            projects/minimo/firmware/build/minimo-firmware.map
+          retention-days: 30

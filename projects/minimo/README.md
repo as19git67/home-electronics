@@ -25,6 +25,8 @@ stehen in [`bausteine.py`](bausteine.py).
   STM32 (für die Firmware)
 - [`docs/navplatine.md`](docs/navplatine.md) – Nav-Platine mit ZED-F9P:
   Stecker, Antenne, Versorgung, Layout, offene Punkte
+- [`firmware/README.md`](firmware/README.md) – Firmware für den STM32G474:
+  Bewertung der OpenMower-Firmware, Aufbau, Fahrplan, Build
 
 ## Platinen
 
