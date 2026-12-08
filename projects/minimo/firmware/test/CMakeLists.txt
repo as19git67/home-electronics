@@ -3,7 +3,7 @@
 cmake_minimum_required(VERSION 3.22)
 project(minimo_firmware_tests CXX)
 
-set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 enable_testing()
 
@@ -11,3 +11,8 @@ add_executable(test_power test_power.cpp)
 target_include_directories(test_power PRIVATE ../include)
 target_compile_options(test_power PRIVATE -Wall -Wextra -Werror)
 add_test(NAME power COMMAND test_power)
+
+add_executable(test_emergency test_emergency.cpp)
+target_include_directories(test_emergency PRIVATE ../include)
+target_compile_options(test_emergency PRIVATE -Wall -Wextra -Werror)
+add_test(NAME emergency COMMAND test_emergency)

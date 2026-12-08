@@ -7,20 +7,34 @@ App, Kartierung) unverändert läuft.
 
 ## Stand
 
-Grundgerüst: Takt 170 MHz aus HSI16, sicherer Startzustand aller Ausgänge
-(Endstufen aus, Treiber schlafen), Selbsthaltung und Ein/Aus mit geordnetem
-Herunterfahren des Pi, Status-LED. Die Pinbelegung steht in
-[`include/board.hpp`](include/board.hpp) und wird in der CI gegen
-[`../hauptplatine.py`](../hauptplatine.py) und
-[`../docs/pinbelegung-mp2759.md`](../docs/pinbelegung-mp2759.md) geprüft.
+- Takt 170 MHz aus HSI16, sicherer Startzustand aller Ausgänge (Endstufen
+  aus, Treiber schlafen), FreeRTOS.
+- Ein/Aus mit Selbsthaltung und geordnetem Herunterfahren des Pi
+  ([`include/power_logic.hpp`](include/power_logic.hpp)).
+- Netz zum Pi: lwIP mit SLIP auf USART1 (921600 Baud), UDP-Sockets.
+- xbot_framework (Version wie in open_mower_ros v1.5.0) mit eigener Portierung für
+  FreeRTOS/lwIP ([`src/target/xbot_port`](src/target/xbot_port)).
+- **EmergencyService** (Dienst 1): Stopptaste, Not-Aus-Stecker, Anheben,
+  Heartbeat von ROS, Sperre (LATCH) wie in `mower_comms_v2`; ohne ROS bleiben
+  die Endstufen aus ([`include/emergency_logic.hpp`](include/emergency_logic.hpp)).
+- Die Pinbelegung steht in [`include/board.hpp`](include/board.hpp) und wird
+  in der CI gegen [`../hauptplatine.py`](../hauptplatine.py) und
+  [`../docs/pinbelegung-mp2759.md`](../docs/pinbelegung-mp2759.md) geprüft.
+
+Speicher (STM32): rund 40 KB Flash, 64 KB von 96 KB RAM (davon 16 KB
+FreeRTOS-Heap für lwIP, 9 KB Paketpuffer xbot, 9 KB Pbuf-Pool lwIP).
 
 ```sh
-# Build (arm-none-eabi-gcc, CMake ≥ 3.22; CMSIS wird beim Konfigurieren geholt)
+# Build STM32 (arm-none-eabi-gcc, CMake >= 3.22, Python 3 mit venv)
 cmake -S . -B build -DCMAKE_TOOLCHAIN_FILE=cmake/arm-none-eabi.cmake -DCMAKE_BUILD_TYPE=MinSizeRel
-cmake --build build
-# Logiktests auf dem PC
+cmake --build build -j
+# Simulation auf dem PC: dieselben Dienste mit dem Linux-Port des xbot_framework
+cmake -S . -B build-sim && cmake --build build-sim -j
+# Integrationstest: Simulation gegen den Python-Client des xbot_framework
+python3 -m venv /tmp/venv && /tmp/venv/bin/pip install ./build-sim/_deps/xbot_framework-src/xbot_service_interface_py
+/tmp/venv/bin/python test/sim_emergency.py build-sim/minimo-sim build-sim/_deps/om_definitions-src/emergency_service.json
+# Logiktests und Pinprüfung
 cmake -S test -B build-test && cmake --build build-test && ctest --test-dir build-test
-# Pinbelegung prüfen
 python3 tools/check_pins.py
 ```
 
@@ -69,12 +83,35 @@ Pi 4 (open_mower_ros, HARDWARE_PLATFORM=2, mower_comms_v2)
 ## Fahrplan
 
 1. ✓ Grundgerüst, Pinprüfung, Ein/Aus, CI
-2. Transport SLIP + xbot-Dienstsuche gegen `mower_comms_v2` (erst auf einem
-   NUCLEO-G474RE mit Pi, dann auf der Platine)
-3. Motorregelung (ein Rad, dann alle drei), Emergency-Dienst mit Stopptaste,
-   Säulen und Kippen
+2. ✓ Transport SLIP + xbot, EmergencyService, Simulation mit
+   Integrationstest. **Offen:** Test mit echtem Pi und `mower_comms_v2`
+   (erst NUCLEO-G474RE, dann Platine), vor allem die Dienstsuche per
+   Multicast über `sl0`.
+3. Motorregelung (ein Rad, dann alle drei), DiffDrive- und Mower-Dienst,
+   Kippen über die IMU
 4. IMU, Power (Akku, Lader, Ladekontakte), Input, Mower, Summer
 5. GPS-Dienst auf dem Pi, Einrichtung des Pi (`config.txt`, `slattach`)
+
+## Einrichtung des Pi (Netz zum STM32)
+
+```sh
+# /boot/firmware/config.txt: UART3 auf GPIO4/5
+#   dtoverlay=uart3
+# Gerätename von UART3 mit "ls -l /dev/serial* /dev/ttyAMA*" prüfen (hier ttyAMA3 angenommen)
+sudo ldattach -s 921600 SLIP /dev/ttyAMA3   # oder: slattach -p slip -s 921600 /dev/ttyAMA3 &
+sudo ip addr add 10.66.0.1 peer 10.66.0.2 dev sl0
+sudo ip link set sl0 mtu 1500 multicast on up
+```
+
+In `open_mower_ros` dann `HARDWARE_PLATFORM=2` und für `mower_comms_v2`
+den Parameter `bind_ip` auf `10.66.0.1` setzen, damit die Dienstsuche
+(Multicast 233.255.255.0:4242) über `sl0` läuft. Adressen und Baudrate:
+[`src/target/net_config.hpp`](src/target/net_config.hpp). Prüfen:
+`ping 10.66.0.2`.
+
+**Annahme (offen):** Die Säulen-Sensoren melden Anheben mit High (Magnet
+entfernt sich), siehe `kLiftedWhenHigh` in
+[`src/target/hal_target.cpp`](src/target/hal_target.cpp).
 
 ## Einrichtung des Pi (Ein/Aus)
 
