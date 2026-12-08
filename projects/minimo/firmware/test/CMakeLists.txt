@@ -16,3 +16,8 @@ add_executable(test_emergency test_emergency.cpp)
 target_include_directories(test_emergency PRIVATE ../include)
 target_compile_options(test_emergency PRIVATE -Wall -Wextra -Werror)
 add_test(NAME emergency COMMAND test_emergency)
+
+add_executable(test_motor test_motor.cpp)
+target_include_directories(test_motor PRIVATE ../include)
+target_compile_options(test_motor PRIVATE -Wall -Wextra -Werror)
+add_test(NAME motor COMMAND test_motor)

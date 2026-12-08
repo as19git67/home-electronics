@@ -27,9 +27,15 @@ endif()
 include(cmake/xbot.cmake)
 
 # Dienste und hardwareunabhängige Logik, für Ziel und Simulation gleich
-add_library(app OBJECT src/app/emergency_service.cpp)
+add_library(app OBJECT
+  src/app/emergency_service.cpp
+  src/app/diff_drive_service.cpp
+  src/app/mower_service.cpp
+  src/app/motors.cpp)
 target_include_directories(app PUBLIC include src/app)
 target_add_service(app EmergencyService ${OM_SERVICES}/emergency_service.json)
+target_add_service(app DiffDriveService ${OM_SERVICES}/diff_drive_service.json)
+target_add_service(app MowerService ${OM_SERVICES}/mower_service.json)
 target_compile_options(app PRIVATE -Wall -Wextra -Werror)
 if(CMAKE_CROSSCOMPILING)
   target_link_libraries(app PUBLIC freertos_kernel lwip_port cmsis)

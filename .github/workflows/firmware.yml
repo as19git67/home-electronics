@@ -56,6 +56,8 @@ jobs:
           /tmp/venv/bin/pip install -q ./build-sim/_deps/xbot_framework-src/xbot_service_interface_py
           timeout 120 /tmp/venv/bin/python test/sim_emergency.py build-sim/minimo-sim \
             build-sim/_deps/om_definitions-src/emergency_service.json
+          timeout 120 /tmp/venv/bin/python test/sim_motors.py build-sim/minimo-sim \
+            build-sim/_deps/om_definitions-src
       - name: Build STM32G474
         run: |
           cmake -S . -B build -DCMAKE_TOOLCHAIN_FILE=cmake/arm-none-eabi.cmake -DCMAKE_BUILD_TYPE=MinSizeRel

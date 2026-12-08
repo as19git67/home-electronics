@@ -24,5 +24,13 @@ hal::EmergencyInputs hal::read_emergency_inputs() {
 
 void hal::set_motors_allowed(bool allowed) {
   g_drvoff_commanded = !allowed;
-  gpio::write(board::kDrvOffSet, !allowed);
+  // Abschalten: zuerst DRVOFF, dann EN (alle INLx tief = hochohmig).
+  // Einschalten umgekehrt.
+  if (allowed) {
+    gpio::write(board::kDrvEnable, true);
+    gpio::write(board::kDrvOffSet, false);
+  } else {
+    gpio::write(board::kDrvOffSet, true);
+    gpio::write(board::kDrvEnable, false);
+  }
 }
