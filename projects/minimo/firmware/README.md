@@ -17,12 +17,26 @@ App, Kartierung) unverändert läuft.
 - **EmergencyService** (Dienst 1): Stopptaste, Not-Aus-Stecker, Anheben,
   Heartbeat von ROS, Sperre (LATCH) wie in `mower_comms_v2`; ohne ROS bleiben
   die Endstufen aus ([`include/emergency_logic.hpp`](include/emergency_logic.hpp)).
+- **Motoren** (drei DRV8316CT): Sinus-Kommutierung (SVPWM) nach den Hall-
+  Sensoren mit automatischer Hall-Kalibrierung beim ersten Fahrbefehl nach
+  dem Einschalten, Drehzahlregelung (PI) der Räder, Rampe für den Mähmotor,
+  Blockiererkennung, Regeltakt 10 kHz im TIM6-Interrupt
+  ([`include/motor_logic.hpp`](include/motor_logic.hpp),
+  [`src/target/motor_hw.cpp`](src/target/motor_hw.cpp)).
+- **DiffDriveService** (Dienst 2): Twist von ROS auf die Räder, Radticks,
+  Ist-Twist und ESC-Status wie in `mower_comms_v2`; Register
+  `Wheel Ticks Per Meter` und `Wheel Distance` kommen von ROS. Ohne Befehl
+  für 1 s bleiben die Räder stehen.
+- **MowerService** (Dienst 3): Mähgeschwindigkeit −1…1, Status, Laufmeldung,
+  U/min; ohne Befehl für 10 s aus.
+- Noch nicht umgesetzt: Strommessung und Temperaturen (melden 0), Regensensor.
 - Die Pinbelegung steht in [`include/board.hpp`](include/board.hpp) und wird
   in der CI gegen [`../hauptplatine.py`](../hauptplatine.py) und
   [`../docs/pinbelegung-mp2759.md`](../docs/pinbelegung-mp2759.md) geprüft.
 
-Speicher (STM32): rund 40 KB Flash, 64 KB von 96 KB RAM (davon 16 KB
-FreeRTOS-Heap für lwIP, 9 KB Paketpuffer xbot, 9 KB Pbuf-Pool lwIP).
+Speicher (STM32): rund 55 KB Flash, 73 KB von 96 KB RAM (davon 16 KB
+FreeRTOS-Heap für lwIP, 9 KB Paketpuffer xbot, 9 KB Pbuf-Pool lwIP,
+8 KB Stacks der Dienste).
 
 ```sh
 # Build STM32 (arm-none-eabi-gcc, CMake >= 3.22, Python 3 mit venv)
@@ -33,13 +47,34 @@ cmake -S . -B build-sim && cmake --build build-sim -j
 # Integrationstest: Simulation gegen den Python-Client des xbot_framework
 python3 -m venv /tmp/venv && /tmp/venv/bin/pip install ./build-sim/_deps/xbot_framework-src/xbot_service_interface_py
 /tmp/venv/bin/python test/sim_emergency.py build-sim/minimo-sim build-sim/_deps/om_definitions-src/emergency_service.json
+/tmp/venv/bin/python test/sim_motors.py build-sim/minimo-sim build-sim/_deps/om_definitions-src
 # Logiktests und Pinprüfung
 cmake -S test -B build-test && cmake --build build-test && ctest --test-dir build-test
 python3 tools/check_pins.py
 ```
 
-Flashen vom Pi aus über SWD (GPIO24/25, NRST GPIO23) mit OpenOCD
-(`bcm2835gpio`), siehe [`../docs/hauptplatine.md`](../docs/hauptplatine.md).
+## Flashen vom Pi
+
+Der Pi hängt mit SWD direkt am STM32 (GPIO24 SWCLK, GPIO25 SWDIO, GPIO23
+NRST, siehe [`../docs/hauptplatine.md`](../docs/hauptplatine.md)). Die
+CI legt `minimo-firmware.elf` als Artefakt ab.
+
+```sh
+sudo apt install openocd
+# Normalfall, Mäher läuft:
+sudo tools/flash/flash.sh minimo-firmware.elf
+# Erstes Mal (leerer Chip) oder Firmware hängt: Power-Taster gedrückt
+# halten, bis "Firmware geschrieben" kommt
+sudo tools/flash/flash.sh --srst minimo-firmware.elf
+```
+
+Warum zwei Wege: Jeder Reset über NRST setzt die Pins des STM32 zurück,
+die Selbsthaltung (PD5) fällt ab und der Mäher geht aus. Im Normalfall hält
+[`tools/flash/minimo-swd.cfg`](tools/flash/minimo-swd.cfg) deshalb nur den
+Kern an, schaltet die Endstufen ab, schreibt und startet mit einem
+Kern-Reset (VECTRESET), bei dem die Pins ihren Zustand behalten. Ein leerer
+Chip hält die Spannung nicht selbst, dann hält der gedrückte Taster sie.
+**Annahme (am Gerät prüfen):** VECTRESET startet die Firmware sauber neu.
 
 ## Warum keine fertige OpenMower-Firmware (Bewertung 08.12.2026)
 
@@ -70,11 +105,20 @@ Pi 4 (open_mower_ros, HARDWARE_PLATFORM=2, mower_comms_v2)
   Pi, die Dienste lokal anbietet und per COBS-Rahmen mit dem STM32 spricht.
 - **GPS:** In v2 liefert das Mainboard den GPS-Dienst. Hier hängt der F9P am
   Pi, deshalb läuft dieser Dienst (mit `libxbot-service`, Linux-Port) auf dem Pi.
-- **Motoren:** DRV8316CT im 3x-PWM-Modus; Block-Kommutierung nach den Hall-
-  Sensoren (Hall-XOR am Timer für die Drehzahl), Strommessung über die
-  integrierten Verstärker, Drehzahlregelung für die Räder, Anlauf und
-  Blockiererkennung für den Mähmotor. DRVOFF ist zusätzlich hart mit der
-  Stopptaste verbunden.
+- **Motoren:** DRV8316CT im 3x-PWM-Modus. Auf der Platine hängen die INLx
+  aller drei Treiber gemeinsam an DRV_EN, einzelne Phasen lassen sich also
+  nicht hochohmig schalten; deshalb keine Block-Kommutierung, sondern
+  Sinus-Kommutierung (SVPWM, alle drei Phasen aktiv) mit dem Spannungszeiger
+  90° vor der Mitte des Hall-Sektors. Die Lage der Hall-Sektoren misst die
+  Firmware nach jedem Einschalten beim ersten Fahrbefehl selbst (Zeiger
+  zweimal langsam herumdrehen, gut 3 s); Reihenfolge und Versatz der
+  Hall-Leitungen sind damit egal. PWM 20 kHz mittenzentriert auf TIM8
+  (Mähmotor), TIM20 (links), TIM1 (rechts). DRVOFF ist zusätzlich hart mit
+  der Stopptaste verbunden.
+  **Annahmen (am Gerät prüfen):** Vorwärts-Richtung je Rad
+  (`kLeftForward`/`kRightForward` in [`src/app/motors.hpp`](src/app/motors.hpp)),
+  Polpaare des Mähmotors (nur Anzeige), Hall-Ausgänge vertragen den
+  internen Pull-up, Reglerwerte in `kWheelParams`.
 - **Software-Basis:** eigener Code, CMSIS (Apache-2.0) direkt auf Registern;
   geplant FreeRTOS (MIT) und lwIP (BSD) für den Transport, `libxbot-service`
   (MIT) für die Dienste. Code aus fw-openmower-v2 (GPL-2.0) nur gezielt und
@@ -87,8 +131,9 @@ Pi 4 (open_mower_ros, HARDWARE_PLATFORM=2, mower_comms_v2)
    Integrationstest. **Offen:** Test mit echtem Pi und `mower_comms_v2`
    (erst NUCLEO-G474RE, dann Platine), vor allem die Dienstsuche per
    Multicast über `sl0`.
-3. Motorregelung (ein Rad, dann alle drei), DiffDrive- und Mower-Dienst,
-   Kippen über die IMU
+3. ✓ Motorregelung, DiffDrive- und Mower-Dienst, Simulation mit
+   Motormodell und Integrationstest. **Offen:** Inbetriebnahme an der
+   Platine (erst ein Rad aufgebockt), Strommessung, Kippen über die IMU
 4. IMU, Power (Akku, Lader, Ladekontakte), Input, Mower, Summer
 5. GPS-Dienst auf dem Pi, Einrichtung des Pi (`config.txt`, `slattach`)
 

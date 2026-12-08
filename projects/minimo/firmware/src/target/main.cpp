@@ -3,6 +3,7 @@
 // Aufgaben (FreeRTOS):
 //  - power (höchste Priorität, 1 ms): Selbsthaltung, Taster, Herunterfahren
 //    des Pi, Status-LED
+//  - Regeltakt der Motoren: TIM6-Interrupt mit 10 kHz (außerhalb FreeRTOS)
 //  - start: lwIP mit SLIP zum Pi, danach die OpenMower-Dienste (xbot)
 //  - tcpip und slip (lwIP), xbot-io und je Dienst eine Aufgabe
 #include <cstdint>
@@ -17,8 +18,11 @@
 #include "FreeRTOS.h"
 #include "board.hpp"
 #include "clock.hpp"
+#include "diff_drive_service.hpp"
 #include "emergency_service.hpp"
 #include "gpio.hpp"
+#include "motor_hw.hpp"
+#include "mower_service.hpp"
 #include "net.hpp"
 #include "net_config.hpp"
 #include "power_logic.hpp"
@@ -88,7 +92,13 @@ void start_task(void*) {
 
   alignas(8) static uint8_t emergency_stack[3072];
   static EmergencyService emergency{xbot::service_ids::EMERGENCY, emergency_stack, sizeof(emergency_stack)};
+  alignas(8) static uint8_t diff_drive_stack[3072];
+  static DiffDriveService diff_drive{xbot::service_ids::DIFF_DRIVE, diff_drive_stack, sizeof(diff_drive_stack)};
+  alignas(8) static uint8_t mower_stack[2048];
+  static MowerService mower{xbot::service_ids::MOWER, mower_stack, sizeof(mower_stack)};
   emergency.start();
+  diff_drive.start();
+  mower.start();
 
   xbot::service::Io::start(net::kMcuIp);
   vTaskDelete(nullptr);
@@ -112,6 +122,7 @@ extern "C" void vApplicationMallocFailedHook() {
 int main() {
   safe_outputs();
   clock_init::init();
+  motor_hw::init();
 
   xTaskCreateStatic(power_task, "power", std::size(power_stack), nullptr, configMAX_PRIORITIES - 1, power_stack,
                     &power_tcb);

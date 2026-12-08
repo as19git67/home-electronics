@@ -21,6 +21,14 @@ void clock_init::init() {
   RCC->CR |= RCC_CR_HSION;
   while (!(RCC->CR & RCC_CR_HSIRDY)) {
   }
+  // Nach einem Kern-Reset (VECTRESET beim Flashen vom Pi, siehe
+  // tools/flash/) läuft der Takt noch über die PLL: erst auf HSI16 zurück,
+  // sonst lässt sich die PLL nicht abschalten.
+  if ((RCC->CFGR & RCC_CFGR_SWS) != RCC_CFGR_SWS_HSI) {
+    RCC->CFGR = (RCC->CFGR & ~(RCC_CFGR_SW | RCC_CFGR_HPRE)) | RCC_CFGR_SW_HSI;
+    while ((RCC->CFGR & RCC_CFGR_SWS) != RCC_CFGR_SWS_HSI) {
+    }
+  }
   RCC->CR &= ~RCC_CR_PLLON;
   while (RCC->CR & RCC_CR_PLLRDY) {
   }

@@ -13,6 +13,7 @@ std::atomic<int> g_motors{-1};
 
 void sim::set_stop(bool pressed) { g_stop = pressed; }
 void sim::set_lifted(uint8_t n) { g_lifted = n; }
+bool sim::motors_allowed() { return g_motors.load() == 1; }
 
 hal::EmergencyInputs hal::read_emergency_inputs() { return {g_stop.load(), false, g_lifted.load()}; }
 
