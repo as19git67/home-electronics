@@ -1,27 +1,11 @@
-// Systemtakt 170 MHz aus HSI16 über die PLL (kein Quarz auf der Platine),
-// SysTick 1 kHz. Ablauf nach RM0440 Abschnitt 6.1.5 (Range 1 Boost) und
-// 7.2.7 (AHB-Vorteiler /2 beim Umschalten auf über 80 MHz).
-#include "systime.hpp"
+// Systemtakt 170 MHz aus HSI16 über die PLL (kein Quarz auf der Platine).
+// Ablauf nach RM0440 Abschnitt 6.1.5 (Range 1 Boost) und 7.2.7 (AHB-Vorteiler
+// /2 beim Umschalten auf über 80 MHz).
+#include "clock.hpp"
 
 #include "stm32g4xx.h"
 
-namespace {
-volatile uint32_t g_ms = 0;
-}
-
-extern "C" void SysTick_Handler() { g_ms = g_ms + 1; }
-
-namespace systime {
-
-uint32_t millis() { return g_ms; }
-
-void delay_ms(uint32_t ms) {
-  const uint32_t start = g_ms;
-  while (g_ms - start < ms) {
-  }
-}
-
-void init() {
+void clock_init::init() {
   RCC->APB1ENR1 |= RCC_APB1ENR1_PWREN;
   RCC->APB2ENR |= RCC_APB2ENR_SYSCFGEN;
   (void)RCC->APB1ENR1;
@@ -51,12 +35,8 @@ void init() {
   RCC->CFGR = (RCC->CFGR & ~RCC_CFGR_SW) | RCC_CFGR_SW_PLL;
   while ((RCC->CFGR & RCC_CFGR_SWS) != RCC_CFGR_SWS_PLL) {
   }
-  for (volatile int i = 0; i < 200; ++i) {
-  }
+  for (int i = 0; i < 200; ++i) __NOP();
   RCC->CFGR &= ~RCC_CFGR_HPRE;
 
   SystemCoreClockUpdate();
-  SysTick_Config(SystemCoreClock / 1000u);
 }
-
-}  // namespace systime

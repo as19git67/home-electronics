@@ -1,50 +1,45 @@
 # Minimo-Firmware für den STM32G474VET6 der Hauptplatine.
+#
+# Ziel (STM32):
 #   cmake -B build -DCMAKE_TOOLCHAIN_FILE=cmake/arm-none-eabi.cmake -DCMAKE_BUILD_TYPE=MinSizeRel
 #   cmake --build build
-# Die Herstellerdateien (CMSIS, Apache-2.0) holt CMake beim Konfigurieren
-# in fester Version von GitHub; im Repo liegen nur eigene Dateien.
+# Simulation auf dem PC (dieselben Dienste, Linux-Port des xbot_framework):
+#   cmake -B build-sim && cmake --build build-sim
+#
+# Fremdcode (CMSIS, FreeRTOS, lwIP, xbot_framework, Dienstdefinitionen) holt
+# CMake beim Konfigurieren in fester Version; im Repo liegen nur eigene Dateien.
 cmake_minimum_required(VERSION 3.22)
 project(minimo_firmware C CXX ASM)
 
-set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_C_STANDARD 11)
+if(CMAKE_VERSION VERSION_GREATER_EQUAL "3.24.0")
+  cmake_policy(SET CMP0135 NEW)
+endif()
 
-include(FetchContent)
-set(FETCHCONTENT_QUIET ON)
-FetchContent_Declare(cmsis_core
-  GIT_REPOSITORY https://github.com/STMicroelectronics/cmsis-core.git
-  GIT_TAG v5.9.0_20250520
-  GIT_SHALLOW TRUE)
-FetchContent_Declare(cmsis_device_g4
-  GIT_REPOSITORY https://github.com/STMicroelectronics/cmsis-device-g4.git
-  GIT_TAG v1.2.6
-  GIT_SHALLOW TRUE)
-FetchContent_MakeAvailable(cmsis_core cmsis_device_g4)
+if(CMAKE_CROSSCOMPILING)
+  include(cmake/target_deps.cmake)
+  set(XBOT_CUSTOM_PORT_PATH ${CMAKE_CURRENT_SOURCE_DIR}/src/target/xbot_port)
+  set(XBOT_CUSTOM_PORT_LIBS freertos_kernel lwip_port cmsis)
+  set(XBOT_BUFFER_BLOCK_COUNT 2)
+endif()
+include(cmake/xbot.cmake)
 
-add_executable(minimo-firmware
-  src/main.cpp
-  src/systime.cpp
-  ${cmsis_device_g4_SOURCE_DIR}/Source/Templates/system_stm32g4xx.c
-  ${cmsis_device_g4_SOURCE_DIR}/Source/Templates/gcc/startup_stm32g474xx.s)
+# Dienste und hardwareunabhängige Logik, für Ziel und Simulation gleich
+add_library(app OBJECT src/app/emergency_service.cpp)
+target_include_directories(app PUBLIC include src/app)
+target_add_service(app EmergencyService ${OM_SERVICES}/emergency_service.json)
+target_compile_options(app PRIVATE -Wall -Wextra -Werror)
+if(CMAKE_CROSSCOMPILING)
+  target_link_libraries(app PUBLIC freertos_kernel lwip_port cmsis)
+endif()
 
-target_include_directories(minimo-firmware PRIVATE
-  include
-  ${cmsis_core_SOURCE_DIR}/Include
-  ${cmsis_device_g4_SOURCE_DIR}/Include)
-
-target_compile_definitions(minimo-firmware PRIVATE STM32G474xx)
-target_compile_options(minimo-firmware PRIVATE
-  $<$<COMPILE_LANGUAGE:CXX>:-Wall -Wextra -Werror>)
-target_link_options(minimo-firmware PRIVATE
-  -T${CMAKE_CURRENT_SOURCE_DIR}/ld/STM32G474VETx.ld
-  -Wl,-Map=$<TARGET_FILE_DIR:minimo-firmware>/minimo-firmware.map
-  -Wl,--print-memory-usage)
-set_target_properties(minimo-firmware PROPERTIES SUFFIX .elf)
-
-add_custom_command(TARGET minimo-firmware POST_BUILD
-  COMMAND ${CMAKE_OBJCOPY} -O binary $<TARGET_FILE:minimo-firmware> minimo-firmware.bin
-  COMMAND ${CMAKE_SIZE} $<TARGET_FILE:minimo-firmware>)
-
-# Tests der reinen Logik laufen auf dem PC (eigener Build ohne Toolchain-Datei,
-# siehe test/CMakeLists.txt).
+if(CMAKE_CROSSCOMPILING)
+  target_compile_definitions(xbot-service PUBLIC XBOT_ENABLE_STATIC_STACK)
+  include(cmake/target.cmake)
+else()
+  add_executable(minimo-sim src/sim/main.cpp src/sim/hal_sim.cpp)
+  target_link_libraries(minimo-sim PRIVATE app xbot-service)
+  target_include_directories(minimo-sim PRIVATE src/sim)
+endif()

@@ -1,0 +1,28 @@
+// Hardwarezugriff der Dienste auf der Hauptplatine
+#include "board.hpp"
+#include "gpio.hpp"
+#include "hal.hpp"
+
+namespace {
+// ANNAHME (offen, siehe docs/hauptplatine.md): In Ruhe sitzt der Magnet der
+// Schale vor dem Säulen-Hall (Ausgang Low); beim Anheben entfernt er sich
+// (Ausgang High). Ist es umgekehrt, hier auf false setzen.
+constexpr bool kLiftedWhenHigh = true;
+
+bool g_drvoff_commanded = true;
+}  // namespace
+
+hal::EmergencyInputs hal::read_emergency_inputs() {
+  EmergencyInputs in{};
+  in.stop_pressed = !gpio::read(board::kHallStop);  // Low = Magnet = gedrückt
+  in.drvoff_external = gpio::read(board::kDrvOffRead) && !g_drvoff_commanded;
+  for (board::Pin p : board::kHallLift) {
+    if (gpio::read(p) == kLiftedWhenHigh) ++in.lifted;
+  }
+  return in;
+}
+
+void hal::set_motors_allowed(bool allowed) {
+  g_drvoff_commanded = !allowed;
+  gpio::write(board::kDrvOffSet, !allowed);
+}
