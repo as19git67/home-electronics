@@ -1,0 +1,43 @@
+# Programme des Minimo für den Raspberry Pi (projects/minimo/pi):
+# GPS-Dienst bauen, UBX-Tests, Integrationstest gegen den xbot-Python-Client.
+name: Pi
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "projects/minimo/pi/**"
+      - ".github/workflows/pi.yml"
+  pull_request:
+    paths:
+      - "projects/minimo/pi/**"
+      - ".github/workflows/pi.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pi-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gps-service:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: projects/minimo/pi/gps-service
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: |
+          cmake -S . -B build
+          cmake --build build -j
+      - name: UBX-Tests
+        run: ctest --test-dir build --output-on-failure
+      - name: Integrationstest (Dienst gegen xbot-Python-Client)
+        run: |
+          python3 -m venv /tmp/venv
+          /tmp/venv/bin/pip install -q ./build/_deps/xbot_framework-src/xbot_service_interface_py
+          timeout 120 /tmp/venv/bin/python test/sim_gps.py build/minimo-gps-service \
+            build/_deps/om_definitions-src/gps_service.json
