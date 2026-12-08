@@ -28,6 +28,8 @@ stehen in [`bausteine.py`](bausteine.py).
 - [`docs/software-openmower-vs-eigen.md`](docs/software-openmower-vs-eigen.md) –
   Software auf dem Pi: genutzte ROS-/OpenMower-Teile, Projektaktivität,
   Vergleich mit einer Eigenentwicklung, Empfehlung
+- [`pi/setup/README.md`](pi/setup/README.md) – Einrichtung des Pi: OpenMowerOS
+  v2 auf v1.5.0 gepinnt, config.txt, SLIP, Parameter
 - [`pi/gps-service/README.md`](pi/gps-service/README.md) – GPS-Dienst auf dem
   Pi: ZED-F9P als xbot-`GpsService` für `mower_comms_v2`
 - [`firmware/README.md`](firmware/README.md) – Firmware für den STM32G474:

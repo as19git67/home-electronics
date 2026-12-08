@@ -1,0 +1,24 @@
+# Minimo-spezifische Parameter für open_mower_ros (HARDWARE_PLATFORM=2).
+# Nach /home/openmower/params/mower_params.yaml (OpenMowerOS v2) kopieren.
+# Überschreibt open_mower/params/openmower_defaults_v2.yaml aus v1.5.0.
+ll:
+  # mower_comms_v2 sucht die Dienste über sl0 (STM32) und findet dort auch den
+  # GPS-Dienst auf dem Pi, der an dieselbe Adresse gebunden ist.
+  bind_ip: "10.66.0.1"
+
+  services:
+    gps:
+      baud_rate: 921600
+      protocol: "UBX"
+      absolute_coords: true
+      # Koordinaten nahe der Ladestation (Kartenursprung) eintragen
+      datum_lat: 48.0  # ANPASSEN
+      datum_long: 11.0  # ANPASSEN
+      datum_height: 0
+    imu:
+      # ANPASSEN an die Einbaulage der Hauptplatine (LSM6DS3TR-C), bisher ungeprüft
+      axis_config: "+X-Y-Z"
+    diff_drive:
+      # ANPASSEN: Spurweite und Encoder-Schritte je Meter des minimo, bisher nicht gemessen
+      wheel_distance_m: 0.0
+      ticks_per_m: 0.0

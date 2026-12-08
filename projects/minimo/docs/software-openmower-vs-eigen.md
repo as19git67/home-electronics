@@ -24,7 +24,7 @@ Ausgewertet: `open_mower_ros` (Stand 29.11.2026), Launch-Dateien
 | Hardware-Anbindung | `mower_comms_v2` über `xbot_framework` (UDP, Multicast-Dienstsuche) | OpenMower, GPL-3 / MIT | ca. 2.200 Zeilen |
 | RTK-Korrekturen | `ros_ntrip_client` | Fremdprojekt | |
 | MQTT, Home Assistant, Fernsteuerung | `xbot_monitoring`, `xbot_mqtt`, `xbot_remote`, `twist_mux`, `joy` | OpenMower, MIT | ca. 2.500 Zeilen |
-| Web-UI | Flutter-Web-App `open_mower_app` (gebaut in `web/`); daneben das Community-Projekt `openmower-gui` | OpenMower | |
+| Web-UI | Flutter-Web-App `open_mower_app` (gebaut in `web/`, in OpenMowerOS als `openmowerapp`); neu: [openmower-app](https://github.com/xtech/openmower-app) (Next.js, bisher Karteneditor und Diagnose, nur `edge`); daneben das Community-Projekt `openmower-gui` | OpenMower | |
 
 Fazit: ROS dient vor allem als Transport (Topics, Services, Parameter, Launch).
 Echte ROS-Funktionalität steckt in `move_base_flex` mit Costmaps und
@@ -39,6 +39,8 @@ Aus der Git-Historie (Default-Branch, ohne Bots):
 |---|---|---|---|---|
 | [open_mower_ros](https://github.com/ClemensElflein/open_mower_ros) | 238 | 14 | 5 (v1.5.0 am 21.11.2026) | 29.11.2026 |
 | [fw-openmower-v2](https://github.com/xtech/fw-openmower-v2) | 80 | 7 | 23 (v1.5.0) | 02.12.2026 |
+| [openmower-app](https://github.com/xtech/openmower-app) | 112 | 5 | 0 (nur `edge`) | 02.10.2026 |
+| [OpenMowerOS](https://github.com/ClemensElflein/OpenMowerOS) | 29 | 4 | Images als GitHub-Releases | 29.08.2026 |
 | [openmower-gui](https://github.com/cedbossneo/openmower-gui) | 1 (106 auf Nebenbranches) | ca. 1 | 0 | main 03/2026, Branch v2 07/2026 |
 | [OpenMowerNext](https://github.com/jkaflik/OpenMowerNext) | 1 (43 auf Nebenbranches) | 1 | 0 | main 05/2026, Branches 06/2026 |
 
