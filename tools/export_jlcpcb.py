@@ -2,7 +2,7 @@
 
 Läuft mit dem Python von KiCad (pcbnew), z. B. in der CI:
 
-    python3 tools/export_jlcpcb.py projects/badheizkoerper-ir/kicad/badheizkoerper-ir.kicad_pcb out/
+    python3 tools/export_jlcpcb.py projects/badheizkoerper-ir/kicad/badheizkoerper-ir.kicad_pcb out/ [variante]
 
 Schreibt `<name>-bom-jlcpcb.csv` (Comment, Designator, Footprint, LCSC Part #)
 und `<name>-cpl-jlcpcb.csv` (Designator, Val, Package, Mid X, Mid Y, Rotation,
@@ -10,6 +10,9 @@ Layer). Wie beim Plugin „Fabrication Toolkit“ fehlen Bauteile mit den
 Attributen „nicht in Stückliste“ bzw. „nicht in Positionsdateien“ und DNP.
 Koordinaten in mm relativ zum Bohr-/Hilfsursprung, Y nach oben.
 Drehungen sind die KiCad-Werte: in der JLCPCB-Vorschau prüfen.
+
+Mit Bestückungsvariante (KiCad 10) gelten DNP, Attribute und Felder (Wert,
+LCSC) dieser Variante, die Dateien heißen dann `<name>-<variante>-…`.
 """
 
 import csv
@@ -24,32 +27,44 @@ def natural_key(ref):
     return [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", ref)]
 
 
-def field(fp, name):
+def field(fp, name, variant=""):
     for f in fp.GetFields():
         if f.GetName().lower() == name.lower():
+            if variant:
+                return fp.GetFieldValueForVariant(variant, f.GetName()).strip()
             return f.GetText().strip()
     return ""
 
 
-def main(pcb_path, out_dir):
+def main(pcb_path, out_dir, variant=""):
     board = pcbnew.LoadBoard(str(pcb_path))
     out_dir.mkdir(parents=True, exist_ok=True)
     stem = Path(pcb_path).stem
+    if variant:
+        if not board.HasVariant(variant):
+            sys.exit(f"{pcb_path}: keine Bestückungsvariante {variant!r}")
+        stem += f"-{variant}"
     origin = board.GetDesignSettings().GetAuxOrigin()
 
     groups = {}
     cpl = []
     for fp in board.GetFootprints():
         ref = fp.GetReference()
-        dnp = fp.IsDNP()
+        if variant:
+            dnp = fp.GetDNPForVariant(variant)
+            no_bom = fp.GetExcludedFromBOMForVariant(variant)
+            no_pos = fp.GetExcludedFromPosFilesForVariant(variant)
+        else:
+            dnp, no_bom, no_pos = fp.IsDNP(), fp.IsExcludedFromBOM(), fp.IsExcludedFromPosFiles()
+        value = field(fp, "Value", variant) or fp.GetValue()
         package = str(fp.GetFPID().GetLibItemName())
-        if not (fp.IsExcludedFromBOM() or dnp):
-            key = (fp.GetValue(), package, field(fp, "LCSC"))
+        if not (no_bom or dnp):
+            key = (value, package, field(fp, "LCSC", variant))
             groups.setdefault(key, []).append(ref)
-        if not (fp.IsExcludedFromPosFiles() or dnp):
+        if not (no_pos or dnp):
             pos = fp.GetPosition()
             cpl.append([
-                ref, fp.GetValue(), package,
+                ref, value, package,
                 f"{pcbnew.ToMM(pos.x - origin.x):.4f}",
                 f"{-pcbnew.ToMM(pos.y - origin.y):.4f}",
                 f"{fp.GetOrientationDegrees() % 360:g}",
@@ -81,6 +96,6 @@ def main(pcb_path, out_dir):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3:
+    if len(sys.argv) not in (3, 4):
         sys.exit(__doc__)
-    main(Path(sys.argv[1]), Path(sys.argv[2]))
+    main(Path(sys.argv[1]), Path(sys.argv[2]), *sys.argv[3:])

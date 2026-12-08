@@ -75,6 +75,11 @@ mit `tools/ci_build.sh`:
    mit allen Lagen übereinander, `<board>-platine-lagen.pdf` mit einer Seite je
    Lage: Kupfer, Bestückungsdruck, Fab), Vorschaubilder oben/unten,
    Stückliste und Bestückdaten im JLCPCB-Format (`tools/export_jlcpcb.py`).
+   Hat der Schaltplan Bestückungsvarianten (KiCad 10, Design Variants), kommt je
+   Variante ein Ordner `<board>/varianten/<variante>/` dazu: Schaltplan-PDF mit
+   durchgestrichenen, nicht bestückten Bauteilen, Stückliste
+   (`…-stueckliste.csv`) und JLCPCB-Stückliste/Bestückdaten. Der Standard-Stand
+   heißt dort wie `STANDARD_VARIANT` in `ci.conf` (sonst „Standard“).
 3. Je Platine Schaltplan und Board mit dem KiCad aus dem Container öffnen und
    im aktuellen Format speichern (`<board>/kicad-aktuell/`). Ändert sich dabei
    das Dateiformat (neue KiCad-Version), gibt es eine Warnung; dann die Dateien

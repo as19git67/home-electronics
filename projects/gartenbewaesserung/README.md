@@ -36,14 +36,23 @@ hinterlegt (Menü „Design-Variante“ im Schaltplan- und PCB-Editor):
 | Windmesser J4, Windkopf J8, GNSS J9 | bestückt | unbestückt |
 | Regenwippe J5, Sensorkopf J6, SMT50 J7, BMP390 | bestückt | bestückt (optional, z. B. Regen und Bodenfeuchte fürs Gießen) |
 
-Stückliste je Variante:
+**Unterlagen je Variante aus der CI:** Im Artefakt `wetterstation` des
+Workflows „KiCad“ liegt unter `wetterstation/varianten/` je Variante ein
+Ordner (`Wetterstation`, `Bewaesserung`) mit
 
+- Schaltplan-PDF, in dem die bei dieser Variante nicht bestückten Bauteile
+  durchgestrichen und ausgegraut sind (Schriftfeld: „Bestückungsvariante: …“),
+- Stückliste (`…-stueckliste.csv`, nur bestückte Bauteile, nach Wert und
+  Footprint gruppiert),
+- JLCPCB-Stückliste und Bestückdaten (`…-bom-jlcpcb.csv`, `…-cpl-jlcpcb.csv`).
+
+Die Platine selbst ist für beide Varianten dieselbe (Gerber im selben
+Artefakt). Lokal geht dasselbe im Ordner `../wetterstation` mit
+
+    kicad-cli sch export pdf --variant Bewaesserung -o bewaesserung.pdf kicad/wetterstation.kicad_sch
     kicad-cli sch export bom --exclude-dnp --variant Bewaesserung kicad/wetterstation.kicad_sch
 
-(im Ordner `../wetterstation`; ohne `--variant` kommt die Wetterstation).
-Die Platine selbst ist für beide Varianten dieselbe. Die JLCPCB-Dateien aus
-der CI gelten für den Standard-Stand; für die Bewässerung die Stückliste wie
-oben erzeugen bzw. im PCB-Editor die Variante wählen und exportieren.
+(ohne `--variant` kommt die Wetterstation).
 
 **Wichtig:** J1 ist bei beiden Varianten derselbe Stecker. Eine Platine mit
 Wetterstation-Bestückung an 24 V löst Sicherung und TVS aus (Platine bleibt
