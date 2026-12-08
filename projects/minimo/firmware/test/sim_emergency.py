@@ -22,7 +22,14 @@ class Sim:
     def __init__(self, exe):
         self.p = subprocess.Popen([exe, BIND], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
         self.motors = None
-        assert self.p.stdout.readline().strip() == "bereit"
+        # Der Dienst kann schon vor "bereit" die erste Motorfreigabe melden.
+        for line in self.p.stdout:
+            if line.startswith("motors"):
+                self.motors = int(line.split()[1])
+            if line.strip() == "bereit":
+                break
+        else:
+            raise AssertionError(f"Simulation ohne 'bereit' beendet (Rückgabe {self.p.wait()})")
         threading.Thread(target=self._read, daemon=True).start()
 
     def _read(self):
