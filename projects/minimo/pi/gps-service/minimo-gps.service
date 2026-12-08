@@ -1,0 +1,14 @@
+# systemd-Unit für den GPS-Dienst. Installation siehe README.md.
+[Unit]
+Description=Minimo GPS-Dienst (ZED-F9P -> xbot GpsService)
+# Die SLIP-Schnittstelle sl0 (10.66.0.1) muss stehen, sonst scheitert das Binden.
+After=network-online.target minimo-slip.service
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/local/bin/minimo-gps-service --port /dev/ttyAMA0 --bind 10.66.0.1 --baud 921600
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

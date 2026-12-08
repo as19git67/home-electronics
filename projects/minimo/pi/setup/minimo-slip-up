@@ -1,0 +1,10 @@
+#!/bin/sh
+# Richtet sl0 ein, sobald slattach die Schnittstelle angelegt hat.
+set -e
+for _ in $(seq 50); do
+  ip link show sl0 >/dev/null 2>&1 && break
+  sleep 0.1
+done
+ip addr replace 10.66.0.1 peer 10.66.0.2 dev sl0
+# Multicast nötig für die xbot-Dienstsuche (233.255.255.0:4242)
+ip link set sl0 mtu 1500 multicast on up

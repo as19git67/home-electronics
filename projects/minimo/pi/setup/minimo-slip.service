@@ -1,0 +1,17 @@
+# SLIP-Verbindung zum STM32 (UART3 auf GPIO4/5, 921600 Baud).
+# Pi 10.66.0.1, STM32 10.66.0.2, siehe projects/minimo/firmware/src/target/net_config.hpp.
+[Unit]
+Description=Minimo SLIP-Verbindung zum STM32 (sl0)
+After=dev-ttyAMA3.device
+BindsTo=dev-ttyAMA3.device
+
+[Service]
+Type=simple
+# -L: lokale Leitung ohne Modemsteuerung; slattach bleibt im Vordergrund
+ExecStart=/usr/sbin/slattach -L -p slip -s 921600 /dev/ttyAMA3
+ExecStartPost=/usr/local/sbin/minimo-slip-up
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
