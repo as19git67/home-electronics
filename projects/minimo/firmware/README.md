@@ -12,7 +12,7 @@ App, Kartierung) unverändert läuft.
 - Ein/Aus mit Selbsthaltung und geordnetem Herunterfahren des Pi
   ([`include/power_logic.hpp`](include/power_logic.hpp)).
 - Netz zum Pi: lwIP mit SLIP auf USART1 (921600 Baud), UDP-Sockets.
-- xbot_framework (Version wie in open_mower_ros) mit eigener Portierung für
+- xbot_framework (Version wie in open_mower_ros v1.5.0) mit eigener Portierung für
   FreeRTOS/lwIP ([`src/target/xbot_port`](src/target/xbot_port)).
 - **EmergencyService** (Dienst 1): Stopptaste, Not-Aus-Stecker, Anheben,
   Heartbeat von ROS, Sperre (LATCH) wie in `mower_comms_v2`; ohne ROS bleiben
