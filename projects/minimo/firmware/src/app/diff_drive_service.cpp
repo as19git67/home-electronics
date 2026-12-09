@@ -3,6 +3,7 @@
 #include <xbot-service/portable/system.hpp>
 
 #include "motors.hpp"
+#include "sensors.hpp"
 
 namespace {
 constexpr uint32_t kCmdTimeoutUs = 1'000'000;  // ohne Fahrbefehl anhalten (wie fw-openmower-v2)
@@ -39,6 +40,7 @@ void DiffDriveService::OnControlTwistChanged(const double* new_value, uint32_t l
 }
 
 uint32_t DiffDriveService::OnLoop(uint32_t now_micros, uint32_t) {
+  if (!IsRunning()) return kPublishUs;  // erst nach der Konfiguration durch ROS senden
   if (have_cmd_ && now_micros - last_cmd_us_ > kCmdTimeoutUs) Stop();
 
   const motors::State l = motors::state(motors::kLeft);
@@ -52,8 +54,8 @@ uint32_t DiffDriveService::OnLoop(uint32_t now_micros, uint32_t) {
   SendRightESCStatus(static_cast<uint8_t>(r.status));
   SendLeftESCTemperature(0.0f);   // kein Temperaturfühler an den Treibern
   SendRightESCTemperature(0.0f);
-  SendLeftESCCurrent(0.0f);       // Strommessung folgt
-  SendRightESCCurrent(0.0f);
+  SendLeftESCCurrent(sensors::motor_current(motors::kLeft));
+  SendRightESCCurrent(sensors::motor_current(motors::kRight));
   if (have_ticks_) {
     const float dt = static_cast<float>(now_micros - last_ticks_us_) * 1e-6f;
     const double tpm = WheelTicksPerMeter.value;

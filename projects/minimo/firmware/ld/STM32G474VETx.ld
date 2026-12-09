@@ -54,6 +54,14 @@ SECTIONS
     _eccmram = .;
   } > CCMRAM AT> FLASH
 
+  /* Nicht initialisiert (z. B. Stacks der Dienste): kein Platz im Flash */
+  .ccmbss (NOLOAD) :
+  {
+    . = ALIGN(8);
+    *(.ccmbss) *(.ccmbss*)
+    . = ALIGN(8);
+  } > CCMRAM
+
   .bss (NOLOAD) :
   {
     . = ALIGN(4);

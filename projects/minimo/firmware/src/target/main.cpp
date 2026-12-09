@@ -4,6 +4,9 @@
 //  - power (höchste Priorität, 1 ms): Selbsthaltung, Taster, Herunterfahren
 //    des Pi, Status-LED
 //  - Regeltakt der Motoren: TIM6-Interrupt mit 10 kHz (außerhalb FreeRTOS)
+//  - sensors (10 ms): ADC, IMU, Ladesteuerung, Kipperkennung
+//  - Watchdog (IWDG, 1 s): nur nachgetriggert, solange Regeltakt und
+//    Sensor-Aufgabe laufen; sonst Reset und damit Strom aus (Selbsthaltung)
 //  - start: lwIP mit SLIP zum Pi, danach die OpenMower-Dienste (xbot)
 //  - tcpip und slip (lwIP), xbot-io und je Dienst eine Aufgabe
 #include <cstdint>
@@ -21,12 +24,19 @@
 #include "diff_drive_service.hpp"
 #include "emergency_service.hpp"
 #include "gpio.hpp"
+#include "hal_target.hpp"
+#include "imu_service.hpp"
 #include "motor_hw.hpp"
 #include "mower_service.hpp"
 #include "net.hpp"
 #include "net_config.hpp"
 #include "power_logic.hpp"
+#include "power_service.hpp"
+#include "sensors.hpp"
 #include "task.h"
+
+// Nicht initialisierter CCM-SRAM (32 KB, kein DMA nötig) für die Stacks der Dienste
+#define CCM __attribute__((section(".ccmbss")))
 
 namespace {
 
@@ -70,12 +80,49 @@ bool led_pattern(power::State s, uint32_t now) {
   }
 }
 
+volatile uint32_t g_sensor_runs = 0;
+
+void sensor_task(void*) {
+  TickType_t wake = xTaskGetTickCount();
+  for (;;) {
+    vTaskDelayUntil(&wake, pdMS_TO_TICKS(sensors::kPeriodUs / 1000));
+    sensors::update(xbot::service::system::getTimeMicros());
+    g_sensor_runs = g_sensor_runs + 1;
+  }
+}
+
+// IWDG: LSI 32 kHz / 64 = 500 Hz, 500 Takte = 1 s
+void watchdog_start() {
+  IWDG->KR = 0xCCCC;
+  IWDG->KR = 0x5555;
+  IWDG->PR = 4;  // /64
+  IWDG->RLR = 500;
+  while (IWDG->SR) {
+  }
+  IWDG->KR = 0xAAAA;
+}
+
+// Nachtriggern nur, wenn Regeltakt und Sensor-Aufgabe in den letzten
+// 200 ms gelaufen sind
+void watchdog_check(uint32_t now_ms) {
+  static uint32_t last_check = 0, last_motor = 0, last_sensor = 0;
+  if (now_ms - last_check < 200) return;
+  last_check = now_ms;
+  const uint32_t m = motor_hw::tick_count(), s = g_sensor_runs;
+  if (m != last_motor && s != last_sensor) IWDG->KR = 0xAAAA;
+  last_motor = m;
+  last_sensor = s;
+}
+
 void power_task(void*) {
   power::Logic pwr;
+  watchdog_start();
   TickType_t wake = xTaskGetTickCount();
   for (;;) {
     vTaskDelayUntil(&wake, pdMS_TO_TICKS(1));
     const uint32_t now = xTaskGetTickCount();
+    watchdog_check(now);
+    if (hal_target::power_off_requested()) pwr.request_shutdown();
     pwr.update({now, gpio::read(board::kPowerButton), gpio::read(board::kPiAlive)});
     const power::Outputs o = pwr.outputs();
     if (!o.hold) gpio::write(board::kDrvOffSet, true);  // vor dem Abschalten Endstufen aus
@@ -90,22 +137,28 @@ void start_task(void*) {
   net::init();
   xbot::service::system::initSystem();
 
-  alignas(8) static uint8_t emergency_stack[3072];
+  alignas(8) CCM static uint8_t emergency_stack[3072];
   static EmergencyService emergency{xbot::service_ids::EMERGENCY, emergency_stack, sizeof(emergency_stack)};
-  alignas(8) static uint8_t diff_drive_stack[3072];
+  alignas(8) CCM static uint8_t diff_drive_stack[3072];
   static DiffDriveService diff_drive{xbot::service_ids::DIFF_DRIVE, diff_drive_stack, sizeof(diff_drive_stack)};
-  alignas(8) static uint8_t mower_stack[2048];
+  alignas(8) CCM static uint8_t mower_stack[2048];
   static MowerService mower{xbot::service_ids::MOWER, mower_stack, sizeof(mower_stack)};
+  alignas(8) CCM static uint8_t imu_stack[2048];
+  static ImuService imu{xbot::service_ids::IMU, imu_stack, sizeof(imu_stack)};
+  alignas(8) CCM static uint8_t power_svc_stack[2048];
+  static PowerService power_svc{xbot::service_ids::POWER, power_svc_stack, sizeof(power_svc_stack)};
   emergency.start();
   diff_drive.start();
   mower.start();
+  imu.start();
+  power_svc.start();
 
   xbot::service::Io::start(net::kMcuIp);
   vTaskDelete(nullptr);
 }
 
-StaticTask_t power_tcb, start_tcb;
-StackType_t power_stack[256], start_stack[512];
+StaticTask_t power_tcb, start_tcb, sensor_tcb;
+StackType_t power_stack[256], start_stack[512], sensor_stack[512];
 
 }  // namespace
 
@@ -126,6 +179,8 @@ int main() {
 
   xTaskCreateStatic(power_task, "power", std::size(power_stack), nullptr, configMAX_PRIORITIES - 1, power_stack,
                     &power_tcb);
+  xTaskCreateStatic(sensor_task, "sensors", std::size(sensor_stack), nullptr, tskIDLE_PRIORITY + 2, sensor_stack,
+                    &sensor_tcb);
   xTaskCreateStatic(start_task, "start", std::size(start_stack), nullptr, tskIDLE_PRIORITY + 3, start_stack,
                     &start_tcb);
   vTaskStartScheduler();

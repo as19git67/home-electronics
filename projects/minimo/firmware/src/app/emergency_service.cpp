@@ -4,6 +4,7 @@
 
 #include "hal.hpp"
 #include "motors.hpp"
+#include "sensors.hpp"
 
 // Die Bitwerte der reinen Logik müssen zu den erzeugten passen.
 static_assert(uint16_t{emergency::kLatch} == uint16_t{EmergencyReason::LATCH});
@@ -37,7 +38,7 @@ void EmergencyService::OnHighLevelEmergencyChanged(const uint16_t* new_value, ui
 
 uint32_t EmergencyService::OnLoop(uint32_t now_micros, uint32_t) {
   const hal::EmergencyInputs in = hal::read_emergency_inputs();
-  logic_.update(now_micros, {in.stop_pressed || in.drvoff_external, in.lifted});
+  logic_.update(now_micros, {in.stop_pressed || in.drvoff_external, in.lifted, sensors::tilted()});
   hal::set_motors_allowed(logic_.motors_allowed());
   motors::set_enabled(logic_.motors_allowed());
   if (logic_.reasons() != sent_ || now_micros - last_sent_us_ >= kRepublishUs) {

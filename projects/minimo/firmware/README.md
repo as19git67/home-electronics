@@ -29,14 +29,34 @@ App, Kartierung) unverändert läuft.
   für 1 s bleiben die Räder stehen.
 - **MowerService** (Dienst 3): Mähgeschwindigkeit −1…1, Status, Laufmeldung,
   U/min; ohne Befehl für 10 s aus.
-- Noch nicht umgesetzt: Strommessung und Temperaturen (melden 0), Regensensor.
+- **PowerService** (Dienst 5): Akkuspannung, Ladekontakte, Akkustrom,
+  Ladezustand mit den Texten von fw-openmower-v2, Prozent aus den Registern
+  von ROS. Die Ladesteuerung ([`include/charge_logic.hpp`](include/charge_logic.hpp))
+  beendet das Laden über den Akkustrom (nahe 20,75 V und unter dem
+  Abschaltstrom für 10 s), lädt unter der Nachladeschwelle nach und sperrt
+  bei fehlendem Akku, Temperatur außerhalb 0…45 °C, Überspannung und nach
+  6 h. ROS kann das Laden sperren („Charging Allowed“).
+  Tiefentladeschutz: nicht angedockt und 10 s unter der kritischen Spannung
+  (Vorgabe 15 V) fährt der Mäher den Pi herunter und schaltet sich aus.
+- **ImuService** (Dienst 4): LSM6DS3TR-C an SPI4 (833 Hz, ±2 g, ±2000 °/s
+  wie v2), 100 Hz an ROS, Achsen über das Register `AxisRemap`.
+- **Kipperkennung:** Neigung über 35° für 0,5 s meldet der Notaus als LIFT
+  (mit Sperre), frei unter 30° ([`include/sensor_logic.hpp`](include/sensor_logic.hpp)).
+- **Watchdog** (IWDG, 1 s): wird nur nachgetriggert, solange Regeltakt und
+  Sensor-Aufgabe laufen. Hängt die Firmware, gibt es einen Reset, die
+  Selbsthaltung fällt ab und der Mäher ist aus (sicherer Zustand).
+- **Motorströme** (Effektivwert) gehen an DiffDrive und Mower, aber nur grob:
+  Der DRV8316 misst am Low-Side-FET und die Abtastung ist noch nicht auf die
+  PWM synchronisiert. Temperaturen melden 0.
+- **Kein Regensensor:** Der Minimo hat keinen; an OpenMower geht immer
+  „kein Regen“. Der Steckplatz (PE10) bleibt als Reserve.
 - Die Pinbelegung steht in [`include/board.hpp`](include/board.hpp) und wird
   in der CI gegen [`../hauptplatine.py`](../hauptplatine.py) und
   [`../docs/pinbelegung-mp2759.md`](../docs/pinbelegung-mp2759.md) geprüft.
 
-Speicher (STM32): rund 55 KB Flash, 73 KB von 96 KB RAM (davon 16 KB
-FreeRTOS-Heap für lwIP, 9 KB Paketpuffer xbot, 9 KB Pbuf-Pool lwIP,
-8 KB Stacks der Dienste).
+Speicher (STM32): rund 65 KB Flash, 71 KB von 96 KB RAM (davon 16 KB
+FreeRTOS-Heap für lwIP, 9 KB Paketpuffer xbot, 9 KB Pbuf-Pool lwIP),
+12 KB der 32 KB CCM-SRAM für die Stacks der Dienste.
 
 ```sh
 # Build STM32 (arm-none-eabi-gcc, CMake >= 3.22, Python 3 mit venv)
@@ -48,6 +68,7 @@ cmake -S . -B build-sim && cmake --build build-sim -j
 python3 -m venv /tmp/venv && /tmp/venv/bin/pip install ./build-sim/_deps/xbot_framework-src/xbot_service_interface_py
 /tmp/venv/bin/python test/sim_emergency.py build-sim/minimo-sim build-sim/_deps/om_definitions-src/emergency_service.json
 /tmp/venv/bin/python test/sim_motors.py build-sim/minimo-sim build-sim/_deps/om_definitions-src
+/tmp/venv/bin/python test/sim_power.py build-sim/minimo-sim build-sim/_deps/om_definitions-src
 # Logiktests und Pinprüfung
 cmake -S test -B build-test && cmake --build build-test && ctest --test-dir build-test
 python3 tools/check_pins.py
@@ -95,7 +116,7 @@ Pi 4 (open_mower_ros, HARDWARE_PLATFORM=2, mower_comms_v2)
                                                  │  Mower, IMU, Input, Meta
                                                  ├─ 3× DRV8316CT: Hall-Block-Kommutierung
                                                  ├─ Lader MP2759A, Akku, Ladekontakte
-                                                 └─ Ein/Aus, Hall-Schalter, Regen, Summer
+                                                 └─ Ein/Aus, Hall-Schalter, Summer
 ```
 
 - **Transport:** xbot_framework spricht UDP. Auf dem einen UART läuft SLIP;
@@ -117,8 +138,7 @@ Pi 4 (open_mower_ros, HARDWARE_PLATFORM=2, mower_comms_v2)
   der Stopptaste verbunden.
   **Annahmen (am Gerät prüfen):** Vorwärts-Richtung je Rad
   (`kLeftForward`/`kRightForward` in [`src/app/motors.hpp`](src/app/motors.hpp)),
-  Polpaare des Mähmotors (nur Anzeige), Hall-Ausgänge vertragen den
-  internen Pull-up, Reglerwerte in `kWheelParams`.
+  Polpaare des Mähmotors (nur Anzeige), Reglerwerte in `kWheelParams`.
 - **Software-Basis:** eigener Code, CMSIS (Apache-2.0) direkt auf Registern;
   geplant FreeRTOS (MIT) und lwIP (BSD) für den Transport, `libxbot-service`
   (MIT) für die Dienste. Code aus fw-openmower-v2 (GPL-2.0) nur gezielt und
@@ -134,7 +154,9 @@ Pi 4 (open_mower_ros, HARDWARE_PLATFORM=2, mower_comms_v2)
 3. ✓ Motorregelung, DiffDrive- und Mower-Dienst, Simulation mit
    Motormodell und Integrationstest. **Offen:** Inbetriebnahme an der
    Platine (erst ein Rad aufgebockt), Strommessung, Kippen über die IMU
-4. IMU, Power (Akku, Lader, Ladekontakte), Input, Mower, Summer
+4. ✓ IMU, Power (Akku, Lader, Ladekontakte), Kipperkennung, Watchdog,
+   Integrationstest `sim_power.py`. **Offen:** Input (Folientastatur),
+   Summer, Motorstrom synchron zur PWM, Temperaturen
 5. GPS-Dienst auf dem Pi, Einrichtung des Pi (`config.txt`, `slattach`)
 
 ## Einrichtung des Pi (Netz zum STM32)
@@ -154,9 +176,14 @@ den Parameter `bind_ip` auf `10.66.0.1` setzen, damit die Dienstsuche
 [`src/target/net_config.hpp`](src/target/net_config.hpp). Prüfen:
 `ping 10.66.0.2`.
 
-**Annahme (offen):** Die Säulen-Sensoren melden Anheben mit High (Magnet
-entfernt sich), siehe `kLiftedWhenHigh` in
-[`src/target/hal_target.cpp`](src/target/hal_target.cpp).
+**Annahmen (offen, am Gerät prüfen):**
+- Die Säulen-Sensoren melden Anheben mit High (Magnet entfernt sich), siehe
+  `kLiftedWhenHigh` in [`src/target/hal_target.cpp`](src/target/hal_target.cpp).
+- Akku-NTC 10 kΩ, B = 3950; Akkustrom positiv beim Laden
+  ([`include/analog.hpp`](include/analog.hpp)).
+- IMU oben auf der Platine, Sensorachsen = Fahrzeugachsen, bis ROS
+  `AxisRemap` schickt (wichtig für die Kipperkennung).
+- Kippgrenze 35°, Abschaltstrom 0,1 A, Ladezeitlimit 6 h.
 
 ## Einrichtung des Pi (Ein/Aus)
 

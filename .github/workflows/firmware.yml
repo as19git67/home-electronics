@@ -58,6 +58,8 @@ jobs:
             build-sim/_deps/om_definitions-src/emergency_service.json
           timeout 120 /tmp/venv/bin/python test/sim_motors.py build-sim/minimo-sim \
             build-sim/_deps/om_definitions-src
+          timeout 150 /tmp/venv/bin/python test/sim_power.py build-sim/minimo-sim \
+            build-sim/_deps/om_definitions-src
       - name: Build STM32G474
         run: |
           cmake -S . -B build -DCMAKE_TOOLCHAIN_FILE=cmake/arm-none-eabi.cmake -DCMAKE_BUILD_TYPE=MinSizeRel

@@ -19,4 +19,31 @@ EmergencyInputs read_emergency_inputs();
 // zusätzlich in Hardware ab, unabhängig von diesem Aufruf.
 void set_motors_allowed(bool allowed);
 
+// Analogwerte als Spannung am ADC-Pin (gefiltert). Umrechnung in
+// include/analog.hpp.
+struct Analog {
+  bool valid;
+  float vbat;          // PB14
+  float vdock;         // PD13
+  float ibat;          // PC4 (INA181)
+  float ntc;           // PB15
+  float bat_id;        // PB11
+  float phase[3][3];   // Strommessausgänge SOA/SOB/SOC je Motor (motors::Id)
+};
+Analog read_analog();
+
+// Lader MP2759A freigeben (false = PD10 hoch, VLIM tief)
+void set_charger_enabled(bool enabled);
+
+// IMU im Sensor-Koordinatensystem: m/s² und rad/s
+struct Imu {
+  bool ok;
+  float acc[3];
+  float gyro[3];
+};
+Imu read_imu();
+
+// Tiefentladeschutz: Pi herunterfahren und Strom aus
+void request_power_off();
+
 }  // namespace hal
