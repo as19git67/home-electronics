@@ -1,0 +1,27 @@
+# Luft: SHT45 im Strahlungsschutz (Sensorkopf an J6, I²C A, 0x44) und
+# Luftdruck BMP390 auf der Hauptplatine (I²C A, 0x76). Braucht basis.yaml.
+
+sensor:
+  - platform: sht4x
+    i2c_id: bus_a
+    temperature:
+      name: "Lufttemperatur"
+    humidity:
+      name: "Luftfeuchte"
+    update_interval: 60s
+    # Heizung gegen Betauung bei Nebel/Dauerfeuchte, kurz und selten,
+    # damit die Temperaturmessung nicht verfälscht wird
+    heater_max_duty: 0.01
+    heater_power: Low
+    heater_time: Short
+
+  - platform: bmp3xx_i2c      # BMP390
+    i2c_id: bus_a
+    address: 0x76
+    iir_filter: 2X
+    pressure:
+      name: "Luftdruck"
+    temperature:
+      name: "Temperatur im Gehäuse"
+      entity_category: diagnostic
+    update_interval: 60s

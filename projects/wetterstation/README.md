@@ -160,7 +160,10 @@ Micro-Fit 43645 (1-reihig) bzw. 43025 (2-reihig) mit Crimpkontakten 43030.
 Strapping-Pins IO5 und IO15 bleiben frei. IO2 und IO12 sind nur in der Variante
 Bewässerung belegt (Ventile AC 1/2): Die LED des Photorelais mit 330 Ω zieht sie beim
 Booten auf low, das ist für beide der richtige Pegel. ESPHome: [`wetterstation.yaml`](wetterstation.yaml)
-(geprüft mit `esphome config`).
+mit den gemeinsamen Paketen in [`esphome/`](esphome/) (Basis, Luft, Boden,
+Regen; die Gartenbewässerung nutzt dieselben). Beim Kopieren in den
+ESPHome-Ordner von Home Assistant den Ordner `esphome/` mitnehmen. Die CI
+(Workflow „ESPHome“) prüft und baut alle ESPHome-Konfigurationen.
 
 ## Versorgung
 

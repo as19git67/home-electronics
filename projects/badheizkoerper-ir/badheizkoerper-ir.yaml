@@ -1,0 +1,157 @@
+# ESPHome-Konfiguration für die IR-Steuerung des Badheizkörpers (siehe README.md)
+#
+# Zugangsdaten stehen in secrets.yaml neben dieser Datei (nicht im Repo):
+#   wifi_ssid, wifi_password, api_key
+#
+# GPIO (aus badheizkoerper_ir.py, ESP32-WROOM-32E direkt aufgelötet):
+#   IR-LEDs GPIO22, I²C SHT41 GPIO21 (SDA) / GPIO23 (SCL),
+#   Taster-LED GPIO18 / GPIO27 (antiparallel, H-Brücke), Taster GPIO19,
+#   EnOcean TCM 310 UART2 GPIO16 (RX2) / GPIO17 (TX2), Reset GPIO26.
+#
+# Die IR-Codes des Heizkörpers stehen nicht im Repo: aus der bisherigen
+# Konfiguration (D1 mini) als Tasten unter "button:" übernehmen oder aus
+# Home Assistant über die Aktionen send_ir_raw / send_ir_nec senden.
+
+substitutions:
+  name: badheizkoerper-ir
+  friendly_name: Badheizkörper
+  # Abgleich gegen ein Referenzthermometer (Gerätewärme), in °C
+  temp_offset: "0.0"
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+
+logger:
+
+api:
+  encryption:
+    key: !secret api_key
+  # IR-Codes aus Home Assistant senden, z. B. zum Ausprobieren neuer Codes
+  actions:
+    - action: send_ir_raw
+      variables:
+        code: int[]
+      then:
+        - remote_transmitter.transmit_raw:
+            carrier_frequency: 38kHz
+            code: !lambda return code;
+    - action: send_ir_nec
+      variables:
+        address: int
+        command: int
+      then:
+        - remote_transmitter.transmit_nec:
+            address: !lambda return address;
+            command: !lambda return command;
+
+ota:
+  - platform: esphome
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+# ---------------------------------------------------------------------------
+# IR-Sender: zwei TSAL6200 in Reihe über MOSFET an GPIO22 (high = LED an)
+# ---------------------------------------------------------------------------
+remote_transmitter:
+  pin: GPIO22
+  carrier_duty_percent: 50%
+  non_blocking: true
+
+# Beispiel für eine feste Taste (Code aus der bisherigen Konfiguration):
+# button:
+#   - platform: template
+#     name: "Heizkörper Ein/Aus"
+#     on_press:
+#       - remote_transmitter.transmit_nec:
+#           address: 0x0000
+#           command: 0x0000
+
+# ---------------------------------------------------------------------------
+# SHT41 auf der Zunge unten am Gehäuse (I²C 0x44, 4,7k Pull-ups auf der Platine)
+# ---------------------------------------------------------------------------
+i2c:
+  sda: GPIO21
+  scl: GPIO23
+  frequency: 100kHz
+
+sensor:
+  - platform: sht4x
+    temperature:
+      name: "Temperatur"
+      filters:
+        - offset: ${temp_offset}
+    humidity:
+      name: "Luftfeuchte"
+    update_interval: 30s
+    # Heizung gegen Kondenswasser nach dem Duschen: max. 5 % Einschaltdauer
+    heater_max_duty: 0.05
+    heater_power: Low
+    heater_time: Short
+
+  - platform: wifi_signal
+    name: "WLAN-Signal"
+    update_interval: 300s
+
+  - platform: uptime
+    name: "Laufzeit"
+
+# ---------------------------------------------------------------------------
+# Taster C&K EITS mit zweifarbiger LED (gelb/grün antiparallel),
+# GPIO18 und GPIO27 als H-Brücke
+# ---------------------------------------------------------------------------
+output:
+  - platform: ledc
+    pin: GPIO18
+    id: led_a
+    frequency: 1000Hz
+  - platform: ledc
+    pin: GPIO27
+    id: led_b
+    frequency: 1000Hz
+
+light:
+  - platform: hbridge
+    name: "Status-LED"
+    pin_a: led_a
+    pin_b: led_b
+    default_transition_length: 0s
+    # Die beiden Farben erscheinen in Home Assistant als "kalt-" und "warmweiß";
+    # in Aktionen über cold_white / warm_white setzen. Welche davon gelb bzw.
+    # grün ist, beim ersten Test prüfen.
+
+binary_sensor:
+  - platform: gpio
+    name: "Taster"
+    pin:
+      number: GPIO19
+      mode: INPUT_PULLUP     # Taster gegen GND, interner Pull-up
+      inverted: true
+    filters:
+      - delayed_on_off: 30ms
+
+# ---------------------------------------------------------------------------
+# EnOcean TCM 310 an UART2 (ESP3-Protokoll, 57600 Baud). ESPHome hat dafür
+# keine fertige Komponente; die Schnittstelle ist hier vorbereitet.
+# ---------------------------------------------------------------------------
+uart:
+  id: uart_enocean
+  tx_pin: GPIO17             # ESP TX2 -> TCM SER_RX
+  rx_pin: GPIO16             # TCM SER_TX -> ESP RX2
+  baud_rate: 57600
+
+# Reset-Leitung des TCM 310 (high = Reset, 10k-Pulldown auf der Platine)
+switch:
+  - platform: gpio
+    pin: GPIO26
+    id: tcm_reset
+    name: "TCM310 Reset"
+    entity_category: config
+    restore_mode: ALWAYS_OFF

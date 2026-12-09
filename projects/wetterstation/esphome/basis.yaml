@@ -1,0 +1,67 @@
+# Gemeinsamer Teil der Hauptplatine (Wetterstation und Bewässerung):
+# ESP32-WROOM-32UE, WLAN/API/OTA, Status-LED, I²C-Bus A, ADS1115 und die
+# Überwachung der 5-V-Versorgung (AIN2, Teiler 10k/10k).
+#
+# Erwartet die Substitutionen name und friendly_name in der Hauptdatei.
+# Zugangsdaten aus secrets.yaml (nicht im Repo): wifi_ssid, wifi_password, api_key
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+
+logger:
+
+api:
+  encryption:
+    key: !secret api_key
+
+ota:
+  - platform: esphome
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+# Grüne LED auf der Platine (D3, high = an)
+status_led:
+  pin: GPIO4
+
+# Bus A: auf der Platine (BMP390, ADS1115) und Sensorkopf (SHT45, Kabel bis ca. 2 m)
+i2c:
+  - id: bus_a
+    sda: GPIO21
+    scl: GPIO22
+    frequency: 100kHz
+    scan: true
+
+# ADS1115: AIN0/1 SMT50, AIN2 Versorgung, AIN3 4–20 mA (Bewässerung)
+ads1115:
+  - id: adc
+    i2c_id: bus_a
+    address: 0x48
+
+sensor:
+  - platform: ads1115
+    ads1115_id: adc
+    name: "Versorgung 5 V"
+    multiplexer: A2_GND
+    gain: 4.096
+    unit_of_measurement: "V"
+    device_class: voltage
+    entity_category: diagnostic
+    accuracy_decimals: 2
+    update_interval: 60s
+    filters:
+      - multiply: 2.0          # Teiler 10k / 10k an +5 V
+
+  - platform: wifi_signal
+    name: "WLAN-Signal"
+    update_interval: 300s
+
+  - platform: uptime
+    name: "Laufzeit"

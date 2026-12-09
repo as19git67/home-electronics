@@ -24,3 +24,7 @@ out/
 
 # Netzliste für make_main_board.py / make_board.py (wird erzeugt)
 projects/*/kicad/*.net
+
+# ESPHome: Zugangsdaten und Build-Ordner nie einchecken
+secrets.yaml
+.esphome/
