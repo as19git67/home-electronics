@@ -183,3 +183,9 @@ Schalter (beim Start aus), Ventile mit Sicherheitsabschaltung nach einer
 einstellbaren Höchstzeit, Füllstand in cm und Prozent, Trockenlaufschutz der
 Pumpe (Relais 1) bei zu niedrigem Füllstand, DS18B20. Vor dem Einsatz
 `level_range_cm` (Messbereich des Sensors) und die Behälterhöhe einstellen.
+
+Der gemeinsame Teil (WLAN, API, Status-LED, I²C, ADS1115, 5-V-Überwachung)
+kommt als Paket aus [`../wetterstation/esphome/`](../wetterstation/esphome/).
+Sind Sensorkopf, SMT50 oder Regenwippe angeschlossen, die passende Zeile
+unter `packages:` einkommentieren (`luft`, `boden`, `regen`). Beim Kopieren
+in den ESPHome-Ordner von Home Assistant die Ordnerstruktur beibehalten.

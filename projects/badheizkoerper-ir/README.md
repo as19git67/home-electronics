@@ -187,7 +187,7 @@ Buchsenleisten, die im Bad korrodieren oder sich lockern können.
   (5 V an J4-1/J4-3, mindestens ~500 mA). Danach Updates per
   ESPHome-OTA bei geschlossenem Gehäuse.
 
-ESPHome-Konfiguration: siehe `esphome-snippet.yaml`.
+ESPHome-Konfiguration: siehe [`badheizkoerper-ir.yaml`](badheizkoerper-ir.yaml).
 
 ## Bauteile
 
@@ -269,7 +269,7 @@ Pins hängen direkt an GPIO18 (über 100 Ω) und GPIO27, der ESP32 polt um:
 - GPIO27 high, GPIO18 low → rot
 - beide gleich → aus; schnell abwechselnd → Mischfarbe gelb/orange
 Strom ca. 10 mA, per PWM dimmbar. ESPHome: Licht-Plattform `hbridge`
-(siehe `esphome-snippet.yaml`).
+(siehe [`badheizkoerper-ir.yaml`](badheizkoerper-ir.yaml)).
 
 Montage: EITS auf die Tasterplatine löten, Tasterplatine senkrecht in die
 Langlöcher stecken (Winkel prüfen), von unten verlöten, oben eine Kehle

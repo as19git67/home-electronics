@@ -1,0 +1,31 @@
+# Regen: Reed-Kontakt der Wippe an J5, entprellt und über Schmitt-Trigger an
+# GPIO35 (Pull-up auf der Platine). Braucht basis.yaml.
+#
+# Variable rain_mm_per_tip: Niederschlag je Kippung in mm (häufig 0,2794 mm,
+# auslitern!). Tages-/Monatssummen am besten in Home Assistant mit
+# "utility_meter" aus "Regen gesamt" bilden.
+
+sensor:
+  - platform: pulse_counter
+    name: "Regenrate"
+    pin:
+      number: GPIO35
+      mode: INPUT
+    count_mode:                # Kontakt schließt -> fallende Flanke
+      rising_edge: DISABLE
+      falling_edge: INCREMENT
+    internal_filter: 13us
+    update_interval: 60s
+    unit_of_measurement: "mm/h"
+    device_class: precipitation_intensity
+    accuracy_decimals: 1
+    filters:
+      - lambda: return x * 60.0 * ${rain_mm_per_tip};   # Kippungen/min -> mm/h
+    total:
+      name: "Regen gesamt"
+      unit_of_measurement: "mm"
+      device_class: precipitation
+      state_class: total_increasing
+      accuracy_decimals: 1
+      filters:
+        - multiply: ${rain_mm_per_tip}

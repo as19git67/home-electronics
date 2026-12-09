@@ -1,13 +1,18 @@
-# ESPHome-Konfiguration der Wetterstation (Hauptplatine, siehe README.md)
+# ESPHome-Konfiguration der Wetterstation (Hauptplatine, Standard-Bestückung,
+# siehe README.md). Gemeinsame Teile mit der Gartenbewässerung liegen in
+# esphome/ (Pakete) und müssen beim Kopieren in den ESPHome-Ordner mit.
 #
 # Zugangsdaten stehen in secrets.yaml neben dieser Datei (nicht im Repo):
 #   wifi_ssid, wifi_password, api_key
 #
 # RTK-Basis (optional): ZED-F9P an J9 (UART2), RTCM-Strom roh per TCP auf
-# Port 6638 (stream_server). Ohne gestecktes Modul stört der Block nicht.
+# Port 6638 (ESPHome-Komponente uart_tcp). Ohne gestecktes Modul stört der Block nicht.
 #
 # Vor dem ersten Einsatz anpassen: wind_kmh_per_hz und rain_mm_per_tip
 # (Datenblatt bzw. Ausmessen von Windmesser und Regenwippe).
+#
+# GPIO (aus wetterstation.py): I²C A 21/22, I²C B 32/33, Wind 34, Regen 35,
+# LED 4, UART2 GNSS TX 17 / RX 16.
 
 substitutions:
   name: wetterstation
@@ -17,35 +22,15 @@ substitutions:
   # Regenwippe: Niederschlag je Kippung in mm (häufig 0,2794 mm, auslitern!)
   rain_mm_per_tip: "0.2794"
 
-esphome:
-  name: ${name}
-  friendly_name: ${friendly_name}
-
-esp32:
-  board: esp32dev
-  framework:
-    type: esp-idf
-
-logger:
-
-api:
-  encryption:
-    key: !secret api_key
-
-ota:
-  - platform: esphome
-
-wifi:
-  ssid: !secret wifi_ssid
-  password: !secret wifi_password
+packages:
+  basis: !include esphome/basis.yaml     # ESP32, WLAN, API, OTA, LED, I²C A, ADS1115
+  luft: !include esphome/luft.yaml       # SHT45 (Sensorkopf), BMP390
+  boden: !include esphome/boden.yaml     # SMT50 an J7
+  regen: !include esphome/regen.yaml     # Regenwippe an J5
 
 # ---------------------------------------------------------------------------
 # RTK-Basis: ZED-F9P an J9, UART2 (115200 Baud, nur RTCM3, siehe README)
 # ---------------------------------------------------------------------------
-external_components:
-  - source: github://oxan/esphome-stream-server
-    components: [stream_server]
-
 uart:
   - id: uart_gnss
     tx_pin: GPIO17
@@ -53,66 +38,23 @@ uart:
     baud_rate: 115200
     rx_buffer_size: 4096
 
-stream_server:
-  uart_id: uart_gnss
-  port: 6638
-  buffer_size: 4096
-
-# Grüne LED auf der Platine (D3)
-status_led:
-  pin: GPIO4
+uart_tcp:
+  - uart_id: uart_gnss
+    role: server
+    port: 6638
 
 # ---------------------------------------------------------------------------
-# I²C
+# I²C B: eigener Bus zum Windkopf mit dem VEML7700 (Kabel bis 2–3 m,
+# 2,2k Pull-ups auf der Hauptplatine). Langsamer Takt wegen der Kabelkapazität.
 # ---------------------------------------------------------------------------
 i2c:
-  # Bus A: auf der Platine (BMP390, ADS1115) und Sensorkopf (SHT45, Kabel bis ca. 2 m)
-  - id: bus_a
-    sda: GPIO21
-    scl: GPIO22
-    frequency: 100kHz
-    scan: true
-  # Bus B: eigener Bus zum Windkopf mit dem VEML7700 (Kabel bis 2–3 m,
-  # 2,2k Pull-ups auf der Hauptplatine). Langsamer Takt wegen der Kabelkapazität.
   - id: bus_b
     sda: GPIO32
     scl: GPIO33
     frequency: 50kHz
     scan: true
 
-ads1115:
-  - id: adc
-    i2c_id: bus_a
-    address: 0x48
-
 sensor:
-  # -------------------------------------------------------------------------
-  # Luft: SHT45 im Strahlungsschutz (Sensorkopf), Luftdruck auf der Platine
-  # -------------------------------------------------------------------------
-  - platform: sht4x
-    i2c_id: bus_a
-    temperature:
-      name: "Lufttemperatur"
-    humidity:
-      name: "Luftfeuchte"
-    update_interval: 60s
-    # Heizung gegen Betauung bei Nebel/Dauerfeuchte, kurz und selten,
-    # damit die Temperaturmessung nicht verfälscht wird
-    heater_max_duty: 0.01
-    heater_power: Low
-    heater_time: Short
-
-  - platform: bmp3xx_i2c      # BMP390
-    i2c_id: bus_a
-    address: 0x76
-    iir_filter: 2X
-    pressure:
-      name: "Luftdruck"
-    temperature:
-      name: "Temperatur im Gehäuse"
-      entity_category: diagnostic
-    update_interval: 60s
-
   # -------------------------------------------------------------------------
   # Helligkeit: VEML7700 im Windkopf
   # -------------------------------------------------------------------------
@@ -121,47 +63,6 @@ sensor:
     ambient_light:
       name: "Helligkeit"
     update_interval: 60s
-
-  # -------------------------------------------------------------------------
-  # Boden: SMT50 über ADS1115 (je 0–3 V)
-  # -------------------------------------------------------------------------
-  - platform: ads1115
-    ads1115_id: adc
-    multiplexer: A0_GND
-    gain: 4.096
-    name: "Bodenfeuchte"
-    unit_of_measurement: "%"
-    device_class: moisture
-    accuracy_decimals: 1
-    update_interval: 60s
-    filters:
-      - multiply: 16.6667      # VWC [%] = U × 50 / 3
-
-  - platform: ads1115
-    ads1115_id: adc
-    multiplexer: A1_GND
-    gain: 4.096
-    name: "Bodentemperatur"
-    unit_of_measurement: "°C"
-    device_class: temperature
-    accuracy_decimals: 1
-    update_interval: 60s
-    filters:
-      - offset: -0.5           # T [°C] = (U − 0,5) × 100
-      - multiply: 100
-
-  - platform: ads1115
-    ads1115_id: adc
-    multiplexer: A2_GND
-    gain: 4.096
-    name: "Versorgungsspannung"
-    unit_of_measurement: "V"
-    device_class: voltage
-    entity_category: diagnostic
-    accuracy_decimals: 2
-    update_interval: 300s
-    filters:
-      - multiply: 2.0          # Teiler 10k / 10k an +5 V
 
   # -------------------------------------------------------------------------
   # Wind: Reed-Kontakt (Stecker J4), entprellt und über Schmitt-Trigger an GPIO34
@@ -200,39 +101,3 @@ sensor:
       - sliding_window_moving_average:
           window_size: 60
           send_every: 6
-
-  # -------------------------------------------------------------------------
-  # Regen: Reed-Kontakt der Wippe (Stecker J5) an GPIO35
-  # Tages-/Monatssummen am besten in Home Assistant mit "utility_meter"
-  # aus "Regen gesamt" bilden.
-  # -------------------------------------------------------------------------
-  - platform: pulse_counter
-    name: "Regenrate"
-    pin:
-      number: GPIO35
-      mode: INPUT
-    count_mode:
-      rising_edge: DISABLE
-      falling_edge: INCREMENT
-    internal_filter: 13us
-    update_interval: 60s
-    unit_of_measurement: "mm/h"
-    device_class: precipitation_intensity
-    accuracy_decimals: 1
-    filters:
-      - lambda: return x * 60.0 * ${rain_mm_per_tip};   # Kippungen/min -> mm/h
-    total:
-      name: "Regen gesamt"
-      unit_of_measurement: "mm"
-      device_class: precipitation
-      state_class: total_increasing
-      accuracy_decimals: 1
-      filters:
-        - multiply: ${rain_mm_per_tip}
-
-  - platform: wifi_signal
-    name: "WLAN-Signal"
-    update_interval: 300s
-
-  - platform: uptime
-    name: "Laufzeit"

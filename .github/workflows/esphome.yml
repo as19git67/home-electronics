@@ -1,0 +1,67 @@
+# ESPHome-Konfigurationen der ESP32-Projekte prüfen und bauen. secrets.yaml
+# ist nicht im Repo: die CI legt eine Datei mit Platzhaltern an.
+name: ESPHome
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "projects/**/*.yaml"
+      - ".github/workflows/esphome.yml"
+  pull_request:
+    paths:
+      - "projects/**/*.yaml"
+      - ".github/workflows/esphome.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: esphome-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  esphome:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        config:
+          - projects/wetterstation/wetterstation.yaml
+          - projects/gartenbewaesserung/gartenbewaesserung.yaml
+          - projects/badheizkoerper-ir/badheizkoerper-ir.yaml
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: ESPHome installieren
+        run: |
+          pip install -q esphome
+          esphome version
+      - name: Platzhalter für secrets.yaml
+        run: |
+          d=$(dirname "${{ matrix.config }}")
+          {
+            echo 'wifi_ssid: "ci"'
+            echo 'wifi_password: "ci-platzhalter"'
+            echo "api_key: \"$(head -c 32 /dev/urandom | base64)\""
+          } > "$d/secrets.yaml"
+      - name: Konfiguration prüfen
+        run: esphome config "${{ matrix.config }}" > /dev/null
+      - name: Cache ESP-IDF/PlatformIO
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/esphome
+            ~/.platformio
+          key: esphome-${{ runner.os }}-${{ hashFiles('.github/workflows/esphome.yml') }}
+      - name: Firmware bauen
+        run: esphome compile "${{ matrix.config }}"
+      - name: Optionale Pakete der Bewässerung mitprüfen
+        if: contains(matrix.config, 'gartenbewaesserung')
+        run: |
+          d=$(dirname "${{ matrix.config }}")
+          sed 's/^  # \(luft\|boden\|regen\):/  \1:/' "${{ matrix.config }}" > "$d/gartenbewaesserung-voll.yaml"
+          esphome config "$d/gartenbewaesserung-voll.yaml" > /dev/null

@@ -1,11 +1,19 @@
 # ESPHome-Konfiguration der Gartenbewässerung (Hauptplatine der Wetterstation,
 # Bestückungsvariante „Bewaesserung“, siehe README.md)
 #
+# Gemeinsame Teile mit der Wetterstation liegen in ../wetterstation/esphome/
+# (Pakete) und müssen beim Kopieren in den ESPHome-Ordner mit.
+#
 # Zugangsdaten stehen in secrets.yaml neben dieser Datei (nicht im Repo):
 #   wifi_ssid, wifi_password, api_key
 #
 # Vor dem ersten Einsatz anpassen: level_range_cm (Messbereich des
 # Füllstandssensors), tank_height_cm, pump_min_level_cm, valve_max_minutes.
+#
+# GPIO (aus ../wetterstation/wetterstation.py, Variante „Bewaesserung“):
+#   Relais 1–4 GPIO 13/18/19/23, Ausgang 24 V DC GPIO25, 1-Wire GPIO27,
+#   Ventile 24 V AC GPIO 2/12/32/33, I²C A 21/22, LED 4, Regen 35 (optional).
+#   4–20 mA an ADS1115 AIN3, Versorgung an AIN2.
 
 substitutions:
   name: gartenbewaesserung
@@ -21,47 +29,15 @@ substitutions:
   # Trafo (230 V über Relais 2 und Koppelrelais) nach dem letzten AC-Ventil
   # noch so lange anlassen, damit er bei Ventilwechseln nicht taktet
   trafo_off_delay: "30s"
+  # nur für das optionale Paket regen.yaml: Niederschlag je Kippung in mm
+  rain_mm_per_tip: "0.2794"
 
-esphome:
-  name: ${name}
-  friendly_name: ${friendly_name}
-
-esp32:
-  board: esp32dev
-  framework:
-    type: esp-idf
-
-logger:
-
-api:
-  encryption:
-    key: !secret api_key
-
-ota:
-  - platform: esphome
-
-wifi:
-  ssid: !secret wifi_ssid
-  password: !secret wifi_password
-
-# Grüne LED auf der Platine
-status_led:
-  pin: GPIO4
-
-# ---------------------------------------------------------------------------
-# I²C A: ADS1115 (4–20 mA an AIN3, ggf. SMT50 an AIN0/1), BMP390, Sensorkopf
-# ---------------------------------------------------------------------------
-i2c:
-  - id: bus_a
-    sda: GPIO21
-    scl: GPIO22
-    frequency: 100kHz
-    scan: true
-
-ads1115:
-  - id: adc
-    i2c_id: bus_a
-    address: 0x48
+packages:
+  basis: !include ../wetterstation/esphome/basis.yaml   # ESP32, WLAN, API, OTA, LED, I²C A, ADS1115
+  # Optional, wenn bestückt bzw. angeschlossen (siehe README, Bestückungsvarianten):
+  # luft: !include ../wetterstation/esphome/luft.yaml   # Sensorkopf SHT45 an J6, BMP390
+  # boden: !include ../wetterstation/esphome/boden.yaml # SMT50 an J7
+  # regen: !include ../wetterstation/esphome/regen.yaml # Regenwippe an J5
 
 # ---------------------------------------------------------------------------
 # 1-Wire (J13): DS18B20
@@ -130,17 +106,6 @@ sensor:
     one_wire_id: ow_bus
     name: "Wassertemperatur"
     update_interval: 60s
-
-  # Versorgung der Elektronik (+5 V nach dem Buck, 10k/10k an AIN2)
-  - platform: ads1115
-    ads1115_id: adc
-    name: "Versorgung 5 V"
-    multiplexer: A2_GND
-    gain: 4.096
-    entity_category: diagnostic
-    update_interval: 60s
-    filters:
-      - multiply: 2.0
 
 # ---------------------------------------------------------------------------
 # Relais (J10, ULN2003A) und Ausgang 24 V DC (J11, MOSFET)

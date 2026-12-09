@@ -1,0 +1,28 @@
+# Boden: TRUEBNER SMT50 an J7 über ADS1115 (je 0–3 V). Braucht basis.yaml.
+#   Feuchte  VWC [%] = U × 50 / 3      Temperatur T [°C] = (U − 0,5) × 100
+
+sensor:
+  - platform: ads1115
+    ads1115_id: adc
+    multiplexer: A0_GND
+    gain: 4.096
+    name: "Bodenfeuchte"
+    unit_of_measurement: "%"
+    device_class: moisture
+    accuracy_decimals: 1
+    update_interval: 60s
+    filters:
+      - multiply: 16.6667
+
+  - platform: ads1115
+    ads1115_id: adc
+    multiplexer: A1_GND
+    gain: 4.096
+    name: "Bodentemperatur"
+    unit_of_measurement: "°C"
+    device_class: temperature
+    accuracy_decimals: 1
+    update_interval: 60s
+    filters:
+      - offset: -0.5
+      - multiply: 100
