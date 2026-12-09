@@ -48,15 +48,25 @@ App, Kartierung) unverändert läuft.
 - **Motorströme** (Effektivwert) gehen an DiffDrive und Mower, aber nur grob:
   Der DRV8316 misst am Low-Side-FET und die Abtastung ist noch nicht auf die
   PWM synchronisiert. Temperaturen melden 0.
+- **SoundService** (Dienst 13) für den Magnetsummer (PD12, TIM4,
+  Rechteck): Die Firmware sagt selbst an, auch ohne ROS: Start,
+  ROS verbunden/getrennt, Stopptaste und Anheben (Alarm), Notaus
+  aufgehoben, Laden beginnt/fertig, Akku schwach (unter 15 %). ROS kann über
+  die RPCs `PlayTone`, `PlaySequence` (Syntax `Hz:ms ...`) und `PlaySound`
+  Töne spielen; MP3 lehnt der Summer ab. Lautstärke (Tastgrad) über den
+  Eingang `Volume`, nicht gespeichert (nach dem Einschalten 80 %). Die
+  Klangdefinitionen von ROS (`soundctl`) werden angenommen, aber nicht
+  genutzt ([`include/sound_logic.hpp`](include/sound_logic.hpp)).
+  **Annahme:** Resonanz des Summers um 2,7 kHz.
 - **Kein Regensensor:** Der Minimo hat keinen; an OpenMower geht immer
   „kein Regen“. Der Steckplatz (PE10) bleibt als Reserve.
 - Die Pinbelegung steht in [`include/board.hpp`](include/board.hpp) und wird
   in der CI gegen [`../hauptplatine.py`](../hauptplatine.py) und
   [`../docs/pinbelegung-mp2759.md`](../docs/pinbelegung-mp2759.md) geprüft.
 
-Speicher (STM32): rund 65 KB Flash, 71 KB von 96 KB RAM (davon 16 KB
+Speicher (STM32): rund 70 KB Flash, 73 KB von 96 KB RAM (davon 16 KB
 FreeRTOS-Heap für lwIP, 9 KB Paketpuffer xbot, 9 KB Pbuf-Pool lwIP),
-12 KB der 32 KB CCM-SRAM für die Stacks der Dienste.
+14 KB der 32 KB CCM-SRAM für die Stacks der Dienste.
 
 ```sh
 # Build STM32 (arm-none-eabi-gcc, CMake >= 3.22, Python 3 mit venv)
@@ -69,6 +79,7 @@ python3 -m venv /tmp/venv && /tmp/venv/bin/pip install ./build-sim/_deps/xbot_fr
 /tmp/venv/bin/python test/sim_emergency.py build-sim/minimo-sim build-sim/_deps/om_definitions-src/emergency_service.json
 /tmp/venv/bin/python test/sim_motors.py build-sim/minimo-sim build-sim/_deps/om_definitions-src
 /tmp/venv/bin/python test/sim_power.py build-sim/minimo-sim build-sim/_deps/om_definitions-src
+/tmp/venv/bin/python test/sim_sound.py build-sim/minimo-sim build-sim/_deps/om_definitions-src
 # Logiktests und Pinprüfung
 cmake -S test -B build-test && cmake --build build-test && ctest --test-dir build-test
 python3 tools/check_pins.py
@@ -155,8 +166,9 @@ Pi 4 (open_mower_ros, HARDWARE_PLATFORM=2, mower_comms_v2)
    Motormodell und Integrationstest. **Offen:** Inbetriebnahme an der
    Platine (erst ein Rad aufgebockt), Strommessung, Kippen über die IMU
 4. ✓ IMU, Power (Akku, Lader, Ladekontakte), Kipperkennung, Watchdog,
-   Integrationstest `sim_power.py`. **Offen:** Input (Folientastatur),
-   Summer, Motorstrom synchron zur PWM, Temperaturen
+   Integrationstest `sim_power.py`; Summer mit `sim_sound.py`.
+   **Offen:** Input (Folientastatur), Motorstrom synchron zur PWM,
+   Temperaturen
 5. GPS-Dienst auf dem Pi, Einrichtung des Pi (`config.txt`, `slattach`)
 
 ## Einrichtung des Pi (Netz zum STM32)

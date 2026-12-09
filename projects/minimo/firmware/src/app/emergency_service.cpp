@@ -1,5 +1,7 @@
 #include "emergency_service.hpp"
 
+#include <atomic>
+
 #include <xbot-service/portable/system.hpp>
 
 #include "hal.hpp"
@@ -16,6 +18,7 @@ static_assert(uint16_t{emergency::kHighLevel} == uint16_t{EmergencyReason::HIGH_
 static_assert(uint16_t{emergency::kServiceNotReady} == uint16_t{EmergencyReason::SERVICE_NOT_READY});
 
 namespace {
+std::atomic<uint16_t> g_reasons{emergency::kTimeoutHighLevel};
 constexpr uint32_t kLoopUs = 10'000;        // Sensoren alle 10 ms
 constexpr uint32_t kRepublishUs = 500'000;  // Zustand auch ohne Änderung wiederholen
 }  // namespace
@@ -39,6 +42,7 @@ void EmergencyService::OnHighLevelEmergencyChanged(const uint16_t* new_value, ui
 uint32_t EmergencyService::OnLoop(uint32_t now_micros, uint32_t) {
   const hal::EmergencyInputs in = hal::read_emergency_inputs();
   logic_.update(now_micros, {in.stop_pressed || in.drvoff_external, in.lifted, sensors::tilted()});
+  g_reasons = logic_.reasons();
   hal::set_motors_allowed(logic_.motors_allowed());
   motors::set_enabled(logic_.motors_allowed());
   if (logic_.reasons() != sent_ || now_micros - last_sent_us_ >= kRepublishUs) {
@@ -54,3 +58,5 @@ void EmergencyService::Publish() {
   SendEmergencyReason(sent_);
   CommitTransaction();
 }
+
+uint16_t emergency_reasons() { return g_reasons; }

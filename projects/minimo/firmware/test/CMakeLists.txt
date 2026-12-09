@@ -26,3 +26,8 @@ add_executable(test_charge test_charge.cpp)
 target_include_directories(test_charge PRIVATE ../include)
 target_compile_options(test_charge PRIVATE -Wall -Wextra -Werror)
 add_test(NAME charge COMMAND test_charge)
+
+add_executable(test_sound test_sound.cpp)
+target_include_directories(test_sound PRIVATE ../include)
+target_compile_options(test_sound PRIVATE -Wall -Wextra -Werror)
+add_test(NAME sound COMMAND test_sound)

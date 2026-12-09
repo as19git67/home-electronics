@@ -7,7 +7,7 @@
 //   temp <°C>     Akkutemperatur
 //   tilt <Grad>   Neigung (IMU)
 // Auf stdout steht jede Änderung der Motorfreigabe ("motors 0|1") und der
-// Tiefentladeschutz ("poweroff").
+// Tiefentladeschutz ("poweroff") und jeder Summerton ("buzzer <Hz>").
 // Die drei Motoren sind durch motor::Model nachgebildet; ein eigener Thread
 // ruft den Regeltakt wie der Timer-Interrupt auf dem STM32 mit 10 kHz auf.
 #include <chrono>
@@ -24,6 +24,7 @@
 #include "imu_service.hpp"
 #include "power_service.hpp"
 #include "sensors.hpp"
+#include "sound_service.hpp"
 #include "hal_sim.hpp"
 #include "motor_model.hpp"
 #include "motors.hpp"
@@ -76,11 +77,13 @@ int main(int argc, char** argv) {
   static MowerService mower{3};
   static ImuService imu{4};
   static PowerService power{5};
+  static SoundService sound_svc{13};
   emergency.start();
   diff_drive.start();
   mower.start();
   imu.start();
   power.start();
+  sound_svc.start();
   std::thread(sensor_loop).detach();
   std::thread(motor_loop).detach();
   if (!xbot::service::Io::start(bind_ip)) {

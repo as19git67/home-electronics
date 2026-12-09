@@ -33,6 +33,7 @@
 #include "power_logic.hpp"
 #include "power_service.hpp"
 #include "sensors.hpp"
+#include "sound_service.hpp"
 #include "task.h"
 
 // Nicht initialisierter CCM-SRAM (32 KB, kein DMA nötig) für die Stacks der Dienste
@@ -150,7 +151,10 @@ void start_task(void*) {
   emergency.start();
   diff_drive.start();
   mower.start();
+  alignas(8) CCM static uint8_t sound_stack[2048];
+  static SoundService sound_svc{xbot::service_ids::SOUND, sound_stack, sizeof(sound_stack)};
   imu.start();
+  sound_svc.start();
   power_svc.start();
 
   xbot::service::Io::start(net::kMcuIp);

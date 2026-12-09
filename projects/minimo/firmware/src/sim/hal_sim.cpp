@@ -100,3 +100,8 @@ void hal::set_motors_allowed(bool allowed) {
     std::fflush(stdout);
   }
 }
+
+void hal::set_buzzer(uint16_t freq_hz, float duty) {
+  std::printf("buzzer %u\n", duty > 0.0f ? freq_hz : 0u);
+  std::fflush(stdout);
+}
