@@ -20,11 +20,12 @@ BIND = "127.0.0.1"
 
 class Sim:
     def __init__(self, exe):
+        self.lines = []
         self.p = subprocess.Popen([exe, BIND], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
         self.motors = None
-        self.lines = []
         # Der Dienst kann schon vor "bereit" die erste Motorfreigabe melden.
         for line in self.p.stdout:
+            self.lines.append(line.strip())
             if line.startswith("motors"):
                 self.motors = int(line.split()[1])
             if line.strip() == "bereit":

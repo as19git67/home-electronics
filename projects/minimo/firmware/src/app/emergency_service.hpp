@@ -5,6 +5,9 @@
 
 #include "emergency_logic.hpp"
 
+// Aktuelle Notaus-Gründe für andere Teile der Firmware (Summer)
+uint16_t emergency_reasons();
+
 class EmergencyService : public EmergencyServiceBase {
  public:
 #ifdef XBOT_ENABLE_STATIC_STACK

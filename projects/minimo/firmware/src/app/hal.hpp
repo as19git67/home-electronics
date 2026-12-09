@@ -43,6 +43,9 @@ struct Imu {
 };
 Imu read_imu();
 
+// Summer: Rechteck mit freq_hz und Tastgrad duty (0 ... 0,5); freq 0 = aus
+void set_buzzer(uint16_t freq_hz, float duty);
+
 // Tiefentladeschutz: Pi herunterfahren und Strom aus
 void request_power_off();
 
