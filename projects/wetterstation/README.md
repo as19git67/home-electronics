@@ -284,9 +284,10 @@ Nav-Platine des Mähroboters, oder ein fertiges Modul) hängt an J9:
   GLONASS, Galileo, BeiDou) und 1230 (GLONASS-Code-Phase-Bias), je 1 Hz.
   Das sind etwa 1–2 kB/s.
 - **ESP32** (ESPHome, [`wetterstation.yaml`](wetterstation.yaml)): UART2 auf
-  GPIO17/16 und die externe Komponente
-  [`stream_server`](https://github.com/oxan/esphome-stream-server), die den
-  Datenstrom roh per TCP (Port 6638) bereitstellt. Kein NTRIP im ESP32.
+  GPIO17/16 und die ESPHome-Komponente
+  [`uart_tcp`](https://esphome.io/components/uart_tcp/) (Rolle `server`), die den
+  Datenstrom roh per TCP (Port 6638) bereitstellt. Die frühere externe
+  Komponente `stream_server` baut mit ESPHome 2026.11 nicht mehr. Kein NTRIP im ESP32.
 - **NTRIP-Caster** im Heimnetz, z. B. `str2str` aus RTKLIB im Container:
   `str2str -in tcpcli://wetterstation:6638 -out ntripc://:passwort@:2101/BASE`
   (Zugangsdaten nicht ins Repo). OpenMower bzw. andere Rover verbinden

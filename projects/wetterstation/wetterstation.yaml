@@ -6,7 +6,7 @@
 #   wifi_ssid, wifi_password, api_key
 #
 # RTK-Basis (optional): ZED-F9P an J9 (UART2), RTCM-Strom roh per TCP auf
-# Port 6638 (stream_server). Ohne gestecktes Modul stört der Block nicht.
+# Port 6638 (ESPHome-Komponente uart_tcp). Ohne gestecktes Modul stört der Block nicht.
 #
 # Vor dem ersten Einsatz anpassen: wind_kmh_per_hz und rain_mm_per_tip
 # (Datenblatt bzw. Ausmessen von Windmesser und Regenwippe).
@@ -31,10 +31,6 @@ packages:
 # ---------------------------------------------------------------------------
 # RTK-Basis: ZED-F9P an J9, UART2 (115200 Baud, nur RTCM3, siehe README)
 # ---------------------------------------------------------------------------
-external_components:
-  - source: github://oxan/esphome-stream-server
-    components: [stream_server]
-
 uart:
   - id: uart_gnss
     tx_pin: GPIO17
@@ -42,10 +38,10 @@ uart:
     baud_rate: 115200
     rx_buffer_size: 4096
 
-stream_server:
-  uart_id: uart_gnss
-  port: 6638
-  buffer_size: 4096
+uart_tcp:
+  - uart_id: uart_gnss
+    role: server
+    port: 6638
 
 # ---------------------------------------------------------------------------
 # I²C B: eigener Bus zum Windkopf mit dem VEML7700 (Kabel bis 2–3 m,
