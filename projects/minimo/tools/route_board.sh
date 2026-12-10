@@ -26,8 +26,9 @@ $KPY tools/make_board.py $B.net out/tags.json --force
 # GND-/VBAT-Pads schon vor dem Routing mit Via an die Innenlagen (gesperrt)
 $KPY tools/fanout_planes.py --vorab $B.kicad_pcb $B.kicad_pcb
 $KPY -c "import pcbnew; b=pcbnew.LoadBoard('$B.kicad_pcb'); pcbnew.ExportSpecctraDSN(b, 'out/board.dsn')"
-# 40 Durchgänge (mit 25 blieb nach dem Umbau von J10 eine Leitung offen)
-PASSES=40
+# 60 Durchgänge (mit 25 blieb nach dem Umbau von J10 eine Leitung offen, mit 40 und
+# 45 nach dem Lautsprecherverstärker je 1-2)
+PASSES=60
 java -jar "${FREEROUTING:?Pfad zu freerouting-1.9.0.jar}" -de out/board.dsn -do out/board.ses -mp ${FR_PASSES:-$PASSES}   # dauert rund eine Stunde
 $KPY ../../tools/import_ses.py $B.kicad_pcb out/board.ses out/routed.kicad_pcb
 $KPY tools/finish_board.py out/routed.kicad_pcb out/finished.kicad_pcb

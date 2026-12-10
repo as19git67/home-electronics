@@ -451,6 +451,14 @@
         "pattern": "/CHG_REGN"
       },
       {
+        "netclass": "Mittel",
+        "pattern": "/SPK_P"
+      },
+      {
+        "netclass": "Mittel",
+        "pattern": "/SPK_N"
+      },
+      {
         "netclass": "Lader",
         "pattern": "/DOCK_IN"
       },

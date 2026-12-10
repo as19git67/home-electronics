@@ -148,7 +148,7 @@ GROUPS = [
     (["q_rev", "z_rev", "r_rev_gate", "tvs", "chg_r_bat", "r_vbat_hi", "r_vbat_lo", "c_vbat",
       "r_ntc_pu", "c_ntc", "r_id_pu", "c_id"],
      [(140.0, 1.0, 172.0, 22.0), (125.0, 18.0, 140.0, 23.0)]),
-    ([f"r_pi_{n}" for n in (7, 8, 10, 29, 31, 37)] + ["f_nav", "c_nav"],
+    ([f"r_pi_{n}" for n in (7, 8, 10, 29, 31, 37, 12, 35, 40)] + ["f_nav", "c_nav"],
      [(115.0, 30.0, 165.0, 37.0)]),
     (["c_imu_vdd", "c_imu_vddio", "c_imu_bulk"], [(140.0, 44.0, 160.0, 56.0)]),
     (ch(1), [(124.0, 57.0, 162.0, 79.0)]),
@@ -235,6 +235,14 @@ GROUPS = [([t for t in tags_ if t not in _near_tags and t not in PLACE], regions
           for tags_, regions in GROUPS]
 # chg_r_bat bleibt in der Akkugruppe
 
+# Sprachausgabe: Verstärker und Lautsprecherstecker links neben dem Pi (nicht
+# darunter, damit der Stecker bei montiertem Pi erreichbar bleibt); kurze
+# Lautsprecherleitungen, I2S kommt von der Pi-Leiste
+PLACE["u_amp"] = (100.0, 62.0, 0, "F")
+PLACE["j_spk"] = (106.5, 60.25, 90, "F")   # Pin 1/2 gegenüber OUTP/OUTN
+NEAR += [("c_amp_hf", "u_amp"), ("c_amp_vdd", "u_amp"), ("r_amp_gain", "u_amp"),
+         ("r_amp_sd", "u_amp")]
+
 # Bohrungen: Original (kontur.HOLES) und M2,5-Abstandshalter für den Pi
 HOLES = [(x, y, d) for x, y, d, _ in kontur.HOLES] + [(x, y, 2.7) for x, y in PI_HOLES]
 # Pi-Abstandshalter M2,5 (Sechskant 5 mm, über Eck 5,8 mm) und Schraubenkopf:
@@ -259,7 +267,7 @@ CLASSES = {
     # trägt etwa 2,5 A bei 20 K Erwärmung (IPC-2152); Spitzen bis zur OCP sind kurz
     "Motor": (0.8, 1.0, 0.5, ["M?_OUT?"]),
     "Mittel": (0.4, 0.8, 0.4, ["VBAT", "+5V_NAV", "M?_SW_BK", "M?_5V_HALL",
-                               "BUCK3V3_SW", "+3V3", "USB_VBUS", "CHG_REGN"]),
+                               "BUCK3V3_SW", "+3V3", "USB_VBUS", "CHG_REGN", "SPK_P", "SPK_N"]),
 }
 # Leistungsnetze des Laders 0,5 mm: passen ohne Verjüngung an die
 # 0,25-mm-Pads des MP2759A (1,2 A Ladestrom, 1 A Eingang)

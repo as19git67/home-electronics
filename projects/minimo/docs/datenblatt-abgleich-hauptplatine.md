@@ -12,6 +12,7 @@ Die Datenblätter liegen nicht im Repo, nur die Links:
 | STM32G474 | [ST AN5093](https://www.st.com/resource/en/application_note/an5093-getting-started-with-stm32g4-series-hardware-development-boards-stmicroelectronics.pdf), [DS12288](https://www.st.com/resource/en/datasheet/stm32g474ve.pdf) |
 | INA181, USBLC6-2, LSM6DS3TR-C | Herstellerdatenblätter (TI, ST) |
 | AP63203 (3,3 V) | [Diodes DS41326 Rev. 3-2](https://www.diodes.com/datasheet/download/AP63200-AP63201-AP63203-AP63205.pdf) |
+| MAX98357A (Sprachausgabe, ergänzt 09.12.2026) | [Analog Devices MAX98357A/B](https://www.analog.com/media/en/technical-documentation/data-sheets/max98357a-max98357b.pdf), Auslegung in [sprachausgabe.md](sprachausgabe.md) |
 
 ## Geändert
 
