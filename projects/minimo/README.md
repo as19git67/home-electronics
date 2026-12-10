@@ -39,7 +39,7 @@ stehen in [`bausteine.py`](bausteine.py).
 
 | Platine | Zweck | Stand |
 |---|---|---|
-| `hauptplatine_mp2759` | Kontur der Originalplatine: 3× DRV8316CT, Lader MP2759A für die Station (28 V / 1 A), 5 V/4 A für den Pi, IMU LSM6DS3TR-C, Hall-Schalter (Stopp, Säulen), Regen, Summer, USB-C, 40-polige Buchse für den Pi 4 (kopfüber), Stecker zur Nav-Platine | Schaltplan als Code ([`hauptplatine.py`](hauptplatine.py)), Layout auf der Originalkontur (4 Lagen), vollautomatisch geroutet ([`tools/route_board.sh`](tools/route_board.sh)) |
+| `hauptplatine_mp2759` | Kontur der Originalplatine: 3× DRV8316CT, Lader MP2759A für die Station (28 V / 1 A), 5 V/4 A für den Pi, IMU LSM6DS3TR-C, Hall-Schalter (Stopp, Säulen), Regen, Summer, I2S-Verstärker MAX98357A für die Sprachausgabe des Pi ([docs/sprachausgabe.md](docs/sprachausgabe.md)), USB-C, 40-polige Buchse für den Pi 4 (kopfüber), Stecker zur Nav-Platine | Schaltplan als Code ([`hauptplatine.py`](hauptplatine.py)), Layout auf der Originalkontur (4 Lagen), vollautomatisch geroutet ([`tools/route_board.sh`](tools/route_board.sh)) |
 | `navplatine` | ZED-F9P (UART1 zum Host), 3,3-V-LDO, SMA-Buchse mit Bias-T, Pufferzelle, USB-C zur Konfiguration, Kabel Micro-Fit 2×2 (+5 V, TX, GND, RX) an J10; passt auch an J9 der Wetterstation (RTK-Basis) | Schaltplan als Code ([`navplatine.py`](navplatine.py), Konzept [`docs/navplatine.md`](docs/navplatine.md)), Layout 52 × 40 mm, 4 Lagen, vollautomatisch geroutet |
 
 Die Platinen entstehen wie die anderen Projekte im Repo aus SKiDL-Code

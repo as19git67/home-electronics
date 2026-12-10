@@ -32,7 +32,11 @@ den Ethernet-Bootloader der v2-Boards.
 enable_uart=1
 dtoverlay=disable-bt        # UART0 (GPIO14/15) für den F9P als /dev/ttyAMA0
 dtoverlay=uart3             # UART3 (GPIO4/5) für den STM32
+dtparam=audio=off           # analoger Ausgang aus
+dtoverlay=max98357a,sdmode-pin=16   # Lautsprecher (I2S GPIO18/19/21), Verstärker ein über GPIO16
 ```
+
+Sprachausgabe (Piper, Lautstärke, Gehäuse): [`../../docs/sprachausgabe.md`](../../docs/sprachausgabe.md).
 
 Serielle Konsole abschalten (`raspi-config` → Interface → Serial: Login-Shell
 nein, Schnittstelle ja). Gerätenamen prüfen: `ls -l /dev/serial* /dev/ttyAMA*`.

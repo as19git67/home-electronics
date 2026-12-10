@@ -21,9 +21,11 @@ Blöcke:
 - 3x DRV8316CT: Motorkanäle aus bausteine.py
 - IMU LSM6DS3TR-C an SPI4 (wie OpenMower v2), nahe der Radachse platzieren
 - Hall-Schalter: Stopptaste (hart auf DRVOFF) und vier Säulen (Anheben/Stoß)
+- Sprachausgabe des Pi: I2S-Verstärker MAX98357A (5 V, bis 3 W) und
+  Stecker für einen wasserdichten Lautsprecher (docs/sprachausgabe.md)
 - Regensensor-Eingang, Summer, USB-C (Entwicklung am Desktop), SWD
 - 40-polige Buchse für Raspberry Pi 4/5 (kopfüber): UART0 zur Nav-Platine,
-  UART zum STM32, SWD und Reset des STM32, Shutdown-Signale
+  UART zum STM32, SWD und Reset des STM32, Shutdown-Signale, I2S
 
 Pinbelegung STM32G474VET6 (LQFP-100), Motorpins vor dem Tausch:
     M1 Mähmotor     TIM1  PA8  PA9  PA10   TIM2 PA15 PB3  PB10   PC0  PC1  PB1
@@ -322,6 +324,12 @@ def raspberry_pi(v5, gnd, s):
         15: ("PI_GPIO22", s["boot0"], None),
         31: ("PI_GPIO6", s["shutdown_req"], "1k"),   # gpio-shutdown: STM32 fordert an
         37: ("PI_GPIO26", s["pi_alive"], "1k"),      # gpio-poweroff: Pi ist unten
+        # I2S zum Verstärker (dtoverlay=max98357a,sdmode-pin=16), 33 Ohm dämpfen die Flanken
+        # (Serienwiderstände 33 Ohm sitzen in speaker_amp())
+        12: ("PI_GPIO18", s["pi_bclk"], None),       # PCM_CLK
+        35: ("PI_GPIO19", s["pi_lrclk"], None),      # PCM_FS
+        40: ("PI_GPIO21", s["pi_din"], None),        # PCM_DOUT
+        36: ("PI_GPIO16", s["amp_sd"], None),        # Verstärker ein (Treiber schaltet)
     }
     for n, (pin_name, net, r_val) in links.items():
         if r_val is None:
@@ -420,6 +428,45 @@ def rain_buzzer(v3v3, gnd, rain, buzzer):
     q["S"] += gnd
     q["G"] += buzzer
     res("r_bz_pd", "100k")[1, 2] += buzzer, gnd
+
+
+def speaker_amp(v5, gnd, s):
+    """Sprachausgabe des Pi: MAX98357A (I2S-DAC mit Class-D-Verstärker,
+    filterlos, 3,2 W an 4 Ohm bei 5 V) aus der 5-V-Schiene des Pi, dazu
+    Stecker für einen wasserdichten Lautsprecher (4-8 Ohm). Der Summer bleibt
+    für Meldungen des Mikrocontrollers (Pi aus oder abgestürzt).
+    SD_MODE: Pi-GPIO16 über 634k gegen die internen 100k -> 0,45 V = Ausgabe
+    (L+R)/2, GPIO Low (auch Pi aus) = Abschaltung (Datenblatt Tabelle 5/6,
+    R_LARGE = 222,2 x 3,3 V - 100 = 634k). GAIN_SLOT über 0 Ohm an GND =
+    12 dB; offen 9 dB, 100k gegen GND 15 dB."""
+    u = Part("Audio", "MAX98357A", tag="u_amp", value="MAX98357AETE+",
+             footprint="Package_DFN_QFN:TQFN-16-1EP_3x3mm_P0.5mm_EP1.23x1.23mm")
+    for pin in u["VDD"]:
+        pin += v5
+    for pin in u["GND"]:
+        pin += gnd
+    u["PAD"] += gnd
+    for pin in u["NC"]:
+        pin += NC
+    # 33 Ohm am Pi dämpfen die Flanken (Tags r_pi_<Pi-Pin> wie die übrigen)
+    for n, k in ((12, "bclk"), (35, "lrclk"), (40, "din")):
+        i2s = Net(f"I2S_{k.upper()}")
+        res(f"r_pi_{n}", "33")[1, 2] += s[f"pi_{k}"], i2s
+        u[k.upper()] += i2s
+    sd = Net("AMP_SD_MODE")
+    u["~{SD_MODE}"] += sd
+    res("r_amp_sd", "634k 1%")[1, 2] += s["amp_sd"], sd
+    gain = Net("AMP_GAIN")
+    u["GAIN_SLOT"] += gain
+    res("r_amp_gain", "0R (12 dB)")[1, 2] += gain, gnd
+    cap("c_amp_vdd", "10uF 10V")[1, 2] += v5, gnd
+    cap("c_amp_hf", "100nF")[1, 2] += v5, gnd
+    spk_p, spk_n = Net("SPK_P"), Net("SPK_N")
+    u["OUTP"] += spk_p
+    u["OUTN"] += spk_n
+    j = Part("Connector_Generic", "Conn_01x02", tag="j_spk", value="Lautsprecher 4-8 Ohm",
+             footprint="Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical")
+    j[1, 2] += spk_p, spk_n
 
 
 def usb(gnd, dm, dp, vbus_sense):
@@ -627,6 +674,8 @@ def build():
         "shutdown_req": "PI_SHUTDOWN_REQ", "pi_alive": "PI_ALIVE",
         "imu_cs": "IMU_CS", "imu_sck": "IMU_SCK", "imu_mosi": "IMU_MOSI",
         "imu_miso": "IMU_MISO", "imu_int1": "IMU_INT1", "imu_int2": "IMU_INT2",
+        "pi_bclk": "PI_GPIO18", "pi_lrclk": "PI_GPIO19", "pi_din": "PI_GPIO21",
+        "amp_sd": "AMP_EN",
     }.items()}
     raspberry_pi(v5, gnd, s)
     nav_connector(v5, gnd, s["nav_tx"], s["nav_rx"])
@@ -705,6 +754,8 @@ def build():
         **ext,
     }
     mcu(v3v3, gnd, sig)
+    # zuletzt angelegt, damit die Referenzen der übrigen Teile bleiben
+    speaker_amp(v5, gnd, s)
 
 
 # ---------------------------------------------------------------------------
@@ -812,6 +863,13 @@ note(234, 116, "5,1 V / 4 A für Pi und Nav-Platine (LMR33640), Mikrocontroller 
 LAYOUT["j_pi"] = g(300, 190, 0, "A")
 for i, n in enumerate((7, 8, 10, 29, 31, 37)):
     LAYOUT[f"r_pi_{n}"] = g(262, 168 + 4 * i, 90)
+LAYOUT["u_amp"] = g(240, 202, 0)
+row(["r_amp_sd", "r_amp_gain", "c_amp_vdd", "c_amp_hf"], 206, 212)
+LAYOUT["j_spk"] = g(262, 202, 0, "R")
+for i, n in enumerate((12, 35, 40)):
+    LAYOUT[f"r_pi_{n}"] = g(214, 196 + 4 * i, 90)
+note(202, 186, "Sprachausgabe: I2S-Verstärker MAX98357A am Pi (GPIO18/19/21, ein über GPIO16)")
+note(202, 190, "Lautsprecher IP67 dicht ins Gehäuse geklebt, Summer bleibt für den Mikrocontroller")
 note(256, 160, "Raspberry Pi 4/5, kopfüber auf der Buchse (Pi-Pin n = Pad n)")
 LAYOUT["j_nav"] = g(232, 172, 0, "A")
 LAYOUT["f_nav"] = g(244, 168, 90)

@@ -109,6 +109,8 @@ gesteckt wird. Das Layout-Skript prüft die Lage geometrisch. (Bis
 | 15 | GPIO22 | BOOT0 (UART-Bootloader) | STM32, direkt |
 | 31 | GPIO6 | `gpio-shutdown`: STM32 fordert Herunterfahren an | PD15, 1k |
 | 37 | GPIO26 | `gpio-poweroff`: Pi ist heruntergefahren | PD9, 1k |
+| 12 / 35 / 40 | GPIO18 / 19 / 21 | I2S BCLK / LRCLK / DOUT | MAX98357A, 33 Ω |
+| 36 | GPIO16 | Verstärker ein (`sdmode-pin=16`) | SD_MODE über 634k |
 
 Die 3,3 V des Pi (Pins 1, 17) bleiben offen. Die 1k-Serienwiderstände
 begrenzen den Strom, wenn eine Seite ohne Versorgung ist. SWD, NRST und BOOT0 (Pi treibt
@@ -174,6 +176,11 @@ zu sehen; das 2 × 8-Feld entspricht dem Kabelstecker der Tastatur.
 - **Regensensor** (OpenMower pausiert bei Regen): JST PH 2-polig, 100k
   Pull-up, ADC an PE10.
 - **Summer** (Magnetsummer 3,6 V) über 2N7002 an PD12 (TIM4_CH1).
+- **Sprachausgabe** des Pi: I2S-Verstärker MAX98357A (5 V, filterlos, bis
+  3,2 W an 4 Ω) und JST-PH-Stecker für einen wasserdichten Lautsprecher,
+  links neben dem Pi. Der Summer bleibt für Meldungen ohne laufenden Pi.
+  Auslegung, Pi-Einrichtung (Overlay, Piper) und Hinweise zum Gehäuse:
+  [sprachausgabe.md](sprachausgabe.md).
 - **USB-C** nur für die Entwicklung am Desktop (STM32 USB FS, Takt aus
   HSI48 mit CRS, kein Quarz). VBUS versorgt nichts, wird nur über 10k/20k
   an PE8 erkannt. ESD USBLC6-2SC6. In der MP2759-Variante an der Schmalseite
@@ -184,6 +191,7 @@ zu sehen; das 2 × 8-Feld entspricht dem Kabelstecker der Tastatur.
 ## Abschaltbare Komponenten
 
 - **Pi und Nav-Platine:** 5-V-Wandler LMR33640, EN über PD14 (2N7002).
+- **Verstärker MAX98357A:** SD_MODE über Pi-GPIO16, nur während der Wiedergabe an.
 - **Lader BQ25756:** ~CE = PD10.
 - **DRV8316 (3x):** EN PB7, nSLEEP PC10, DRVOFF PC11/PD0; der Stopp-Hall geht hart auf DRVOFF.
 - **Dauernd an:** STM32, AP63203 (3,3 V, über die Selbsthaltung geschaltet), IMU, Hall-Schalter, Regen/Summer.
