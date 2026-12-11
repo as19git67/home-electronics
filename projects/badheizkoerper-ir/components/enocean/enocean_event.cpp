@@ -1,3 +1,7 @@
+#include "esphome/core/defines.h"
+// Nur bauen, wenn die Plattform in der YAML genutzt wird
+#ifdef USE_EVENT
+
 #include "enocean_event.h"
 
 #include <cinttypes>
@@ -34,3 +38,5 @@ void EnOceanRockerEvent::dump_config() {
 
 }  // namespace enocean
 }  // namespace esphome
+
+#endif  // USE_EVENT

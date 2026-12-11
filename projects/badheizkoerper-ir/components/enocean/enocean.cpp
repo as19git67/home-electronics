@@ -100,7 +100,6 @@ void EnOceanComponent::dump_config() {
   if (this->base_id_ != 0)
     ESP_LOGCONFIG(TAG, "  Basis-ID: %08" PRIX32, this->base_id_);
   ESP_LOGCONFIG(TAG, "  Geräte: %u", static_cast<unsigned>(this->listeners_.size()));
-  this->check_uart_settings(57600);
 }
 
 }  // namespace enocean

@@ -1,5 +1,9 @@
 #pragma once
 
+#include "esphome/core/defines.h"
+// Nur bauen, wenn die Plattform in der YAML genutzt wird
+#ifdef USE_BINARY_SENSOR
+
 #include "esphome/components/binary_sensor/binary_sensor.h"
 #include "esphome/core/component.h"
 #include "enocean.h"
@@ -30,3 +34,5 @@ class EnOceanBinarySensor : public binary_sensor::BinarySensor, public Component
 
 }  // namespace enocean
 }  // namespace esphome
+
+#endif  // USE_BINARY_SENSOR

@@ -1,5 +1,9 @@
 #pragma once
 
+#include "esphome/core/defines.h"
+// Nur bauen, wenn die Plattform in der YAML genutzt wird
+#ifdef USE_EVENT
+
 #include "esphome/components/event/event.h"
 #include "esphome/core/component.h"
 #include "enocean.h"
@@ -22,3 +26,5 @@ class EnOceanRockerEvent : public event::Event, public Component, public EnOcean
 
 }  // namespace enocean
 }  // namespace esphome
+
+#endif  // USE_EVENT

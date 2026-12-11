@@ -1,3 +1,7 @@
+#include "esphome/core/defines.h"
+// Nur bauen, wenn die Plattform in der YAML genutzt wird
+#ifdef USE_BINARY_SENSOR
+
 #include "enocean_binary_sensor.h"
 
 #include <cinttypes>
@@ -50,3 +54,5 @@ void EnOceanBinarySensor::dump_config() {
 
 }  // namespace enocean
 }  // namespace esphome
+
+#endif  // USE_BINARY_SENSOR
