@@ -26,6 +26,7 @@
 #include "gpio.hpp"
 #include "hal_target.hpp"
 #include "imu_service.hpp"
+#include "analog_hw.hpp"
 #include "motor_hw.hpp"
 #include "mower_service.hpp"
 #include "net.hpp"
@@ -179,6 +180,7 @@ extern "C" void vApplicationMallocFailedHook() {
 int main() {
   safe_outputs();
   clock_init::init();
+  analog_hw::init();  // vor den Motortimern: TIM1 löst die Strommessung aus
   motor_hw::init();
 
   xTaskCreateStatic(power_task, "power", std::size(power_stack), nullptr, configMAX_PRIORITIES - 1, power_stack,

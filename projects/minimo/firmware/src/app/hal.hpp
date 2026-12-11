@@ -28,8 +28,9 @@ struct Analog {
   float ibat;          // PC4 (INA181)
   float ntc;           // PB15
   float bat_id;        // PB11
-  float phase[3][3];   // Strommessausgänge SOA/SOB/SOC je Motor (motors::Id)
 };
+// Motorströme laufen nicht hier durch, sondern PWM-synchron im Regeltakt
+// (motors::tick_all).
 Analog read_analog();
 
 // Lader MP2759A freigeben (false = PD10 hoch, VLIM tief)

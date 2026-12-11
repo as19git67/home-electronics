@@ -21,7 +21,8 @@ constexpr float kDockDivider = (100.0f + 10.0f) / 10.0f;
 // ANNAHME: positiv = Strom in den Akku (Laden), Shunt VBAT -> BAT_PROT.
 constexpr float kIbatVoltsPerAmp = 100.0f * 0.005f;
 constexpr float kIbatRef = 1.65f;
-// Motorströme: DRV8316 VREF = AVDD (~3,3 V), Ausgang um VREF/2
+// Motorströme: DRV8316 VREF = AVDD (~3,3 V), Ausgang um VREF/2. Dieselben
+// Werte stehen als csa_gain in kMowerParams/kWheelParams (motor_logic.hpp).
 constexpr float kCsaMid = 1.65f;
 constexpr float kCsaGainMower = 0.15f;  // V/A, GAIN an AGND
 constexpr float kCsaGainWheel = 0.30f;  // V/A, GAIN offen

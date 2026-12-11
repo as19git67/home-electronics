@@ -29,10 +29,15 @@ struct State {
   float speed;  // Hall-Schritte je Sekunde
   motor::Status status;
   bool calibrating;
+  float current;  // Effektivwert des Phasenstroms in A (geglättet)
+  bool limiting;  // Stromgrenze greift
 };
 State state(Id id);
 
-// Regeltakt: Hall-Zustände und nFAULT aller Motoren hinein, Tastgrade heraus
-void tick_all(uint32_t now_us, const uint8_t hall[kCount], const bool fault[kCount], float duty[kCount][3]);
+// Regeltakt: Hall-Zustände, nFAULT und die Messausgänge SOA/SOB/SOC (Volt,
+// in der PWM-Mitte abgetastet; nullptr = keine Messung) aller Motoren
+// hinein, Tastgrade heraus
+void tick_all(uint32_t now_us, const uint8_t hall[kCount], const bool fault[kCount], const float (*csa)[3],
+              float duty[kCount][3]);
 
 }  // namespace motors
