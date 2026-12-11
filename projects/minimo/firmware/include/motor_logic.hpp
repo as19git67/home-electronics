@@ -16,7 +16,16 @@
 //  2. Betrieb: Zeiger 90° vor der Mitte des aktuellen Hall-Sektors, Betrag aus
 //     dem Drehzahlregler (Vorsteuerung + PI) oder direkt (Mähmotor).
 //  3. Tacho: jeder Hall-Wechsel zählt ±1, daraus Drehzahl in Schritten/s.
-//  4. Blockiert: hoher Betrag ohne Bewegung -> Pause, Status STALLED.
+//  4. Blockiert: hoher Betrag oder Strombegrenzung ohne Bewegung -> Pause,
+//     Status STALLED.
+//  5. Strom: Die Strommessverstärker des DRV8316 messen am Low-Side-FET.
+//     Der ADC tastet in der PWM-Mitte ab (dort leiten die Low-Side-FETs),
+//     alle drei Phasen; Phasen mit zu hohem Tastgrad werden durch
+//     ia + ib + ic = 0 ersetzt. Daraus der Betrag des Stromzeigers
+//     (= Scheitelwert des Phasenstroms).
+//  6. Stromgrenze: Übersteigt der Strom i_limit, wird der Betrag des
+//     Spannungszeigers zurückgenommen (I-Regler auf die Obergrenze).
+//     Über i_trip schaltet der Kanal sofort ab (Pause wie blockiert).
 #pragma once
 
 #include <cmath>
@@ -187,6 +196,63 @@ class Tacho {
   float speed_ = 0;
 };
 
+// Strommessung eines Motors aus den Messausgängen SOA/SOB/SOC (Volt am ADC).
+// Eine Phase ist nur brauchbar, wenn ihr Low-Side-FET beim Abtasten lange
+// genug leitet: Tastgrad höchstens kDutyValid (Fenster (1 - d) * 25 µs um
+// die PWM-Mitte bei 20 kHz, der ADC braucht bis zu 1,8 µs). Aus zwei
+// brauchbaren Phasen folgt die dritte (Summe null). Bei Raumzeigermodulation
+// sind bis Betrag 0,8 immer mindestens zwei Phasen brauchbar, darüber nicht
+// in jeder Lage. Der Nullpunkt wird gelernt, solange die Endstufen aus sind
+// (Phasen hochohmig, kein Strom).
+class CurrentSense {
+ public:
+  static constexpr float kDutyValid = 0.85f;
+  static constexpr float kOffsetAlpha = 0.002f;  // je Takt, ca. 50 ms
+  static constexpr float kFilterAlpha = 0.02f;   // je gültigem Wert, ca. 5 ms
+  static constexpr float kMid = 1.65f;           // VREF/2 als Startwert
+
+  // driving: Endstufen an; v: SOA/SOB/SOC in Volt; duty: Tastgrade der
+  // Periode, in der abgetastet wurde; gain in V/A
+  void update(bool driving, const float v[3], const float duty[3], float gain) {
+    if (!driving) {
+      for (int k = 0; k < 3; ++k) offset_[k] += kOffsetAlpha * (v[k] - offset_[k]);
+      valid_ = true;
+      amp_ = 0;
+      filtered_ += kFilterAlpha * (0 - filtered_);
+      return;
+    }
+    float i[3];
+    int ok = 0, bad = -1;
+    for (int k = 0; k < 3; ++k) {
+      i[k] = (v[k] - offset_[k]) / gain;
+      if (duty[k] <= kDutyValid) {
+        ++ok;
+      } else {
+        bad = k;
+      }
+    }
+    valid_ = ok >= 2;
+    if (!valid_) return;
+    if (ok == 2) i[bad] = -(i[(bad + 1) % 3] + i[(bad + 2) % 3]);
+    // Clarke (amplitudeninvariant): Betrag = Scheitelwert des Phasenstroms
+    const float alpha = (2.0f * i[0] - i[1] - i[2]) / 3.0f;
+    const float beta = (i[1] - i[2]) / std::sqrt(3.0f);
+    amp_ = std::sqrt(alpha * alpha + beta * beta);
+    filtered_ += kFilterAlpha * (amp_ - filtered_);
+  }
+
+  bool valid() const { return valid_; }        // letzter Wert brauchbar
+  float amplitude() const { return amp_; }     // letzter Wert, A (Scheitel)
+  float filtered() const { return filtered_; } // geglättet, A (Scheitel)
+  float offset(int k) const { return offset_[k]; }
+
+ private:
+  float offset_[3] = {kMid, kMid, kMid};
+  bool valid_ = false;
+  float amp_ = 0;
+  float filtered_ = 0;
+};
+
 struct Params {
   bool speed_control;          // true: Sollwert in Schritten/s mit Regler; false: Betrag direkt
   float max_speed;             // Schritte/s bei Betrag 1 (Vorsteuerung)
@@ -195,10 +261,18 @@ struct Params {
   float stall_magnitude;       // ab diesem Betrag ohne Bewegung blockiert
   uint32_t stall_us;
   uint32_t stall_pause_us;
+  float csa_gain;              // V/A der Strommessung (GAIN-Pin des DRV8316)
+  float i_limit;               // A Scheitel: darüber wird der Betrag zurückgenommen
+  float i_trip;                // A Scheitel: darüber sofort aus (Pause)
 };
 
-constexpr Params kWheelParams{true, 1500.0f, 0.0004f, 0.004f, 3.0f, 0.25f, 1'000'000, 2'000'000};
-constexpr Params kMowerParams{false, 0, 0, 0, 0.5f, 0.3f, 1'500'000, 3'000'000};
+// Stromwerte: ANNAHME bis zur Messung im Mäher (docs/erkenntnisse.md,
+// Leistungsgrenzen der Original-Endstufen). Räder: Wicklung 4,2 Ω, Strom im
+// Stillstand höchstens ca. 5 A, Messbereich ±5,5 A. Mähmotor: 2,5 Ω,
+// blockiert 7-8 A, DRV8316 8 A Spitze, Dauer ca. 4 A, Messbereich ±11 A.
+constexpr Params kWheelParams{true, 1500.0f, 0.0004f, 0.004f, 3.0f, 0.25f, 1'000'000, 2'000'000,
+                              0.30f, 3.0f, 5.0f};
+constexpr Params kMowerParams{false, 0, 0, 0, 0.5f, 0.3f, 1'500'000, 3'000'000, 0.15f, 5.0f, 7.5f};
 
 class Channel {
  public:
@@ -211,12 +285,46 @@ class Channel {
   // Freigabe aller Endstufen (Not-Aus frei). Ohne Freigabe kein Strom, Regler zurück.
   void set_enabled(bool en) { enabled_ = en; }
 
-  // Aufruf mit fester Rate (Ziel 10 kHz). Liefert die Tastgrade.
-  void tick(uint32_t now_us, uint8_t hall, bool fault, float duty[3]) {
+  // Aufruf mit fester Rate (Ziel 10 kHz). csa: SOA/SOB/SOC in Volt aus der
+  // letzten PWM-Periode (nullptr = keine Messung). Liefert die Tastgrade.
+  void tick(uint32_t now_us, uint8_t hall, bool fault, float duty[3], const float* csa = nullptr) {
     const float dt = have_time_ ? static_cast<float>(now_us - last_us_) * 1e-6f : 0.0f;
     last_us_ = now_us;
     have_time_ = true;
+    if (csa) {
+      sense_.update(enabled_ && driving_, csa, last_duty_, p_.csa_gain);
+    }
+    tick_inner(now_us, hall, fault, duty, dt, csa != nullptr);
+    for (int i = 0; i < 3; ++i) last_duty_[i] = duty[i];
+    driving_ = enabled_;
+  }
 
+  Status status() const {
+    if (fault_ || cal_failed_) return Status::kError;
+    if (stalled_) return Status::kStalled;
+    return tacho_.speed() != 0 ? Status::kRunning : Status::kOk;
+  }
+
+  bool calibrating() const { return cal_.active(); }
+  bool calibrated() const { return table_.valid; }
+  int32_t ticks() const { return tacho_.ticks(); }
+  float speed() const { return tacho_.speed(); }
+  float output() const { return out_; }
+  float current() const { return sense_.filtered(); }  // A Scheitel, geglättet
+  bool limiting() const { return limiting_; }
+  bool overcurrent() const { return overcurrent_; }    // letzte Abschaltung wegen i_trip
+  const CurrentSense& sense() const { return sense_; }
+
+ private:
+  static constexpr float kLimitGain = 20.0f;  // Rücknahme des Betrags je A Überstrom und s
+  static constexpr float kLimitMin = 0.02f;
+  static constexpr int kTripSamples = 3;      // aufeinanderfolgende Werte über i_trip
+  // Ohne brauchbaren Messwert (Betrag über 0,8 in ungünstiger Lage, z. B.
+  // blockiert) höchstens kBlindMax, damit wieder gemessen werden kann
+  static constexpr uint32_t kBlindUs = 5'000;
+  static constexpr float kBlindMax = 0.8f;
+
+  void tick_inner(uint32_t now_us, uint8_t hall, bool fault, float duty[3], float dt, bool measured) {
     if (cal_.active()) {
       const float a = cal_.tick(now_us, hall);
       if (!cal_.active()) {
@@ -256,6 +364,7 @@ class Channel {
     }
     if (!enabled_) out_ = 0;  // Not-Aus: sofort, Endstufen sind ohnehin aus
 
+    if (measured) current_limit(now_us, dt);
     stall_check(now_us);
     if (stalled_) out_ = 0;
 
@@ -267,19 +376,6 @@ class Channel {
     }
   }
 
-  Status status() const {
-    if (fault_ || cal_failed_) return Status::kError;
-    if (stalled_) return Status::kStalled;
-    return tacho_.speed() != 0 ? Status::kRunning : Status::kOk;
-  }
-
-  bool calibrating() const { return cal_.active(); }
-  bool calibrated() const { return table_.valid; }
-  int32_t ticks() const { return tacho_.ticks(); }
-  float speed() const { return tacho_.speed(); }
-  float output() const { return out_; }
-
- private:
   float control(float dt) {
     if (!p_.speed_control) return clamp(target_);
     if (target_ == 0) {
@@ -289,19 +385,66 @@ class Channel {
     const float err = target_ - tacho_.speed();
     integ_ += p_.ki * err * dt;
     integ_ = clamp(integ_);
+    // Kein Aufintegrieren, solange die Stromgrenze den Betrag hält
+    if (integ_ > lim_) integ_ = lim_;
+    if (integ_ < -lim_) integ_ = -lim_;
     return clamp(target_ / p_.max_speed + p_.kp * err + integ_);
+  }
+
+  // Stromgrenze: lim_ ist die Obergrenze des Betrags. Über i_limit sinkt
+  // sie (beginnend beim aktuellen Betrag), darunter steigt sie wieder bis 1.
+  void current_limit(uint32_t now_us, float dt) {
+    if (!enabled_) {
+      lim_ = 1;
+      limiting_ = false;
+      trip_count_ = 0;
+      last_valid_us_ = now_us;
+      return;
+    }
+    if (sense_.valid()) {
+      last_valid_us_ = now_us;
+    } else if (now_us - last_valid_us_ >= kBlindUs && lim_ > kBlindMax) {
+      lim_ = kBlindMax;
+    }
+    if (sense_.valid()) {
+      const float i = sense_.amplitude();
+      if (i > p_.i_trip) {
+        if (++trip_count_ >= kTripSamples) {
+          trip_count_ = 0;
+          overcurrent_ = true;
+          stalled_ = true;
+          stall_since_ = now_us;
+          out_ = 0;
+          integ_ = 0;
+          lim_ = 1;
+          limiting_ = false;
+          return;
+        }
+      } else {
+        trip_count_ = 0;
+      }
+      if (i > p_.i_limit && lim_ > std::fabs(out_)) lim_ = std::fabs(out_);
+      lim_ += kLimitGain * (p_.i_limit - i) * dt;
+      if (lim_ > 1) lim_ = 1;
+      if (lim_ < kLimitMin) lim_ = kLimitMin;
+    }
+    limiting_ = std::fabs(out_) > lim_;
+    if (out_ > lim_) out_ = lim_;
+    if (out_ < -lim_) out_ = -lim_;
   }
 
   void stall_check(uint32_t now_us) {
     if (stalled_) {
       if (now_us - stall_since_ >= p_.stall_pause_us) {
         stalled_ = false;
+        overcurrent_ = false;
         moving_since_ = now_us;
         integ_ = 0;
       }
       return;
     }
-    if (std::fabs(out_) < p_.stall_magnitude || tacho_.speed() != 0) {
+    const bool pushing = std::fabs(out_) >= p_.stall_magnitude || limiting_;
+    if (!pushing || tacho_.speed() != 0) {
       moving_since_ = now_us;
     } else if (now_us - moving_since_ >= p_.stall_us) {
       stalled_ = true;
@@ -328,6 +471,14 @@ class Channel {
   float target_ = 0;
   float out_ = 0;
   float integ_ = 0;
+  CurrentSense sense_;
+  float last_duty_[3] = {0.5f, 0.5f, 0.5f};
+  bool driving_ = false;
+  float lim_ = 1;
+  bool limiting_ = false;
+  bool overcurrent_ = false;
+  int trip_count_ = 0;
+  uint32_t last_valid_us_ = 0;
 };
 
 }  // namespace motor

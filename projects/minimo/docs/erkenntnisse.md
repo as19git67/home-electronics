@@ -157,22 +157,15 @@ Radmotoren in der Ebene, am Hang, beim Anfahren. Dazu Gehäusetemperatur der
 DRV8316 und des Mähmotors. Damit die Firmware-Stromgrenzen festlegen und
 entscheiden, ob 70 µm Kupfer nötig ist.
 
-**Strommessung in der Firmware (Stand PR #33):** Die drei Messausgänge
-(SOA/SOB/SOC) jedes DRV8316 liegen an ADC-Pins (Belegung in
-`firmware/src/target/analog_hw.cpp`). Die Firmware liest sie mit 100 Hz,
-mittelt, rechnet in A um und meldet einen gefilterten Effektivwert an
-OpenMower (Mähmotorstrom, Strom links/rechts). Grenzen:
-- Die Abtastung ist nicht auf die PWM synchronisiert. Der DRV8316 misst am
-  Low-Side-FET, daher sind die Werte nur grob.
-- Die Ströme werden nur gemeldet, nicht ausgewertet: keine Stromgrenze,
-  keine Blockade-Erkennung über den Strom. Schutz kommt nur vom DRV8316
-  selbst (OCP 16 A, Übertemperatur über nFAULT).
-
-Nötig für brauchbare Werte und Schutz: ADC-Wandlung vom Motortimer (TIM8,
-TIM20, TIM1) in der PWM-Mitte auslösen, je Hall-Sektor die Phase mit
-leitendem Low-Side-FET auswerten, Nullpunkt im Stillstand abgleichen. Darauf
-aufbauend eine Stromgrenze (Tastgrad zurücknehmen) und eine
-Blockade-Erkennung (Strom hoch, Drehzahl null), Grenzwerte nach der Messung.
+**Strommessung in der Firmware:** Die drei Messausgänge (SOA/SOB/SOC)
+jedes DRV8316 liegen an ADC-Pins. Die Firmware tastet sie synchron zur PWM
+in der Mitte der Periode ab (dort leiten die Low-Side-FETs), lernt den
+Nullpunkt bei ausgeschalteten Endstufen und meldet den Effektivwert an
+OpenMower. Je Motor gibt es eine Stromgrenze, eine Abschaltung bei
+Überstrom und eine Blockade-Erkennung; die Grenzwerte (Räder 3 A, Mähmotor
+5 A Scheitel) sind Annahmen und werden nach der Messung oben festgelegt.
+Details: [Firmware-README](../firmware/README.md). Schutz in Hardware
+bleibt zusätzlich der DRV8316 selbst (OCP 16 A, Übertemperatur über nFAULT).
 
 ### Steckverbinder an der Hauptplatine
 | Stecker | Beschreibung | Vermutete Funktion |

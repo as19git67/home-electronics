@@ -24,6 +24,8 @@ float g_temp = 25.0f;
 std::chrono::steady_clock::time_point g_last = std::chrono::steady_clock::now();
 std::atomic<float> g_tilt{0.0f};
 std::atomic<bool> g_poweroff{false};
+std::atomic<float> g_load[3]{};
+std::atomic<bool> g_locked[3]{};
 
 constexpr float kCv = 20.75f, kCc = 1.19f, kRi = 0.3f, kVoltsPerAs = 0.1f;
 
@@ -66,8 +68,6 @@ hal::Analog hal::read_analog() {
   a.ibat = 1.65f + 0.5f * g_ibat;
   a.ntc = ntc_volts(g_temp);
   a.bat_id = 0.93f;
-  for (auto& m : a.phase)
-    for (float& p : m) p = 1.65f;
   return a;
 }
 
@@ -105,3 +105,8 @@ void hal::set_buzzer(uint16_t freq_hz, float duty) {
   std::printf("buzzer %u\n", duty > 0.0f ? freq_hz : 0u);
   std::fflush(stdout);
 }
+
+void sim::set_motor_load(int m, float load) { g_load[m] = load; }
+float sim::motor_load(int m) { return g_load[m]; }
+void sim::set_motor_locked(int m, bool locked) { g_locked[m] = locked; }
+bool sim::motor_locked(int m) { return g_locked[m]; }

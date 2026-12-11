@@ -1,13 +1,19 @@
 // Hardware der drei Motorkanäle (DRV8316CT im 3x-PWM-Modus).
 //
 // INHA/B/C kommen von je einem Advanced-Timer (TIM8 Mähmotor, TIM20 Rad
-// links, TIM1 Rad rechts), mittenzentriert mit 20 kHz. Die INLx aller
+// links, TIM1 Rad rechts), mittenzentriert mit 20 kHz. Die drei Timer
+// starten gemeinsam und laufen damit im Gleichtakt (gleicher Takt, gleiches
+// ARR; Versatz wenige Takte). TIM1 löst über TRGO (OC4REF, CCR4 = ARR - 1)
+// in der PWM-Mitte die Strommessung aller Motoren aus (analog_hw.cpp); dort
+// leiten die Low-Side-FETs (PWM-Modus 1: INHx hoch, solange CNT < CCR). Der
+// Regeltakt liest den jeweils letzten Messwert. Die INLx aller
 // Treiber hängen gemeinsam an DRV_EN; EN tief schaltet alle Phasen
 // hochohmig. Die Hall-Sensoren werden im Regeltakt als GPIO gelesen.
 // Der Regeltakt läuft in TIM6 mit 10 kHz über der FreeRTOS-Grenze
 // (Priorität 2) und ruft nur motors::tick_all auf, keine RTOS-Funktionen.
 #include "motor_hw.hpp"
 
+#include "analog_hw.hpp"
 #include "board.hpp"
 #include "gpio.hpp"
 #include "motors.hpp"
@@ -61,9 +67,18 @@ void pwm_init(const Channel& c) {
   t->CCR2 = kArr / 2;
   t->CCR3 = kArr / 2;
   t->CCER = TIM_CCER_CC1E | TIM_CCER_CC2E | TIM_CCER_CC3E;
+  if (t == TIM1) {
+    // Kanal 4 ohne Pin (PA11 ist USB): PWM-Modus 2, OC4REF steigt bei
+    // CNT = ARR - 1 im Aufwärtszählen -> TRGO für den ADC
+    constexpr uint32_t pwm2 = TIM_CCMR2_OC4M_0 | TIM_CCMR2_OC4M_1 | TIM_CCMR2_OC4M_2;
+    t->CCMR2 |= pwm2 | TIM_CCMR2_OC4PE;
+    t->CCR4 = kArr - 1;
+    t->CR2 = (t->CR2 & ~TIM_CR2_MMS) | TIM_CR2_MMS_0 | TIM_CR2_MMS_1 | TIM_CR2_MMS_2;  // TRGO = OC4REF
+  }
   t->BDTR = TIM_BDTR_MOE;
   t->EGR = TIM_EGR_UG;
-  t->CR1 = TIM_CR1_CMS_0 | TIM_CR1_ARPE | TIM_CR1_CEN;
+  t->CNT = 0;
+  t->CR1 = TIM_CR1_CMS_0 | TIM_CR1_ARPE;  // noch nicht gestartet
 }
 
 uint8_t read_hall(const board::Motor& m) {
@@ -86,6 +101,10 @@ void motor_hw::init() {
     pwm_init(kCh[i]);
     for (int ph = 0; ph < 3; ++ph) gpio::alternate(m.pwm[ph], kCh[i].af[ph]);
   }
+  // Gemeinsamer Start: alle Zähler stehen auf 0, dann direkt nacheinander an
+  __disable_irq();
+  for (const Channel& c : kCh) c.tim->CR1 |= TIM_CR1_CEN;
+  __enable_irq();
 
   // Treiber wecken: der Abwärtswandler im DRV8316 versorgt die Hall-Sensoren.
   // Endstufen bleiben aus (EN tief, DRVOFF hoch) bis zur Freigabe.
@@ -110,11 +129,15 @@ extern "C" void TIM6_DAC_IRQHandler() {
   uint8_t hall[motors::kCount];
   bool fault[motors::kCount];
   float duty[motors::kCount][3];
+  float csa[motors::kCount][3];
   for (int i = 0; i < motors::kCount; ++i) {
     hall[i] = read_hall(*kBoard[i]);
     fault[i] = !gpio::read(kBoard[i]->nfault);  // nFAULT aktiv tief
   }
-  motors::tick_all(g_now_us, hall, fault, duty);
+  // Letzte Messung aus der PWM-Mitte (höchstens 50 µs alt). Der Regeltakt
+  // läuft nicht synchron zur PWM; selten mischt ein Wandler zwei Perioden.
+  analog_hw::read_phases(csa);
+  motors::tick_all(g_now_us, hall, fault, csa, duty);
   for (int i = 0; i < motors::kCount; ++i) {
     for (int ph = 0; ph < 3; ++ph) {
       float d = duty[i][ph];

@@ -6,6 +6,8 @@
 //   bat <V>       Akkuspannung setzen
 //   temp <°C>     Akkutemperatur
 //   tilt <Grad>   Neigung (IMU)
+//   load<m> <x>   Gegenmoment am Motor m (0 Mähmotor, 1 links, 2 rechts), rad/s²
+//   lock<m> 0|1   Motor m blockiert
 // Auf stdout steht jede Änderung der Motorfreigabe ("motors 0|1") und der
 // Tiefentladeschutz ("poweroff") und jeder Summerton ("buzzer <Hz>").
 // Die drei Motoren sind durch motor::Model nachgebildet; ein eigener Thread
@@ -38,6 +40,12 @@ void motor_loop() {
   // Kalibrierung etwas zu tun hat
   static motor::Model model[motors::kCount]{motor::Model(20.0f, false, 0), motor::Model(37.0f, false, 2),
                                             motor::Model(-50.0f, true, 4)};
+  // Wicklung: Mähmotor 2,5 Ω, Räder 4,2 Ω Phase-Phase; Messverstärker wie auf der Platine
+  static const float kGain[motors::kCount] = {motor::kMowerParams.csa_gain, motor::kWheelParams.csa_gain,
+                                              motor::kWheelParams.csa_gain};
+  model[0].set_electrical(18.0f, 1.25f);
+  model[1].set_electrical(18.0f, 2.1f);
+  model[2].set_electrical(18.0f, 2.1f);
   uint32_t now_us = 0;
   auto next = std::chrono::steady_clock::now();
   float duty[motors::kCount][3]{};
@@ -45,9 +53,15 @@ void motor_loop() {
     for (int k = 0; k < 10; ++k) {
       uint8_t hall[motors::kCount];
       bool fault[motors::kCount]{};
-      for (int i = 0; i < motors::kCount; ++i) hall[i] = model[i].hall();
+      float csa[motors::kCount][3];
+      for (int i = 0; i < motors::kCount; ++i) {
+        hall[i] = model[i].hall();
+        model[i].csa(kGain[i], csa[i]);
+        model[i].set_load(sim::motor_load(i));
+        model[i].set_locked(sim::motor_locked(i));
+      }
       now_us += 100;
-      motors::tick_all(now_us, hall, fault, duty);
+      motors::tick_all(now_us, hall, fault, csa, duty);
       for (int i = 0; i < motors::kCount; ++i) model[i].step(100e-6f, duty[i], sim::motors_allowed());
     }
     next += std::chrono::milliseconds(1);
@@ -102,6 +116,10 @@ int main(int argc, char** argv) {
     if (cmd == "bat") sim::set_battery_voltage(value);
     if (cmd == "temp") sim::set_battery_temp(value);
     if (cmd == "tilt") sim::set_tilt_deg(value);
+    for (int m = 0; m < motors::kCount; ++m) {
+      if (cmd == "load" + std::to_string(m)) sim::set_motor_load(m, value);
+      if (cmd == "lock" + std::to_string(m)) sim::set_motor_locked(m, value != 0);
+    }
   }
   // Ohne Aufräumen beenden: die Dienst-Threads laufen noch.
   std::fflush(stdout);

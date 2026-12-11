@@ -20,7 +20,8 @@ App, Kartierung) unverändert läuft.
 - **Motoren** (drei DRV8316CT): Sinus-Kommutierung (SVPWM) nach den Hall-
   Sensoren mit automatischer Hall-Kalibrierung beim ersten Fahrbefehl nach
   dem Einschalten, Drehzahlregelung (PI) der Räder, Rampe für den Mähmotor,
-  Blockiererkennung, Regeltakt 10 kHz im TIM6-Interrupt
+  Strommessung, Stromgrenze und Blockiererkennung, Regeltakt 10 kHz im
+  TIM6-Interrupt
   ([`include/motor_logic.hpp`](include/motor_logic.hpp),
   [`src/target/motor_hw.cpp`](src/target/motor_hw.cpp)).
 - **DiffDriveService** (Dienst 2): Twist von ROS auf die Räder, Radticks,
@@ -45,9 +46,19 @@ App, Kartierung) unverändert läuft.
 - **Watchdog** (IWDG, 1 s): wird nur nachgetriggert, solange Regeltakt und
   Sensor-Aufgabe laufen. Hängt die Firmware, gibt es einen Reset, die
   Selbsthaltung fällt ab und der Mäher ist aus (sicherer Zustand).
-- **Motorströme** (Effektivwert) gehen an DiffDrive und Mower, aber nur grob:
-  Der DRV8316 misst am Low-Side-FET und die Abtastung ist noch nicht auf die
-  PWM synchronisiert. Temperaturen melden 0.
+- **Motorströme, Stromgrenze, Blockade:** Der DRV8316 misst am
+  Low-Side-FET. TIM1 löst in der PWM-Mitte (dort leiten die Low-Side-FETs)
+  die injizierten Wandlungen aller neun Messausgänge aus; TIM8 und TIM20
+  laufen im Gleichtakt ([`src/target/analog_hw.cpp`](src/target/analog_hw.cpp)).
+  Phasen mit Tastgrad über 0,85 zählen nicht (Fenster zu kurz), sie folgen
+  aus ia + ib + ic = 0. Der Nullpunkt wird gelernt, solange die Endstufen aus
+  sind. Je Motor gibt es eine Stromgrenze (Betrag des Spannungszeigers wird
+  zurückgenommen), eine Abschaltung bei Überstrom und eine
+  Blockade-Erkennung, die auch bei greifender Stromgrenze anspricht
+  (`CurrentSense` und `Channel` in [`include/motor_logic.hpp`](include/motor_logic.hpp)).
+  Grenzwerte (Scheitelwert Phasenstrom, **Annahme bis zur Messung**): Räder
+  3 A / Abschaltung 5 A, Mähmotor 5 A / 7,5 A. Effektivwerte gehen an
+  DiffDrive und Mower. Temperaturen melden 0.
 - **SoundService** (Dienst 13) für den Magnetsummer (PD12, TIM4,
   Rechteck): Die Firmware sagt selbst an, auch ohne ROS: Start,
   ROS verbunden/getrennt, Stopptaste und Anheben (Alarm), Notaus
@@ -164,11 +175,14 @@ Pi 4 (open_mower_ros, HARDWARE_PLATFORM=2, mower_comms_v2)
    Multicast über `sl0`.
 3. ✓ Motorregelung, DiffDrive- und Mower-Dienst, Simulation mit
    Motormodell und Integrationstest. **Offen:** Inbetriebnahme an der
-   Platine (erst ein Rad aufgebockt), Strommessung, Kippen über die IMU
+   Platine (erst ein Rad aufgebockt), Strommessung prüfen (Nullpunkt,
+  Vorzeichen, Abtastzeitpunkt mit dem Oszilloskop), Grenzwerte nach der
+  Messung im Mäher festlegen, Kippen über die IMU
 4. ✓ IMU, Power (Akku, Lader, Ladekontakte), Kipperkennung, Watchdog,
    Integrationstest `sim_power.py`; Summer mit `sim_sound.py`.
-   **Offen:** Input (Folientastatur), Motorstrom synchron zur PWM,
-   Temperaturen
+   **Offen:** Input (Folientastatur), Temperaturen. ✓ Motorstrom synchron
+   zur PWM mit Stromgrenze und Blockade-Erkennung (`test_motor`,
+   `sim_motors.py` mit Last und Blockade)
 5. GPS-Dienst auf dem Pi, Einrichtung des Pi (`config.txt`, `slattach`)
 
 ## Einrichtung des Pi (Netz zum STM32)

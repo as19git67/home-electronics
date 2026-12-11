@@ -15,7 +15,7 @@ from xbot_service_interface import ServiceInterface, XbotServiceIo
 
 from sim_emergency import BIND, HIGH_LEVEL, Sim, wait_for
 
-ESC_OK, ESC_RUNNING = 200, 201
+ESC_STALLED, ESC_OK, ESC_RUNNING = 150, 200, 201
 TPM = 1000.0  # Radticks je Meter (Simulation)
 
 
@@ -30,7 +30,8 @@ def main(exe, defs):
     for s in (em, dd, mw):
         io.register(s)
 
-    st = {"ticks": None, "twist": None, "lstat": None, "rstat": None, "mstat": None, "running": None, "rpm": None}
+    st = {"ticks": None, "twist": None, "lstat": None, "rstat": None, "mstat": None, "running": None, "rpm": None,
+          "mcur": None, "lcur": None}
     dd.on_wheel_ticks_changed = lambda v, ts=None: st.__setitem__("ticks", list(v))
     dd.on_actual_twist_changed = lambda v, ts=None: st.__setitem__("twist", list(v))
     dd.on_left_esc_status_changed = lambda v, ts=None: st.__setitem__("lstat", v)
@@ -38,6 +39,8 @@ def main(exe, defs):
     mw.on_mower_status_changed = lambda v, ts=None: st.__setitem__("mstat", v)
     mw.on_mower_running_changed = lambda v, ts=None: st.__setitem__("running", v)
     mw.on_mower_motor_rpm_changed = lambda v, ts=None: st.__setitem__("rpm", v)
+    mw.on_mower_motor_current_changed = lambda v, ts=None: st.__setitem__("mcur", v)
+    dd.on_left_esc_current_changed = lambda v, ts=None: st.__setitem__("lcur", v)
     cmd = {"twist": [0.0] * 6, "mow": 0.0, "on": True}
 
     def loop():
@@ -85,7 +88,25 @@ def main(exe, defs):
         cmd["mow"] = 1.0
         wait_for(lambda: st["running"] == 1 and st["mstat"] == ESC_RUNNING and (st["rpm"] or 0) > 100,
                  f"Mähmotor läuft (U/min {st['rpm']})", 15)
-        print(f"Mähmotor: {st['rpm']:.0f} U/min")
+        print(f"Mähmotor: {st['rpm']:.0f} U/min, {st['mcur']:.2f} A")
+        assert 0.05 < st["mcur"] < 2.0, f"Leerlaufstrom Mähmotor unplausibel: {st['mcur']}"
+
+        # Schweres Gras: Strom steigt, Stromgrenze (5 A Scheitel = 3,5 A eff.) hält
+        sim.send("load0 2000")
+        wait_for(lambda: (st["mcur"] or 0) > 1.5, f"Strom unter Last (zuletzt {st['mcur']})", 5)
+        time.sleep(1.0)
+        assert st["mcur"] < 3.9, f"Stromgrenze überschritten: {st['mcur']}"
+        print(f"Mähmotor unter Last: {st['mcur']:.2f} A, {st['rpm']:.0f} U/min")
+        sim.send("load0 0")
+
+        # Messer blockiert: Abschaltung (Überstrom oder Blockade), Status STALLED
+        sim.send("lock0 1")
+        wait_for(lambda: st["mstat"] == ESC_STALLED, f"Mähmotor blockiert (Status {st['mstat']})", 5)
+        print("Mähmotor blockiert erkannt")
+        sim.send("lock0 0")
+        wait_for(lambda: st["mstat"] == ESC_RUNNING and (st["rpm"] or 0) > 100,
+                 f"Mähmotor läuft wieder (Status {st['mstat']})", 15)
+        print("Mähmotor läuft nach der Pause wieder")
 
         # Ohne ROS-Heartbeat sperrt der Notaus, alles steht
         cmd["on"] = False

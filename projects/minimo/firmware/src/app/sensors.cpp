@@ -25,9 +25,6 @@ std::atomic<bool> g_present{false}, g_chg_en{true}, g_tilted{false}, g_imu_ok{fa
 std::atomic<uint8_t> g_state{0};
 std::atomic<const char*> g_status{"Not Charging"};
 std::atomic<float> g_axes[6]{};
-std::atomic<float> g_motor_i[motors::kCount]{};
-
-constexpr float kCurrentFilter = 0.1f;  // je 10 ms
 
 void remap(const float in[3], float out[3]) {
   for (int i = 0; i < 3; ++i) {
@@ -57,13 +54,6 @@ void sensors::update(uint32_t now_us) {
     g_present = present;
     g_percent = g_charge.percent(vbat);
     g_status = g_charge.status_text(vbat);
-    constexpr float kGain[motors::kCount] = {analog::kCsaGainMower, analog::kCsaGainWheel, analog::kCsaGainWheel};
-    for (int m = 0; m < motors::kCount; ++m) {
-      const float rms = analog::phase_rms(analog::phase_current(a.phase[m][0], kGain[m]),
-                                          analog::phase_current(a.phase[m][1], kGain[m]),
-                                          analog::phase_current(a.phase[m][2], kGain[m]));
-      g_motor_i[m] = g_motor_i[m] + kCurrentFilter * (rms - g_motor_i[m]);
-    }
   }
   g_state = static_cast<uint8_t>(g_charge.state());
   g_chg_en = g_charge.charger_enabled();
@@ -107,7 +97,9 @@ sensors::Imu sensors::imu() {
 
 bool sensors::tilted() { return g_tilted; }
 
-float sensors::motor_current(uint8_t id) { return id < motors::kCount ? g_motor_i[id].load() : 0.0f; }
+float sensors::motor_current(uint8_t id) {
+  return id < motors::kCount ? motors::state(static_cast<motors::Id>(id)).current : 0.0f;
+}
 
 void sensors::set_charge_params(const charge::Params& p) {
   g_params_in = p;
