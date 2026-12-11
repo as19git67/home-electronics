@@ -14,6 +14,7 @@ namespace enocean {
 enum BinarySensorType : uint8_t {
   TYPE_CONTACT,  // D5-00-01: ein = offen
   TYPE_ROCKER,   // F6-02-xx: ein = Taste gedrückt
+  TYPE_WINDOW_HANDLE,  // F6-10-00: ein = Griff nicht unten (offen oder gekippt)
 };
 
 class EnOceanBinarySensor : public binary_sensor::BinarySensor, public Component, public EnOceanListener {

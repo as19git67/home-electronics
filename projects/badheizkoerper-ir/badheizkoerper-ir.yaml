@@ -8,8 +8,9 @@
 #   Taster-LED GPIO18 / GPIO27 (antiparallel, H-Brücke), Taster GPIO19,
 #   EnOcean TCM 310 UART2 GPIO16 (RX2) / GPIO17 (TX2), Reset GPIO26.
 #
-# EnOcean-Geräte (Fensterkontakte, Wippschalter) stehen unten unter
-# binary_sensor und event; die Komponente liegt in components/enocean.
+# EnOcean-Geräte (Fensterkontakte, Fenstergriff, Wippschalter, Temperatur-
+# fühler) stehen unter binary_sensor, event, sensor und text_sensor; die
+# Komponente liegt in components/enocean.
 #
 # Die IR-Codes des Heizkörpers stehen nicht im Repo: aus der bisherigen
 # Konfiguration (D1 mini) als Tasten unter "button:" übernehmen oder aus
@@ -113,6 +114,12 @@ sensor:
   - platform: uptime
     name: "Laufzeit"
 
+  # EnOcean-Temperaturfühler STM 330 (A5-02-05, 0..40 °C)
+  - platform: enocean
+    name: "Temperatur STM330"
+    sender_id: "01:81:20:44"
+    eep: A5-02-05
+
 # ---------------------------------------------------------------------------
 # Taster C&K EITS mit zweifarbiger LED (gelb/grün antiparallel),
 # GPIO18 und GPIO27 als H-Brücke
@@ -148,15 +155,32 @@ binary_sensor:
       - delayed_on_off: 30ms
 
   # EnOcean-Geräte: Sender-ID steht auf dem Gerät oder im Log ("Unbekannter
-  # Sender ..."), sobald es sendet. Beispiele zum Anpassen:
+  # Sender ..."), sobald es sendet.
+  - platform: enocean
+    name: "Fenster Bad"
+    sender_id: "01:85:30:31"
+    type: contact            # D5-00-01, ein = offen
+    device_class: window
+  - platform: enocean
+    name: "Fensterkontakt 2"
+    sender_id: "01:94:0C:01"
+    type: contact            # D5-00-01
+    device_class: window
+  - platform: enocean
+    name: "Fenster Balkon"
+    sender_id: "00:21:33:2D"
+    type: window_handle      # F6-10-00 (Hoppe-Griff), ein = offen oder gekippt
+    device_class: window
+
+  # Weitere Beispiele zum Anpassen:
   ## Beispiel Anfang (CI baut es mit)
   # - platform: enocean
-  #   name: "Fenster Bad"
+  #   name: "Beispiel Kontakt"
   #   sender_id: "01:82:34:56"
   #   type: contact          # D5-00-01, ein = offen
   #   device_class: window
   # - platform: enocean
-  #   name: "Schalter Bad oben"
+  #   name: "Beispiel Wippe oben"
   #   sender_id: "FE:F1:23:45"
   #   type: rocker           # F6-02-xx, ein solange gedrückt
   #   button: A1             # A1/A0 = linke Wippe oben/unten, B1/B0 = rechte
@@ -164,8 +188,9 @@ binary_sensor:
 
 # ---------------------------------------------------------------------------
 # EnOcean TCM 310 an UART2 (ESP3-Protokoll, 57600 Baud), eigene Komponente
-# in components/enocean. Empfängt Fensterkontakte (1BS, D5-00-01) und
-# Wippschalter (RPS, F6-02-xx). Jedes Telegramm eines nicht konfigurierten
+# in components/enocean. Empfängt Fensterkontakte (1BS, D5-00-01),
+# Wippschalter (RPS, F6-02-xx), Fenstergriffe (RPS, F6-10-00) und
+# Temperaturfühler (4BS, A5-02-01..0B). Jedes Telegramm eines nicht konfigurierten
 # Senders steht im Log mit Sender-ID, so findet man neue Geräte.
 # ---------------------------------------------------------------------------
 enocean:
@@ -173,12 +198,21 @@ enocean:
 
 # Wippschalter als Event in Home Assistant (press_a0, press_a1, press_b0,
 # press_b1, release), gut für Automationen mit kurzen Tastendrücken.
+event:
+  - platform: enocean
+    name: "Vierfachschalter"
+    sender_id: "00:24:DD:20"   # F6-02-02
 ## Beispiel Anfang (CI baut es mit)
-# event:
 #   - platform: enocean
-#     name: "Schalter Bad"
+#     name: "Beispiel Schalter"
 #     sender_id: "FE:F1:23:45"
 ## Beispiel Ende
+
+# Fenstergriff als Text: "offen", "gekippt" oder "geschlossen"
+text_sensor:
+  - platform: enocean
+    name: "Fenstergriff Balkon"
+    sender_id: "00:21:33:2D"   # F6-10-00
 
 uart:
   id: uart_enocean

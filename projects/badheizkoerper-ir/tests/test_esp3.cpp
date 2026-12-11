@@ -23,6 +23,16 @@ static std::vector<uint8_t> radio(uint8_t rorg, uint8_t data, uint32_t id, uint8
   return esp3_encode(PACKET_RADIO_ERP1, d, o);
 }
 
+// 4BS-Telegramm mit Nutzdaten DB3..DB0
+static std::vector<uint8_t> radio4(const uint8_t db[4], uint32_t id) {
+  std::vector<uint8_t> d = {RORG_4BS, db[0], db[1], db[2], db[3],
+                            uint8_t(id >> 24), uint8_t(id >> 16), uint8_t(id >> 8), uint8_t(id), 0x00};
+  std::vector<uint8_t> o = {0x01, 0xFF, 0xFF, 0xFF, 0xFF, 0x50, 0x00};
+  return esp3_encode(PACKET_RADIO_ERP1, d, o);
+}
+
+static bool near(float a, float b) { return a - b < 0.01f && b - a < 0.01f; }
+
 static bool parse(Esp3Parser &p, const std::vector<uint8_t> &bytes, Telegram &t) {
   bool got = false;
   for (uint8_t b : bytes) {
@@ -71,6 +81,47 @@ int main() {
   CHECK(parse(p, radio(RORG_1BS, 0x00, 0x01823456, 0x00, 0x50), t));
   CHECK(decode_contact(t, c) && c.teach_in);
   CHECK(!decode_rocker(t, r));
+
+  // Fenstergriff F6-10-00: 0xF0 = zu, 0xC0/0xE0 = offen, 0xD0 = gekippt (T21=1, NU=0)
+  WindowHandle h;
+  CHECK(parse(p, radio(RORG_RPS, 0xF0, 0x0021332D, 0x20, 0x50), t));
+  CHECK(decode_window_handle(t, h) && h == HANDLE_CLOSED);
+  CHECK(parse(p, radio(RORG_RPS, 0xC0, 0x0021332D, 0x20, 0x50), t));
+  CHECK(decode_window_handle(t, h) && h == HANDLE_OPEN);
+  CHECK(parse(p, radio(RORG_RPS, 0xE0, 0x0021332D, 0x20, 0x50), t));
+  CHECK(decode_window_handle(t, h) && h == HANDLE_OPEN);
+  CHECK(parse(p, radio(RORG_RPS, 0xD0, 0x0021332D, 0x20, 0x50), t));
+  CHECK(decode_window_handle(t, h) && h == HANDLE_TILTED);
+  CHECK(parse(p, radio(RORG_RPS, 0x30, 0x0021332D, 0x30, 0x50), t));
+  CHECK(!decode_window_handle(t, h));
+  CHECK(parse(p, radio(RORG_1BS, 0x09, 0x0021332D, 0x00, 0x50), t));
+  CHECK(!decode_window_handle(t, h));
+
+  // Temperaturfühler A5-02-05 (0..40 °C, DB1 255..0), LRN=1 in DB0
+  TemperatureReading tr;
+  const uint8_t cold[4] = {0x00, 0x00, 0xFF, 0x08};
+  CHECK(parse(p, radio4(cold, 0x01812044), t));
+  CHECK(t.sender_id == 0x01812044 && t.payload_len == 4);
+  CHECK(decode_temperature(t, 0x05, tr) && !tr.teach_in && near(tr.celsius, 0.0f));
+  const uint8_t warm[4] = {0x00, 0x00, 0x00, 0x08};
+  CHECK(parse(p, radio4(warm, 0x01812044), t));
+  CHECK(decode_temperature(t, 0x05, tr) && near(tr.celsius, 40.0f));
+  // 0x6A = 106: 40 - 106 * 40 / 255 = 23,37 °C
+  const uint8_t room[4] = {0x00, 0x00, 0x6A, 0x08};
+  CHECK(parse(p, radio4(room, 0x01812044), t));
+  CHECK(decode_temperature(t, 0x05, tr) && near(tr.celsius, 23.37f));
+  // Andere Typen: A5-02-01 = -40..0 °C, A5-02-0B = 60..100 °C
+  CHECK(decode_temperature(t, 0x01, tr) && near(tr.celsius, -16.63f));
+  CHECK(decode_temperature(t, 0x0B, tr) && near(tr.celsius, 83.37f));
+  CHECK(!decode_temperature(t, 0x00, tr) && !decode_temperature(t, 0x0C, tr));
+  // Lerntelegramm (LRN=0): Kennung FUNC 02, TYPE 05 in DB3/DB2
+  const uint8_t teach[4] = {0x08, 0x28, 0x0B, 0x80};
+  CHECK(parse(p, radio4(teach, 0x01812044), t));
+  CHECK(decode_temperature(t, 0x05, tr) && tr.teach_in);
+  CHECK(!decode_rocker(t, r) && !decode_contact(t, c));
+  // Kein 4BS
+  CHECK(parse(p, radio(RORG_1BS, 0x09, 0x01812044, 0x00, 0x50), t));
+  CHECK(!decode_temperature(t, 0x05, tr));
 
   // Störbytes, ein falsches Sync-Byte und ein abgeschnittenes Paket davor
   auto good = radio(RORG_RPS, 0x30, 0x0000ABCD, 0x30, 0x40);

@@ -1,5 +1,6 @@
 // ESP3-Protokoll (EnOcean Serial Protocol 3) und Dekodierung der EEPs
-// F6-02-xx (RPS, Wippschalter) und D5-00-01 (1BS, Fensterkontakt).
+// F6-02-xx (RPS, Wippschalter), F6-10-00 (RPS, Fenstergriff),
+// D5-00-01 (1BS, Fensterkontakt) und A5-02-01..0B (4BS, Temperaturfühler).
 //
 // Diese Datei hängt nicht von ESPHome ab, damit sie auch auf dem PC getestet
 // werden kann (tests/test_esp3.cpp).
@@ -104,6 +105,26 @@ struct ContactState {
 
 // 1BS-Telegramm D5-00-01 dekodieren; false, wenn es kein 1BS-Telegramm ist.
 bool decode_contact(const Telegram &t, ContactState &out);
+
+// Fenstergriff F6-10-00 (z. B. Hoppe SecuSignal)
+enum WindowHandle : uint8_t {
+  HANDLE_CLOSED,  // Griff nach unten
+  HANDLE_OPEN,    // Griff waagrecht
+  HANDLE_TILTED,  // Griff nach oben
+};
+
+// RPS-Telegramm F6-10-00 dekodieren; false bei anderem RORG oder unbekanntem Wert.
+bool decode_window_handle(const Telegram &t, WindowHandle &out);
+
+struct TemperatureReading {
+  bool teach_in{false};  // Lerntelegramm, enthält keinen Messwert
+  float celsius{0.0f};
+};
+
+// 4BS-Telegramm A5-02-01..0B (8 Bit, 40 K Messbereich) dekodieren. eep_type ist
+// der Typ (0x01..0x0B, z. B. 0x05 für A5-02-05 = 0..40 °C). false bei anderem
+// RORG oder ungültigem Typ.
+bool decode_temperature(const Telegram &t, uint8_t eep_type, TemperatureReading &out);
 
 }  // namespace enocean
 }  // namespace esphome

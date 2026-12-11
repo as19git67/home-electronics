@@ -1,7 +1,9 @@
 """EnOcean-Empfang über ein TCM 310 (ESP3-Protokoll, 57600 Baud).
 
-Unterstützt Wippschalter F6-02-xx (RPS) und Fensterkontakte D5-00-01 (1BS).
-Geräte werden über ihre Sender-ID unter binary_sensor bzw. event angelegt.
+Unterstützt Wippschalter F6-02-xx und Fenstergriffe F6-10-00 (RPS),
+Fensterkontakte D5-00-01 (1BS) und Temperaturfühler A5-02-01..0B (4BS).
+Geräte werden über ihre Sender-ID unter binary_sensor, event, sensor bzw.
+text_sensor angelegt.
 """
 
 import esphome.codegen as cg
