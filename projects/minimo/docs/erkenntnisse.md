@@ -62,7 +62,7 @@ Gardena SILENO minimo 250 komplett entkernen und auf OpenMower (ROS, RTK-GNSS, o
 - **Nahaufnahmen (20.11.2026):**
   - LQFP-48: **ST STM8S105…** (vermutlich STM8S105C6, 8-Bit) → Zweit-MCU im Motorbereich
   - Mähmotor-Stufe (am 8/10-poligen Stecker): **3× onsemi FDD8424H** (11.12.2026 abgelesen; früher als „…42AN“ notiert): N- und P-Kanal-MOSFET, 40 V, im TO-252-4L (Dual-DPAK) → je ein Baustein = eine Halbbrücke pro Phase. Shunts **R010** (10 mΩ; früher als R100 notiert). Belastbarkeit siehe [Leistungsgrenzen der Original-Endstufen](#leistungsgrenzen-der-original-endstufen-11122026).
-  - Radmotor-Stufen: je **3× onsemi NTMD5838NL** (Aufdruck „D5838N PM19“, bestätigt; insgesamt 6 Stück, je 3 am Stecker eines Radmotors): Doppel-N-Kanal-MOSFET, 40 V, ca. 20 mΩ, Logic Level, SO-8 → je ein SO-8 = eine Halbbrücke pro Phase. Shunt **R047** (47 mΩ) pro Radmotor. **Anzahl offen:** Am 11.12.2026 wurden je Radmotor zwei Bausteine gezählt (Aufdruck „D5838N“, zweite Zeile „PM19“ = Los-/Datumscode). Zwei Doppel-FETs sind nur vier Schalter, eine Drehstrombrücke braucht sechs; entweder sitzt ein dritter Baustein woanders oder die Brücke ist anders aufgebaut.
+  - Radmotor-Stufen: je **3× onsemi NTMD5838NL** (Aufdruck „D5838N PM19“, bestätigt; insgesamt 6 Stück, je 3 am Stecker eines Radmotors): Doppel-N-Kanal-MOSFET, 40 V, ca. 20 mΩ, Logic Level, SO-8 → je ein SO-8 = eine Halbbrücke pro Phase. Shunt **R047** (47 mΩ) pro Radmotor. Nachgezählt am 11.12.2026: **3 Bausteine je Motor**, beim Mähmotor ebenso (3× FDD8424H). Zweite Zeile des Aufdrucks „PM19“ = Los-/Datumscode.
   - Ladepfad: **onsemi ES3B** (3 A / 100 V, ultraschnell), DPAK „4P04L“ (vermutlich P-Kanal-FET als Ladeschalter), **4× R200** (0,2 Ω) als Strommessung, 1R00, 10 MΩ
   - Elkos: 3× 330 µF/35 V (Motorpuffer), 220 µF/35 V, 100 µF/35 V, 2× 150 µF/10 V (Logik)
   - 2× SOIC-14 neben dem STM8: Funktion offen (Gate-Treiber oder Komparatoren)
@@ -414,7 +414,7 @@ Offen: freie Höhe. Pi 3 kopfüber auf der Hauptplatine ≈ 20 mm (Buchsen nach 
 - [x] Hall-Versorgung Mähmotor: 5 V
 - [ ] Hall-Versorgung Radmotoren messen
 - [ ] Motorströme im Betrieb messen, besonders den Anlaufstrom des Mähmotors: sobald die erste Hauptplatine im Mäher läuft (Plan siehe [Leistungsgrenzen der Original-Endstufen](#leistungsgrenzen-der-original-endstufen-11122026))
-- [ ] Radmotor-Endstufe: Anzahl der NTMD5838NL je Motor nachzählen (zwei oder drei?)
+- [x] Endstufen nachgezählt: je Motor 3 Bausteine (Rad: NTMD5838NL, Mähmotor: FDD8424H)
 - [ ] Unterseite der Hauptplatine fotografieren (Mikrocontroller, Motortreiber, Ladeschaltung)
 - [x] Akku: Spannung 19,6 V (5S), gelbe Adern 3,9 kΩ und 10,7 kΩ gegen Minus
 - [x] Akku: Belegung komplett (rot +, gelb A Kennwiderstand 3,9 kΩ, gelb B NTC, schwarz −)
