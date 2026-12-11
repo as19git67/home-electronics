@@ -30,6 +30,17 @@ void EnOceanBinarySensor::on_telegram(const Telegram &telegram) {
     return;
   }
 
+  if (this->type_ == TYPE_WINDOW_HANDLE) {
+    WindowHandle handle;
+    if (!decode_window_handle(telegram, handle)) {
+      ESP_LOGW(TAG, "'%s': kein Fenstergriff-Telegramm (RORG %02X)", LOG_STR_ARG(this->get_log_name()),
+               telegram.rorg);
+      return;
+    }
+    this->publish_state(handle != HANDLE_CLOSED);
+    return;
+  }
+
   RockerAction action;
   if (!decode_rocker(telegram, action)) {
     ESP_LOGW(TAG, "'%s': kein RPS-Telegramm (RORG %02X)", LOG_STR_ARG(this->get_log_name()), telegram.rorg);
@@ -47,6 +58,8 @@ void EnOceanBinarySensor::dump_config() {
   ESP_LOGCONFIG(TAG, "  Sender-ID: %08" PRIX32, this->sender_id_);
   if (this->type_ == TYPE_CONTACT) {
     ESP_LOGCONFIG(TAG, "  Typ: Kontakt (D5-00-01)");
+  } else if (this->type_ == TYPE_WINDOW_HANDLE) {
+    ESP_LOGCONFIG(TAG, "  Typ: Fenstergriff (F6-10-00)");
   } else {
     ESP_LOGCONFIG(TAG, "  Typ: Wippschalter (F6-02), Taste %s", BUTTON_NAMES[this->button_ & 3]);
   }

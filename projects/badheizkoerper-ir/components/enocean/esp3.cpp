@@ -128,5 +128,34 @@ bool decode_contact(const Telegram &t, ContactState &out) {
   return true;
 }
 
+bool decode_window_handle(const Telegram &t, WindowHandle &out) {
+  if (t.rorg != RORG_RPS || t.payload_len != 1)
+    return false;
+  // DB0.7..4: 0b11X0 = waagrecht (offen), 0b1111 = unten (zu), 0b1101 = oben (gekippt)
+  uint8_t value = t.payload[0] & 0xF0;
+  if (value == 0xC0 || value == 0xE0) {
+    out = HANDLE_OPEN;
+  } else if (value == 0xF0) {
+    out = HANDLE_CLOSED;
+  } else if (value == 0xD0) {
+    out = HANDLE_TILTED;
+  } else {
+    return false;
+  }
+  return true;
+}
+
+bool decode_temperature(const Telegram &t, uint8_t eep_type, TemperatureReading &out) {
+  if (t.rorg != RORG_4BS || t.payload_len != 4 || eep_type < 0x01 || eep_type > 0x0B)
+    return false;
+  // Nutzdaten DB3 DB2 DB1 DB0; LRN-Bit in DB0.3 (0 = Lerntelegramm)
+  out = TemperatureReading{};
+  out.teach_in = (t.payload[3] & 0x08) == 0;
+  // A5-02-01: -40..0 °C, jeder weitere Typ 10 K höher; DB1 255..0 = min..max
+  float min = -40.0f + 10.0f * static_cast<float>(eep_type - 1);
+  out.celsius = min + static_cast<float>(255 - t.payload[2]) * 40.0f / 255.0f;
+  return true;
+}
+
 }  // namespace enocean
 }  // namespace esphome

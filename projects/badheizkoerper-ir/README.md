@@ -306,9 +306,12 @@ Unterstützt werden:
 | Fenster-/Türkontakt | D5-00-01 (1BS) | `binary_sensor`, `type: contact`, ein = offen |
 | Wippschalter (z. B. PTM 210) | F6-02-01/02 (RPS) | `binary_sensor`, `type: rocker`, `button: A0/A1/B0/B1`, ein solange gedrückt |
 | Wippschalter | F6-02-01/02 (RPS) | `event` mit `press_a0`, `press_a1`, `press_b0`, `press_b1`, `release` |
+| Fenstergriff (z. B. Hoppe SecuSignal) | F6-10-00 (RPS) | `text_sensor` mit „offen“, „gekippt“, „geschlossen“; oder `binary_sensor`, `type: window_handle`, ein = offen oder gekippt |
+| Temperaturfühler (z. B. STM 330) | A5-02-01 bis A5-02-0B (4BS) | `sensor`, `eep: A5-02-05` (Vorgabe, 0 bis 40 °C) |
 
 Jedes Gerät wird über seine Sender-ID eingetragen (`sender_id: "01:82:34:56"`
-oder `0x01823456`). Die ID steht meist auf dem Gerät; sonst Gerät betätigen
+oder `0x01823456`; siebenstellige Adressen wie `0x1940c01` mit führender Null
+als `"01:94:0C:01"` schreiben). Die ID steht meist auf dem Gerät; sonst Gerät betätigen
 und im Log nach `Unbekannter Sender ...` suchen. Beim Start fragt die
 Komponente Firmware-Version und Basis-ID des TCM ab und schreibt sie ins Log;
 fehlt diese Zeile, antwortet das Modul nicht.
@@ -317,6 +320,10 @@ Tasten nach EEP: A1 = linke Wippe oben („AI“), A0 = unten, B1/B0 die rechte
 Wippe. Welche Seite bei einem Schalter oben ist, hängt vom Einbau ab; im Log
 nachsehen. Das Loslassen meldet der Schalter ohne Tastennummer, deshalb gehen
 alle Tasten eines Senders dann aus.
+
+Lerntelegramme des Temperaturfühlers (LRN-Taste) enthalten keinen Messwert und
+werden nur geloggt. Der Fühler sendet ohne Änderung nur etwa alle 15 bis 30
+Minuten; nach einem Neustart dauert der erste Wert entsprechend.
 
 Die Dekodierung (`esp3.cpp`) hängt nicht von ESPHome ab und wird in der CI auf
 dem PC getestet (`tests/test_esp3.cpp`). Die CI baut außerdem die

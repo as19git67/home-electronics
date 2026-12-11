@@ -16,6 +16,7 @@ BinarySensorType = enocean_ns.enum("BinarySensorType")
 TYPES = {
     "contact": BinarySensorType.TYPE_CONTACT,
     "rocker": BinarySensorType.TYPE_ROCKER,
+    "window_handle": BinarySensorType.TYPE_WINDOW_HANDLE,
 }
 # Tastennummern nach EEP F6-02-01 (A1 = "AI", B1 = "BI")
 BUTTONS = {"A1": 0, "A0": 1, "B1": 2, "B0": 3}
@@ -24,7 +25,7 @@ BUTTONS = {"A1": 0, "A0": 1, "B1": 2, "B0": 3}
 def _validate(config):
     if config[CONF_TYPE] == "rocker" and CONF_BUTTON not in config:
         raise cv.Invalid("type: rocker braucht button: A0, A1, B0 oder B1")
-    if config[CONF_TYPE] == "contact" and CONF_BUTTON in config:
+    if config[CONF_TYPE] != "rocker" and CONF_BUTTON in config:
         raise cv.Invalid("button gibt es nur bei type: rocker")
     return config
 
