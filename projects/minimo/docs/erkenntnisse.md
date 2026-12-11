@@ -61,8 +61,8 @@ Gardena SILENO minimo 250 komplett entkernen und auf OpenMower (ROS, RTK-GNSS, o
   - Unterseite: schwarzer Gummirahmen mit zwei Bechern (fluchten mit den Säulenhaltern) und grün oxidierter Metallplatte in der Mitte → Funktion offen; Grünspan deutet auf Feuchtigkeit an dieser Stelle hin
 - **Nahaufnahmen (20.11.2026):**
   - LQFP-48: **ST STM8S105…** (vermutlich STM8S105C6, 8-Bit) → Zweit-MCU im Motorbereich
-  - Mähmotor-Stufe (am 8/10-poligen Stecker): **3 onsemi-Leistungsbausteine** mit großer Lasche und 7–8 Pins (Aufdruck „…42AN“, Typ nicht sicher lesbar; vermutlich je eine Halbbrücke pro Phase), Shunts **2× R100** (0,1 Ω)
-  - Radmotor-Stufen: je **3× onsemi NTMD5838NL** (Aufdruck „D5838N PM19“, bestätigt; insgesamt 6 Stück, je 3 am Stecker eines Radmotors): Doppel-N-Kanal-MOSFET, 40 V, ca. 20 mΩ, Logic Level, SO-8 → je ein SO-8 = eine Halbbrücke pro Phase. Shunt **R047** (47 mΩ) pro Radmotor.
+  - Mähmotor-Stufe (am 8/10-poligen Stecker): **3× onsemi FDD8424H** (11.12.2026 abgelesen; früher als „…42AN“ notiert): N- und P-Kanal-MOSFET, 40 V, im TO-252-4L (Dual-DPAK) → je ein Baustein = eine Halbbrücke pro Phase. Shunts **R010** (10 mΩ; früher als R100 notiert). Belastbarkeit siehe [Leistungsgrenzen der Original-Endstufen](#leistungsgrenzen-der-original-endstufen-11122026).
+  - Radmotor-Stufen: je **3× onsemi NTMD5838NL** (Aufdruck „D5838N PM19“, bestätigt; insgesamt 6 Stück, je 3 am Stecker eines Radmotors): Doppel-N-Kanal-MOSFET, 40 V, ca. 20 mΩ, Logic Level, SO-8 → je ein SO-8 = eine Halbbrücke pro Phase. Shunt **R047** (47 mΩ) pro Radmotor. **Anzahl offen:** Am 11.12.2026 wurden je Radmotor zwei Bausteine gezählt (Aufdruck „D5838N“, zweite Zeile „PM19“ = Los-/Datumscode). Zwei Doppel-FETs sind nur vier Schalter, eine Drehstrombrücke braucht sechs; entweder sitzt ein dritter Baustein woanders oder die Brücke ist anders aufgebaut.
   - Ladepfad: **onsemi ES3B** (3 A / 100 V, ultraschnell), DPAK „4P04L“ (vermutlich P-Kanal-FET als Ladeschalter), **4× R200** (0,2 Ω) als Strommessung, 1R00, 10 MΩ
   - Elkos: 3× 330 µF/35 V (Motorpuffer), 220 µF/35 V, 100 µF/35 V, 2× 150 µF/10 V (Logik)
   - 2× SOIC-14 neben dem STM8: Funktion offen (Gate-Treiber oder Komparatoren)
@@ -70,6 +70,109 @@ Gardena SILENO minimo 250 komplett entkernen und auf OpenMower (ROS, RTK-GNSS, o
 - Größe grob geschätzt: **ca. 21 cm lang, ca. 9–10 cm breit**. Muss noch genau gemessen werden.
 - Vier schwarze Halter mit Schrauben an den Ecken, sehr wahrscheinlich die Säulen für die äußere Schale. Darunter vermutlich Hall-Sensoren für Stoß- und Anhebeerkennung. **Die Positionen müssen auf der neuen Platine exakt übernommen werden.**
 - Großes rundes Loch im vorderen Bereich, vermutlich für die Mechanik der Stopptaste.
+
+### Leistungsgrenzen der Original-Endstufen (11.12.2026)
+
+Abschätzung aus den Datenblättern, noch nicht gemessen. Ziel: eine Obergrenze
+für Dauerstrom und Leistung der Motoren, um unsere Auslegung zu prüfen.
+
+**Datenblätter (nur verlinkt):**
+[onsemi FDD8424H](https://www.onsemi.com/products/discrete-power-modules/mosfets/small-signal-mosfets/fdd8424h)
+(Rev. 1.5, [PDF](https://www.farnell.com/datasheets/2014546.pdf)),
+[onsemi NTMD5838NL](https://www.onsemi.com/pdf/datasheet/ntmd5838nl-d.pdf) (Rev. 1, 2019).
+
+| Kennwert | FDD8424H N-Kanal | FDD8424H P-Kanal | NTMD5838NL (je FET) |
+|---|---|---|---|
+| U_DS | 40 V | −40 V | 40 V |
+| R_DS(on) max bei 10 V, 25 °C | 24 mΩ | 54 mΩ | 20 mΩ |
+| R_DS(on) max bei 10 V, 125 °C | 37 mΩ | 80 mΩ | ca. 30 mΩ (Annahme ×1,5, Bild 5) |
+| I_D Dauer bei T_A = 25 °C | 9,0 A | −6,5 A | 7,4 A |
+| I_D Puls | 55 A | −40 A | 35 A |
+| R_thJA, 1 in² Kupfer (2 oz) | 40 K/W | | 58 K/W |
+| R_thJA, Mindest-Pad / 100 mm² | 96 K/W | | 106 K/W |
+| T_J max | 150 °C | | 150 °C |
+
+**Rechenweg:** Blockkommutierung über die Hall-Sensoren, jeder Schalter leitet
+ein Drittel der Zeit. Je Halbbrücken-Baustein also
+P ≈ I² · (R_high + R_low) / 3 plus etwas Schaltverlust (grob 0,012 W/A bei
+18 V, 20 kHz, 200 ns Flanken; Frequenz und Gate-Treiber des Originals
+unbekannt). Ziel T_J ≤ 125 °C, Luft in der geschlossenen Schale 40–60 °C.
+Die drei Bausteine sitzen dicht beieinander und heizen sich gegenseitig;
+deshalb liegt der Wert der Originalplatine eher zwischen den beiden
+Datenblattfällen.
+
+**Mähmotor (FDD8424H, 3 Stück):** P ≈ 0,039 · I² (heiß, 37 + 80 mΩ).
+
+| R_thJA | Luft 40 °C | Luft 60 °C |
+|---|---|---|
+| 40 K/W (1 in²) | 7,2 A | 6,3 A |
+| 60 K/W (Annahme Originalplatine) | 5,9 A | 5,1 A |
+| 96 K/W (Mindest-Pad) | 4,6 A | 4,0 A |
+
+- **Endstufe:** etwa **4–6 A Dauerstrom**, also bei 18 V rund 70–100 W
+  Aufnahme. Das deckt sich mit der Schätzung „4–5 A machbar“.
+- **Motor selbst ist enger:** Wicklung 2,5 Ω (Phase–Phase, mit Messleitungen).
+  Kupferverlust I² · 2,5 Ω: 2 A → 10 W, 3 A → 22,5 W, 4 A → 40 W. Für einen
+  so kleinen Motor sind 20 W und mehr Dauerverlust zu viel. **Realistisch
+  1–3 A Dauer (18–54 W Aufnahme)**, eher am unteren Ende.
+- **Plausibilität über den Akku:** Gardena gibt 70 min Mähzeit und 60 min
+  Ladezeit an ([Produktseite](https://www.gardena.com/nz/products/lawn-care/robotic-mower/robotic-mower-sileno-minimo-250-m2/970462814)).
+  Mit 1–1,5 A Ladestrom bei rund 19 V kommen pro Zyklus etwa 20–30 Wh in den
+  Akku, also im Mittel rund 17–25 W für den ganzen Mäher. Abzüglich Elektronik
+  und Radmotoren bleiben für den Mähmotor im Schnitt vermutlich nur **etwa
+  0,5–1 A** (10–18 W). Spitzen in hohem Gras liegen darüber.
+- **Anlauf und Blockade:** Der Strom ist durch die Wicklung begrenzt,
+  18 V / 2,5 Ω ≈ 7 A, bei vollem Akku (21 V) ≈ 8 A.
+- **Shunt R010:** bei 5 A nur 0,25 W, begrenzt nichts.
+
+**Radmotoren (NTMD5838NL, Doppel-N-FET je Halbbrücke):** P ≈ 0,02 · I²
+(2 × 30 mΩ / 3).
+
+| R_thJA | Luft 40 °C | Luft 60 °C |
+|---|---|---|
+| 58 K/W (1 in²) | 8,3 A | 7,2 A |
+| 106 K/W (100 mm²) | 6,0 A | 5,2 A |
+
+- Die Endstufe ist nie die Grenze: Die Wicklung (4,2 Ω) lässt höchstens
+  18 V / 4,2 Ω ≈ 4,3 A (21 V: 5 A) zu, und das nur im Stillstand.
+- Kupferverlust I² · 4,2 Ω: 1 A → 4,2 W, 2 A → 17 W. **Realistisch unter
+  1 A Dauer** je Rad (Fahren in der Ebene), Spitzen von 2–3 A beim Anfahren
+  oder am Hang.
+- Shunt R047: bei 2 A 0,19 W.
+
+**Vergleich mit unserer Auslegung (DRV8316CT, Hauptplatine):**
+
+| Punkt | Original | Hauptplatine | Bewertung |
+|---|---|---|---|
+| Dauerstrom Mähmotor | Endstufe 4–6 A | DRV8316 etwa 4 A je Phase (R_thJA 25,7 K/W, siehe [Datenblatt-Abgleich](datenblatt-abgleich-hauptplatine.md)) | reicht für die realistischen 1–3 A |
+| Spitzenstrom | Puls 40–55 A | 8 A Spitze, OCP 16 A | Anlauf- und Blockierstrom (7–8 A) liegt an der 8-A-Grenze → sanfter Anlauf (in der Firmware vorhanden) und eine Stromgrenze in der Firmware nötig |
+| Messbereich | Shunt 10 mΩ | GAIN 0,15 V/A → ±11 A | deckt Blockierstrom ab |
+| Radmotoren | Endstufe 6–8 A | DRV8316, GAIN 0,30 V/A → ±5,5 A | deckt den Stillstandsstrom (≤ 5 A) ab |
+| Leiterbahnen | – | Netzklasse Motor 0,8 mm, 35 µm | nach IPC-2221 (außen, +20 K) etwa 2,8 A Dauer; reicht für realistische Ströme, für 4–5 A Dauer 70 µm Kupfer oder breiter (die Bahnen sind kurz, das entschärft es) |
+
+**Geplante Messung:** Sobald die erste Hauptplatine im Mäher läuft und die
+Motoren richtig drehen: Strom über den Akkushunt und die Strommessung der
+DRV8316 aufzeichnen, Mähmotor im Leerlauf, in hohem Gras und beim Anlauf;
+Radmotoren in der Ebene, am Hang, beim Anfahren. Dazu Gehäusetemperatur der
+DRV8316 und des Mähmotors. Damit die Firmware-Stromgrenzen festlegen und
+entscheiden, ob 70 µm Kupfer nötig ist.
+
+**Strommessung in der Firmware (Stand PR #33):** Die drei Messausgänge
+(SOA/SOB/SOC) jedes DRV8316 liegen an ADC-Pins (Belegung in
+`firmware/src/target/analog_hw.cpp`). Die Firmware liest sie mit 100 Hz,
+mittelt, rechnet in A um und meldet einen gefilterten Effektivwert an
+OpenMower (Mähmotorstrom, Strom links/rechts). Grenzen:
+- Die Abtastung ist nicht auf die PWM synchronisiert. Der DRV8316 misst am
+  Low-Side-FET, daher sind die Werte nur grob.
+- Die Ströme werden nur gemeldet, nicht ausgewertet: keine Stromgrenze,
+  keine Blockade-Erkennung über den Strom. Schutz kommt nur vom DRV8316
+  selbst (OCP 16 A, Übertemperatur über nFAULT).
+
+Nötig für brauchbare Werte und Schutz: ADC-Wandlung vom Motortimer (TIM8,
+TIM20, TIM1) in der PWM-Mitte auslösen, je Hall-Sektor die Phase mit
+leitendem Low-Side-FET auswerten, Nullpunkt im Stillstand abgleichen. Darauf
+aufbauend eine Stromgrenze (Tastgrad zurücknehmen) und eine
+Blockade-Erkennung (Strom hoch, Drehzahl null), Grenzwerte nach der Messung.
 
 ### Steckverbinder an der Hauptplatine
 | Stecker | Beschreibung | Vermutete Funktion |
@@ -310,7 +413,8 @@ Offen: freie Höhe. Pi 3 kopfüber auf der Hauptplatine ≈ 20 mm (Buchsen nach 
 - [ ] Radmotoren: Aufdruck fotografieren (optional), Hall-Spannung am laufenden Board gegenprüfen (optional)
 - [x] Hall-Versorgung Mähmotor: 5 V
 - [ ] Hall-Versorgung Radmotoren messen
-- [ ] Motorströme im Betrieb messen, besonders den Anlaufstrom des Mähmotors
+- [ ] Motorströme im Betrieb messen, besonders den Anlaufstrom des Mähmotors: sobald die erste Hauptplatine im Mäher läuft (Plan siehe [Leistungsgrenzen der Original-Endstufen](#leistungsgrenzen-der-original-endstufen-11122026))
+- [ ] Radmotor-Endstufe: Anzahl der NTMD5838NL je Motor nachzählen (zwei oder drei?)
 - [ ] Unterseite der Hauptplatine fotografieren (Mikrocontroller, Motortreiber, Ladeschaltung)
 - [x] Akku: Spannung 19,6 V (5S), gelbe Adern 3,9 kΩ und 10,7 kΩ gegen Minus
 - [x] Akku: Belegung komplett (rot +, gelb A Kennwiderstand 3,9 kΩ, gelb B NTC, schwarz −)
