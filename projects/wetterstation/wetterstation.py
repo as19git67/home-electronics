@@ -681,7 +681,6 @@ def state_leds(gnd, signals):
         led = Part("Device", "LED", tag=f"zled{i}", value=f"grün {name}",
                    footprint="LED_SMD:LED_0805_2012Metric")
         sig & r & led["A K"] & gnd
-        r[2].net.name = f"ZLED{i}_A"
 
 
 def onewire(v3v3, gnd, dq):

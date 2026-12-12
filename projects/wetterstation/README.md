@@ -85,11 +85,13 @@ Nacharbeiten** in KiCad.
   linken / 16 mm vom unteren und 7 mm vom rechten / 16 mm vom oberen Rand
   der Innenwand, H3/H4 dieselben Maße gespiegelt (andere Diagonale). Ohne
   Gehäusezeichnung ist offen, welche Lesart stimmt; benutzt werden nur zwei.
-- `tools/make_board.py` – Kontur, Löcher, Platzierung, Netzklassen
-  (+5 V und +3,3 V 0,5 mm, Lastpfad 24 V der Bewässerung 0,8 mm, sonst
+- `tools/make_board.py` – Kontur, Löcher, Sperrstreifen für Leiterbahnen am Rand (0,6 mm), Platzierung, Netzklassen
+  (+5 V und +3,3 V 0,5 mm, Lastpfad 24 V und gemeinsamer 24-V-AC-Pfad der Bewässerung 0,8 mm, sonst
   0,25 mm; BMP390, ADS1115 und 74LVC2G17 hängen an +3V3_S hinter einer
   Ferritperle, weil ihre feinen Pads keine 0,5-mm-Leitung vertragen). Läuft mit dem Python von KiCad 10
   (Modul `pcbnew`) und überschreibt ein Board nur mit `--force`.
+- `tools/make_bohrschablone.py` – Bohrschablone 1:1 für die Lichtleiter der
+  Zustands-LEDs (`docs/bohrschablone-leds.svg`, Maße in `docs/bohrschablone-leds.md`).
 - `tools/route_board.sh` – alles neu erzeugen und mit Freerouting 1.9
   routen (lokal, ohne Cloud-Dienst), Übernahme mit `../../tools/import_ses.py`, danach
   `tools/finish_board.py` (GND-Flächen auf beiden Lagen, Inseln mit Vias

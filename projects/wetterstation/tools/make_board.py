@@ -43,7 +43,7 @@ BOARD_W, BOARD_H, CORNER_R = 98.0, 81.0, 2.0
 # Vorderkante des Steckers schließt mit der Platinenkante ab.
 # --------------------------------------------------------------------------
 MF_Y = -BOARD_H / 2 + 9.2          # Pin-1-Reihe der oberen Stecker
-ZLED_X0, ZLED_PITCH, ZLED_Y = -28.0, 4.5, -15.5   # Zustands-LEDs (Lichtleiter)
+ZLED_X0, ZLED_PITCH, ZLED_Y = -29.5, 4.5, -15.5   # Zustands-LEDs (Lichtleiter)
 PLACE = {
     "j_wk":   (-38.3, MF_Y, 0),       # Windkopf, I²C B (2x2), Platz für Loch H3
     "j_wind": (-27.0, MF_Y, 0),       # Windmesser (2x1)
@@ -223,6 +223,33 @@ def outline_points(inset=0.0):
     return pts
 
 
+EDGE_KEEPOUT = 0.6   # Sperrstreifen für Leiterbahnen entlang der Kante (mm)
+
+
+def add_edge_keepouts(board):
+    """Sperrstreifen für Leiterbahnen und Vias entlang der Platinenkante:
+    Freerouting hält sonst nur seinen eigenen Abstand zur Kontur ein und legt
+    Bahnen näher als die 0,5 mm Randabstand des DRC (Kupferflächen und Pads
+    bleiben erlaubt)."""
+    w, h, k = BOARD_W / 2, BOARD_H / 2, EDGE_KEEPOUT
+    for x0, y0, x1, y1 in ((-w, -h, w, -h + k), (-w, h - k, w, h),
+                           (-w, -h, -w + k, h), (w - k, -h, w, h)):
+        z = pcbnew.ZONE(board)
+        z.SetIsRuleArea(True)
+        z.SetDoNotAllowTracks(True)
+        z.SetDoNotAllowVias(True)
+        z.SetDoNotAllowPads(False)
+        z.SetDoNotAllowFootprints(False)
+        z.SetDoNotAllowZoneFills(False)
+        z.SetLayerSet(pcbnew.LSET.AllCuMask(2))
+        ol = z.Outline()
+        ol.NewOutline()
+        for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1)):
+            p = pt(x, y)
+            ol.Append(p.x, p.y)
+        board.Add(z)
+
+
 def add_outline(board):
     w, h, r = BOARD_W / 2, BOARD_H / 2, CORNER_R
     lines = [((-w + r, -h), (w - r, -h)), ((w, -h + r), (w, h - r)),
@@ -370,6 +397,7 @@ def main():
         raise SystemExit(f"Ohne Position: {sorted(missing)}")
 
     add_outline(board)
+    add_edge_keepouts(board)
 
     gnd = nets["GND"]
     for tag, padnum, dx, dy in GND_VIAS:
