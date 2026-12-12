@@ -1,0 +1,86 @@
+# Molex-Steckverbinder: Einkaufsliste für alle Platinen
+
+Zusammenstellung aller Molex-Steckverbinder auf den Platinen im Repo, mit
+Gegenstücken fürs Kabel und Crimpkontakten. Grundlage sind die Schaltpläne
+unter `projects/*/kicad/` und die Stücklisten der beiden Bestückungsvarianten
+der Wetterstation-Hauptplatine. Verfügbarkeit geprüft im Dezember 2026 bei
+DigiKey (alle Teile aktiv, Tray bzw. Beutel); Bestand und Preise ändern sich.
+
+Annahmen für die Stückzahlen:
+
+- je eine Platine Wetterstation und Gartenbewässerung (Variante „Bewaesserung“
+  derselben Hauptplatine),
+- eine Minimo-Hauptplatine,
+- zwei Nav-Platinen (ZED-F9P): eine im Mäher an J10 der Minimo-Hauptplatine,
+  eine als RTK-Basis an J9 der Wetterstation.
+
+Keine Molex-Stecker haben die Badheizkörper-Platine und der Sensorkopf
+(Lötaugen im Raster 2,54 mm).
+
+## 1. Printbuchsen Micro-Fit 3.0 (Raster 3 mm, THT)
+
+| Molex-Nr. | Typ | Wetterstation | Bewässerung | Minimo + 2× Nav | Summe |
+|---|---|---|---|---|---|
+| 43650-0202 | 1×2 liegend, Gold | J1 | J1 | – | 2 |
+| 43045-0202 | 2×1 liegend, Gold | J4, J5 | J5, J11, J12, J15 | – | 6 |
+| 43045-0402 | 2×2 liegend, Gold | J6, J7, J8, J9 | J6, J7, J13 | – | 7 |
+| 43045-0602 | 2×3 liegend, Gold | – | J10 | – | 1 |
+| 43045-0802 | 2×4 liegend, Gold | – | J14 | – | 1 |
+| 43045-0412 | 2×2 stehend, Zinn | – | – | Hauptplatine J10, Nav J1 (2×) | 3 |
+
+J1 der Wetterstation: Früher stand hier 43650-0272. Die gibt es nur auf
+Rolle, DigiKey führt sie nicht. 43650-0202 ist dieselbe liegende 1×2-Buchse
+mit Goldkontakten (0,76 µm) im Tray und passt auf den Footprint
+`Molex_Micro-Fit_3.0_43650-0200_1x02_P3.00mm_Horizontal`.
+
+## 2. Kabelgehäuse (Gegenstücke)
+
+| Molex-Nr. | passt auf | Bedarf | mit Reserve |
+|---|---|---|---|
+| 43645-0200 | 43650 (1×2) | 2 | 3 |
+| 43025-0200 | 2×1 | 6 | 8 |
+| 43025-0400 | 2×2 (7 Platinenseite + 4 für die beiden Nav-Kabel) | 10 | 12 |
+| 43025-0600 | 2×3 | 1 | 2 |
+| 43025-0800 | 2×4 | 1 | 2 |
+
+## 3. Crimpkontakte (Buchsenkontakte 43030)
+
+| Molex-Nr. | Oberfläche | Draht | für | Bedarf | bestellen |
+|---|---|---|---|---|---|
+| 43030-0008 | Gold, Beutel | 20–24 AWG | alle liegenden Buchsen (43045-xx02, 43650-0202) | 58 | 100 |
+| 43030-0007 | Zinn, Beutel | 20–24 AWG | stehende Buchsen 43045-0412 (Nav-Kabel) | 12 | 25 |
+
+- Kontaktoberflächen nicht mischen: Gold auf Gold, Zinn auf Zinn. Das
+  Nav-Kabel der Wetterstation bekommt am J9-Ende Gold-, am Nav-Ende
+  Zinnkontakte.
+- 20–24 AWG entspricht etwa 0,2–0,5 mm², Isolierung höchstens 1,85 mm.
+  Die Litzen der Einbaubuchsen für die Außenstecker (0,25 mm², etwa 24 AWG)
+  passen. 24-V-Leitungen der Bewässerung (J1, J10, J11, J14, J15) mit
+  0,5 mm² (20 AWG) ausführen.
+- Die Reserve deckt Crimpfehler und Probecrimps ab.
+
+## 4. Minimo: Mini-Fit Jr. (Raster 4,2 mm, nur Printbuchsen)
+
+| Molex-Nr. | entspricht | Ref. | Anzahl |
+|---|---|---|---|
+| 39-28-1043 | 5566-04A | J1 Akku | 1 |
+| 39-28-1083 | 5566-08A | J7, J8 Räder | 2 |
+| 39-28-1103 | 5566-10A | J6 Mähmotor | 1 |
+
+Kein Gegenstück nötig: Darauf kommen die Originalkabel des Mähers. Die
+Molex-FFC-Buchse J2 (200528-0160) ist ein Platzhalter für den
+Folientastatur-Stecker und wird erst bestellt, wenn dessen Maße feststehen.
+
+## Werkzeug
+
+- Crimpzange: Die Originalzange von Molex (63819-0000) lohnt sich für
+  einige Dutzend Kontakte nicht. Eine Engineer PA-09 oder eine
+  Ratschenzange für Micro-Fit/Mini-Fit reicht; vorher einige Probecrimps.
+- Auszieher Micro-Fit: Molex 11-03-0044, um falsch eingerastete Kontakte
+  wieder aus dem Gehäuse zu holen.
+
+## Bestellen bei DigiKey
+
+In der Suche die Molex-Nummer ohne Bindestrich mit führender 0 eingeben,
+z. B. `0430250400` für 43025-0400. Bei den Kontakten lohnt die Staffel ab
+100 Stück.

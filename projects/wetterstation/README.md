@@ -127,7 +127,7 @@ und Pin 3 (GND), rechts Pin 2 und Pin 4:
 
 | Stecker | Leiste | Pin 1 | Pin 2 | Pin 3 | Pin 4 |
 |---|---|---|---|---|---|
-| J1 5 V DC (unten) | 43650-0272 (1×2) | +5 V | GND | | |
+| J1 5 V DC (unten) | 43650-0202 (1×2) | +5 V | GND | | |
 | J4 Windmesser | 43045-0202 (2×1) | Reed | GND | | |
 | J5 Regenwippe | 43045-0202 (2×1) | Reed | GND | | |
 | J6 Sensorkopf (I²C A) | 43045-0402 (2×2) | +3,3 V | SDA | GND | SCL |
@@ -143,6 +143,7 @@ Footprints aus der KiCad-Bibliothek `Connector_Molex` (43650-0200, 43045-0200,
 Oberfläche bzw. sind laut Bibliothek kompatibel – vor der Bestellung im
 Molex-Datenblatt gegenprüfen). Gegenstücke fürs Kabel: Steckergehäuse
 Micro-Fit 43645 (1-reihig) bzw. 43025 (2-reihig) mit Crimpkontakten 43030.
+Einkaufsliste mit allen Teilenummern: [`docs/steckverbinder-molex.md`](../../docs/steckverbinder-molex.md).
 
 ## GPIO-Belegung
 

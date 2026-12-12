@@ -112,8 +112,8 @@ def terminal(tag, n, value):
 
 # Molex Micro-Fit 3.0 (Raster 3 mm), rechtwinklig, Steckseite zur Platinenkante
 MICROFIT = {
-    # Art: (Pins, Footprint, Steckergehäuse fürs Kabel)
-    "1x2": (2, "Connector_Molex:Molex_Micro-Fit_3.0_43650-0200_1x02_P3.00mm_Horizontal", "43650-0272"),
+    # Art: (Pins, Footprint, Printbuchse; Gegenstücke in docs/steckverbinder-molex.md)
+    "1x2": (2, "Connector_Molex:Molex_Micro-Fit_3.0_43650-0200_1x02_P3.00mm_Horizontal", "43650-0202"),
     "2x1": (2, "Connector_Molex:Molex_Micro-Fit_3.0_43045-0200_2x01_P3.00mm_Horizontal", "43045-0202"),
     "2x2": (4, "Connector_Molex:Molex_Micro-Fit_3.0_43045-0400_2x02_P3.00mm_Horizontal", "43045-0402"),
     "2x3": (6, "Connector_Molex:Molex_Micro-Fit_3.0_43045-0600_2x03_P3.00mm_Horizontal", "43045-0602"),
