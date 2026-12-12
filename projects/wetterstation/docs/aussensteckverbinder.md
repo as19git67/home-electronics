@@ -36,7 +36,7 @@ einen 6-poligen Stecker (zwei Pins frei), die Regenwippe einen 2-poligen.
 | 2 | Bodenfeuchte SMT50 | SP1312/S6-C (6-polig) | SP1310/P6 | J7 |
 | 3 | Regenwippe (Reed) | SP1312/S2-C (2-polig) | SP1310/P2 | J5 |
 | 4 | Sensorkopf SHT45 (I²C) | SP1312/S4-C (4-polig) | SP1310/P4 | J6 |
-| 5 | GNSS-Antenne | SMA-Durchführung (unten) | | Nav-Platine |
+| 5 | GNSS-Antenne | RF Solutions CBA-SMAMR-SMAF2IP (SMA, IP67, mit 20-cm-Kabel) | | Nav-Platine |
 
 Bezug: Conrad, Voelkner und TME führen Weipu SP13 (Einzelteile ca. 3,50–5,50 €,
 z. B. [TME](https://www.tme.eu/dk/en/katalog/p,weipu_669/),
@@ -127,6 +127,7 @@ kann.
 | LAPP SKINDICHT VENT 51730200 (schwarz) bzw. 51730202 (lichtgrau) | Druckausgleichselement M12×1,5 mit Membran, IP66/67/69 | [Bürklin 32P2409](https://buerklin.com/en/p/lapp/accessories-for-enclosures/51730200/32P2409) |
 | Amphenol RF 132170-12-EE | SMA-Durchführung Buchse/Buchse, Schott, IP68 | [Digi-Key](https://www.digikey.fr/en/products/detail/amphenol-rf/132170-12-EE/16710728) |
 | SMA-Kabel Stecker/Stecker, RG316, ca. 20 cm | innen von der Durchführung zur SMA-Buchse der Nav-Platine | beliebiger Hersteller |
+| RF Solutions CBA-SMAMR-SMAF2IP | statt der beiden Zeilen darüber: Kabel 200 mm RG316, SMA-Einbaubuchse IP67 auf der einen, SMA-Winkelstecker auf der anderen Seite | [RS 203-4671](https://de.rs-online.com/web/p/koaxialkabel/2034671) |
 | Molex 146153-0100 | WLAN-Klebeantenne 2,4/5 GHz mit U.FL, 100 mm Kabel (siehe unten) | [Molex](https://www.molex.com/en-us/products/part-detail/1461530100) |
 
 ## Pinbelegung M12/M8 und Micro-Fit innen
@@ -195,9 +196,10 @@ Die Nav-Platine (ZED-F9P, [`../../minimo/docs/navplatine.md`](../../minimo/docs/
 sitzt mit im Verteiler, z. B. auf einem Hutschienen-Träger oder der
 Montageplatte neben dem Hutschienengehäuse.
 
-- **Antenne:** SMA-Durchführung 132170-12-EE im Deckel oder in der
-  Seitenwand oben, innen SMA-Kabel Stecker/Stecker (RG316, so kurz wie
-  möglich) zur SMA-Kantenbuchse J3 der Nav-Platine. Außen das Antennenkabel
+- **Antenne:** Einfachste Lösung ist das fertige Kabel RF Solutions
+  CBA-SMAMR-SMAF2IP (SMA-Einbaubuchse IP67, 200 mm RG316, SMA-Winkelstecker
+  auf die Kantenbuchse J3 der Nav-Platine). Alternativ SMA-Durchführung
+  132170-12-EE und ein kurzes SMA-Kabel Stecker/Stecker. Außen das Antennenkabel
   mit SMA-Stecker (z. B. u-blox ANN-MB-00) direkt auf die Durchführung. Die
   3,3-V-Fernspeisung der aktiven Antenne geht durch die Durchführung. Die
   Steckverbindung außen mit Selbstverschweißband umwickeln.
