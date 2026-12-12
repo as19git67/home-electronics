@@ -128,6 +128,7 @@ kann.
 | Amphenol RF 132170-12-EE | SMA-Durchführung Buchse/Buchse, Schott, IP68 | [Digi-Key](https://www.digikey.fr/en/products/detail/amphenol-rf/132170-12-EE/16710728) |
 | SMA-Kabel Stecker/Stecker, RG316, ca. 20 cm | innen von der Durchführung zur SMA-Buchse der Nav-Platine | beliebiger Hersteller |
 | RF Solutions CBA-SMAMR-SMAF2IP | statt der beiden Zeilen darüber: Kabel 200 mm RG316, SMA-Einbaubuchse IP67 auf der einen, SMA-Winkelstecker auf der anderen Seite | [RS 203-4671](https://de.rs-online.com/web/p/koaxialkabel/2034671) |
+| Delock 12110 | gleichwertig, bei Reichelt: SMA-Einbaubuchse spritzwassergeschützt, SMA-Winkelstecker, RG-58, 30 cm | [Delock](https://www.delock.com/produkt/12110/merkmale.html) |
 | Molex 146153-0100 | WLAN-Klebeantenne 2,4/5 GHz mit U.FL, 100 mm Kabel (siehe unten) | [Molex](https://www.molex.com/en-us/products/part-detail/1461530100) |
 
 ## Pinbelegung M12/M8 und Micro-Fit innen
