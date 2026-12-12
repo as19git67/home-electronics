@@ -988,17 +988,17 @@ MAIN_LAYOUT = {
     "j_ac":       g(104, 130, 0, False, "R"),
     # Zustands-LEDs (unter den Ventilen)
     "r_zled1":    g(14, 150, 90, "A"),
-    "zled1":      g(14, 157, 270),
-    "r_zled2":    g(26, 150, 90, "A"),
-    "zled2":      g(26, 157, 270),
-    "r_zled3":    g(38, 150, 90, "A"),
-    "zled3":      g(38, 157, 270),
-    "r_zled4":    g(50, 150, 90, "A"),
-    "zled4":      g(50, 157, 270),
-    "r_zled5":    g(62, 150, 90, "A"),
-    "zled5":      g(62, 157, 270),
-    "r_zled6":    g(74, 150, 90, "A"),
-    "zled6":      g(74, 157, 270),
+    "zled1":      g(20, 150, 180),
+    "r_zled2":    g(31, 150, 90, "A"),
+    "zled2":      g(37, 150, 180),
+    "r_zled3":    g(48, 150, 90, "A"),
+    "zled3":      g(54, 150, 180),
+    "r_zled4":    g(65, 150, 90, "A"),
+    "zled4":      g(71, 150, 180),
+    "r_zled5":    g(82, 150, 90, "A"),
+    "zled5":      g(88, 150, 180),
+    "r_zled6":    g(99, 150, 90, "A"),
+    "zled6":      g(105, 150, 180),
 }
 
 # ---------------------------------------------------------------------------
@@ -1054,6 +1054,9 @@ MAIN_NOTES = [
     (g(168, 104)[0], g(168, 104)[1], "Füllstand 4-20 mA: 120 Ohm -> 0,48-2,4 V an ADS1115 AIN3", 1.27),
     (g(168, 130)[0], g(168, 130)[1], "1-Wire DS18B20: 4,7k Pull-up, J13 1 +3,3 V, 2 DQ, 3/4 GND", 1.27),
     (g(6, 112)[0], g(6, 112)[1], "Ventile 24 V AC (Bewässerung): Photorelais CPC1019N, GPIO 2/12/32/33 (32/33 = I²C B der Wetterstation)", 1.27),
+    (g(6, 144)[0], g(6, 144)[1],
+     "Zustands-LEDs (Bewässerung, Soll-Zustand am GPIO) für Lichtleiter im Deckel, Raster 4,5 mm: "
+     "DC, AC1-AC4, Trafo (Relais 2)", 1.27),
     (g(112, 96)[0], g(112, 96)[1],
      "Kabel bis 2-3 m, verdrillte Paare SDA/GND und SCL/+3,3 V.\n"
      "2,2k Pull-ups nur hier, Bus B mit 50 kHz.\n"
