@@ -22,8 +22,9 @@ Rundsteckverbinder mit 13-mm-Gewinde, Schraubverriegelung, IP68 gesteckt,
 Lötanschluss. Einbaubuchse SP1312/S*n* (Buchse, Einbau mit Mutter von
 innen, Bohrung ca. 13 mm, Variante „-C“ mit Schutzkappe an Kette),
 Kabelstecker SP1310/P*n* (Stecker). Die Kabelstecker gibt es mit zwei
-Kabelklemmen: „I“ für dünne Kabel, „II“ für ca. 5–8 mm; beim Bestellen
-passend zum Kabel wählen.
+Kabelklemmen: „I“ für Kabel 4–6,5 mm (z. B. SP1310/P5I-N), „II“ für ca.
+5–8 mm. Für die Sensorkabel hier passt „I“; ist ein Kabel dünner als 4 mm,
+eine Lage Schrumpfschlauch unter die Dichtung.
 
 Verwechslungsschutz über die Polzahl: Jeder Anschluss bekommt eine andere,
 so passt kein Stecker in eine falsche Buchse. Deshalb bekommt der SMT50
