@@ -8,11 +8,64 @@ Einbaubuchsen auf Micro-Fit-Gehäuse und werden auf J4–J8 der Hauptplatine
 gesteckt. Die Platine bleibt dafür unverändert.
 
 Datenblätter liegen nicht im Repo, nur die Links unten. Preise und Bestand
-stammen aus der Recherche vom Dezember 2026 (Bürklin), sie ändern sich.
+stammen aus der Recherche vom Dezember 2026, sie ändern sich.
+
+Die Station hängt draußen, aber unter einem Dach. Dafür reichen die
+preiswerten **Weipu SP13** (IP68, ca. 8 € je Anschluss statt ca. 30 € mit
+Binder). Die Industrie-Variante mit M12/M8 von Binder steht weiter unten als
+Alternative, z. B. falls später fertig konfektionierte Sensorkabel mit
+M12-Stecker dazukommen.
+
+## Empfohlen: Weipu SP13
+
+Rundsteckverbinder mit 13-mm-Gewinde, Schraubverriegelung, IP68 gesteckt,
+Lötanschluss. Einbaubuchse SP1312/S*n* (Buchse, Einbau mit Mutter von
+innen, Bohrung ca. 13 mm, Variante „-C“ mit Schutzkappe an Kette),
+Kabelstecker SP1310/P*n* (Stecker). Die Kabelstecker gibt es mit zwei
+Kabelklemmen: „I“ für dünne Kabel, „II“ für ca. 5–8 mm; beim Bestellen
+passend zum Kabel wählen.
+
+Verwechslungsschutz über die Polzahl: Jeder Anschluss bekommt eine andere,
+so passt kein Stecker in eine falsche Buchse. Deshalb bekommt der SMT50
+einen 6-poligen Stecker (zwei Pins frei), die Regenwippe einen 2-poligen.
+
+| Nr. | Anschluss | Einbaubuchse | Kabelstecker | Platine |
+|---|---|---|---|---|
+| 1 | Windrad: Reed + I²C | SP1312/S5-C (5-polig) | SP1310/P5 | J8 + J4 |
+| 2 | Bodenfeuchte SMT50 | SP1312/S6-C (6-polig) | SP1310/P6 | J7 |
+| 3 | Regenwippe (Reed) | SP1312/S2-C (2-polig) | SP1310/P2 | J5 |
+| 4 | Sensorkopf SHT45 (I²C) | SP1312/S4-C (4-polig) | SP1310/P4 | J6 |
+| 5 | GNSS-Antenne | SMA-Durchführung (unten) | | Nav-Platine |
+
+Bezug: Conrad, Voelkner und TME führen Weipu SP13 (Einzelteile ca. 3,50–5,50 €,
+z. B. [TME](https://www.tme.eu/dk/en/katalog/p,weipu_669/),
+[Conrad SP1312/S2](https://www.conrad.com/en/p/weipu-sp1312-s-2-bullet-connector-socket-built-in-total-number-of-pins-2-series-round-connectors-sp13-1-p-736273.html));
+Sets aus Buchse, Stecker und Kappe gibt es bei eBay für ca. 5–7 €. Auf
+„Weipu“ achten: Nachbauten haben oft schlechtere Dichtungen.
+
+Pinbelegung SP13 (Pin-Nummern stehen auf dem Isolierkörper):
+
+| Pin | 1 Windrad (5) | 2 SMT50 (6) | 3 Regen (2) | 4 Sensorkopf (4) |
+|---|---|---|---|---|
+| 1 | +3,3 V → J8.1 | +5 V, SMT50 braun → J7.1 | Reed → J5.1 | +3,3 V → J6.1 |
+| 2 | SDA B → J8.2 | Feuchte, gelb → J7.2 | GND → J5.2 | SDA A → J6.2 |
+| 3 | GND → J8.3 + J4.2 | GND, weiß → J7.3 | | GND → J6.3 |
+| 4 | SCL B → J8.4 | Temperatur, grün → J7.4 | | SCL A → J6.4 |
+| 5 | Reed → J4.1 | frei | | |
+| 6 | | frei | | |
+
+Innen an die Lötkelche der Buchse kurze Litzen (0,25 mm², ca. 15 cm)
+anlöten, Schrumpfschlauch drüber und auf Micro-Fit-Gehäuse crimpen (siehe
+„Pinbelegung“ unten). Druckausgleichselement, SMA-Durchführung und
+WLAN-Antenne wie unten beschrieben.
+
+Nicht empfohlen: GX12/GX16 („Aviation Connector“). Sie haben keine
+Dichtung, und beim Stecken berühren sich kurz falsche Kontakte.
+
+## Alternative: Industrie-Steckverbinder M12/M8 (Binder)
+
 Bürklin verkauft einige Binder-Teile nur an Geschäftskunden; dieselben
 Artikelnummern gibt es auch bei RS, Farnell, Mouser und Distrelec.
-
-## Übersicht
 
 | Nr. | Anschluss | System | Einbaubuchse (Verteiler) | Kabelstecker (Sensor) | Platine |
 |---|---|---|---|---|---|
@@ -64,20 +117,21 @@ kann.
   Ø 4–6 mm, UV-beständig. Alternativ fertig konfektionierte M12-Kabel
   (Stecker auf offenes Ende) und das offene Ende im Sensor anklemmen.
 
-### Zubehör
+## Zubehör (für beide Varianten)
 
 | Teil | Zweck | Link |
 |---|---|---|
-| Phoenix Contact PROT-M12 (1680539) | Verschlussschraube für eine M12-Buchse ohne Stecker | [Phoenix](https://www.phoenixcontact.com/us/products/1680539) |
-| Phoenix Contact PROT-M8 (1682540) | dasselbe für M8 | [Phoenix](https://www.phoenixcontact.com/us/products/1682540) |
+| Phoenix Contact PROT-M12 (1680539), nur M12-Variante | Verschlussschraube für eine M12-Buchse ohne Stecker | [Phoenix](https://www.phoenixcontact.com/us/products/1680539) |
+| Phoenix Contact PROT-M8 (1682540), nur M8-Variante | dasselbe für M8 | [Phoenix](https://www.phoenixcontact.com/us/products/1682540) |
 | LAPP SKINDICHT VENT 51730200 (schwarz) bzw. 51730202 (lichtgrau) | Druckausgleichselement M12×1,5 mit Membran, IP66/67/69 | [Bürklin 32P2409](https://buerklin.com/en/p/lapp/accessories-for-enclosures/51730200/32P2409) |
 | Amphenol RF 132170-12-EE | SMA-Durchführung Buchse/Buchse, Schott, IP68 | [Digi-Key](https://www.digikey.fr/en/products/detail/amphenol-rf/132170-12-EE/16710728) |
 | SMA-Kabel Stecker/Stecker, RG316, ca. 20 cm | innen von der Durchführung zur SMA-Buchse der Nav-Platine | beliebiger Hersteller |
 | Molex 146153-0100 | WLAN-Klebeantenne 2,4/5 GHz mit U.FL, 100 mm Kabel (siehe unten) | [Molex](https://www.molex.com/en-us/products/part-detail/1461530100) |
 
-## Pinbelegung
+## Pinbelegung M12/M8 und Micro-Fit innen
 
-Aderfarben nach der üblichen Norm für Sensor-Steckverbinder (IEC 60947-5-2):
+Die Zuordnung zu J4–J9 gilt für beide Varianten; bei SP13 ist nur die Polzahl
+der Außenstecker anders (Tabelle oben). Aderfarben nach der üblichen Norm für Sensor-Steckverbinder (IEC 60947-5-2):
 1 braun, 2 weiß, 3 blau, 4 schwarz, 5 grau. Die Litzen der Binder-Buchsen
 haben dieselben Farben (im Datenblatt prüfen). Innen auf
 Micro-Fit-Gehäuse crimpen: 43025-0200 (für J4/J5) bzw. 43025-0400

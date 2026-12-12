@@ -139,8 +139,8 @@ J10–J15 gehören zur Gartenbewässerung (bei der Wetterstation unbestückt),
 Belegung im [README der Bewässerung](../gartenbewaesserung/README.md).
 
 **Außen am Verteiler** kommen die Sensoren über wasserdichte
-Rundsteckverbinder an (Windrad M12 5-polig, Sensorkopf M12 4-polig, SMT50 M8
-4-polig, Regenwippe M8 3-polig, GNSS-Antenne SMA, Druckausgleichselement):
+Rundsteckverbinder an (empfohlen Weipu SP13 mit je eigener Polzahl,
+alternativ Binder M12/M8; GNSS-Antenne SMA, Druckausgleichselement):
 Teile, Artikelnummern und Pinbelegung in
 [`docs/aussensteckverbinder.md`](docs/aussensteckverbinder.md).
 
