@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="118mm" height="111mm" viewBox="-10 -20 118 111">
+<title>Bohrschablone Zustands-LEDs, Maßstab 1:1 (Draufsicht, Bestückungsseite)</title>
+<text x="0" y="-12" font-size="3.5" font-family="sans-serif">Bohrschablone Zustands-LEDs (Bewässerung) – 1:1 drucken, Lichtleiter 3 mm</text>
+<text x="0" y="-7" font-size="2.5" font-family="sans-serif">Rahmen = Platinenkontur 98 × 81 mm (Gehäuse innen 99 × 82 mm, 0,5 mm Rand). Prüfmaß: Balken unten = 50 mm.</text>
+<rect x="0" y="0" width="98" height="81" rx="2" fill="none" stroke="black" stroke-width="0.2"/>
+<rect x="-0.5" y="-0.5" width="99" height="82" rx="2.5" fill="none" stroke="gray" stroke-width="0.1" stroke-dasharray="1 1"/>
+<circle cx="21.0" cy="25.0" r="1.5" fill="none" stroke="black" stroke-width="0.15"/>
+<path d="M18.5 25.0H23.5M21.0 22.5V27.5" stroke="black" stroke-width="0.1"/>
+<text x="21.0" y="30.0" font-size="2" text-anchor="middle" font-family="sans-serif">DC</text>
+<circle cx="25.5" cy="25.0" r="1.5" fill="none" stroke="black" stroke-width="0.15"/>
+<path d="M23.0 25.0H28.0M25.5 22.5V27.5" stroke="black" stroke-width="0.1"/>
+<text x="25.5" y="30.0" font-size="2" text-anchor="middle" font-family="sans-serif">AC1</text>
+<circle cx="30.0" cy="25.0" r="1.5" fill="none" stroke="black" stroke-width="0.15"/>
+<path d="M27.5 25.0H32.5M30.0 22.5V27.5" stroke="black" stroke-width="0.1"/>
+<text x="30.0" y="30.0" font-size="2" text-anchor="middle" font-family="sans-serif">AC2</text>
+<circle cx="34.5" cy="25.0" r="1.5" fill="none" stroke="black" stroke-width="0.15"/>
+<path d="M32.0 25.0H37.0M34.5 22.5V27.5" stroke="black" stroke-width="0.1"/>
+<text x="34.5" y="30.0" font-size="2" text-anchor="middle" font-family="sans-serif">AC3</text>
+<circle cx="39.0" cy="25.0" r="1.5" fill="none" stroke="black" stroke-width="0.15"/>
+<path d="M36.5 25.0H41.5M39.0 22.5V27.5" stroke="black" stroke-width="0.1"/>
+<text x="39.0" y="30.0" font-size="2" text-anchor="middle" font-family="sans-serif">AC4</text>
+<circle cx="43.5" cy="25.0" r="1.5" fill="none" stroke="black" stroke-width="0.15"/>
+<path d="M41.0 25.0H46.0M43.5 22.5V27.5" stroke="black" stroke-width="0.1"/>
+<text x="43.5" y="30.0" font-size="2" text-anchor="middle" font-family="sans-serif">Trafo</text>
+<text x="2" y="21.0" font-size="2" font-family="sans-serif">Mitten 25.0 mm von der oberen Kante (Sensor-Stecker)</text>
+<path d="M0 86h50" stroke="black" stroke-width="0.4"/><text x="52" y="87" font-size="2.5" font-family="sans-serif">50 mm</text>
+</svg>

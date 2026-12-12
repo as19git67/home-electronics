@@ -65,7 +65,7 @@ LOGO!Power 24 V ── J1 ── F1 3 A ── TVS ── SS34 ── VIN (24 V)
                                                                ├── J10 Relais 1–4 (ULN2003A) ── Koppelrelais (Hutschiene)
                                                                ├── J11 Ausgang (MOSFET low-side) ──── Magnetventil 24 V DC
                                                                └── PTC 50 mA ── J12 4–20 mA ── Füllstandssensor ── Shunt 120 Ω
-Trafo 24 V AC ── J15 ── F 1 A ── 4 × Photorelais CPC1019N ── J14 Ventil 1–4 ── Ventile ── J14 Rückleiter ── J15
+Trafo 24 V AC ── J15 ── F 2 A träge ── je Ventil F 0,5 A flink ── 4 × Photorelais CPC1019N ── J14 Ventil 1–4 ── Ventile ── J14 Rückleiter ── J15
 230 V ── Koppelrelais (Hutschiene, gesteuert von Relais 2 an J10) ── Trafo
                                                     +3,3 V ── PTC ── J13 1-Wire ── DS18B20
 ```
@@ -163,11 +163,22 @@ AC 1 A Spitze dauerhaft und 3 A für 10 ms, max. 0,6 Ω, Steuerstrom max.
 Einschalten bis etwa 0,5 A (eff.). Die LED hängt über 330 Ω direkt am GPIO
 (ca. 6 mA). Je Ausgang klemmt eine bidirektionale TVS-Diode SMAJ40CA
 (Durchbruch ab 44 V) die Abschaltspitze der Spule unter den 60 V. In der
-Phase vom Trafo sitzt eine Sicherung 1 A. Die Rückleitung des Trafos kommt
+Phase vom Trafo sitzt eine gemeinsame Sicherung 2 A träge (alle vier Ventile
+gleichzeitig: 0,8–1,2 A Haltestrom, beim Einschalten kurz bis gut 2 A), vor
+jedem Photorelais zusätzlich 0,5 A flink: Halte- und Einschaltstrom lösen sie
+nicht aus, ein Kurzschluss im Ventilkabel trennt in etwa 1 ms, bevor das
+CPC1019N (3 A für 10 ms) Schaden nimmt. Die Rückleitung des Trafos kommt
 über J15 auf die Platine und geht an J14 einzeln zu jedem Ventil (Pin 1–4
 geschaltet, Pin 5–8 Rückleiter, jedes Ventil eine Spalte), so lässt sich
 jedes Ventil einzeln abstecken. Die AC-Seite hat keine Verbindung zur
 Elektronik.
+
+**Zustands-LEDs.** Sechs grüne LEDs (0805, je 680 Ω nach GND, ca. 2 mA am
+GPIO) zeigen den Soll-Zustand: DC-Ventil (GPIO25), AC-Ventil 1–4 (GPIO 2,
+12, 32, 33) und Trafo (Relais 2, GPIO18). Sie sitzen in einer Reihe im Raster
+4,5 mm für Lichtleiter (3 mm) durch den Gehäusedeckel, Maße und Schablone in
+[../wetterstation/docs/bohrschablone-leds.md](../wetterstation/docs/bohrschablone-leds.md).
+Die LEDs von GPIO2/12 ziehen beim Booten ebenfalls nach low, das passt.
 
 **Trafo nur bei Bedarf (230 V).** Nicht auf dieser Platine: Sie bleibt frei
 von Netzspannung. Stattdessen schaltet Relais 2 (J10) ein Koppelrelais oder
