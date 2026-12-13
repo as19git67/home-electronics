@@ -31124,7 +31124,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "Folientastatur (FFC 16, 1,0 mm)"
+		(property "Value" "Molex 52807-1610 Folientastatur"
 			(at 866.14 170.18 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31135,7 +31135,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_FFC-FPC:Molex_200528-0160_1x16-1MP_P1.00mm_Horizontal"
+		(property "Footprint" "esp-hardware:Molex_52807-1610_1x16_P1.00mm_Horizontal"
 			(at 863.6 167.64 0)
 			(hide yes)
 			(show_name no)

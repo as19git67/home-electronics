@@ -190,7 +190,9 @@ if DRV_BLOCK:
     PLACE["m2_drv"] = (178.0, 35.0, 180, "F")
 # Folienstecker und USB-C an die Schmalseite gegenüber der Lasche: nur dort
 # sind sie im eingebauten Zustand erreichbar (Steckseite zum Rand)
-PLACE["j_pwr"] = (W - 4.45, 48.0, 90, "F")
+# Folienbuchse Molex 52807-1610: Ursprung = Pin 1 (vordere Reihe), Steckseite
+# 4,53 mm davor, 0,1 mm hinter der Kante; Pin 1 unten (von der Kante aus links)
+PLACE["j_pwr"] = (W - 4.65, 40.5, 90, "F")
 PLACE["j_usb"] = (W - 3.6, 26.0, 90, "F")
 NEAR += [(t, "u_chg") for t in (
     "chg_c_pmid", "chg_d_pmid", "chg_c_in", "chg_c_bst", "chg_l", "chg_c_vcc",

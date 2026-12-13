@@ -161,11 +161,18 @@ Folie Vorwiderstände sitzen, ist offen: bei 3,3 V direkt fließen ca. 11 mA. Mi
 0 Ω ersetzen (der GPIO liefert dann höchstens die gemessenen ca. 11 mA).
 
 **Stecker:** Original ist eine liegende THT-Buchse ohne Verriegelung (Folie nur
-eingesteckt), Lötpads in zwei versetzten Reihen. Empfehlung als Ersatz: Molex 52807-1610
-(1,0 mm, 16 Pole, liegend, Non-ZIF, Kontakte oben, für 0,3 mm dicke Folienenden,
-[DigiKey](https://www.digikey.co.uk/en/products/detail/molex/0528071610/3263010)). Auf der
-Platine steht bis zur Maßzeichnung noch der Platzhalter `J_PWR` (Molex 200528-0160, SMD,
-einreihig). Zu prüfen an der Folie: Leiterbahnen beim Einstecken oben, Dicke am Steckende.
+eingesteckt), Lötpads in zwei versetzten Reihen. Auf der Platine sitzt jetzt `J2`
+**Molex 52807-1610** (Easy-On, 1,0 mm, 16 Pole, liegend, Non-ZIF, Kontakte oben, für
+0,3 mm dicke Folienenden; Folie: Leiterbahnen oben, 0,3 mm, beides bestätigt), Teil:
+<https://www.molex.com/en-us/products/part-detail/528071610>, lieferbar z. B. bei
+[DigiKey](https://www.digikey.co.uk/en/products/detail/molex/0528071610/3263010)
+(Molex-Status „Not Recommended For New Design“). Footprint
+`esp-hardware:Molex_52807-1610_1x16_P1.00mm_Horizontal`: Pin- und Gehäuselage aus dem
+Molex-3D-Modell (STEP) abgeleitet: zwei Reihen mit je 2,0 mm Raster, 2,0 mm Reihenabstand,
+um 1,0 mm versetzt; Pin 1 in der vorderen Reihe; Gehäuse 19,0 × 6,7 mm, Steckseite 4,53 mm
+vor Pin 1. Bohrung 0,8 mm, Pad 1,25 mm (**Annahme**, die Molex-Zeichnung SD-52807 mit
+dem empfohlenen Lochbild lag nicht vor). Die Buchse sitzt an der Schmalseite gegenüber
+der Lasche, Steckseite 0,1 mm hinter der Kante; von der Kante aus gesehen liegt Pin 1 links.
 
 ### Ein/Aus (Power-Taster mit Selbsthaltung)
 

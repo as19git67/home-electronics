@@ -523,10 +523,10 @@ def power_switch(vbat, v3v3, gnd, en, pwr_hold, pwr_sense):
     Mikrocontroller läuft, hält er EN über PWR_HOLD (Diode) und liest den Taster über einen
     Teiler am Kollektor (hoch = gedrückt). Lässt er PWR_HOLD los und ist der Taster nicht
     gedrückt, zieht der 100k EN auf Low: der Wandler und alles dahinter sind aus."""
-    # Folie: 17 mm breit, 16 Kontakte (15/16 unbelegt), Raster ca. 1,0 mm -> FFC 16-polig
-    # (Platzhalter; Original ist ein THT-Stecker 2x8 versetzt, Maße noch offen)
-    j = Part("Connector_Generic", "Conn_01x16", tag="j_pwr", value="Folientastatur (FFC 16, 1,0 mm)",
-             footprint="Connector_FFC-FPC:Molex_200528-0160_1x16-1MP_P1.00mm_Horizontal")
+    # Folie: 16 Kontakte (15/16 unbelegt), Raster 1,0 mm, 0,3 mm dick, Leiterbahnen oben,
+    # nur eingesteckt -> Molex 52807-1610 (liegend, THT, Non-ZIF, Kontakte oben) wie das Original
+    j = Part("Connector_Generic", "Conn_01x16", tag="j_pwr", value="Molex 52807-1610 Folientastatur",
+             footprint="esp-hardware:Molex_52807-1610_1x16_P1.00mm_Horizontal")
     btn = Net("PWR_BTN")
     for n in range(1, 17):
         j[n] += NC
