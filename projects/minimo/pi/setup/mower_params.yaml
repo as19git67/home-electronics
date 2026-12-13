@@ -22,3 +22,8 @@ ll:
       # ANPASSEN: Spurweite und Encoder-Schritte je Meter des minimo, bisher nicht gemessen
       wheel_distance_m: 0.0
       ticks_per_m: 0.0
+    input:
+      # Tasten der Folientastatur (inputs.yaml daneben). ANNAHME: OpenMowerOS
+      # bindet /home/openmower/params unter demselben Pfad in den Container ein;
+      # sonst den Pfad aus der docker-compose.yaml von Dockge nehmen.
+      config_file: "/home/openmower/params/inputs.yaml"

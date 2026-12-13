@@ -1,0 +1,44 @@
+# Tasten der minimo-Folientastatur für open_mower_ros (mower_comms_v2, InputService).
+# Nach /home/openmower/params/inputs.yaml kopieren; mower_params.yaml verweist darauf.
+# Treiber "minimo" = Firmware der Hauptplatine; "id" ist eine der Tasten
+# power, start, ok, calendar, home. Kontext = Zustand von mower_logic
+# (idle, mowing, paused, docking, undocking, area_recording), kurz/lang
+# trennt die Firmware ("Long Press Time", Vorgabe 500 ms).
+# Power schaltet in der Firmware selbst aus (2 s halten) und steht deshalb
+# nicht in der Liste; die übrigen Belegungen sind ein Vorschlag.
+minimo:
+  - name: Start
+    type: button
+    id: start
+    actions:
+      idle/short: "mower_logic:idle/start_mowing"
+      mowing/short: "mower_logic:mowing/pause"
+      paused/short: "mower_logic:mowing/continue"
+
+  - name: OK
+    type: button
+    id: ok
+    actions:
+      idle/long: "mower_logic/reset_emergency"
+      mowing/long: "mower_logic/reset_emergency"
+      paused/long: "mower_logic/reset_emergency"
+      docking/long: "mower_logic/reset_emergency"
+      undocking/long: "mower_logic/reset_emergency"
+      area_recording/long: "mower_logic/reset_emergency"
+
+  - name: Home
+    type: button
+    id: home
+    actions:
+      mowing/short: "mower_logic:mowing/abort_mowing"
+      paused/short: "mower_logic:mowing/abort_mowing"
+      undocking/short: "mower_logic:undocking/abort_undocking"
+
+  - name: Kalender
+    type: button
+    id: calendar
+    actions:
+      mowing/short: "mower_logic:mowing/skip_path"
+      paused/short: "mower_logic:mowing/skip_path"
+      mowing/long: "mower_logic:mowing/skip_area"
+      paused/long: "mower_logic:mowing/skip_area"

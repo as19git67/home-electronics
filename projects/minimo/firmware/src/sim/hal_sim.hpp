@@ -15,4 +15,6 @@ void set_motor_load(int m, float load);
 float motor_load(int m);
 void set_motor_locked(int m, bool locked);
 bool motor_locked(int m);
+// Folientastatur: Taste k (keypad::Key) gedrückt
+void set_key(int k, bool pressed);
 }  // namespace sim

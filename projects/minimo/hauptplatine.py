@@ -42,7 +42,9 @@ Pinbelegung STM32G474VET6 (LQFP-100), Motorpins vor dem Tausch:
     Hall: Stopp PE2, Säulen PE3..PE6; Regen PE10 (ADC3_IN14); Summer PD12 (TIM4_CH1)
     USB PA11/PA12, VBUS-Erkennung PE8; SWD PA13/PA14; BOOT0 PB8; LED PF1
     Ein/Aus: Selbsthaltung PD5, Taster PD6
-    Frei (Erweiterung): PA4 PA5 PC5 PC6 PC9 PD11; ungenutzt PF0 PD1 PD7
+    Folientastatur: Tasten Start PD1, OK PF0, Kalender PC14, Home PC15 (hoch = gedrückt);
+        LEDs Power PD7, Start PD8, OK PD11, Kalender PF9, Home PF10 (hoch = an)
+    Frei (Erweiterung): PA4 PA5 PC5 PC6 PC9
 
 Aufruf:
     uv run hauptplatine.py   -> ERC, Netzliste, kicad/hauptplatine_mp2759.kicad_sch
@@ -510,24 +512,28 @@ def usb(gnd, dm, dp, vbus_sense):
 # Ein/Aus: Taster der Folientastatur, Selbsthaltung über den Mikrocontroller
 # ---------------------------------------------------------------------------
 def power_switch(vbat, v3v3, gnd, en, pwr_hold, pwr_sense):
-    """Power-Taster der Folientastatur (Pin 2 und 4 gegen Masse Pin 1: im Ruhezustand ca.
-    11k, gedrückt ca. 0,5k, an der Originalplatine gemessen) schaltet über einen PNP den
-    EN-Eingang des 3,3-V-Wandlers ein. 3,3k von VBAT auf die Taste: Ruhe 0,77 VBAT, gedrückt
-    0,13 VBAT; die 8,2-V-Zenerdiode im Basispfad schaltet erst ab etwa 9 V Differenz, also
-    nur beim Drücken. Sobald der Mikrocontroller läuft, hält er EN über PWR_HOLD (Diode) und
-    liest den Taster über einen Teiler am Kollektor (hoch = gedrückt). Lässt er PWR_HOLD los
-    und ist der Taster nicht gedrückt, zieht der 100k EN auf Low: der Wandler und alles
-    dahinter sind aus."""
-    # Folie: 17 mm breit, 16 Kontakte (2 außen unbelegt), Raster ca. 1,0 mm -> FFC 16-polig
-    # (Platzhalter, Raster und Pinnummern noch zu bestätigen)
+    """Power-Taster der Folientastatur schaltet über einen PNP den EN-Eingang des
+    3,3-V-Wandlers ein. Belegung der Folie (Messung am abgezogenen Kabel, Pin 1 ganz links):
+    Pin 1/3 gemeinsame Kathode der LEDs, Pin 2/4 gemeinsamer Außenring aller fünf Tasten.
+    Der Innenkontakt des Power-Tasters ist nicht herausgeführt; 1 gegen 2 misst gedrückt ca.
+    280 Ohm (Ruhe ca. 100k), er liegt also auf Pin 1/3. Pin 1/3 ist hier Masse, Pin 2/4 hängt
+    über 3,3k an VBAT: Ruhe ca. 0,97 VBAT, Power gedrückt ca. 0,08 VBAT; die 8,2-V-Zenerdiode
+    im Basispfad schaltet erst ab etwa 9 V Differenz, also nur beim Drücken von Power (die
+    übrigen Tasten belasten Pin 2 nur mit ihrem 122k-Teiler, siehe keypad()). Sobald der
+    Mikrocontroller läuft, hält er EN über PWR_HOLD (Diode) und liest den Taster über einen
+    Teiler am Kollektor (hoch = gedrückt). Lässt er PWR_HOLD los und ist der Taster nicht
+    gedrückt, zieht der 100k EN auf Low: der Wandler und alles dahinter sind aus."""
+    # Folie: 17 mm breit, 16 Kontakte (15/16 unbelegt), Raster ca. 1,0 mm -> FFC 16-polig
+    # (Platzhalter; Original ist ein THT-Stecker 2x8 versetzt, Maße noch offen)
     j = Part("Connector_Generic", "Conn_01x16", tag="j_pwr", value="Folientastatur (FFC 16, 1,0 mm)",
              footprint="Connector_FFC-FPC:Molex_200528-0160_1x16-1MP_P1.00mm_Horizontal")
     btn = Net("PWR_BTN")
     for n in range(1, 17):
         j[n] += NC
-    j[1] += gnd                 # quadratisches Pad = Masse
+    j[1] += gnd                 # LED-Kathoden, Innenkontakt Power
+    j[3] += gnd                 # doppelt geführt
     raw = Net("PWR_RAW")
-    j[2] += raw                 # Power-Taster (Pin 2 und 4 parallel)
+    j[2] += raw                 # Außenring aller Tasten (Pin 2 und 4 parallel)
     j[4] += raw
     # Entstörung des Folienkabels (Antenne): TVS 24 V und 10 nF direkt am Stecker, dahinter 100R
     Part("Device", "D_TVS", tag="d_pwr_tvs", value="24V TVS bidirektional SOD-323",
@@ -559,6 +565,34 @@ def power_switch(vbat, v3v3, gnd, en, pwr_hold, pwr_sense):
     res("r_pwr_s1", "220k")[1, 2] += col_n, pwr_sense
     res("r_pwr_s2", "47k")[1, 2] += pwr_sense, gnd
     res("r_pwr_en_pd", "100k")[1, 2] += en, gnd
+    return j
+
+
+# Folientastatur: Tasten Start, OK, Kalender, Home und fünf LEDs
+KEYPAD_KEYS = {"start": 7, "ok": 9, "kalender": 11, "home": 13}      # Innenkontakt
+KEYPAD_LEDS = {"power": 5, "start": 8, "ok": 10, "kalender": 12, "home": 14}   # Anode
+KEYPAD_LED_POWER_K = 6     # Kathode der Power-LED (eigene Leitung)
+
+
+def keypad(j, gnd, keys, leds):
+    """Die vier übrigen Tasten verbinden beim Drücken ihren Innenkontakt mit dem Außenring
+    (Pin 2/4, über 3,3k + 100R an VBAT, also 15-21 V). Je Taste ein Teiler 100k/22k an
+    einen 5-V-toleranten STM32-Pin: 21 V -> 3,8 V, 15 V -> 2,7 V, 13 V -> 2,3 V; sonst
+    0 V über die 22k (hoch = gedrückt). Der Teiler belastet Pin 2 nur mit 122k: Pin 2 bleibt
+    bei ca. 0,97 VBAT, der Ein-Schalter reagiert nicht. Die LEDs haben eine gemeinsame
+    Kathode an Pin 1/3 (Masse), die Power-LED eine eigene an Pin 6 (hier ebenfalls Masse);
+    Anoden über 47R an je einen GPIO. Gemessen: ca. 11 mA bei 3,3 V direkt, also bleibt der
+    GPIO-Strom sicher darunter (ob auf der Folie ein Vorwiderstand sitzt, ist offen)."""
+    j[KEYPAD_LED_POWER_K] += gnd
+    for name, pin in KEYPAD_KEYS.items():
+        raw = Net(f"KEY_{name.upper()}_RAW")
+        j[pin] += raw
+        res(f"r_key_{name}_s", "100k")[1, 2] += raw, keys[name]
+        res(f"r_key_{name}_pd", "22k")[1, 2] += keys[name], gnd
+    for name, pin in KEYPAD_LEDS.items():
+        a = Net(f"LED_{name.upper()}_A")
+        j[pin] += a
+        res(f"r_led_{name}", "47")[1, 2] += leds[name], a
 
 
 # ---------------------------------------------------------------------------
@@ -628,7 +662,7 @@ def build():
     tp.power_input(bat_prot, gnd, bat_id, bat_ntc)
     en_3v3, pwr_hold, pwr_btn = Net("EN_3V3"), Net("PWR_HOLD"), Net("PWR_BTN_SENSE")
     tp.logic_supply(vbat, v3v3, gnd, en=en_3v3)
-    power_switch(vbat, v3v3, gnd, en_3v3, pwr_hold, pwr_btn)
+    j_pwr = power_switch(vbat, v3v3, gnd, en_3v3, pwr_hold, pwr_btn)
     tp.battery_sense(bat_prot, v3v3, gnd, vbat_sense, bat_id, bat_ntc)
     Part("Device", "C_Polarized", tag="c_bulk_sys", value="470uF 35V",
          footprint=FP_ELKO)[1, 2] += vbat, gnd
@@ -718,14 +752,18 @@ def build():
                 motor_sig[pin] = nets[i][perm[k]]
         motor_sig[NFAULT_PINS[swap["nfault"][i - 1]]] = nfault[i - 1]
 
-    ext_pins = ("PA4", "PA5", "PC5", "PC6", "PC9", "PD11")
+    ext_pins = ("PA4", "PA5", "PC5", "PC6", "PC9")
     ext = {p: Net(f"EXT_{p}") for p in ext_pins}
-    jx = Part("Connector_Generic", "Conn_01x08", tag="j_ext", value="Erweiterung",
-              footprint="Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical")
+    jx = Part("Connector_Generic", "Conn_01x07", tag="j_ext", value="Erweiterung",
+              footprint="Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical")
     jx[1] += v3v3
     for i, p in enumerate(ext_pins):
         jx[i + 2] += ext[p]
-    jx[8] += gnd
+    jx[7] += gnd
+
+    # Folientastatur: Tasten (hoch = gedrückt) und LEDs (hoch = an)
+    keys = {k: Net(f"KEY_{k.upper()}") for k in KEYPAD_KEYS}
+    leds = {k: Net(f"LED_{k.upper()}") for k in KEYPAD_LEDS}
 
     sig = {
         # Motoren (Pinsätze getauscht, siehe unten)
@@ -744,6 +782,11 @@ def build():
         "PD15": s["shutdown_req"], "PD9": s["pi_alive"],
         # Ein/Aus (Selbsthaltung, Taster)
         "PD5": pwr_hold, "PD6": pwr_btn,
+        # Folientastatur
+        "PD1": keys["start"], "PF0": keys["ok"], "PC14": keys["kalender"],
+        "PC15": keys["home"],
+        "PD7": leds["power"], "PD8": leds["start"], "PD11": leds["ok"],
+        "PF9": leds["kalender"], "PF10": leds["home"],
         # Sensoren, Summer
         "PE2": halls["stop"], "PE3": halls["s1"], "PE4": halls["s2"],
         "PE5": halls["s3"], "PE6": halls["s4"], "PE10": rain, "PD12": buzzer,
@@ -756,6 +799,7 @@ def build():
     mcu(v3v3, gnd, sig)
     # zuletzt angelegt, damit die Referenzen der übrigen Teile bleiben
     speaker_amp(v5, gnd, s)
+    keypad(j_pwr, gnd, keys, leds)
 
 
 # ---------------------------------------------------------------------------
@@ -810,7 +854,11 @@ row(["r_pwr_pu", "r_pwr_be", "r_pwr_b", "z_pwr", "r_pwr_en_pd", "d_pwr_btn", "d_
      "r_pwr_s1", "r_pwr_s2", "r_pwr_f", "c_pwr_f", "d_pwr_tvs"], 340, 46, dx=10)
 LAYOUT["q_pwr"] = g(440, 46, 0)
 LAYOUT["j_pwr"] = g(340, 66, 0)
-note(340, 34, "Ein/Aus: Taster der Folie (Pin 2+4) mit Selbsthaltung über PD5, Taster lesen PD6 (hoch = gedrückt)")
+note(340, 34, "Ein/Aus: Power-Taster der Folie (Ring Pin 2+4 gegen Pin 1/3) mit Selbsthaltung über PD5, Taster lesen PD6 (hoch = gedrückt)")
+row([f"r_key_{k}_{t}" for k in KEYPAD_KEYS for t in ("s", "pd")], 364, 72, dx=8)
+row([f"r_led_{k}" for k in KEYPAD_LEDS], 364, 94, dx=8)
+note(362, 62, "Tasten Start/OK/Kalender/Home: Teiler 100k/22k -> PD1 PF0 PC14 PC15 (hoch = gedrückt)")
+note(362, 86, "LEDs Power/Start/OK/Kalender/Home: 47R von PD7 PD8 PD11 PF9 PF10, Kathoden Pin 1/3/6 = GND")
 LAYOUT["r_led"] = g(220, 110, 90)
 LAYOUT["led"] = g(228, 110, 180)
 note(220, 68, "SWD, Erweiterung, LED")

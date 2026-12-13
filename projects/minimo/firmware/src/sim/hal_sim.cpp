@@ -110,3 +110,23 @@ void sim::set_motor_load(int m, float load) { g_load[m] = load; }
 float sim::motor_load(int m) { return g_load[m]; }
 void sim::set_motor_locked(int m, bool locked) { g_locked[m] = locked; }
 bool sim::motor_locked(int m) { return g_locked[m]; }
+
+namespace {
+std::atomic<bool> g_keys[5]{};
+std::atomic<int> g_leds{-1};
+}  // namespace
+
+void sim::set_key(int k, bool pressed) {
+  if (k >= 0 && k < 5) g_keys[k] = pressed;
+}
+
+void hal::read_keys(bool pressed[5]) {
+  for (int i = 0; i < 5; ++i) pressed[i] = g_keys[i];
+}
+
+void hal::set_keypad_leds(uint8_t mask) {
+  if (g_leds.exchange(mask) != mask) {
+    std::printf("leds %u\n", mask);
+    std::fflush(stdout);
+  }
+}

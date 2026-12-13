@@ -59,7 +59,8 @@ Die Unit startet nach `minimo-slip` und bindet an `10.66.0.1`.
 
 ## 5. Parameter
 
-[`mower_params.yaml`](mower_params.yaml) nach `/home/openmower/params/` kopieren
+[`mower_params.yaml`](mower_params.yaml) und [`inputs.yaml`](inputs.yaml)
+(Tasten der Folientastatur) nach `/home/openmower/params/` kopieren
 und die mit ANPASSEN markierten Werte eintragen (Datum, IMU-Achsen, Spurweite,
 Encoder). Dann den Stack in Dockge neu starten.
 

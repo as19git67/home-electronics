@@ -137,6 +137,11 @@ GROUPS = [
       "d_pwr_hold", "r_pwr_s1", "r_pwr_s2"],
      [(60.0, 8.0, 92.0, 22.0), (12.0, 76.0, 33.0, 86.0),
                                               (92.0, 24.0, 125.0, 54.0), (125.0, 38.0, 165.0, 57.0)]),
+    # Folientastatur: Tastenteiler und LED-Widerstände (nach dem Ein/Aus-Teil)
+    ([f"r_key_{k}_{t}" for k in ("start", "ok", "kalender", "home") for t in ("s", "pd")]
+     + [f"r_led_{k}" for k in ("power", "start", "ok", "kalender", "home")],
+     [(176.0, 36.0, 194.0, 62.0), (176.0, 74.0, 194.0, 90.0), (92.0, 24.0, 125.0, 54.0),
+      (125.0, 38.0, 165.0, 57.0)]),
     (["j_swd", "j_stop", "j_rain", "r_rain_pu", "c_rain"], [(36.0, 22.0, 56.0, 43.0),
                                                                      (12.0, 66.0, 33.0, 76.0)]),
     (["u_usb_esd", "r_usb_cc1", "r_usb_cc2", "r_usb_vbus_hi", "r_usb_vbus_lo"],
