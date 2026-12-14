@@ -315,6 +315,9 @@ def parse_netlist(path):
             "value": kid(c, "value")[1],
             "footprint": kid(c, "footprint")[1] if kid(c, "footprint") else "",
             "tstamp": kid(c, "tstamps")[1] if kid(c, "tstamps") else kid(c, "tstamp")[1],
+            "fields": {S(f[1][1]): f[2] for f in (kid(c, "fields") or [])[1:]
+                       if isinstance(f, list) and S(f[0]) == "field" and len(f) > 2
+                       and S(f[1][1]) == "LCSC"},
         }
     for n in kid(data, "nets")[1:]:
         name = kid(n, "name")[1]
@@ -605,6 +608,9 @@ def main():
         fp = load_fp(c["footprint"])
         fp.SetReference(ref)
         fp.SetValue(c["value"])
+        for fname, fval in c["fields"].items():
+            fp.SetField(fname, fval)          # LCSC für die JLCPCB-Stückliste
+            fp.GetField(fname).SetVisible(False)
         fp.SetPath(pcbnew.KIID_PATH(f"/{c['tstamp'].strip('/')}"))
         board.Add(fp)
         for pad in fp.Pads():

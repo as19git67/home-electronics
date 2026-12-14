@@ -23,6 +23,8 @@ stehen in [`bausteine.py`](bausteine.py).
   zum vollautomatischen Layout der Hauptplatine
 - [`docs/pinbelegung-mp2759.md`](docs/pinbelegung-mp2759.md) – Motorpins am
   STM32 (für die Firmware)
+- [`docs/bestueckung-jlcpcb.md`](docs/bestueckung-jlcpcb.md) – LCSC-Nummern der
+  Hauptplatine, Teile ohne LCSC-Nummer
 - [`docs/navplatine.md`](docs/navplatine.md) – Nav-Platine mit ZED-F9P:
   Stecker, Antenne, Versorgung, Layout, offene Punkte
 - [`docs/software-openmower-vs-eigen.md`](docs/software-openmower-vs-eigen.md) –

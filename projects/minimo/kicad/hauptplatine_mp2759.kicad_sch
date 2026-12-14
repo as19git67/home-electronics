@@ -30153,6 +30153,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C25819"
+			(at 1066.8 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "b885c516-9e3e-51f4-9d0d-4440213bc781")
 		)
@@ -30233,6 +30244,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C90146"
+			(at 746.76 370.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "4dcca9cc-72eb-5760-b4a1-b6a5890a371f")
 		)
@@ -30305,6 +30327,17 @@
 		)
 		(property "Description" ""
 			(at 132.08 101.6 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1653"
+			(at 132.08 101.6 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -30459,6 +30492,17 @@
 		)
 		(property "Description" ""
 			(at 685.8 167.64 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C3682898"
+			(at 685.8 167.64 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -30694,6 +30738,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C80165"
+			(at 508 421.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "25cd3074-5f51-5534-bdfc-9963732160e2")
 		)
@@ -30766,6 +30821,17 @@
 		)
 		(property "Description" ""
 			(at 203.2 50.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 203.2 50.8 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -30998,6 +31064,17 @@
 		)
 		(property "Description" ""
 			(at 1117.6 116.84 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C59205"
+			(at 1117.6 116.84 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -31289,6 +31366,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C90146"
+			(at 772.16 370.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "cc276095-01b9-5650-adfa-492a0354ecca")
 		)
@@ -31361,6 +31449,17 @@
 		)
 		(property "Description" ""
 			(at 185.42 50.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C86295"
+			(at 185.42 50.8 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -31449,6 +31548,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C23162"
+			(at 167.64 350.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "def6e5be-8de0-5ce9-94ed-3f581a984ffa")
 		)
@@ -31521,6 +31631,17 @@
 		)
 		(property "Description" ""
 			(at 675.64 243.84 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C22797"
+			(at 675.64 243.84 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -32001,6 +32122,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C31850"
+			(at 1026.16 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "c9161798-5928-5c6a-82af-8af8acf2cdd3")
 		)
@@ -32227,6 +32359,17 @@
 		)
 		(property "Description" ""
 			(at 238.76 50.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1653"
+			(at 238.76 50.8 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -32535,6 +32678,17 @@
 		)
 		(property "Description" ""
 			(at 640.08 40.64 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C133664"
+			(at 640.08 40.64 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -33079,6 +33233,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C25803"
+			(at 924.56 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "b4e4e332-7df2-5719-afad-310b22c1e270")
 		)
@@ -33149,6 +33314,17 @@
 		)
 		(property "Description" ""
 			(at 96.52 233.68 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C21190"
+			(at 96.52 233.68 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -33313,6 +33489,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C14663"
+			(at 149.86 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "fab587f0-ba3b-501c-8519-a7239a71c6dd")
 		)
@@ -33385,6 +33572,17 @@
 		)
 		(property "Description" ""
 			(at 889 116.84 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25803"
+			(at 889 116.84 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -33627,6 +33825,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C14663"
+			(at 149.86 375.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "271b27e5-ba2a-5afc-90e3-ac432ee6da1e")
 		)
@@ -33697,6 +33906,17 @@
 		)
 		(property "Description" ""
 			(at 665.48 467.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C21190"
+			(at 665.48 467.36 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -34011,6 +34231,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C23140"
+			(at 543.56 497.84 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "bc1080ac-c0e5-56ef-bf4c-83e2252fbf5e")
 		)
@@ -34083,6 +34314,17 @@
 		)
 		(property "Description" ""
 			(at 152.4 467.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25803"
+			(at 152.4 467.36 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -34324,6 +34566,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C14663"
+			(at 132.08 375.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "23229f47-8d64-50ee-98d3-fe81ff20a3df")
 		)
@@ -34396,6 +34649,17 @@
 		)
 		(property "Description" ""
 			(at 985.52 182.88 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C31850"
+			(at 985.52 182.88 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -34636,6 +34900,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C31850"
+			(at 1066.8 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "32dbfe03-fce8-5afe-a847-ed2f4c8d1eea")
 		)
@@ -34792,6 +35067,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C514919"
+			(at 614.68 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "58770c1f-8e5d-5dff-98c9-c640568e34b7")
 		)
@@ -34864,6 +35150,17 @@
 		)
 		(property "Description" ""
 			(at 665.48 513.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C131337"
+			(at 665.48 513.08 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -35020,6 +35317,17 @@
 		)
 		(property "Description" ""
 			(at 220.98 299.72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1653"
+			(at 220.98 299.72 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -35267,6 +35575,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C25804"
+			(at 645.16 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "2f0bed22-372f-5a75-8084-0c9648e06b69")
 		)
@@ -35499,6 +35818,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C23186"
+			(at 177.8 523.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "67f23e87-ac5a-52e9-9f72-c7234a60e01e")
 		)
@@ -35579,6 +35909,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C23162"
+			(at 185.42 350.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "620f48d7-d229-5f77-9e6c-c90849e52b36")
 		)
@@ -35651,6 +35992,17 @@
 		)
 		(property "Description" ""
 			(at 167.64 226.06 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23162"
+			(at 167.64 226.06 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -35891,6 +36243,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C138687"
+			(at 599.44 370.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "883e28b4-73bb-5c35-99a9-83526ab390f8")
 		)
@@ -35963,6 +36326,17 @@
 		)
 		(property "Description" ""
 			(at 223.52 467.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25803"
+			(at 223.52 467.36 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -36125,6 +36499,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C23140"
+			(at 665.48 436.88 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "bb3bfafd-268d-5044-aa47-c28feea944e3")
 		)
@@ -36273,6 +36658,17 @@
 		)
 		(property "Description" ""
 			(at 162.56 436.88 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C126663"
+			(at 162.56 436.88 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -36603,6 +36999,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C14663"
+			(at 274.32 467.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "509c64a2-8f87-534b-8b21-753c51742714")
 		)
@@ -36911,6 +37318,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C14663"
+			(at 736.6 284.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "184efbf5-f768-569d-8a70-c5b8f13be6e3")
 		)
@@ -37133,6 +37551,17 @@
 		)
 		(property "Description" ""
 			(at 772.16 137.16 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2687402"
+			(at 772.16 137.16 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -37371,6 +37800,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C780769"
+			(at 365.76 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "9e829648-b724-572c-9611-e9f6cfd8e00b")
 		)
@@ -37455,6 +37895,17 @@
 		)
 		(property "Description" ""
 			(at 309.88 467.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 309.88 467.36 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -37925,6 +38376,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C126663"
+			(at 233.68 436.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "e0bd3a95-de7a-5d35-8474-c49348fc9467")
 		)
@@ -38006,6 +38468,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C23186"
+			(at 96.52 317.5 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "14c3234b-bce1-5dd4-8aa7-63c81d871260")
 		)
@@ -38076,6 +38549,17 @@
 		)
 		(property "Description" ""
 			(at 96.52 307.34 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25819"
+			(at 96.52 307.34 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -38164,6 +38648,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C227609"
+			(at 599.44 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "71206525-53a1-5b97-92b1-f0be4822944d")
 		)
@@ -38242,6 +38737,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C222886"
+			(at 96.52 297.18 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "f21b3604-2571-567c-9843-f8986e9eb75f")
 		)
@@ -38312,6 +38818,17 @@
 		)
 		(property "Description" ""
 			(at 96.52 203.2 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23138"
+			(at 96.52 203.2 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -38550,6 +39067,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C21190"
+			(at 96.52 378.46 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "15c05e3c-7268-5db4-9728-35a271ecce3e")
 		)
@@ -38622,6 +39150,17 @@
 		)
 		(property "Description" ""
 			(at 665.48 40.64 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C3281500"
+			(at 665.48 40.64 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -38789,6 +39328,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C64705"
+			(at 629.92 370.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "103991f6-dd73-53d9-b7e0-f7ee1479ebd1")
 		)
@@ -38869,6 +39419,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C15849"
+			(at 447.04 421.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "cf18f664-3a15-519c-9a0f-930631735f98")
 		)
@@ -38941,6 +39502,17 @@
 		)
 		(property "Description" ""
 			(at 609.6 513.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C910544"
+			(at 609.6 513.08 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -39066,6 +39638,17 @@
 		)
 		(property "Description" ""
 			(at 457.2 518.16 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C152458"
+			(at 457.2 518.16 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -39306,6 +39889,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C59929"
+			(at 797.56 370.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "c5f091b5-ec2b-5c5c-b7a3-ea9545b25642")
 		)
@@ -39462,6 +40056,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C14663"
+			(at 568.96 538.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "05edb1de-23c8-5450-a5e5-46a887d777d0")
 		)
@@ -39608,6 +40213,17 @@
 		)
 		(property "Description" ""
 			(at 40.64 66.04 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C6602057"
+			(at 40.64 66.04 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -39803,6 +40419,17 @@
 		)
 		(property "Description" ""
 			(at 96.52 193.04 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23186"
+			(at 96.52 193.04 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -40271,6 +40898,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C14663"
+			(at 330.2 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "a669c16f-ea77-592d-ae29-7cd1c6aa49fd")
 		)
@@ -40341,6 +40979,17 @@
 		)
 		(property "Description" ""
 			(at 96.52 327.66 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23138"
+			(at 96.52 327.66 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -40505,6 +41154,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C25803"
+			(at 741.68 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "a5461935-e8f4-5211-a1f1-75a66b240535")
 		)
@@ -40651,6 +41311,17 @@
 		)
 		(property "Description" ""
 			(at 96.52 119.38 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C21190"
+			(at 96.52 119.38 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -40993,6 +41664,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C2907013"
+			(at 1041.4 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "c58466f5-d0ee-5f9c-ab34-6be4a572c391")
 		)
@@ -41150,6 +41832,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C165762"
+			(at 629.92 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "a0b33ebe-4795-5b44-8bb4-705a60a5a39a")
 		)
@@ -41222,6 +41915,17 @@
 		)
 		(property "Description" ""
 			(at 924.56 238.76 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23182"
+			(at 924.56 238.76 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -41386,6 +42090,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C2090654"
+			(at 523.24 538.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "87d738d8-3ea2-5100-a7c4-d8d2f74d50ad")
 		)
@@ -41458,6 +42173,17 @@
 		)
 		(property "Description" ""
 			(at 149.86 101.6 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23162"
+			(at 149.86 101.6 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -41848,6 +42574,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C12624"
+			(at 579.12 279.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "f778093c-dc25-5d1a-b349-8c586841e9b7")
 		)
@@ -41920,6 +42657,17 @@
 		)
 		(property "Description" ""
 			(at 185.42 299.72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C86295"
+			(at 185.42 299.72 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -42160,6 +42908,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C47344180"
+			(at 518.16 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "ac8d45bf-e999-5582-9651-ac6b0f898454")
 		)
@@ -42316,6 +43075,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C1588"
+			(at 220.98 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "ed6696d2-e4bc-5c5c-b256-17aef4636e30")
 		)
@@ -42388,6 +43158,17 @@
 		)
 		(property "Description" ""
 			(at 167.64 175.26 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C59782"
+			(at 167.64 175.26 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -42704,6 +43485,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C138687"
+			(at 614.68 370.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "a7dceb8b-610c-57d1-b22c-8ee0c2e9bdbd")
 		)
@@ -42776,6 +43568,17 @@
 		)
 		(property "Description" ""
 			(at 477.52 421.64 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 477.52 421.64 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -42864,6 +43667,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C57112"
+			(at 1117.6 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "e09ee078-ab5e-5391-90d1-56fb8cd985c6")
 		)
@@ -42936,6 +43750,17 @@
 		)
 		(property "Description" ""
 			(at 213.36 523.24 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25804"
+			(at 213.36 523.24 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -43092,6 +43917,17 @@
 		)
 		(property "Description" ""
 			(at 370.84 467.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25803"
+			(at 370.84 467.36 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -43345,6 +44181,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C25804"
+			(at 370.84 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "39a8db2c-1c21-5963-a1e9-e1082cd19aa6")
 		)
@@ -43417,6 +44264,17 @@
 		)
 		(property "Description" ""
 			(at 185.42 101.6 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23162"
+			(at 185.42 101.6 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -43571,6 +44429,17 @@
 		)
 		(property "Description" ""
 			(at 96.52 27.94 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C59782"
+			(at 96.52 27.94 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -43737,6 +44606,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C25803"
+			(at 467.36 548.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "0420517f-cd47-5d8a-badd-7bd4cb8e17b6")
 		)
@@ -43817,6 +44697,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C25804"
+			(at 386.08 467.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "b3507163-dba6-51d2-a2c6-6fade3969c84")
 		)
@@ -43887,6 +44778,17 @@
 		)
 		(property "Description" ""
 			(at 939.8 116.84 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C353506"
+			(at 939.8 116.84 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -43975,6 +44877,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C50254"
+			(at 756.92 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "76b9f039-5129-5989-9b5f-901d93c1cd79")
 		)
@@ -44055,6 +44968,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C182280"
+			(at 614.68 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "93042fad-2708-5cde-b424-fe403a29bd2b")
 		)
@@ -44125,6 +45049,17 @@
 		)
 		(property "Description" ""
 			(at 619.76 426.72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2692000"
+			(at 619.76 426.72 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -44279,6 +45214,17 @@
 		)
 		(property "Description" ""
 			(at 96.52 109.22 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C21190"
+			(at 96.52 109.22 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -44519,6 +45465,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C25803"
+			(at 294.64 467.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "5f8450e9-8ec3-5ca8-9080-8ae534de11c0")
 		)
@@ -44665,6 +45622,17 @@
 		)
 		(property "Description" ""
 			(at 96.52 48.26 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C222886"
+			(at 96.52 48.26 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -44827,6 +45795,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C25819"
+			(at 96.52 58.42 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "14cfe5cc-7d0c-595b-8d4d-0d6ccacef851")
 		)
@@ -44907,6 +45886,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C19702"
+			(at 553.72 538.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "cb16fc9f-3ba0-53d5-97b5-2d1e8a143d48")
 		)
@@ -44979,6 +45969,17 @@
 		)
 		(property "Description" ""
 			(at 408.94 132.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25804"
+			(at 408.94 132.08 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -45219,6 +46220,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C86295"
+			(at 487.68 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "b5e44197-7984-5dd7-bccc-92ea7b89450b")
 		)
@@ -45367,6 +46379,17 @@
 		)
 		(property "Description" ""
 			(at 675.64 370.84 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25803"
+			(at 675.64 370.84 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -45675,6 +46698,17 @@
 		)
 		(property "Description" ""
 			(at 185.42 175.26 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C86295"
+			(at 185.42 175.26 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -46063,6 +47097,17 @@
 		)
 		(property "Description" ""
 			(at 462.28 40.64 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25804"
+			(at 462.28 40.64 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -46534,6 +47579,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C224015"
+			(at 482.6 40.64 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "1b5bfbc7-e4d7-52f8-95fc-a8a51cb258b8")
 		)
@@ -46766,6 +47822,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C14663"
+			(at 149.86 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "a7772b9b-1bc8-51f9-8d59-9e811d6d8c41")
 		)
@@ -46846,6 +47913,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C23186"
+			(at 193.04 523.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "1139b32a-d3a9-5c08-9fc9-49f9f33fac6c")
 		)
@@ -46918,6 +47996,17 @@
 		)
 		(property "Description" ""
 			(at 132.08 175.26 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C138687"
+			(at 132.08 175.26 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -47080,6 +48169,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C21190"
+			(at 96.52 368.3 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "d9279696-e2ec-5b05-bad1-291a35e98f33")
 		)
@@ -47228,6 +48328,17 @@
 		)
 		(property "Description" ""
 			(at 734.06 370.84 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23348"
+			(at 734.06 370.84 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -47620,6 +48731,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C21190"
+			(at 558.8 279.4 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "3b01d637-88d0-5248-a2a7-9d4e07d3d8f2")
 		)
@@ -47928,6 +49050,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C8545"
+			(at 665.48 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "c80afdfa-cf20-5487-9cb2-92041b730f8a")
 		)
@@ -48001,6 +49134,17 @@
 		)
 		(property "Description" ""
 			(at 96.52 358.14 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C21190"
+			(at 96.52 358.14 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -48241,6 +49385,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C14663"
+			(at 462.28 421.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "fffb634e-26a5-56b9-a32b-3566122e811b")
 		)
@@ -48313,6 +49468,17 @@
 		)
 		(property "Description" ""
 			(at 167.64 467.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 167.64 467.36 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -48705,6 +49871,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C14663"
+			(at 416.56 421.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "e9eaae0c-29df-546c-89da-cdcbdad046bc")
 		)
@@ -48861,6 +50038,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C165948"
+			(at 50.8 533.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "A1"
 			(uuid "05e3c9e8-b670-5859-a4d1-5121302ab405")
 		)
@@ -48986,6 +50174,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C1588"
+			(at 203.2 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "30813fcd-ed0c-5688-8285-3e0ac114220f")
 		)
@@ -49056,6 +50255,17 @@
 		)
 		(property "Description" ""
 			(at 96.52 223.52 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23138"
+			(at 96.52 223.52 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -49220,6 +50430,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C25803"
+			(at 355.6 467.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "83c9bd00-b522-5d4e-91e0-a24a25f84d89")
 		)
@@ -49292,6 +50513,17 @@
 		)
 		(property "Description" ""
 			(at 132.08 350.52 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1653"
+			(at 132.08 350.52 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -49456,6 +50688,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C23162"
+			(at 149.86 350.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "d20f0952-a8c9-5106-9441-c6ab58acd1e1")
 		)
@@ -49526,6 +50769,17 @@
 		)
 		(property "Description" ""
 			(at 96.52 243.84 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C21190"
+			(at 96.52 243.84 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -49842,6 +51096,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C25804"
+			(at 810.26 370.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "cada4e3e-fc2c-574a-9e1a-2bfb3430e60b")
 		)
@@ -49914,6 +51179,17 @@
 		)
 		(property "Description" ""
 			(at 802.64 101.6 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C13585"
+			(at 802.64 101.6 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -50076,6 +51352,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C23138"
+			(at 96.52 88.9 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "a13e814a-4d6f-5fdb-b77a-29a69053c1cf")
 		)
@@ -50156,6 +51443,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C1588"
+			(at 220.98 350.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "ee785cd0-c082-5842-9e26-02dfa3496c59")
 		)
@@ -50228,6 +51526,17 @@
 		)
 		(property "Description" ""
 			(at 500.38 40.64 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C47344180"
+			(at 500.38 40.64 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -50392,6 +51701,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C1653"
+			(at 220.98 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "d85b429e-821d-5bb2-a4d0-31b941d2f987")
 		)
@@ -50470,6 +51790,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C59782"
+			(at 96.52 276.86 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "02655801-bba0-5e29-9e9d-599b244fe3b6")
 		)
@@ -50540,6 +51871,17 @@
 		)
 		(property "Description" ""
 			(at 40.64 314.96 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C6602057"
+			(at 40.64 314.96 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -50887,6 +52229,17 @@
 		)
 		(property "Description" ""
 			(at 96.52 337.82 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23138"
+			(at 96.52 337.82 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -51282,6 +52635,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C126663"
+			(at 269.24 436.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "74b2420e-aa2e-5970-b82e-277788b18161")
 		)
@@ -51441,6 +52805,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C14663"
+			(at 149.86 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "8189e9c8-38e2-51e5-88de-a3c8964be2af")
 		)
@@ -51513,6 +52888,17 @@
 		)
 		(property "Description" ""
 			(at 137.16 533.4 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C7519"
+			(at 137.16 533.4 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -51926,6 +53312,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C14663"
+			(at 40.64 426.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "06b1f4a5-a824-5de2-af32-247bbce28927")
 		)
@@ -52074,6 +53471,17 @@
 		)
 		(property "Description" ""
 			(at 787.4 101.6 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C15849"
+			(at 787.4 101.6 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -52304,6 +53712,17 @@
 		)
 		(property "Description" ""
 			(at 543.56 508 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23140"
+			(at 543.56 508 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -52624,6 +54043,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C14663"
+			(at 523.24 421.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "0c3e7694-4b06-5c04-a93f-d76d7b338c3f")
 		)
@@ -52696,6 +54126,17 @@
 		)
 		(property "Description" ""
 			(at 55.88 426.72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C15849"
+			(at 55.88 426.72 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -52784,6 +54225,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C14663"
+			(at 401.32 421.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "c1bc7668-ee69-5644-9d6a-c62c9268ea77")
 		)
@@ -52856,6 +54308,17 @@
 		)
 		(property "Description" ""
 			(at 386.08 421.64 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 386.08 421.64 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -53022,6 +54485,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C14663"
+			(at 355.6 421.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "307bafd4-5b73-5fd1-953f-3eefa6e0c2ed")
 		)
@@ -53102,6 +54576,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C23258"
+			(at 645.16 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "c89425df-930a-5718-8f83-9ffcda19d208")
 		)
@@ -53174,6 +54659,17 @@
 		)
 		(property "Description" ""
 			(at 777.24 254 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2652255"
+			(at 777.24 254 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -53266,6 +54762,17 @@
 		)
 		(property "Description" ""
 			(at 772.16 101.6 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 772.16 101.6 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -53423,6 +54930,17 @@
 		)
 		(property "Description" ""
 			(at 817.88 162.56 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C3954451"
+			(at 817.88 162.56 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -53593,6 +55111,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C25803"
+			(at 965.2 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "195d1fb0-c85a-5b97-9958-98485653126e")
 		)
@@ -53749,6 +55278,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C14663"
+			(at 772.16 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "082b8369-d5df-54fe-bb0a-67562f415410")
 		)
@@ -53819,6 +55359,17 @@
 		)
 		(property "Description" ""
 			(at 543.56 518.16 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23140"
+			(at 543.56 518.16 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -53905,6 +55456,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C23138"
+			(at 96.52 78.74 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "f0ba0f9e-b6c9-5ae8-a69a-20d6d6e2bded")
 		)
@@ -53975,6 +55537,17 @@
 		)
 		(property "Description" ""
 			(at 96.52 38.1 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C43254"
+			(at 96.52 38.1 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -54292,6 +55865,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C14663"
+			(at 838.2 264.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "54b4436f-4b45-57c3-bfea-896db53a6b98")
 		)
@@ -54448,6 +56032,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C131337"
+			(at 350.52 518.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "dd7a3115-ad2f-5b3e-ada5-8c77a1a3b10f")
 		)
@@ -54528,6 +56123,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C14663"
+			(at 243.84 523.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "cdd3f997-ba63-5d6e-b9c4-f20894b38e02")
 		)
@@ -54600,6 +56206,17 @@
 		)
 		(property "Description" ""
 			(at 203.2 175.26 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 203.2 175.26 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -54841,6 +56458,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C50982"
+			(at 762 482.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "f130ed3e-0711-5d2b-bb4e-482099c928d5")
 		)
@@ -55035,6 +56663,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C14663"
+			(at 386.08 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "82ff7fdb-a3e5-5ea1-af89-149fb5b0962e")
 		)
@@ -55183,6 +56822,17 @@
 		)
 		(property "Description" ""
 			(at 203.2 226.06 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1588"
+			(at 203.2 226.06 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -55576,6 +57226,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C31850"
+			(at 944.88 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "39c553df-82a4-51bc-97c6-a15bc8a2b9f5")
 		)
@@ -55648,6 +57309,17 @@
 		)
 		(property "Description" ""
 			(at 650.24 325.12 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2836966"
+			(at 650.24 325.12 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -56137,6 +57809,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C1588"
+			(at 203.2 350.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "817331a0-5989-500b-b162-47ed39fbef11")
 		)
@@ -56209,6 +57892,17 @@
 		)
 		(property "Description" ""
 			(at 538.48 538.48 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C21189"
+			(at 538.48 538.48 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -56365,6 +58059,17 @@
 		)
 		(property "Description" ""
 			(at 132.08 226.06 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1653"
+			(at 132.08 226.06 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -56912,6 +58617,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C126663"
+			(at 198.12 436.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "b6993a44-732c-5ab8-bf15-67bb2dd7be7f")
 		)
@@ -56987,6 +58703,17 @@
 		)
 		(property "Description" ""
 			(at 863.6 116.84 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C26032"
+			(at 863.6 116.84 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -57075,6 +58802,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C4216"
+			(at 660.4 370.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "85b03eed-f39e-5ee1-83ed-26bd0b058778")
 		)
@@ -57147,6 +58885,17 @@
 		)
 		(property "Description" ""
 			(at 502.92 91.44 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C86295"
+			(at 502.92 91.44 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -57309,6 +59058,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C23186"
+			(at 96.52 68.58 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "1adb8294-724d-5859-b4df-546cb80e80c9")
 		)
@@ -57381,6 +59141,17 @@
 		)
 		(property "Description" ""
 			(at 187.96 467.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25803"
+			(at 187.96 467.36 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -57545,6 +59316,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C14663"
+			(at 238.76 467.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "15eb10dc-9d45-5d8a-b58b-230409f6a6ba")
 		)
@@ -57615,6 +59397,17 @@
 		)
 		(property "Description" ""
 			(at 431.8 40.64 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C353560"
+			(at 431.8 40.64 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -58236,6 +60029,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C8545"
+			(at 482.6 533.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "e84a8b2c-0558-5c7f-898c-2705983f8859")
 		)
@@ -58309,6 +60113,17 @@
 		)
 		(property "Description" ""
 			(at 96.52 182.88 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25819"
+			(at 96.52 182.88 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -58550,6 +60365,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C22790"
+			(at 332.74 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "ff57ab14-23d3-5500-b0da-f7e12c32e20d")
 		)
@@ -58706,6 +60532,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C19666"
+			(at 431.8 421.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "0a6eaf9c-3c46-5ef1-b2de-2afd1cd30052")
 		)
@@ -58786,6 +60623,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C23182"
+			(at 944.88 238.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "735f222f-62df-52bb-a19d-0b037e78fc68")
 		)
@@ -58856,6 +60704,17 @@
 		)
 		(property "Description" ""
 			(at 447.04 467.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C152458"
+			(at 447.04 467.36 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -58944,6 +60803,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C15127"
+			(at 482.6 467.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "f6ac2f28-db92-5105-bdd6-eb3a16cd8ebf")
 		)
@@ -59019,6 +60889,17 @@
 		)
 		(property "Description" ""
 			(at 238.76 101.6 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1588"
+			(at 238.76 101.6 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -59194,6 +61075,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C23182"
+			(at 965.2 238.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "2413deb1-637f-5d9e-bc88-09c557d4ac7f")
 		)
@@ -59266,6 +61158,17 @@
 		)
 		(property "Description" ""
 			(at 347.98 132.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 347.98 132.08 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -59354,6 +61257,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C25803"
+			(at 259.08 467.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "ed50e4fa-ab35-576c-9e35-e16c53fd9fd2")
 		)
@@ -59426,6 +61340,17 @@
 		)
 		(property "Description" ""
 			(at 751.84 284.48 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25804"
+			(at 751.84 284.48 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -59582,6 +61507,17 @@
 		)
 		(property "Description" ""
 			(at 132.08 127 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 132.08 127 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -59898,6 +61834,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C4184"
+			(at 228.6 523.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "35384d3f-09b5-5ab5-8127-3ac051f0b610")
 		)
@@ -59970,6 +61917,17 @@
 		)
 		(property "Description" ""
 			(at 1092.2 116.84 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C22775"
+			(at 1092.2 116.84 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -60058,6 +62016,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C138687"
+			(at 132.08 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "2d2b363a-f286-5531-92ae-5c57728d0517")
 		)
@@ -60128,6 +62097,17 @@
 		)
 		(property "Description" ""
 			(at 1016 116.84 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C152458"
+			(at 1016 116.84 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -60216,6 +62196,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C14663"
+			(at 370.84 421.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "df0f57ac-8865-5e87-b8ae-aac0d78e5677")
 		)
@@ -60288,6 +62279,17 @@
 		)
 		(property "Description" ""
 			(at 396.24 40.64 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C400894"
+			(at 396.24 40.64 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -60371,6 +62373,17 @@
 		)
 		(property "Description" ""
 			(at 167.64 299.72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C59782"
+			(at 167.64 299.72 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -60604,6 +62617,17 @@
 		)
 		(property "Description" ""
 			(at 447.04 284.48 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C431632"
+			(at 447.04 284.48 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -60986,6 +63010,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C25804"
+			(at 756.92 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "3ad47f06-022f-52d2-b26d-932b968dfe3b")
 		)
@@ -61144,6 +63179,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C14663"
+			(at 132.08 251.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "65b97904-c48a-5b27-9b01-9cc0331a85d8")
 		)
@@ -61224,6 +63270,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C25804"
+			(at 767.08 284.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "9d23ef7e-3153-59ef-bb30-a2e269fb1076")
 		)
@@ -61296,6 +63353,17 @@
 		)
 		(property "Description" ""
 			(at 238.76 226.06 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1588"
+			(at 238.76 226.06 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -61479,6 +63547,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C14663"
+			(at 203.2 299.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "ddcb7b6d-305f-5af3-a36b-98985d7b370c")
 		)
@@ -61551,6 +63630,17 @@
 		)
 		(property "Description" ""
 			(at 492.76 421.64 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25804"
+			(at 492.76 421.64 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -61639,6 +63729,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C25803"
+			(at 721.36 370.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "b7731857-8780-55e4-9395-50b577100761")
 		)
@@ -61719,6 +63820,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C90146"
+			(at 784.86 370.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "e0057fad-57f7-51fc-a284-feddeb178ab7")
 		)
@@ -61789,6 +63901,17 @@
 		)
 		(property "Description" ""
 			(at 96.52 129.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C21190"
+			(at 96.52 129.54 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -61953,6 +64076,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C14663"
+			(at 424.18 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "17028591-59e8-5857-b326-01ef477d29e2")
 		)
@@ -62025,6 +64159,17 @@
 		)
 		(property "Description" ""
 			(at 635 447.04 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C19702"
+			(at 635 447.04 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -62265,6 +64410,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C14663"
+			(at 25.4 426.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "ec6fcdea-e9ef-54a9-a98c-ddf9fe048911")
 		)
@@ -62337,6 +64493,17 @@
 		)
 		(property "Description" ""
 			(at 645.16 370.84 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25803"
+			(at 645.16 370.84 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -62569,6 +64736,17 @@
 		)
 		(property "Description" ""
 			(at 167.64 50.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C59782"
+			(at 167.64 50.8 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -62903,6 +65081,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C14663"
+			(at 706.12 309.88 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "b7028c41-4641-5739-afc9-b0e1338a18eb")
 		)
@@ -63211,6 +65400,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C14663"
+			(at 386.08 518.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "5f5ddbfa-25cd-5fb9-ba01-971c3668a13c")
 		)
@@ -63283,6 +65483,17 @@
 		)
 		(property "Description" ""
 			(at 149.86 299.72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 149.86 299.72 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -63447,6 +65658,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C23162"
+			(at 167.64 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "d6babd7b-634e-5316-8a51-f3db8a573407")
 		)
@@ -63593,6 +65815,17 @@
 		)
 		(property "Description" ""
 			(at 360.68 40.64 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5249699"
+			(at 360.68 40.64 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -63759,6 +65992,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C1653"
+			(at 238.76 299.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "7abaaa81-6a1e-57a2-8b10-e9f7d64e105d")
 		)
@@ -63831,6 +66075,17 @@
 		)
 		(property "Description" ""
 			(at 599.44 101.6 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1848"
+			(at 599.44 101.6 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -63919,6 +66174,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C23162"
+			(at 185.42 226.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "ea2a40d6-bf2b-50d2-9aea-92c84b86b3c4")
 		)
@@ -63991,6 +66257,17 @@
 		)
 		(property "Description" ""
 			(at 304.8 436.88 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C126663"
+			(at 304.8 436.88 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -64074,6 +66351,17 @@
 		)
 		(property "Description" ""
 			(at 76.2 436.88 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C967633"
+			(at 76.2 436.88 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -64350,6 +66638,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C25803"
+			(at 1005.84 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "bb3e4e11-7d03-5c20-aca3-798334152610")
 		)
@@ -64582,6 +66881,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C25803"
+			(at 314.96 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "9e487ad6-4a01-5b36-b5d2-e0a78192b064")
 		)
@@ -64662,6 +66972,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C1588"
+			(at 238.76 350.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "ef667604-d7fa-5df3-a3b7-04db6927fb1d")
 		)
@@ -64732,6 +67053,17 @@
 		)
 		(property "Description" ""
 			(at 665.48 457.2 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C21190"
+			(at 665.48 457.2 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -64898,6 +67230,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C1653"
+			(at 238.76 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "8531c505-7a4a-501d-9ec3-a1b4de49dad8")
 		)
@@ -64970,6 +67313,17 @@
 		)
 		(property "Description" ""
 			(at 370.84 518.16 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25803"
+			(at 370.84 518.16 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -65134,6 +67488,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C23138"
+			(at 96.52 347.98 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "21f88a14-1948-5c77-a62b-aa82ba75d0af")
 		)
@@ -65206,6 +67571,17 @@
 		)
 		(property "Description" ""
 			(at 965.2 182.88 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25803"
+			(at 965.2 182.88 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -65292,6 +67668,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C59782"
+			(at 96.52 152.4 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "9d01b0bd-2b9a-5045-928c-c429fcf64b22")
 		)
@@ -65364,6 +67751,17 @@
 		)
 		(property "Description" ""
 			(at 759.46 370.84 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C90146"
+			(at 759.46 370.84 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -65528,6 +67926,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C138687"
+			(at 132.08 299.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "e6731052-a23c-5efc-90f2-e567292bb9b7")
 		)
@@ -65608,6 +68017,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C23182"
+			(at 985.52 238.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "507e0613-b82c-5277-99b1-c75278994aa2")
 		)
@@ -65680,6 +68100,17 @@
 		)
 		(property "Description" ""
 			(at 220.98 50.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1653"
+			(at 220.98 50.8 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -65842,6 +68273,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C21190"
+			(at 665.48 477.52 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "e52049d1-3d4a-5d2a-a197-222b30e157e3")
 		)
@@ -65912,6 +68354,17 @@
 		)
 		(property "Description" ""
 			(at 96.52 99.06 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23138"
+			(at 96.52 99.06 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -66069,6 +68522,17 @@
 		)
 		(property "Description" ""
 			(at 220.98 226.06 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1588"
+			(at 220.98 226.06 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -66385,6 +68849,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C23182"
+			(at 1005.84 238.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "a9fbb813-7daa-51d5-8b89-a213cc64f613")
 		)
@@ -66541,6 +69016,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C43254"
+			(at 96.52 287.02 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "bc78f91f-2b1d-5afe-a426-7a88b058e3d5")
 		)
@@ -66687,6 +69173,17 @@
 		)
 		(property "Description" ""
 			(at 726.44 101.6 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C92506"
+			(at 726.44 101.6 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -66925,6 +69422,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C43254"
+			(at 96.52 162.56 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "0e712148-c846-556d-a55b-362b0211850f")
 		)
@@ -67073,6 +69581,17 @@
 		)
 		(property "Description" ""
 			(at 721.36 335.28 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C15849"
+			(at 721.36 335.28 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -67305,6 +69824,17 @@
 		)
 		(property "Description" ""
 			(at 40.64 190.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C6602057"
+			(at 40.64 190.5 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -67584,6 +70114,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C277721"
+			(at 589.28 436.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "8b7d5d6c-f1cb-5f0b-bced-ca5cd8b8d5cb")
 		)
@@ -67744,6 +70285,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C23138"
+			(at 96.52 213.36 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "3a65b892-0f8e-5fa4-adf3-ca31d69588df")
 		)
@@ -67814,6 +70366,17 @@
 		)
 		(property "Description" ""
 			(at 665.48 426.72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C21190"
+			(at 665.48 426.72 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -68206,6 +70769,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C25803"
+			(at 690.88 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "8ea10bf4-fe25-50e5-8159-4a97ec9f310d")
 		)
@@ -68276,6 +70850,17 @@
 		)
 		(property "Description" ""
 			(at 695.96 40.64 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C353560"
+			(at 695.96 40.64 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -68438,6 +71023,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C21190"
+			(at 96.52 254 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "29811442-f308-5ff6-b839-067dd3645300")
 		)
@@ -68508,6 +71104,17 @@
 		)
 		(property "Description" ""
 			(at 665.48 447.04 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23140"
+			(at 665.48 447.04 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -68596,6 +71203,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C25803"
+			(at 1046.48 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "3495d855-32bd-5bf2-97a6-e304a041ce08")
 		)
@@ -68676,6 +71294,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C25819"
+			(at 721.36 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "a638cc77-eb85-5c28-ab71-7d232ebdd607")
 		)
@@ -68748,6 +71377,17 @@
 		)
 		(property "Description" ""
 			(at 629.92 243.84 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C228066"
+			(at 629.92 243.84 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -68904,6 +71544,17 @@
 		)
 		(property "Description" ""
 			(at 701.04 370.84 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C8545"
+			(at 701.04 370.84 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -69149,6 +71800,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C138687"
+			(at 314.96 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "61123c32-340f-5d6e-b501-695c6fc1aac2")
 		)
@@ -69229,6 +71891,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C25804"
+			(at 914.4 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "4faf9c57-e41a-5211-9cab-af72f9970910")
 		)
@@ -69299,6 +71972,17 @@
 		)
 		(property "Description" ""
 			(at 990.6 116.84 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C152458"
+			(at 990.6 116.84 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -69464,6 +72148,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C23162"
+			(at 149.86 226.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "13425c46-f849-5d06-9227-1ff709c86be5")
 		)
@@ -69536,6 +72231,17 @@
 		)
 		(property "Description" ""
 			(at 203.2 467.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 203.2 467.36 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -69702,6 +72408,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C25804"
+			(at 660.4 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "e488744c-b75a-5b5a-be60-e382e385896c")
 		)
@@ -69856,6 +72573,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C21190"
+			(at 817.88 248.92 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "2d72cd40-cb71-58b6-a243-90a9f3ed67bf")
 		)
@@ -69926,6 +72654,17 @@
 		)
 		(property "Description" ""
 			(at 96.52 172.72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C222886"
+			(at 96.52 172.72 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -70318,6 +73057,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C69324"
+			(at 1143 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "633e81e9-f932-550b-8641-b090b30acdbe")
 		)
@@ -70552,6 +73302,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C14663"
+			(at 149.86 251.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "4708c090-f5ea-52c8-9557-f1f49f36e0af")
 		)
@@ -70622,6 +73383,17 @@
 		)
 		(property "Description" ""
 			(at 416.56 83.82 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 416.56 83.82 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

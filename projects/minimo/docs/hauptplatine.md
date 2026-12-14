@@ -363,7 +363,8 @@ Hand geprüft und nachgezogen.
 - [ ] Lage der IMU nahe der Radachse in `kontur.py` eintragen (im Layout bei 150 / 51 mm)
 - [ ] Freie Höhe für den Pi 4 kopfüber unter der Schale prüfen (siehe
       erkenntnisse.md, „Lage des Pi“); Pi 4 braucht Kühlung
-- [ ] LCSC-Nummern, Lagenzahl (4 Lagen), Schaltplan auf mehrere Blätter
-      aufteilen, falls A1 unübersichtlich wird
+- [x] LCSC-Nummern (252 von 269 Teilen, Rest siehe
+      [bestueckung-jlcpcb.md](bestueckung-jlcpcb.md)), 4 Lagen
+- [ ] Schaltplan auf mehrere Blätter aufteilen, falls A1 unübersichtlich wird
 - [ ] ERC: 7× `power_pin_not_driven` (fehlende PWR_FLAGs, wie in allen
       Projekten im Repo)
