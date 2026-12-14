@@ -44,7 +44,8 @@ Ordner (`Wetterstation`, `Bewaesserung`) mit
   durchgestrichen und ausgegraut sind (Schriftfeld: „Bestückungsvariante: …“),
 - Stückliste (`…-stueckliste.csv`, nur bestückte Bauteile, nach Wert und
   Footprint gruppiert),
-- JLCPCB-Stückliste und Bestückdaten (`…-bom-jlcpcb.csv`, `…-cpl-jlcpcb.csv`).
+- JLCPCB-Stückliste und Bestückdaten (`…-bom-jlcpcb.csv`, `…-cpl-jlcpcb.csv`). LCSC-Nummern und
+  handbestückte Teile: [`../wetterstation/docs/bestueckung-jlcpcb.md`](../wetterstation/docs/bestueckung-jlcpcb.md).
 
 Die Platine selbst ist für beide Varianten dieselbe (Gerber im selben
 Artefakt). Lokal geht dasselbe im Ordner `../wetterstation` mit

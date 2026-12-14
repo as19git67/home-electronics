@@ -26,7 +26,8 @@ Keine Molex-Stecker haben die Badheizkörper-Platine und der Sensorkopf
 | 43045-0402 | 2×2 liegend, Gold | J6, J7, J8, J9 | J6, J7, J13 | – | 7 |
 | 43045-0602 | 2×3 liegend, Gold | – | J10 | – | 1 |
 | 43045-0802 | 2×4 liegend, Gold | – | J14 | – | 1 |
-| 43045-0412 | 2×2 stehend, Zinn | – | – | Hauptplatine J10, Nav J1 (2×) | 3 |
+| 43045-0412 | 2×2 stehend, Zinn | – | – | Hauptplatine J10 | 1 |
+| 43045-0400 | 2×2 liegend, Zinn | – | – | Nav J1 (2×) | 2 |
 
 J1 der Wetterstation: Früher stand hier 43650-0272. Die gibt es nur auf
 Rolle, DigiKey führt sie nicht. 43650-0202 ist dieselbe liegende 1×2-Buchse
@@ -48,7 +49,7 @@ mit Goldkontakten (0,76 µm) im Tray und passt auf den Footprint
 | Molex-Nr. | Oberfläche | Draht | für | Bedarf | bestellen |
 |---|---|---|---|---|---|
 | 43030-0008 | Gold, Beutel | 20–24 AWG | alle liegenden Buchsen (43045-xx02, 43650-0202) | 58 | 100 |
-| 43030-0007 | Zinn, Beutel | 20–24 AWG | stehende Buchsen 43045-0412 (Nav-Kabel) | 12 | 25 |
+| 43030-0007 | Zinn, Beutel | 20–24 AWG | Zinn-Buchsen 43045-0412/-0400 (Nav-Kabel) | 12 | 25 |
 
 - Kontaktoberflächen nicht mischen: Gold auf Gold, Zinn auf Zinn. Das
   Nav-Kabel der Wetterstation bekommt am J9-Ende Gold-, am Nav-Ende
