@@ -803,6 +803,86 @@ def build():
 
 
 # ---------------------------------------------------------------------------
+# LCSC-Teilenummern (JLCPCB-Bestückung), gesucht 2026-12-14 über lcsc.com/jlcpcb.com.
+# Schlüssel: (Wert, Footprint). Ohne Eintrag (bei JLCPCB nicht geführt oder
+# nicht eindeutig): Mini-Fit-Buchsen, Folienbuchse 52807-1610, Stiftleisten,
+# Summer, SRP7028A-6R8M, 3,9-uH-Drossel, Shunt 5 mOhm WSK2512 – siehe
+# docs/bestueckung-jlcpcb.md.
+# ---------------------------------------------------------------------------
+_R = "Resistor_SMD:R_0603_1608Metric"
+_C = "Capacitor_SMD:C_0603_1608Metric"
+_C1206 = "Capacitor_SMD:C_1206_3216Metric"
+_SOT23 = "Package_TO_SOT_SMD:SOT-23"
+_SOD123 = "Diode_SMD:D_SOD-123"
+LCSC = {
+    # Widerstände 0603
+    ("33", _R): "C23140", ("47", _R): "C23182", ("100", _R): "C22775",
+    ("330", _R): "C23138", ("1k", _R): "C21190", ("4.7k", _R): "C23162",
+    ("5.1k", _R): "C23186", ("10k", _R): "C25804", ("12k", _R): "C22790",
+    ("13k", _R): "C22797", ("20k", _R): "C4184", ("22k", _R): "C31850",
+    ("24.3k", _R): "C23348", ("33k", _R): "C4216", ("47k", _R): "C25819",
+    ("64.9k", _R): "C514919", ("80.6k", _R): "C228066", ("88.7k", _R): "C23258",
+    ("100k", _R): "C25803", ("165k", _R): "C227609", ("187k", _R): "C165762",
+    ("220k", _R): "C2907013", ("634k 1%", _R): "C2090654", ("0R (12 dB)", _R): "C21189",
+    ("3.3k 1/4W", "Resistor_SMD:R_1206_3216Metric"): "C26032",
+    ("20m 1% (LVK12)", FP_SHUNT_1206): "C3954451",          # LVK12R020CER (0,25 %)
+    # Kondensatoren
+    ("22pF", _C): "C1653", ("1nF", _C): "C1588", ("10nF 50V", _C): "C57112",
+    ("47nF 100V X7R", _C): "C43254", ("100nF", _C): "C14663",
+    ("100nF 50V", _C): "C14663", ("220nF 50V", _C): "C64705",
+    ("1uF", _C): "C15849", ("1uF 10V X7R", _C): "C59782", ("1uF 16V", _C): "C59782",
+    ("4.7uF", _C): "C19666", ("10uF 10V", _C): "C19702",
+    ("22uF 10V", _C): "C86295", ("22uF 10V X5R", _C): "C86295",
+    ("1uF 50V", _C1206): "C1848", ("2.2uF 50V", _C1206): "C50254",
+    ("10uF 50V", _C1206): "C13585", ("22uF 16V", _C1206): "C90146",
+    ("10uF 50V", "Capacitor_SMD:C_1210_3225Metric"): "C138687",
+    ("47uF 50V", "Capacitor_SMD:CP_Elec_6.3x7.7"): "C182280",
+    ("220uF 10V", "Capacitor_SMD:CP_Elec_6.3x7.7"): "C59929",
+    ("470uF 35V", "Capacitor_THT:CP_Radial_D10.0mm_P5.00mm"): "C47344180",  # 10x13 mm
+    # Halbleiter
+    ("STM32G474VET6", "Package_QFP:LQFP-100_14x14mm_P0.5mm"): "C431632",
+    ("DRV8316CTRGFR", "esp-hardware:Texas_RGF0040E_VQFN-40-1EP_5x7mm_P0.5mm_EP3.52x5.52mm"): "C6602057",
+    ("MP2759AGQ", FP_MP2759): "C3682898",                    # MP2759AGQ-0000-Z
+    ("LMR33640ADDA", "Package_SO:Texas_HSOP-8-1EP_3.9x4.9mm_P1.27mm_ThermalVias"): "C2836966",
+    ("AP63203WU", "Package_TO_SOT_SMD:TSOT-23-6"): "C780769",
+    ("LSM6DS3TR-C", "Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y"): "C967633",
+    ("MAX98357AETE+", "Package_DFN_QFN:TQFN-16-1EP_3x3mm_P0.5mm_EP1.23x1.23mm"): "C910544",
+    ("INA181A3", "Package_TO_SOT_SMD:SOT-23-6"): "C2652255",
+    ("USBLC6-2SC6", "Package_TO_SOT_SMD:SOT-23-6"): "C7519",
+    ("AH1806-W", "Package_TO_SOT_SMD:SC-59"): "C126663",
+    ("BC857", _SOT23): "C59205", ("2N7002", _SOT23): "C8545", ("AO3401A", _SOT23): "C15127",
+    ("SQD50P06-15L (-60 V)", "Package_TO_SOT_SMD:TO-252-2"): "C3281500",
+    ("AOD4185 (-40 V)", "Package_TO_SOT_SMD:TO-252-2"): "C400894",
+    ("B240A (2 A, 40 V)", "Diode_SMD:D_SMA"): "C92506",
+    ("SMBJ28CA (bidirektional)", "Diode_SMD:D_SMB"): "C133664",
+    ("SMBJ22A", "Diode_SMD:D_SMB"): "C224015",
+    ("BAT54 / SOD-123", _SOD123): "C152458",                 # BAT54T1G
+    ("BZT52C8V2", _SOD123): "C353506", ("BZT52C12", _SOD123): "C353560",
+    ("24V TVS bidirektional SOD-323", "Diode_SMD:D_SOD-323"): "C69324",  # PESD24VL1BA
+    ("grün", FP_LED): "C12624",
+    # Induktivitäten, Sicherungen
+    ("BLM18PG221SN1 (220R, 1,4 A)", "Inductor_SMD:L_0603_1608Metric"): "C80165",
+    ("47uH", "Inductor_SMD:L_Taiyo-Yuden_NR-40xx"): "C222886",  # NRS4018T470MDGJ
+    ("10uH Isat>5A", FP_L_7028): "C2687402",                  # SRP7028A-100M
+    ("0.5A", "Fuse:Fuse_1206_3216Metric"): "C2692000",
+    ("10A Mini-Flachsicherung", "Fuse:Fuseholder_Blade_Mini_Keystone_3568"): "C5249699",
+    # Steckverbinder
+    ("USB-C", "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12"): "C165948",
+    ("Nav-Platine", "Connector_Molex:Molex_Micro-Fit_3.0_43045-0412_2x02_P3.00mm_Vertical"): "C277721",
+    ("Lautsprecher 4-8 Ohm", "Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical"): "C131337",
+    ("Regensensor", "Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical"): "C131337",
+    ("Raspberry Pi 4/5 (kopfüber)", "Connector_PinSocket_2.54mm:PinSocket_2x20_P2.54mm_Vertical"): "C50982",
+}
+
+
+def assign_lcsc():
+    for part in builtins.default_circuit.parts:
+        nr = LCSC.get((part.value, part.footprint))
+        if nr:
+            part.fields["LCSC"] = nr
+
+
+# ---------------------------------------------------------------------------
 # Schaltplan-Anordnung (A1): tag -> (x, y, Drehung[, gespiegelt][, Beschriftung])
 # ---------------------------------------------------------------------------
 KICAD_DIR = HERE / "kicad"
@@ -951,6 +1031,7 @@ if __name__ == "__main__":
                                  write_schematic)
 
     build()
+    assign_lcsc()
     ERC()
     out = HERE / "out"
     out.mkdir(exist_ok=True)
