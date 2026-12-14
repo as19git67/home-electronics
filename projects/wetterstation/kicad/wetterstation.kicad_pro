@@ -345,15 +345,19 @@
       },
       {
         "netclass": "Versorgung",
-        "pattern": "/VAC_IN"
+        "pattern": "/VAC1"
       },
       {
         "netclass": "Versorgung",
-        "pattern": "/VAC"
+        "pattern": "/VAC2"
       },
       {
         "netclass": "Versorgung",
-        "pattern": "/VAC_RET"
+        "pattern": "/VAC3"
+      },
+      {
+        "netclass": "Versorgung",
+        "pattern": "/VAC4"
       },
       {
         "netclass": "Versorgung",
@@ -386,6 +390,18 @@
       {
         "netclass": "Last",
         "pattern": "/AUSGANG1"
+      },
+      {
+        "netclass": "Last",
+        "pattern": "/VAC_IN"
+      },
+      {
+        "netclass": "Last",
+        "pattern": "/VAC"
+      },
+      {
+        "netclass": "Last",
+        "pattern": "/VAC_RET"
       }
     ]
   },

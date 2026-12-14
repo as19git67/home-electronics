@@ -624,7 +624,13 @@ def ac_valves(gnd, inputs):
     - LED direkt am GPIO über 330 Ω (ca. 6 mA). Ohne Ansteuerung (Boot) aus.
     - Bidirektionale TVS SMAJ40CA je Ausgang: klemmt die Abschaltspitze der
       Ventilspule (Durchbruch ab 44 V) unter den 60 V des Photorelais.
-    - Sicherung 1 A in der Phase vom Trafo.
+    - Sicherung 2 A träge in der Phase vom Trafo (gemeinsam für alle vier
+      Ventile): Vier Ventile gleichzeitig halten mit 0,8–1,2 A und ziehen beim
+      Einschalten kurz bis gut 2 A; 1 A wäre dafür zu knapp.
+    - Je Ventil zusätzlich 0,5 A flink vor dem Photorelais: Haltestrom
+      0,2–0,3 A und Einschaltstrom bis 0,6 A (1–2 Perioden) lösen sie nicht aus,
+      ein Kurzschluss im Ventilkabel (>= 10-facher Strom) trennt in ca. 1 ms,
+      weit unter den 3 A / 10 ms des CPC1019N.
     Die AC-Seite ist von der Elektronik galvanisch getrennt (1500 V eff.).
     Stecker J15 Trafo (Micro-Fit 2x1): 1 Phase, 2 Rückleiter.
     Stecker J14 Ventile (Micro-Fit 2x4): Ventil i an Pin i (geschaltet) und
@@ -632,7 +638,7 @@ def ac_valves(gnd, inputs):
     abgesteckt werden kann.
     """
     v_in, v_ac, v_ret = Net("VAC_IN"), Net("VAC"), Net("VAC_RET")
-    f = Part("Device", "Fuse", tag="f_ac", value="1A", footprint=FP_1206_FUSE)
+    f = Part("Device", "Fuse", tag="f_ac", value="2A träge", footprint=FP_1206_FUSE)
     f[1, 2] += v_in, v_ac
     outs = []
     for i, inp in enumerate(inputs, start=1):
@@ -640,20 +646,41 @@ def ac_valves(gnd, inputs):
         led_a = Net(f"SSR{i}_LED")
         r[1, 2] += inp, led_a
         k = Part("Relay_SolidState", "CPC1019N", tag=f"ssr{i}", value="CPC1019N")
-        out = Net(f"VENTIL{i}")
+        out, v_sw = Net(f"VENTIL{i}"), Net(f"VAC{i}")
+        f_i = Part("Device", "Fuse", tag=f"f_ac{i}", value="0,5A flink", footprint=FP_1206_FUSE)
+        f_i[1, 2] += v_ac, v_sw
         k[1] += led_a
         k[2] += gnd
-        k[3] += v_ac
+        k[3] += v_sw
         k[4] += out
         tvs = Part("Device", "D_TVS", tag=f"tvs_ac{i}", value="SMAJ40CA",
                    footprint="Diode_SMD:D_SMA")
-        tvs[1, 2] += v_ac, out
+        tvs[1, 2] += v_sw, out
         outs.append(out)
     j = microfit("j_ac", "2x4", "Ventile 24VAC")
     j[1, 2, 3, 4] += outs
     j[5, 6, 7, 8] += v_ret, v_ret, v_ret, v_ret
     jt = microfit("j_trafo", "2x1", "Trafo 24VAC")
     jt[1, 2] += v_in, v_ret
+
+
+def state_leds(gnd, signals):
+    """
+    Bewässerung: Zustands-LEDs (Soll-Zustand, direkt am Steuer-GPIO) für den
+    DC-Ausgang, die vier AC-Ventile und den Trafo (Relais 2). Je LED 680 Ω nach
+    GND, ca. 2 mA zusätzlich am GPIO. Die LEDs sitzen in einer Reihe im
+    Raster 4,5 mm, damit Lichtleiter (3 mm) durch Bohrungen im Gehäusedeckel
+    passen (Bohrschablone: docs/bohrschablone-leds.md).
+    GPIO2 und GPIO12 sind Strapping-Pins und müssen beim Booten low sein: Die
+    LED nach GND zieht sie nicht hoch.
+    Nicht in Reihe zur LED des Photorelais: An 3,3 V bliebe zu wenig Spannung,
+    das CPC1019N schaltete nicht mehr sicher durch.
+    """
+    for i, (name, sig) in enumerate(signals, start=1):
+        r = resistor(f"r_zled{i}", "680R")
+        led = Part("Device", "LED", tag=f"zled{i}", value=f"grün {name}",
+                   footprint="LED_SMD:LED_0805_2012Metric")
+        sig & r & led["A K"] & gnd
 
 
 def onewire(v3v3, gnd, dq):
@@ -722,6 +749,8 @@ def build_main():
     onewire(v3v3, gnd, ow)
     # Ventile 3/4 an GPIO32/33: bei der Bewässerung ist I²C B (Windkopf) unbestückt
     ac_valves(gnd, [ac[0], ac[1], sda_b, scl_b])
+    state_leds(gnd, [("DC", outs[0]), ("AC1", ac[0]), ("AC2", ac[1]), ("AC3", sda_b),
+                     ("AC4", scl_b), ("Trafo", relays[1])])
     mounting_holes()
     assign_lcsc()
 
@@ -941,17 +970,34 @@ MAIN_LAYOUT = {
     "r_ssr1":     g(14, 124, 90, "A"),
     "ssr1":       g(24, 124, 0, "A"),
     "tvs_ac1":    g(36, 124, 0),
+    "f_ac1":      g(30, 120, 90, "A"),
     "r_ssr2":     g(14, 136, 90, "A"),
     "ssr2":       g(24, 136, 0, "A"),
     "tvs_ac2":    g(36, 136, 0),
+    "f_ac2":      g(30, 132, 90, "A"),
     "r_ssr3":     g(50, 124, 90, "A"),
     "ssr3":       g(60, 124, 0, "A"),
     "tvs_ac3":    g(72, 124, 0),
+    "f_ac3":      g(66, 120, 90, "A"),
     "r_ssr4":     g(50, 136, 90, "A"),
     "ssr4":       g(60, 136, 0, "A"),
     "tvs_ac4":    g(72, 136, 0),
+    "f_ac4":      g(66, 132, 90, "A"),
     "j_trafo":    g(104, 112, 0, False, "R"),
     "j_ac":       g(104, 130, 0, False, "R"),
+    # Zustands-LEDs (unter den Ventilen)
+    "r_zled1":    g(14, 150, 90, "A"),
+    "zled1":      g(20, 150, 180),
+    "r_zled2":    g(31, 150, 90, "A"),
+    "zled2":      g(37, 150, 180),
+    "r_zled3":    g(48, 150, 90, "A"),
+    "zled3":      g(54, 150, 180),
+    "r_zled4":    g(65, 150, 90, "A"),
+    "zled4":      g(71, 150, 180),
+    "r_zled5":    g(82, 150, 90, "A"),
+    "zled5":      g(88, 150, 180),
+    "r_zled6":    g(99, 150, 90, "A"),
+    "zled6":      g(105, 150, 180),
 }
 
 # ---------------------------------------------------------------------------
@@ -965,7 +1011,8 @@ IRRIGATION_ONLY = [
     "j_out",
     "ptc_420", "j_420", "tvs_420",
     "ptc_ow", "r_ow", "esd_ow", "j_ow",
-    "f_ac", "j_trafo", "j_ac", *[f"{p}{i}" for i in range(1, 5) for p in ("r_ssr", "ssr", "tvs_ac")],
+    "f_ac", "j_trafo", "j_ac", *[f"{p}{i}" for i in range(1, 5) for p in ("r_ssr", "ssr", "tvs_ac", "f_ac")],
+    *[f"{p}{i}" for i in range(1, 7) for p in ("r_zled", "zled")],
 ]
 # Bei der Bewässerung weggelassen: Brücke statt Buck, Windmesser, Windkopf, GNSS.
 # Regenwippe, SMT50, BMP390 und Sensorkopf können bleiben (sinnvoll fürs Gießen).
@@ -1006,6 +1053,9 @@ MAIN_NOTES = [
     (g(168, 104)[0], g(168, 104)[1], "Füllstand 4-20 mA: 120 Ohm -> 0,48-2,4 V an ADS1115 AIN3", 1.27),
     (g(168, 130)[0], g(168, 130)[1], "1-Wire DS18B20: 4,7k Pull-up, J13 1 +3,3 V, 2 DQ, 3/4 GND", 1.27),
     (g(6, 112)[0], g(6, 112)[1], "Ventile 24 V AC (Bewässerung): Photorelais CPC1019N, GPIO 2/12/32/33 (32/33 = I²C B der Wetterstation)", 1.27),
+    (g(6, 144)[0], g(6, 144)[1],
+     "Zustands-LEDs (Bewässerung, Soll-Zustand am GPIO) für Lichtleiter im Deckel, Raster 4,5 mm: "
+     "DC, AC1-AC4, Trafo (Relais 2)", 1.27),
     (g(112, 96)[0], g(112, 96)[1],
      "Kabel bis 2-3 m, verdrillte Paare SDA/GND und SCL/+3,3 V.\n"
      "2,2k Pull-ups nur hier, Bus B mit 50 kHz.\n"

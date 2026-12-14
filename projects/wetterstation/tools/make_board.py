@@ -43,6 +43,7 @@ BOARD_W, BOARD_H, CORNER_R = 98.0, 81.0, 2.0
 # Vorderkante des Steckers schließt mit der Platinenkante ab.
 # --------------------------------------------------------------------------
 MF_Y = -BOARD_H / 2 + 9.2          # Pin-1-Reihe der oberen Stecker
+ZLED_X0, ZLED_PITCH, ZLED_Y = -29.5, 4.5, -15.5   # Zustands-LEDs (Lichtleiter)
 PLACE = {
     "j_wk":   (-38.3, MF_Y, 0),       # Windkopf, I²C B (2x2), Platz für Loch H3
     "j_wind": (-27.0, MF_Y, 0),       # Windmesser (2x1)
@@ -61,6 +62,11 @@ PLACE = {
     "esp":    (32.6, 8.0, 270),       # WROOM-32UE, U.FL-Buchse nach rechts
     "j_prog": (23.0, 24.5, 90),       # Programmierleiste waagerecht über J14 (FT232 1:1)
     "j_boot": (38.8, 36.5, 90),       # 5V / frei / GND / IO0
+    # Zustands-LEDs (Bewässerung) in einer Reihe, Raster 4,5 mm, für Lichtleiter
+    # durch den Deckel: DC, AC1–AC4, Trafo (links nach rechts); Bohrschablone
+    # in docs/bohrschablone-leds.md. Widerstände je LED direkt darunter.
+    **{f"zled{i}": (ZLED_X0 + ZLED_PITCH * (i - 1), ZLED_Y, 90) for i in range(1, 7)},
+    **{f"r_zled{i}": (ZLED_X0 + ZLED_PITCH * (i - 1), ZLED_Y + 3.6, 90) for i in range(1, 7)},
     # Schraubdome laut Gehäuse (Innenmaß 99 × 82, Blick auf die Bestückungsseite):
     # 7 mm von links / 16 mm von unten und 7 mm von rechts / 16 mm von oben
     "hole1":  (-49.5 + 7.0, 41.0 - 16.0, 0),
@@ -79,7 +85,7 @@ GROUPS = [
     # Reed-Eingänge (unter Windmesser/Regenwippe)
     (["esd_reed", "schmitt", "c_schmitt", "r_pu_wind", "r_s_wind", "c_wind",
       "r_pu_rain", "r_s_rain", "c_rain"],
-     [(-31.0, -25.5, -10.0, -14.0)]),
+     [(-31.0, -25.5, -10.0, -18.5)]),
     # Bus A, BMP390 (weit weg von Regler und ESP32), Sensorkopf
     (["esd_th", "r_sda_a", "r_scl_a", "fb_3v3s", "c_3v3s", "bmp", "c_bmp", "c_bmp_io"],
      [(-8.0, -25.5, 10.0, -16.0)]),
@@ -109,6 +115,8 @@ GROUPS = [
     (["f_ac", "ssr1", "ssr2", "ssr3", "ssr4", "tvs_ac1", "tvs_ac2", "tvs_ac3", "tvs_ac4",
       "r_ssr1", "r_ssr2", "r_ssr3", "r_ssr4"],
      [(-8.0, -1.5, 21.0, 10.5), (-33.0, 2.5, -9.0, 8.7)]),
+    # Einzelsicherungen der Ventile (0,5 A) über J15, wo die Phase vom Trafo ankommt
+    (["f_ac1", "f_ac2", "f_ac3", "f_ac4"], [(3.0, 19.5, 15.5, 26.5)]),
     # 4–20 mA (unter J12)
     (["ptc_420", "r_shunt", "tvs_420", "r_ain3", "c_ain3"], [(-6.0, -11.0, 18.0, -2.0)]),
 ]
@@ -125,12 +133,13 @@ ZONE_INSET = 0.5
 # +5V und +3V3 0,5 mm (Espressif: Versorgung des Moduls mind. 20 mil). Die
 # Bausteine mit 0,5-/0,65-mm-Raster (BMP390, ADS1115, 74LVC2G17) hängen an
 # +3V3_S hinter einer Ferritperle und werden mit 0,25 mm angeschlossen.
-POWER_NETS = ["+5V", "+3V3", "/BUCK_SW", "/VAC_IN", "/VAC", "/VAC_RET", "/VENTIL1", "/VENTIL2", "/VENTIL3",
-              "/VENTIL4"]
+POWER_NETS = ["+5V", "+3V3", "/BUCK_SW", "/VAC1", "/VAC2", "/VAC3", "/VAC4",
+              "/VENTIL1", "/VENTIL2", "/VENTIL3", "/VENTIL4"]
 POWER_WIDTH = 0.5
 # Lastpfad der Bewässerung (24 V bis 3 A an J1, je Ausgang bis 1,5 A): 0,8 mm
 # (passt noch an die SOT-23-6-Pins des Buck-Wandlers, Raster 0,95 mm)
-LOAD_NETS = ["Net-(J1-Pin_1)", "Net-(D1-A1)", "/VIN", "/AUSGANG1"]
+# Gemeinsamer Pfad der Ventile 24 V AC (alle vier gleichzeitig bis gut 2 A): 0,8 mm
+LOAD_NETS = ["Net-(J1-Pin_1)", "Net-(D1-A1)", "/VIN", "/AUSGANG1", "/VAC_IN", "/VAC", "/VAC_RET"]
 LOAD_WIDTH = 0.8
 SIGNAL_WIDTH = 0.25
 
@@ -212,6 +221,33 @@ def outline_points(inset=0.0):
             a = math.radians(a0 + k * 15)
             pts.append((cx + r * math.cos(a), cy + r * math.sin(a)))
     return pts
+
+
+EDGE_KEEPOUT = 0.6   # Sperrstreifen für Leiterbahnen entlang der Kante (mm)
+
+
+def add_edge_keepouts(board):
+    """Sperrstreifen für Leiterbahnen und Vias entlang der Platinenkante:
+    Freerouting hält sonst nur seinen eigenen Abstand zur Kontur ein und legt
+    Bahnen näher als die 0,5 mm Randabstand des DRC (Kupferflächen und Pads
+    bleiben erlaubt)."""
+    w, h, k = BOARD_W / 2, BOARD_H / 2, EDGE_KEEPOUT
+    for x0, y0, x1, y1 in ((-w, -h, w, -h + k), (-w, h - k, w, h),
+                           (-w, -h, -w + k, h), (w - k, -h, w, h)):
+        z = pcbnew.ZONE(board)
+        z.SetIsRuleArea(True)
+        z.SetDoNotAllowTracks(True)
+        z.SetDoNotAllowVias(True)
+        z.SetDoNotAllowPads(False)
+        z.SetDoNotAllowFootprints(False)
+        z.SetDoNotAllowZoneFills(False)
+        z.SetLayerSet(pcbnew.LSET.AllCuMask(2))
+        ol = z.Outline()
+        ol.NewOutline()
+        for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1)):
+            p = pt(x, y)
+            ol.Append(p.x, p.y)
+        board.Add(z)
 
 
 def add_outline(board):
@@ -361,6 +397,7 @@ def main():
         raise SystemExit(f"Ohne Position: {sorted(missing)}")
 
     add_outline(board)
+    add_edge_keepouts(board)
 
     gnd = nets["GND"]
     for tag, padnum, dx, dy in GND_VIAS:
