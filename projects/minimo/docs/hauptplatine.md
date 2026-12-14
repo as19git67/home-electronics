@@ -147,8 +147,8 @@ am abgezogenen Kabel (13.12.2026, Pin 1 = von vorne oben gesehen links):
 | 14 | LED Home Anode | 47 Ω → PF10 |
 | 15, 16 | unbelegt | offen |
 
-**Annahme Power-Taster:** Sein Innenkontakt steht nicht in der Liste. Zwischen Pin 1 und 2
-misst man gedrückt ca. 280 Ω (Ruhe ca. 100 kΩ), also verbindet Power den Außenring mit
+**Power-Taster:** Sein Innenkontakt liegt auf Pin 1/3 (bestätigt). Zwischen Pin 1 und 2
+misst man gedrückt ca. 280 Ω (Ruhe ca. 100 kΩ), Power verbindet also den Außenring mit
 Pin 1/3. Die 280 Ω sind der Widerstand der Karbon- und Silberbahnen; die früher an der
 Originalplatine gemessenen 11 kΩ (Ruhe) saßen auf der Originalplatine. Pin 1/3 ist hier
 deshalb Masse; das passt auch zu den LED-Kathoden dort.
@@ -170,8 +170,10 @@ eingesteckt), Lötpads in zwei versetzten Reihen. Auf der Platine sitzt jetzt `J
 `esp-hardware:Molex_52807-1610_1x16_P1.00mm_Horizontal`: Pin- und Gehäuselage aus dem
 Molex-3D-Modell (STEP) abgeleitet: zwei Reihen mit je 2,0 mm Raster, 2,0 mm Reihenabstand,
 um 1,0 mm versetzt; Pin 1 in der vorderen Reihe; Gehäuse 19,0 × 6,7 mm, Steckseite 4,53 mm
-vor Pin 1. Bohrung 0,8 mm, Pad 1,25 mm (**Annahme**, die Molex-Zeichnung SD-52807 mit
-dem empfohlenen Lochbild lag nicht vor). Die Buchse sitzt an der Schmalseite gegenüber
+vor Pin 1. Bohrung 0,7 mm, Pad 1,25 mm. Lochbild, 1,0 mm Versatz und 2,0 mm Reihenabstand
+stimmen mit der Molex-Zeichnung überein
+([SD-52807-xx10](https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/528/52807/528071610_sd.pdf),
+„Recommended P.C. Board Hole Dimension“: Ø0,7 ± 0,05 mm bei 1,6 mm Platinendicke). Die Buchse sitzt an der Schmalseite gegenüber
 der Lasche, Steckseite 0,1 mm hinter der Kante; von der Kante aus gesehen liegt Pin 1 links.
 
 ### Ein/Aus (Power-Taster mit Selbsthaltung)
