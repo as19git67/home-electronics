@@ -74,7 +74,7 @@ Artikelnummern gibt es auch bei RS, Farnell, Mouser und Distrelec.
 | 2 | Bodenfeuchte SMT50 | M8, 4-polig | Binder **09 3390 00 04** | Binder **99 3363 00 04** | J7 |
 | 3 | Regenwippe (Reed) | M8, 3-polig | Binder **09 3412 00 03** | Binder **99 3365 00 03** | J5 |
 | 4 | Sensorkopf SHT45 (I²C) | M12 A-kodiert, 4-polig | Binder **09 3432 700 04** | Binder **99 1429 814 04** | J6 |
-| 5 | GNSS-Antenne (Nav-Platine) | SMA | Amphenol RF **132170-12-EE** | Antennenkabel mit SMA-Stecker | Nav-Platine J3 |
+| 5 | GNSS-Antenne (Nav-Platine) | SMA | Amphenol RF **132170-12-EE** | Antennenkabel mit SMA-Stecker | Nav-Platine |
 
 Verwechslungsschutz: M8 3-polig und 4-polig passen mechanisch nicht
 ineinander, M8 nicht in M12. Der 5-polige Windrad-Stecker passt nicht in die
