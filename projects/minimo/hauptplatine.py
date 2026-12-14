@@ -830,14 +830,14 @@ LCSC = {
     ("22pF", _C): "C1653", ("1nF", _C): "C1588", ("10nF 50V", _C): "C57112",
     ("47nF 100V X7R", _C): "C43254", ("100nF", _C): "C14663",
     ("100nF 50V", _C): "C14663", ("220nF 50V", _C): "C64705",
-    ("1uF", _C): "C15849", ("1uF 10V X7R", _C): "C59782", ("1uF 16V", _C): "C59782",
+    ("1uF", _C): "C15849", ("1uF 10V X7R", _C): "C15849", ("1uF 16V", _C): "C15849",   # Basic, 50 V X5R
     ("4.7uF", _C): "C19666", ("10uF 10V", _C): "C19702",
     ("22uF 10V", _C): "C86295", ("22uF 10V X5R", _C): "C86295",
     ("1uF 50V", _C1206): "C1848", ("2.2uF 50V", _C1206): "C50254",
-    ("10uF 50V", _C1206): "C13585", ("22uF 16V", _C1206): "C90146",
+    ("10uF 50V", _C1206): "C13585", ("22uF 16V", _C1206): "C12891",
     ("10uF 50V", "Capacitor_SMD:C_1210_3225Metric"): "C138687",
     ("47uF 50V", "Capacitor_SMD:CP_Elec_6.3x7.7"): "C182280",
-    ("220uF 10V", "Capacitor_SMD:CP_Elec_6.3x7.7"): "C59929",
+    ("220uF 10V", "Capacitor_SMD:CP_Elec_6.3x7.7"): "C3342",
     ("470uF 35V", "Capacitor_THT:CP_Radial_D10.0mm_P5.00mm"): "C47344180",  # 10x13 mm
     # Halbleiter
     ("STM32G474VET6", "Package_QFP:LQFP-100_14x14mm_P0.5mm"): "C431632",
@@ -871,7 +871,7 @@ LCSC = {
     ("Nav-Platine", "Connector_Molex:Molex_Micro-Fit_3.0_43045-0412_2x02_P3.00mm_Vertical"): "C277721",
     ("Lautsprecher 4-8 Ohm", "Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical"): "C131337",
     ("Regensensor", "Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical"): "C131337",
-    ("Raspberry Pi 4/5 (kopfüber)", "Connector_PinSocket_2.54mm:PinSocket_2x20_P2.54mm_Vertical"): "C50982",
+    ("Raspberry Pi 4/5 (kopfüber)", "Connector_PinSocket_2.54mm:PinSocket_2x20_P2.54mm_Vertical"): "C5124634",
 }
 
 
