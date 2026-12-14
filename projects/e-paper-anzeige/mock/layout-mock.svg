@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="800" viewBox="0 0 480 800">
+  <!-- Entwurf (Mock) für das 7,5"-E-Paper hochkant, 480 x 800. Namen sind Platzhalter. -->
+  <!-- Hintergrund -->
+  <rect width="480" height="800" fill="#ffffff"/>
+  <rect x="8" y="8" width="464" height="784" rx="12" fill="none" stroke="#000000" stroke-width="3"/>
+
+  <!-- ZONE 1: WETTER & REGEN (Y: 20 - 300) -->
+  <text x="28" y="46" font-family="sans-serif" font-size="14" font-weight="bold" letter-spacing="1" fill="#000000">WETTER &amp; REGEN</text>
+  <text x="28" y="112" font-family="sans-serif" font-size="64" font-weight="bold" fill="#000000">14°C</text>
+  <text x="210" y="92" font-family="sans-serif" font-size="22" font-weight="bold" fill="#000000">Regenschauer</text>
+  <text x="210" y="118" font-family="sans-serif" font-size="16" fill="#000000">min 8° / max 16°</text>
+
+  <!-- Regenradar Box (60 Min Vorschau) -->
+  <rect x="28" y="140" width="424" height="145" rx="8" fill="none" stroke="#000000" stroke-width="2"/>
+  <text x="44" y="166" font-family="sans-serif" font-size="13" font-weight="bold" fill="#000000">REGENVORHERSAGE (NÄCHSTE 60 MIN)</text>
+  <text x="44" y="190" font-family="sans-serif" font-size="18" font-weight="bold" fill="#000000">Regen in 15 Min</text>
+
+  <!-- Balkendiagramm (12 x 5 Min) -->
+  <g fill="#000000">
+    <rect x="44"  y="246" width="22" height="10"/>
+    <rect x="76"  y="240" width="22" height="16"/>
+    <rect x="108" y="222" width="22" height="34"/>
+    <rect x="140" y="204" width="22" height="52"/>
+    <rect x="172" y="210" width="22" height="46"/>
+    <rect x="204" y="220" width="22" height="36"/>
+    <rect x="236" y="226" width="22" height="30"/>
+    <rect x="268" y="232" width="22" height="24"/>
+    <rect x="300" y="236" width="22" height="20"/>
+    <rect x="332" y="242" width="22" height="14"/>
+    <rect x="364" y="244" width="22" height="12"/>
+    <rect x="396" y="238" width="22" height="18"/>
+  </g>
+  <line x1="44" y1="258" x2="418" y2="258" stroke="#000000" stroke-width="2"/>
+  <text x="44"  y="275" font-family="sans-serif" font-size="12" fill="#000000">Jetzt</text>
+  <text x="140" y="275" font-family="sans-serif" font-size="12" fill="#000000">+15m</text>
+  <text x="236" y="275" font-family="sans-serif" font-size="12" fill="#000000">+30m</text>
+  <text x="332" y="275" font-family="sans-serif" font-size="12" fill="#000000">+45m</text>
+  <text x="396" y="275" font-family="sans-serif" font-size="12" fill="#000000">+60m</text>
+
+  <!-- Trennlinie -->
+  <line x1="28" y1="308" x2="452" y2="308" stroke="#000000" stroke-width="2"/>
+
+  <!-- ZONE 2: HAUSSTATUS (Y: 320 - 545) -->
+  <text x="28" y="340" font-family="sans-serif" font-size="14" font-weight="bold" letter-spacing="1" fill="#000000">HAUSSTATUS</text>
+  <text x="28" y="378" font-family="sans-serif" font-size="22" font-weight="bold" fill="#000000">[Tür] Terrassentür: AUF</text>
+  <text x="28" y="416" font-family="sans-serif" font-size="22" font-weight="bold" fill="#000000">[Fenster] Badfenster: GEKIPPT</text>
+  <text x="28" y="454" font-family="sans-serif" font-size="22" fill="#000000">[Licht] 2 an (Flur, Küche)</text>
+
+  <!-- Alarm Badge -->
+  <rect x="28" y="476" width="210" height="36" rx="18" fill="none" stroke="#000000" stroke-width="2"/>
+  <text x="46" y="500" font-family="sans-serif" font-size="18" font-weight="bold" fill="#000000">Alarm: Unscharf</text>
+
+  <!-- Trennlinie -->
+  <line x1="28" y1="536" x2="452" y2="536" stroke="#000000" stroke-width="2"/>
+
+  <!-- ZONE 3: PERSONEN & FAHRZEUG (Y: 550 - 770) -->
+  <text x="28" y="568" font-family="sans-serif" font-size="14" font-weight="bold" letter-spacing="1" fill="#000000">PERSONEN &amp; FAHRZEUG</text>
+
+  <!-- Person 1 (Zuhause - invertiert) -->
+  <rect x="28" y="586" width="195" height="40" rx="20" fill="#000000"/>
+  <text x="48" y="612" font-family="sans-serif" font-size="17" font-weight="bold" fill="#ffffff">Person 1 · Zuhause</text>
+
+  <!-- Person 2 (Unterwegs - Rahmen) -->
+  <rect x="235" y="586" width="217" height="40" rx="20" fill="none" stroke="#000000" stroke-width="2"/>
+  <text x="255" y="612" font-family="sans-serif" font-size="17" fill="#000000">Person 2 · Unterwegs</text>
+
+  <!-- Auto Status & Akku -->
+  <text x="28" y="668" font-family="sans-serif" font-size="20" font-weight="bold" fill="#000000">Auto: Zuhause</text>
+
+  <!-- Batterie-Balken (78%) -->
+  <rect x="28" y="688" width="240" height="24" rx="4" fill="none" stroke="#000000" stroke-width="2"/>
+  <rect x="32" y="692" width="184" height="16" fill="#000000"/>
+  <text x="282" y="707" font-family="sans-serif" font-size="22" font-weight="bold" fill="#000000">78% SoC</text>
+
+  <!-- Ladekabel -->
+  <text x="28" y="748" font-family="sans-serif" font-size="20" fill="#000000">Ladekabel: Angesteckt (lädt)</text>
+</svg>
