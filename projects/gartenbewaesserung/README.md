@@ -79,7 +79,7 @@ Die Programmierleiste J2 sitzt dafür etwa 12 mm von der Unterkante entfernt
 
 | Stecker | Leiste | Pin 1 | Pin 2 | Pin 3 | Pin 4 | Pin 5 | Pin 6 | Pin 7 | Pin 8 |
 |---|---|---|---|---|---|---|---|---|---|
-| J1 Versorgung | 43650-0272 (1×2) | +24 V | GND | | | | |
+| J1 Versorgung | 43650-0202 (1×2) | +24 V | GND | | | | |
 | J10 Relais | 43045-0602 (2×3) | +24 V | Relais 1 | Relais 2 | +24 V | Relais 3 | Relais 4 |
 | J11 Ausgang | 43045-0202 (2×1) | +24 V | Ausgang (−) | | | | |
 | J12 4–20 mA | 43045-0202 (2×1) | Schleife + (24 V) | Schleife − (Signal) | | | | |
@@ -89,7 +89,8 @@ Die Programmierleiste J2 sitzt dafür etwa 12 mm von der Unterkante entfernt
 
 Relais und Ausgänge schalten nach GND (low-side): Die Last hängt zwischen
 +24 V und dem Ausgangspin. Gegenstücke: Micro-Fit 43025 (2-reihig) bzw. 43645
-(1-reihig) mit Crimpkontakten 43030.
+(1-reihig) mit Crimpkontakten 43030. Einkaufsliste mit allen Teilenummern:
+[`docs/steckverbinder-molex.md`](../../docs/steckverbinder-molex.md).
 
 ## GPIO-Belegung (zusätzlich)
 

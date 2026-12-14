@@ -42,7 +42,9 @@ Pinbelegung STM32G474VET6 (LQFP-100), Motorpins vor dem Tausch:
     Hall: Stopp PE2, Säulen PE3..PE6; Regen PE10 (ADC3_IN14); Summer PD12 (TIM4_CH1)
     USB PA11/PA12, VBUS-Erkennung PE8; SWD PA13/PA14; BOOT0 PB8; LED PF1
     Ein/Aus: Selbsthaltung PD5, Taster PD6
-    Frei (Erweiterung): PA4 PA5 PC5 PC6 PC9 PD11; ungenutzt PF0 PD1 PD7
+    Folientastatur: Tasten Start PD1, OK PF0, Kalender PC14, Home PC15 (hoch = gedrückt);
+        LEDs Power PD7, Start PD8, OK PD11, Kalender PF9, Home PF10 (hoch = an)
+    Frei (Erweiterung): PA4 PA5 PC5 PC6 PC9
 
 Aufruf:
     uv run hauptplatine.py   -> ERC, Netzliste, kicad/hauptplatine_mp2759.kicad_sch
@@ -510,24 +512,28 @@ def usb(gnd, dm, dp, vbus_sense):
 # Ein/Aus: Taster der Folientastatur, Selbsthaltung über den Mikrocontroller
 # ---------------------------------------------------------------------------
 def power_switch(vbat, v3v3, gnd, en, pwr_hold, pwr_sense):
-    """Power-Taster der Folientastatur (Pin 2 und 4 gegen Masse Pin 1: im Ruhezustand ca.
-    11k, gedrückt ca. 0,5k, an der Originalplatine gemessen) schaltet über einen PNP den
-    EN-Eingang des 3,3-V-Wandlers ein. 3,3k von VBAT auf die Taste: Ruhe 0,77 VBAT, gedrückt
-    0,13 VBAT; die 8,2-V-Zenerdiode im Basispfad schaltet erst ab etwa 9 V Differenz, also
-    nur beim Drücken. Sobald der Mikrocontroller läuft, hält er EN über PWR_HOLD (Diode) und
-    liest den Taster über einen Teiler am Kollektor (hoch = gedrückt). Lässt er PWR_HOLD los
-    und ist der Taster nicht gedrückt, zieht der 100k EN auf Low: der Wandler und alles
-    dahinter sind aus."""
-    # Folie: 17 mm breit, 16 Kontakte (2 außen unbelegt), Raster ca. 1,0 mm -> FFC 16-polig
-    # (Platzhalter, Raster und Pinnummern noch zu bestätigen)
-    j = Part("Connector_Generic", "Conn_01x16", tag="j_pwr", value="Folientastatur (FFC 16, 1,0 mm)",
-             footprint="Connector_FFC-FPC:Molex_200528-0160_1x16-1MP_P1.00mm_Horizontal")
+    """Power-Taster der Folientastatur schaltet über einen PNP den EN-Eingang des
+    3,3-V-Wandlers ein. Belegung der Folie (Messung am abgezogenen Kabel, Pin 1 ganz links):
+    Pin 1/3 gemeinsame Kathode der LEDs, Pin 2/4 gemeinsamer Außenring aller fünf Tasten.
+    Der Innenkontakt des Power-Tasters ist nicht herausgeführt; 1 gegen 2 misst gedrückt ca.
+    280 Ohm (Ruhe ca. 100k), er liegt also auf Pin 1/3. Pin 1/3 ist hier Masse, Pin 2/4 hängt
+    über 3,3k an VBAT: Ruhe ca. 0,97 VBAT, Power gedrückt ca. 0,08 VBAT; die 8,2-V-Zenerdiode
+    im Basispfad schaltet erst ab etwa 9 V Differenz, also nur beim Drücken von Power (die
+    übrigen Tasten belasten Pin 2 nur mit ihrem 122k-Teiler, siehe keypad()). Sobald der
+    Mikrocontroller läuft, hält er EN über PWR_HOLD (Diode) und liest den Taster über einen
+    Teiler am Kollektor (hoch = gedrückt). Lässt er PWR_HOLD los und ist der Taster nicht
+    gedrückt, zieht der 100k EN auf Low: der Wandler und alles dahinter sind aus."""
+    # Folie: 16 Kontakte (15/16 unbelegt), Raster 1,0 mm, 0,3 mm dick, Leiterbahnen oben,
+    # nur eingesteckt -> Molex 52807-1610 (liegend, THT, Non-ZIF, Kontakte oben) wie das Original
+    j = Part("Connector_Generic", "Conn_01x16", tag="j_pwr", value="Molex 52807-1610 Folientastatur",
+             footprint="esp-hardware:Molex_52807-1610_1x16_P1.00mm_Horizontal")
     btn = Net("PWR_BTN")
     for n in range(1, 17):
         j[n] += NC
-    j[1] += gnd                 # quadratisches Pad = Masse
+    j[1] += gnd                 # LED-Kathoden, Innenkontakt Power
+    j[3] += gnd                 # doppelt geführt
     raw = Net("PWR_RAW")
-    j[2] += raw                 # Power-Taster (Pin 2 und 4 parallel)
+    j[2] += raw                 # Außenring aller Tasten (Pin 2 und 4 parallel)
     j[4] += raw
     # Entstörung des Folienkabels (Antenne): TVS 24 V und 10 nF direkt am Stecker, dahinter 100R
     Part("Device", "D_TVS", tag="d_pwr_tvs", value="24V TVS bidirektional SOD-323",
@@ -559,6 +565,34 @@ def power_switch(vbat, v3v3, gnd, en, pwr_hold, pwr_sense):
     res("r_pwr_s1", "220k")[1, 2] += col_n, pwr_sense
     res("r_pwr_s2", "47k")[1, 2] += pwr_sense, gnd
     res("r_pwr_en_pd", "100k")[1, 2] += en, gnd
+    return j
+
+
+# Folientastatur: Tasten Start, OK, Kalender, Home und fünf LEDs
+KEYPAD_KEYS = {"start": 7, "ok": 9, "kalender": 11, "home": 13}      # Innenkontakt
+KEYPAD_LEDS = {"power": 5, "start": 8, "ok": 10, "kalender": 12, "home": 14}   # Anode
+KEYPAD_LED_POWER_K = 6     # Kathode der Power-LED (eigene Leitung)
+
+
+def keypad(j, gnd, keys, leds):
+    """Die vier übrigen Tasten verbinden beim Drücken ihren Innenkontakt mit dem Außenring
+    (Pin 2/4, über 3,3k + 100R an VBAT, also 15-21 V). Je Taste ein Teiler 100k/22k an
+    einen 5-V-toleranten STM32-Pin: 21 V -> 3,8 V, 15 V -> 2,7 V, 13 V -> 2,3 V; sonst
+    0 V über die 22k (hoch = gedrückt). Der Teiler belastet Pin 2 nur mit 122k: Pin 2 bleibt
+    bei ca. 0,97 VBAT, der Ein-Schalter reagiert nicht. Die LEDs haben eine gemeinsame
+    Kathode an Pin 1/3 (Masse), die Power-LED eine eigene an Pin 6 (hier ebenfalls Masse);
+    Anoden über 47R an je einen GPIO. Gemessen: ca. 11 mA bei 3,3 V direkt, also bleibt der
+    GPIO-Strom sicher darunter (ob auf der Folie ein Vorwiderstand sitzt, ist offen)."""
+    j[KEYPAD_LED_POWER_K] += gnd
+    for name, pin in KEYPAD_KEYS.items():
+        raw = Net(f"KEY_{name.upper()}_RAW")
+        j[pin] += raw
+        res(f"r_key_{name}_s", "100k")[1, 2] += raw, keys[name]
+        res(f"r_key_{name}_pd", "22k")[1, 2] += keys[name], gnd
+    for name, pin in KEYPAD_LEDS.items():
+        a = Net(f"LED_{name.upper()}_A")
+        j[pin] += a
+        res(f"r_led_{name}", "47")[1, 2] += leds[name], a
 
 
 # ---------------------------------------------------------------------------
@@ -628,7 +662,7 @@ def build():
     tp.power_input(bat_prot, gnd, bat_id, bat_ntc)
     en_3v3, pwr_hold, pwr_btn = Net("EN_3V3"), Net("PWR_HOLD"), Net("PWR_BTN_SENSE")
     tp.logic_supply(vbat, v3v3, gnd, en=en_3v3)
-    power_switch(vbat, v3v3, gnd, en_3v3, pwr_hold, pwr_btn)
+    j_pwr = power_switch(vbat, v3v3, gnd, en_3v3, pwr_hold, pwr_btn)
     tp.battery_sense(bat_prot, v3v3, gnd, vbat_sense, bat_id, bat_ntc)
     Part("Device", "C_Polarized", tag="c_bulk_sys", value="470uF 35V",
          footprint=FP_ELKO)[1, 2] += vbat, gnd
@@ -718,14 +752,18 @@ def build():
                 motor_sig[pin] = nets[i][perm[k]]
         motor_sig[NFAULT_PINS[swap["nfault"][i - 1]]] = nfault[i - 1]
 
-    ext_pins = ("PA4", "PA5", "PC5", "PC6", "PC9", "PD11")
+    ext_pins = ("PA4", "PA5", "PC5", "PC6", "PC9")
     ext = {p: Net(f"EXT_{p}") for p in ext_pins}
-    jx = Part("Connector_Generic", "Conn_01x08", tag="j_ext", value="Erweiterung",
-              footprint="Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical")
+    jx = Part("Connector_Generic", "Conn_01x07", tag="j_ext", value="Erweiterung",
+              footprint="Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical")
     jx[1] += v3v3
     for i, p in enumerate(ext_pins):
         jx[i + 2] += ext[p]
-    jx[8] += gnd
+    jx[7] += gnd
+
+    # Folientastatur: Tasten (hoch = gedrückt) und LEDs (hoch = an)
+    keys = {k: Net(f"KEY_{k.upper()}") for k in KEYPAD_KEYS}
+    leds = {k: Net(f"LED_{k.upper()}") for k in KEYPAD_LEDS}
 
     sig = {
         # Motoren (Pinsätze getauscht, siehe unten)
@@ -744,6 +782,11 @@ def build():
         "PD15": s["shutdown_req"], "PD9": s["pi_alive"],
         # Ein/Aus (Selbsthaltung, Taster)
         "PD5": pwr_hold, "PD6": pwr_btn,
+        # Folientastatur
+        "PD1": keys["start"], "PF0": keys["ok"], "PC14": keys["kalender"],
+        "PC15": keys["home"],
+        "PD7": leds["power"], "PD8": leds["start"], "PD11": leds["ok"],
+        "PF9": leds["kalender"], "PF10": leds["home"],
         # Sensoren, Summer
         "PE2": halls["stop"], "PE3": halls["s1"], "PE4": halls["s2"],
         "PE5": halls["s3"], "PE6": halls["s4"], "PE10": rain, "PD12": buzzer,
@@ -756,6 +799,87 @@ def build():
     mcu(v3v3, gnd, sig)
     # zuletzt angelegt, damit die Referenzen der übrigen Teile bleiben
     speaker_amp(v5, gnd, s)
+    keypad(j_pwr, gnd, keys, leds)
+
+
+# ---------------------------------------------------------------------------
+# LCSC-Teilenummern (JLCPCB-Bestückung), gesucht 2026-12-14 über lcsc.com/jlcpcb.com.
+# Schlüssel: (Wert, Footprint). Ohne Eintrag (bei JLCPCB nicht geführt oder
+# nicht eindeutig): Mini-Fit-Buchsen, Folienbuchse 52807-1610, Stiftleisten,
+# Summer, SRP7028A-6R8M, 3,9-uH-Drossel, Shunt 5 mOhm WSK2512 – siehe
+# docs/bestueckung-jlcpcb.md.
+# ---------------------------------------------------------------------------
+_R = "Resistor_SMD:R_0603_1608Metric"
+_C = "Capacitor_SMD:C_0603_1608Metric"
+_C1206 = "Capacitor_SMD:C_1206_3216Metric"
+_SOT23 = "Package_TO_SOT_SMD:SOT-23"
+_SOD123 = "Diode_SMD:D_SOD-123"
+LCSC = {
+    # Widerstände 0603
+    ("33", _R): "C23140", ("47", _R): "C23182", ("100", _R): "C22775",
+    ("330", _R): "C23138", ("1k", _R): "C21190", ("4.7k", _R): "C23162",
+    ("5.1k", _R): "C23186", ("10k", _R): "C25804", ("12k", _R): "C22790",
+    ("13k", _R): "C22797", ("20k", _R): "C4184", ("22k", _R): "C31850",
+    ("24.3k", _R): "C23348", ("33k", _R): "C4216", ("47k", _R): "C25819",
+    ("64.9k", _R): "C514919", ("80.6k", _R): "C228066", ("88.7k", _R): "C23258",
+    ("100k", _R): "C25803", ("165k", _R): "C227609", ("187k", _R): "C165762",
+    ("220k", _R): "C2907013", ("634k 1%", _R): "C2090654", ("0R (12 dB)", _R): "C21189",
+    ("3.3k 1/4W", "Resistor_SMD:R_1206_3216Metric"): "C26032",
+    ("20m 1% (LVK12)", FP_SHUNT_1206): "C3954451",          # LVK12R020CER (0,25 %)
+    # Kondensatoren
+    ("22pF", _C): "C1653", ("1nF", _C): "C1588", ("10nF 50V", _C): "C57112",
+    ("47nF 100V X7R", _C): "C43254", ("100nF", _C): "C14663",
+    ("100nF 50V", _C): "C14663", ("220nF 50V", _C): "C64705",
+    ("1uF", _C): "C15849", ("1uF 10V X7R", _C): "C59782", ("1uF 16V", _C): "C59782",
+    ("4.7uF", _C): "C19666", ("10uF 10V", _C): "C19702",
+    ("22uF 10V", _C): "C86295", ("22uF 10V X5R", _C): "C86295",
+    ("1uF 50V", _C1206): "C1848", ("2.2uF 50V", _C1206): "C50254",
+    ("10uF 50V", _C1206): "C13585", ("22uF 16V", _C1206): "C90146",
+    ("10uF 50V", "Capacitor_SMD:C_1210_3225Metric"): "C138687",
+    ("47uF 50V", "Capacitor_SMD:CP_Elec_6.3x7.7"): "C182280",
+    ("220uF 10V", "Capacitor_SMD:CP_Elec_6.3x7.7"): "C59929",
+    ("470uF 35V", "Capacitor_THT:CP_Radial_D10.0mm_P5.00mm"): "C47344180",  # 10x13 mm
+    # Halbleiter
+    ("STM32G474VET6", "Package_QFP:LQFP-100_14x14mm_P0.5mm"): "C431632",
+    ("DRV8316CTRGFR", "esp-hardware:Texas_RGF0040E_VQFN-40-1EP_5x7mm_P0.5mm_EP3.52x5.52mm"): "C6602057",
+    ("MP2759AGQ", FP_MP2759): "C3682898",                    # MP2759AGQ-0000-Z
+    ("LMR33640ADDA", "Package_SO:Texas_HSOP-8-1EP_3.9x4.9mm_P1.27mm_ThermalVias"): "C2836966",
+    ("AP63203WU", "Package_TO_SOT_SMD:TSOT-23-6"): "C780769",
+    ("LSM6DS3TR-C", "Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y"): "C967633",
+    ("MAX98357AETE+", "Package_DFN_QFN:TQFN-16-1EP_3x3mm_P0.5mm_EP1.23x1.23mm"): "C910544",
+    ("INA181A3", "Package_TO_SOT_SMD:SOT-23-6"): "C2652255",
+    ("USBLC6-2SC6", "Package_TO_SOT_SMD:SOT-23-6"): "C7519",
+    ("AH1806-W", "Package_TO_SOT_SMD:SC-59"): "C126663",
+    ("BC857", _SOT23): "C59205", ("2N7002", _SOT23): "C8545", ("AO3401A", _SOT23): "C15127",
+    ("SQD50P06-15L (-60 V)", "Package_TO_SOT_SMD:TO-252-2"): "C3281500",
+    ("AOD4185 (-40 V)", "Package_TO_SOT_SMD:TO-252-2"): "C400894",
+    ("B240A (2 A, 40 V)", "Diode_SMD:D_SMA"): "C92506",
+    ("SMBJ28CA (bidirektional)", "Diode_SMD:D_SMB"): "C133664",
+    ("SMBJ22A", "Diode_SMD:D_SMB"): "C224015",
+    ("BAT54 / SOD-123", _SOD123): "C152458",                 # BAT54T1G
+    ("BZT52C8V2", _SOD123): "C353506", ("BZT52C12", _SOD123): "C353560",
+    ("24V TVS bidirektional SOD-323", "Diode_SMD:D_SOD-323"): "C69324",  # PESD24VL1BA
+    ("grün", FP_LED): "C12624",
+    # Induktivitäten, Sicherungen
+    ("BLM18PG221SN1 (220R, 1,4 A)", "Inductor_SMD:L_0603_1608Metric"): "C80165",
+    ("47uH", "Inductor_SMD:L_Taiyo-Yuden_NR-40xx"): "C222886",  # NRS4018T470MDGJ
+    ("10uH Isat>5A", FP_L_7028): "C2687402",                  # SRP7028A-100M
+    ("0.5A", "Fuse:Fuse_1206_3216Metric"): "C2692000",
+    ("10A Mini-Flachsicherung", "Fuse:Fuseholder_Blade_Mini_Keystone_3568"): "C5249699",
+    # Steckverbinder
+    ("USB-C", "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12"): "C165948",
+    ("Nav-Platine", "Connector_Molex:Molex_Micro-Fit_3.0_43045-0412_2x02_P3.00mm_Vertical"): "C277721",
+    ("Lautsprecher 4-8 Ohm", "Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical"): "C131337",
+    ("Regensensor", "Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical"): "C131337",
+    ("Raspberry Pi 4/5 (kopfüber)", "Connector_PinSocket_2.54mm:PinSocket_2x20_P2.54mm_Vertical"): "C50982",
+}
+
+
+def assign_lcsc():
+    for part in builtins.default_circuit.parts:
+        nr = LCSC.get((part.value, part.footprint))
+        if nr:
+            part.fields["LCSC"] = nr
 
 
 # ---------------------------------------------------------------------------
@@ -810,7 +934,11 @@ row(["r_pwr_pu", "r_pwr_be", "r_pwr_b", "z_pwr", "r_pwr_en_pd", "d_pwr_btn", "d_
      "r_pwr_s1", "r_pwr_s2", "r_pwr_f", "c_pwr_f", "d_pwr_tvs"], 340, 46, dx=10)
 LAYOUT["q_pwr"] = g(440, 46, 0)
 LAYOUT["j_pwr"] = g(340, 66, 0)
-note(340, 34, "Ein/Aus: Taster der Folie (Pin 2+4) mit Selbsthaltung über PD5, Taster lesen PD6 (hoch = gedrückt)")
+note(340, 34, "Ein/Aus: Power-Taster der Folie (Ring Pin 2+4 gegen Pin 1/3) mit Selbsthaltung über PD5, Taster lesen PD6 (hoch = gedrückt)")
+row([f"r_key_{k}_{t}" for k in KEYPAD_KEYS for t in ("s", "pd")], 364, 72, dx=8)
+row([f"r_led_{k}" for k in KEYPAD_LEDS], 364, 94, dx=8)
+note(362, 62, "Tasten Start/OK/Kalender/Home: Teiler 100k/22k -> PD1 PF0 PC14 PC15 (hoch = gedrückt)")
+note(362, 86, "LEDs Power/Start/OK/Kalender/Home: 47R von PD7 PD8 PD11 PF9 PF10, Kathoden Pin 1/3/6 = GND")
 LAYOUT["r_led"] = g(220, 110, 90)
 LAYOUT["led"] = g(228, 110, 180)
 note(220, 68, "SWD, Erweiterung, LED")
@@ -903,6 +1031,7 @@ if __name__ == "__main__":
                                  write_schematic)
 
     build()
+    assign_lcsc()
     ERC()
     out = HERE / "out"
     out.mkdir(exist_ok=True)

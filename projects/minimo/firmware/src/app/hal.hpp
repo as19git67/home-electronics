@@ -47,6 +47,13 @@ Imu read_imu();
 // Summer: Rechteck mit freq_hz und Tastgrad duty (0 ... 0,5); freq 0 = aus
 void set_buzzer(uint16_t freq_hz, float duty);
 
+// Folientastatur: Rohzustand der Tasten (true = gedrückt) in der
+// Reihenfolge von keypad::Key, LEDs als Bitmaske (Bit = keypad::Key). Die
+// Power-LED schaltet auf dem STM32 die Power-Aufgabe selbst (Bit 0 wird
+// dort ignoriert).
+void read_keys(bool pressed[5]);
+void set_keypad_leds(uint8_t mask);
+
 // Tiefentladeschutz: Pi herunterfahren und Strom aus
 void request_power_off();
 
