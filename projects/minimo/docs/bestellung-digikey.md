@@ -31,9 +31,10 @@ des Mähers. J3/J4 (Ladekontakte) und JP1–JP3 sind nur Kupfer.
 | Ref | Teil | Hersteller-Nr. | DigiKey-Nr. | Menge |
 | --- | --- | --- | --- | --- |
 | BT1 | Pufferzelle 3 V, 5,5 mAh, aufladbar, Lötfahnen | Seiko MS621FE-FL11E | 728-1057-ND | 3 |
-| U1 | GNSS-Modul RTK (nur wenn nicht über JLCPCB) | u-blox ZED-F9P-04B | 672-ZED-F9P-04BCT-ND | 2 |
 
-J1 der Nav-Platine und J10 der Hauptplatine bestückt JLCPCB. Gehäuse und
+U1 (ZED-F9P-04B) bestückt JLCPCB (C5120257, am 14.12.2026 783 Stück auf Lager);
+nur falls nicht: DigiKey 672-ZED-F9P-04BCT-ND. J1 der Nav-Platine und J10 der
+Hauptplatine bestückt ebenfalls JLCPCB. Gehäuse und
 Crimpkontakte fürs Verbindungskabel stehen in
 [docs/steckverbinder-molex.md](../../../docs/steckverbinder-molex.md).
 
@@ -50,7 +51,5 @@ Crimpkontakte fürs Verbindungskabel stehen in
 - **BZ1:** Rastermaß der Pins (Footprint RM 7,6 mm) und Polung im Datenblatt
   der CEM-1203(42) vor dem Bestellen prüfen. Höhe 9,0 mm statt 9,5 mm ist
   unkritisch.
-- **ZED-F9P:** Bestand bei DigiKey war beim Prüfen nicht sichtbar, Herstellerlieferzeit
-  20 Wochen.
 - **F1** und **U1/U4** (AP63203, LMR33640) waren bei JLCPCB nicht auf Lager.
   F1 steht deshalb oben; U1/U4 bleiben als Vorbestellung bei JLCPCB.
