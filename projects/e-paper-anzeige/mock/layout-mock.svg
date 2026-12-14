@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="800" viewBox="0 0 480 800" font-family="sans-serif" fill="#000000">
+  <!-- Entwurf (Mock) für das 7,5"-E-Paper hochkant, 480 x 800, nur Schwarz/Weiß.
+       Namen und Werte sind Platzhalter. Icons als einfache Pfade (24er-Raster). -->
+  <defs>
+    <g id="i-tuer"><rect x="5" y="2" width="14" height="20" rx="1"/><circle cx="15.5" cy="12.5" r="1.5" fill="#ffffff"/></g>
+    <g id="i-fenster" fill="none" stroke="#000000" stroke-width="2.4"><rect x="3" y="3" width="18" height="18"/><path d="M12 3 V21 M3 12 H21"/></g>
+    <g id="i-lampe"><circle cx="12" cy="9" r="6.5"/><rect x="9" y="15" width="6" height="3.5"/><rect x="10" y="19.5" width="4" height="2.5" rx="1"/></g>
+    <g id="i-schild"><path d="M12 2 L20 5 V11 C20 16 16.5 20 12 22 C7.5 20 4 16 4 11 V5 Z"/><path d="M8.2 12 L11 14.8 L16 9.4" fill="none" stroke="#ffffff" stroke-width="2.2"/></g>
+    <g id="i-haus"><path d="M2 12 L12 3 L22 12 H19.5 V21 H14.5 V15 H9.5 V21 H4.5 V12 Z"/></g>
+    <g id="i-pin"><path d="M12 22 C12 22 4.5 14.5 4.5 9.5 A7.5 7.5 0 0 1 19.5 9.5 C19.5 14.5 12 22 12 22 Z" fill="none" stroke="#000000" stroke-width="2.2"/><circle cx="12" cy="9.5" r="2.6"/></g>
+    <g id="i-auto"><path d="M2 17 V12.5 L4.5 11.5 L7 6 H17 L19.5 11.5 L22 12.5 V17 Z"/><path d="M8.3 7.8 H15.7 L17.3 11.3 H6.7 Z" fill="#ffffff"/><circle cx="7" cy="17.5" r="2.6"/><circle cx="17" cy="17.5" r="2.6"/></g>
+    <g id="i-akku"><rect x="1.5" y="6.5" width="19" height="11" rx="2" fill="none" stroke="#000000" stroke-width="2"/><rect x="21" y="10" width="2" height="4"/><rect x="4" y="9" width="11" height="6"/></g>
+    <g id="i-stecker"><rect x="8" y="1.5" width="2.4" height="6"/><rect x="13.6" y="1.5" width="2.4" height="6"/><path d="M5 7.5 H19 V11.5 A7 7 0 0 1 14 18.2 V22.5 H10 V18.2 A7 7 0 0 1 5 11.5 Z"/></g>
+    <g id="i-schirm"><path d="M1 11 A11 11 0 0 1 23 11 Z"/><path d="M12 11 V19 A2.5 2.5 0 0 1 7 19" fill="none" stroke="#000000" stroke-width="2"/></g>
+  </defs>
+
+  <rect width="480" height="800" fill="#ffffff"/>
+
+  <!-- ZONE 1: WETTER & REGEN -->
+  <path d="M28 41 L34 31 L40 41 Z"/>
+  <text x="48" y="41" font-size="15" font-weight="bold" letter-spacing="0.5">WETTER &amp; REGEN</text>
+  <text x="26" y="106" font-size="66" font-weight="bold">14°C</text>
+  <!-- Wolke mit Regen -->
+  <g transform="translate(196 56)" fill="none" stroke="#000000" stroke-width="3.2" stroke-linecap="round">
+    <path d="M12 30 A9 9 0 0 1 11 12.2 A13 13 0 0 1 36 10 A10 10 0 0 1 40 30 Z"/>
+    <path d="M14 37 L11 44 M24 37 L21 44 M34 37 L31 44"/>
+  </g>
+  <text x="28" y="138" font-size="19">min 8° / max 16°</text>
+  <use href="#i-schirm" transform="translate(236 119) scale(0.9)"/>
+  <text x="264" y="138" font-size="19">Regenschauer</text>
+
+  <!-- Regenvorhersage 60 min -->
+  <rect x="28" y="156" width="424" height="176" rx="10" fill="none" stroke="#000000" stroke-width="2"/>
+  <text x="44" y="182" font-size="14" font-weight="bold">REGENVORHERSAGE (NÄCHSTE 60 MIN)</text>
+  <text x="44" y="212" font-size="22" font-weight="bold">Regen in 15 Min</text>
+  <g>
+    <rect x="44"  y="290" width="24" height="12"/>
+    <rect x="76"  y="282" width="24" height="20"/>
+    <rect x="108" y="260" width="24" height="42"/>
+    <rect x="140" y="236" width="24" height="66"/>
+    <rect x="172" y="244" width="24" height="58"/>
+    <rect x="204" y="256" width="24" height="46"/>
+    <rect x="236" y="266" width="24" height="36"/>
+    <rect x="268" y="274" width="24" height="28"/>
+    <rect x="300" y="278" width="24" height="24"/>
+    <rect x="332" y="286" width="24" height="16"/>
+    <rect x="364" y="288" width="24" height="14"/>
+    <rect x="396" y="280" width="24" height="22"/>
+  </g>
+  <line x1="44" y1="303" x2="436" y2="303" stroke="#000000" stroke-width="2"/>
+  <g font-size="13">
+    <text x="44" y="322">Jetzt</text>
+    <text x="152" y="322" text-anchor="middle">+15m</text>
+    <text x="248" y="322" text-anchor="middle">+30m</text>
+    <text x="344" y="322" text-anchor="middle">+45m</text>
+    <text x="436" y="322" text-anchor="end">+60m</text>
+  </g>
+
+  <line x1="28" y1="352" x2="452" y2="352" stroke="#000000" stroke-width="2"/>
+
+  <!-- ZONE 2: HAUSSTATUS -->
+  <path d="M28 383 L34 373 L40 383 Z"/>
+  <text x="48" y="383" font-size="15" font-weight="bold" letter-spacing="0.5">HAUSSTATUS</text>
+  <g font-size="20">
+    <use href="#i-tuer" transform="translate(28 397)"/>
+    <text x="62" y="417">Terrassentür: <tspan font-weight="bold">AUF</tspan></text>
+    <use href="#i-fenster" transform="translate(28 433)"/>
+    <text x="62" y="453">Badfenster: <tspan font-weight="bold">GEKIPPT</tspan></text>
+    <use href="#i-lampe" transform="translate(28 469)"/>
+    <text x="62" y="489">Lichter: 2 an (Flur, Küche)</text>
+    <use href="#i-schild" transform="translate(28 506)"/>
+    <text x="62" y="526">Alarm:</text>
+    <rect x="128" y="503" width="112" height="30" rx="15" fill="none" stroke="#000000" stroke-width="2"/>
+    <text x="184" y="525" text-anchor="middle">Unscharf</text>
+  </g>
+
+  <line x1="28" y1="556" x2="452" y2="556" stroke="#000000" stroke-width="2"/>
+
+  <!-- ZONE 3: PERSONEN & FAHRZEUG -->
+  <path d="M28 577 L34 587 L40 577 Z"/>
+  <text x="48" y="587" font-size="15" font-weight="bold" letter-spacing="0.5">PERSONEN &amp; FAHRZEUG</text>
+
+  <!-- Person 1 zu Hause (invertiert) -->
+  <rect x="28" y="602" width="204" height="40" rx="20"/>
+  <use href="#i-haus" transform="translate(44 610)" fill="#ffffff"/>
+  <text x="72" y="628" font-size="16" fill="#ffffff">Person 1 · Zuhause</text>
+  <!-- Person 2 unterwegs (Rahmen) -->
+  <rect x="240" y="602" width="212" height="40" rx="20" fill="none" stroke="#000000" stroke-width="2"/>
+  <use href="#i-pin" transform="translate(252 610)"/>
+  <text x="280" y="628" font-size="16">Person 2 · Unterwegs</text>
+
+  <line x1="28" y1="660" x2="452" y2="660" stroke="#000000" stroke-width="1"/>
+
+  <g font-size="19">
+    <use href="#i-auto" transform="translate(28 676)"/>
+    <text x="62" y="696">Auto: Zuhause</text>
+    <use href="#i-akku" transform="translate(236 676)"/>
+    <text x="268" y="696">78% SoC</text>
+    <use href="#i-stecker" transform="translate(28 714)"/>
+    <text x="62" y="734">Ladekabel: Angesteckt (lädt)</text>
+  </g>
+</svg>
