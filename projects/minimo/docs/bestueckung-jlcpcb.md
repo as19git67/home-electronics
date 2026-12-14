@@ -6,7 +6,7 @@ erzeugt daraus die JLCPCB-Stückliste und die Bestückdaten. Gesucht am
 14.12.2026 über lcsc.com und jlcpcb.com. Lagerbestand und Basic/Extended
 ändern sich laufend: vor der Bestellung in der JLCPCB-Vorschau prüfen.
 
-Stand: 252 von 269 Teilen mit LCSC-Nummer.
+Stand Hauptplatine: 252 von 269 Teilen mit LCSC-Nummer.
 
 ## Ohne LCSC-Nummer (selbst besorgen und von Hand löten)
 
@@ -42,3 +42,16 @@ Nach einer Änderung der Tabelle:
 
 `sync_fields.py` (KiCad-Python) ändert nur die LCSC-Felder der Footprints.
 `make_board.py` übernimmt sie bei einem Neuaufbau ohnehin.
+
+## Nav-Platine
+
+Tabelle `LCSC` in `navplatine.py`, ergänzt am 14.12.2026: alle Teile außer
+
+| Ref | Teil | Grund |
+| --- | --- | --- |
+| U1 | u-blox ZED-F9P | eigenes Modul einlöten. Bei JLCPCB als ZED-F9P-04B (C5120257) erhältlich, aber teuer |
+| BT1 | Pufferzelle Seiko MS621FE (mit Lötfahnen) | bei LCSC nicht gefunden |
+| J4 | Lötpunkte UART2 | nur Pads |
+| H1–H4 | Bohrungen M3 | kein Bauteil |
+
+Die übrigen 30 Teile haben eine Nummer, darunter die SMA-Kantenbuchse Amphenol 132289 (C3172723) und die Drossel LQG15HS47NJ02D (C97998).
