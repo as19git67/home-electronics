@@ -17,8 +17,10 @@ Datenblätter (nur Links, nicht im Repo):
 
 ## Stecker J1 zum Host
 
-Molex Micro-Fit 3.0 2×2, **stehend** (43045-0412), Kabel 1:1 wie an J10 der
-Hauptplatine und J9 der Wetterstation:
+Molex Micro-Fit 3.0 2×2, **liegend** (43045-0400, Zinn, LCSC C122413), Öffnung
+zur rechten Schmalseite, damit das Kabel durch die Gehäusewand kommt. Belegung
+und Kabelstecker (43025-0400) 1:1 wie an J10 der Hauptplatine und J9 der
+Wetterstation:
 
 | Pin | Signal | auf der Nav-Platine |
 |---|---|---|
@@ -59,8 +61,8 @@ versorgt läuft die ganze Platine samt Antenne.
 
 ## Antenne
 
-- **SMA-Buchse** (Amphenol 132289, Kantenmontage) an der linken Kante, direkt
-  neben RF_IN (Pad 2). SMA passt ohne Adapter an übliche L1/L2-Antennen
+- **SMA-Buchse** (Amphenol 132289, Kantenmontage) an der linken Schmalseite,
+  auf einer Linie mit RF_IN (Pad 2). SMA passt ohne Adapter an übliche L1/L2-Antennen
   (z. B. u-blox ANN-MB). Annahme: Antennenkabel mit SMA-Stecker vom Gehäusedeckel
   bzw. Dach. U.FL wäre kleiner, ist aber mechanisch empfindlich und hält im
   vibrierenden Mäher schlechter.
@@ -76,10 +78,11 @@ versorgt läuft die ganze Platine samt Antenne.
   (offenes ANT_DETECT meldet „Antenne angeschlossen“).
 - HF-Leitung: koplanar mit Masse auf In1, Breite 0,35 mm (50 Ω bei JLCPCB
   4 Lagen, 0,21 mm Prepreg, er ≈ 4,4; Annahme Aufbau JLC04161H-7628), Abstand zur
-  Massefläche 0,3 mm, Masse-Vias beidseits (je 4, an RF_IN direkt neben den GND-Pads 1 und 3).
+  Massefläche 0,3 mm, Masse-Vias beidseits (je 12, an RF_IN direkt neben den GND-Pads 1 und 3).
   Die HF-Bahn legt `make_nav_board.py` vorab als gerade, gesperrte Bahn von der
   Buchse zu RF_IN, mit kurzen Stichen zu ESD-Diode und Drossel. **Bei der Bestellung Lagenaufbau JLC04161H-7628 wählen**, sonst stimmt die Impedanz nicht. Die Strecke Buchse–RF_IN ist ca.
-  7 mm lang.
+  20 mm lang (der linke Schraubdom liegt dazwischen, der F9P sitzt daneben);
+  bei 50 Ω ist der Verlust darauf vernachlässigbar (unter 0,1 dB).
 
 ## Pufferzelle
 
@@ -103,13 +106,23 @@ ebenfalls, startet dann aber kalt. Die kleine Zelle überbrückt nur einige Tage
 
 ## Layout
 
-- **52 × 40 mm**, 4 Lagen (F.Cu Signale + GND, In1 durchgehend GND als
+- **86,5 × 33 mm**, 4 Lagen (F.Cu Signale + GND, In1 durchgehend GND als
   HF-Bezug ohne Leiterbahnen, In2 Signale + GND, B.Cu Signale + GND), 1,6 mm.
-  Ursprünglich waren ca. 40 × 30 mm geplant; mit USB-C, Pufferzelle und vier
-  M3-Löchern wurde sie etwas größer.
-- Vier **M3-Löcher** (nicht durchkontaktiert) in den Ecken, 45 × 33 mm
-  Lochabstand. Montage im Mäher vorne, weit weg von den Motorbrücken (Annahme;
-  die genaue Lage legt der Einbau fest).
+- Gehäuse: Hutschienengehäuse **Camdenboss CNMB/2** (2 TE, 36 mm breit). Die
+  Platine ist dort die liegende Platine A auf dem Boden (86,5 × 33 mm laut
+  Katalog). Maßzeichnung „CNMB-2-2“ (nur Link, nicht im Repo):
+  [Farnell 2341019.pdf](https://www.farnell.com/cad/2341019.pdf).
+- Zwei Bohrungen **Ø 3,7 mm** (nicht durchkontaktiert) diagonal auf den beiden
+  Schraubdomen im Gehäuseboden: laut Zeichnung (Ansicht BASE) mittig, **50 mm
+  längs und 21 mm quer** auseinander, also bei (−25 / −10,5) und (+25 / +10,5) mm
+  von der Platinenmitte (links oben und rechts unten, Bestückungsseite von oben).
+  Befestigung mit Blechschrauben Nr. 6 × 1/4" (Ø 3,5 mm, Camdenboss CNMB/S); die
+  Dome haben ein Ø-3-mm-Kernloch. Rundum 4 mm um die Bohrung ist frei.
+- Kanten: links (Schmalseite) die SMA-Buchse, rechts der liegende Host-Stecker
+  J1 (oben) und die USB-C-Buchse (Mitte), beide bündig mit der Kante. Die
+  Schmalseiten liegen unter den Klemmenbereichen des Gehäuses; die Löcher in den
+  Gehäusewänden für SMA, Stecker und USB-C werden von Hand gebohrt bzw. gefeilt.
+  Zwischen Platinenkante und Gehäuse-Außenmaß (90 mm) sind je ca. 1,75 mm.
 - Massefeld unter dem F9P: alle 48 inneren GND-Pads sind über die Fläche
   verbunden, 24 Vias dazwischen zu den inneren Lagen.
 - Jedes GND-Pad außerhalb des F9P bekommt vor dem Routing per Skript einen
@@ -136,7 +149,8 @@ ebenfalls, startet dann aber kalt. Die kleine Zelle überbrückt nur einige Tage
 
 ## Offene Punkte
 
-- [ ] Einbauort und Befestigung im Mäher (Lochbild anpassen, sobald bekannt)
+- [ ] Wandausschnitte im CNMB/2 für SMA, J1 und USB-C am Muster anzeichnen
+      (Lage aus dem Layout; Höhe der Platine laut Zeichnung 10,5 mm über dem Boden)
 - [ ] Antennentyp bestätigen (aktiv, 3,3 V, SMA)
 - [ ] LCSC-Nummern für ZED-F9P, SMA-Buchse, MS621FE, PESD0402-140, LQG15HS47NJ02,
       BAT54WS, LEDs ergänzen (bisher nur sichere Basisteile)

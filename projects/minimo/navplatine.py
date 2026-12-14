@@ -8,7 +8,8 @@ und dient unverändert auch als RTK-Basis an J9 der Wetterstation.
 Konzept und Annahmen: docs/navplatine.md.
 
 Blöcke:
-- Stecker J1 (Micro-Fit 3.0 2x2, stehend, wie J10 der Hauptplatine):
+- Stecker J1 (Micro-Fit 3.0 2x2, liegend 43045-0400, Öffnung zur Platinenkante;
+  gleiche Belegung und gleicher Kabelstecker wie J10 der Hauptplatine):
   1 +5 V, 2 TX Host -> F9P (UART1 RXD), 3 GND, 4 RX Host <- F9P (UART1 TXD).
   ESD-Schutz (USBLC6-2SC6) direkt am Stecker, Serienwiderstände in beiden
   Datenleitungen.
@@ -79,7 +80,7 @@ LCSC = {
     ("PESD0402-140", "Diode_SMD:D_0402_1005Metric"): "C10662",
     ("47nH LQG15HS47NJ02", "Inductor_SMD:L_0402_1005Metric"): "C97998",
     ("SMA (Antenne)", "Connector_Coaxial:SMA_Amphenol_132289_EdgeMount"): "C3172723",
-    ("Host (J10/J9)", "Connector_Molex:Molex_Micro-Fit_3.0_43045-0412_2x02_P3.00mm_Vertical"): "C277721",
+    ("Host (J10/J9)", "Connector_Molex:Molex_Micro-Fit_3.0_43045-0400_2x02_P3.00mm_Horizontal"): "C122413",
 }
 
 
@@ -129,7 +130,7 @@ def build():
     host_tx, host_rx = Net("HOST_TX"), Net("HOST_RX")    # Sicht des Hosts
     rxd1, txd1 = Net("F9P_RXD1"), Net("F9P_TXD1")
     j = part("Connector_Generic", "Conn_02x02_Odd_Even", "j_host", "Host (J10/J9)",
-             "Connector_Molex:Molex_Micro-Fit_3.0_43045-0412_2x02_P3.00mm_Vertical")
+             "Connector_Molex:Molex_Micro-Fit_3.0_43045-0400_2x02_P3.00mm_Horizontal")
     j[1] += v5_in
     j[2] += host_tx
     j[3] += gnd
@@ -267,9 +268,11 @@ def build():
         if pin.name == "Reserved":
             pin += NC
 
-    for i in range(1, 5):
-        Part("Mechanical", "MountingHole", tag=f"hole{i}", value="M3",
-             footprint="MountingHole:MountingHole_3.2mm_M3")
+    # Zwei Bohrungen für die Schraubdome im Boden des Hutschienengehäuses
+    # Camdenboss CNMB/2 (Blechschraube Nr. 6 x 1/4", Ø 3,5 mm)
+    for i in range(1, 3):
+        Part("Mechanical", "MountingHole", tag=f"hole{i}", value="No.6",
+             footprint="MountingHole:MountingHole_3.7mm")
 
 
 # ---------------------------------------------------------------------------
@@ -321,8 +324,6 @@ LAYOUT = {
     "j_test":     g(132, 88, 0),
     "hole1":      g(150, 14, 0, "R"),
     "hole2":      g(150, 20, 0, "R"),
-    "hole3":      g(150, 26, 0, "R"),
-    "hole4":      g(150, 32, 0, "R"),
 }
 
 

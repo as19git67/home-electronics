@@ -51,7 +51,7 @@ Tabelle `LCSC` in `navplatine.py`, ergänzt am 14.12.2026: alle Teile außer
 | --- | --- | --- |
 | BT1 | Pufferzelle Seiko MS621FE (mit Lötfahnen) | bei LCSC nicht gefunden |
 | J4 | Lötpunkte UART2 | nur Pads |
-| H1–H4 | Bohrungen M3 | kein Bauteil |
+| H1, H2 | Bohrungen Ø 3,7 mm (Gehäusedome CNMB/2) | kein Bauteil |
 
 U1 ZED-F9P steht mit C5120257 (ZED-F9P-04B) in der Stückliste. Wer ein eigenes Modul
 einlötet, wählt U1 in der JLCPCB-Vorschau ab.
