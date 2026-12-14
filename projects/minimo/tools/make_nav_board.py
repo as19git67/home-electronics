@@ -8,9 +8,12 @@ Läuft mit dem Python von KiCad (Modul pcbnew), getestet mit KiCad 10:
     python3 tools/make_nav_board.py kicad/navplatine.net [--force]
 
 Koordinaten: mm, Ursprung = Platinenmitte, +y nach unten (KiCad).
-Links die SMA-Buchse (Kante), daneben der F9P (RF_IN links oben), rechts
-Stecker zum Host (oben), USB-C (rechte Kante), Versorgung und Pufferzelle,
-unten LEDs und die Lötpunkte. Kleinteile werden in feste Bereiche gepackt.
+Platine 86,5 x 33 mm = unterste Ebene (Boden) des Hutschienengehäuses
+Camdenboss CNMB/2, mit zwei Blechschrauben Nr. 6 auf die Schraubdome im Boden.
+Links (Schmalseite) die SMA-Buchse, daneben der F9P (RF_IN links oben),
+rechts (andere Schmalseite) der liegende Host-Stecker und die USB-C-Buchse,
+beide mit der Öffnung zur Kante. Dazwischen Versorgung, Pufferzelle, LEDs
+und die Lötpunkte. Kleinteile werden in feste Bereiche gepackt.
 """
 import json
 import math
@@ -29,57 +32,60 @@ PROJECT = "navplatine"
 FP_SYS = Path(os.environ.get("KICAD_FOOTPRINT_DIR", "/usr/share/kicad/footprints"))
 OX, OY = 100.0, 100.0          # Platinenmitte auf dem Blatt
 
-BOARD_W, BOARD_H, CORNER_R = 52.0, 40.0, 2.0
-HOLE_X, HOLE_Y = 22.5, 16.5    # M3-Löcher in den Ecken
+BOARD_W, BOARD_H, CORNER_R = 86.5, 33.0, 1.0   # CNMB/2, Platine A (Boden)
+# Schraubdome im Gehäuseboden, diagonal: laut Camdenboss-Zeichnung CNMB-2-2
+# (Ansicht BASE) 50 mm längs und 21 mm quer auseinander, mittig, Ø 3 im Dom
+HOLE_X, HOLE_Y = 25.0, 10.5
 
-U_X, U_Y = -5.8, 0.0           # ZED-F9P (17 x 22 mm), RF_IN = Pad 2 links oben
+U_X, U_Y = -12.0, 1.5          # ZED-F9P (17 x 22 mm), RF_IN = Pad 2 links oben
 RF_Y = U_Y - 6.05              # Höhe von RF_IN
 SMA_X = -BOARD_W / 2 + 2.54    # Footprint-Ursprung: 2,54 mm innerhalb der Kante
-LED_Y = 12.9
+BIAS_X = -30.0                 # Bias-T und ESD zwischen SMA und F9P
+J1_X = BOARD_W / 2 - 8.97      # Gehäusefront des liegenden Micro-Fit bündig mit der Kante
+LED_Y = 10.4
 
 # Feste Positionen: tag -> (x, y, Drehung)
 PLACE = {
     "gnss":      (U_X, U_Y, 0),
     "sma":       (SMA_X, RF_Y, 180),
     # HF-Pfad auf einer Linie: SMA -> RF_IN (ohne Koppel-C); Bias-T und ESD daneben
-    "esd_ant":   (-18.9, RF_Y - 1.6, 90),
-    "l_bias":    (-18.9, RF_Y + 1.6, 90),
-    "c_bias":    (-18.9, RF_Y + 4.9, 90),
-    "r_bias":    (-16.4, RF_Y + 5.5, 0),
-    # Host-Stecker oben rechts (stehend, Kabel von oben)
-    "j_host":    (10.5, -16.5, 0),
-    # USB-C an der rechten Kante (Öffnung nach rechts)
-    "usb":       (BOARD_W / 2 - 3.7, -1.0, 90),
+    "esd_ant":   (BIAS_X, RF_Y - 1.6, 90),
+    "l_bias":    (BIAS_X, RF_Y + 1.6, 90),
+    "c_bias":    (BIAS_X, RF_Y + 4.9, 90),
+    "r_bias":    (BIAS_X, RF_Y + 8.2, 90),
+    # Host-Stecker liegend an der rechten Schmalseite (Kabel durch die Gehäusewand)
+    "j_host":    (J1_X, -12.3, 270),
+    # USB-C an der rechten Schmalseite (Öffnung nach rechts)
+    "usb":       (BOARD_W / 2 - 3.7, 0.4, 90),
     # Abblockung direkt an VCC (Pads 33/34)
-    "c_vcc_hf":  (5.8, 0.4, 90),
-    "c_vcc":     (6.0, 3.8, 90),
-    # Pufferzelle unten rechts
-    "bt":        (14.0, 5.5, 90),
-    # Anzeigen (eine Reihe unter dem F9P) und Lötpunkte am unteren Rand
-    "r_led_pwr": (-15.0, LED_Y, 0),
-    "led_pwr":   (-11.8, LED_Y, 0),
-    "r_led_rtk": (-8.6, LED_Y, 180),
-    "led_rtk":   (-5.4, LED_Y, 180),
-    "r_led_tp":  (-2.2, LED_Y, 0),
-    "led_tp":    (1.0, LED_Y, 0),
-    "j_test":    (-15.5, 17.4, 90),
+    "c_vcc_hf":  (U_X + 11.6, U_Y + 0.4, 90),
+    "c_vcc":     (U_X + 11.8, U_Y + 3.8, 90),
+    # Pufferzelle oben in der Mitte
+    "bt":        (1.0, -14.5, 90),
+    # Anzeigen (eine Reihe rechts neben dem F9P) und Lötpunkte am unteren Rand
+    "r_led_pwr": (0.5, LED_Y, 0),
+    "led_pwr":   (3.7, LED_Y, 0),
+    "r_led_rtk": (6.9, LED_Y, 180),
+    "led_rtk":   (10.1, LED_Y, 180),
+    "r_led_tp":  (13.3, LED_Y, 0),
+    "led_tp":    (16.5, LED_Y, 0),
+    "j_test":    (-1.0, 13.9, 90),
     "hole1":     (-HOLE_X, -HOLE_Y, 0),
-    "hole2":     (HOLE_X, -HOLE_Y, 0),
-    "hole3":     (-HOLE_X, HOLE_Y, 0),
-    "hole4":     (HOLE_X, HOLE_Y, 0),
+    "hole2":     (HOLE_X, HOLE_Y, 0),
 }
 
 # Kleinteile werden in diese Bereiche gepackt (x0, y0, x1, y1), der Reihe nach
 GROUPS = [
-    # UART-Schutz über dem F9P (TXD/RXD liegen oben rechts am Modul)
-    (["r_rxd1", "r_txd1", "esd_host", "c_in", "d_in"], [(-12.0, -18.4, 5.8, -11.7)]),
-    # USB: Schutz, CC, V_USB-Regler zwischen F9P und Buchse
+    # Serienwiderstände über dem F9P (TXD/RXD oben rechts am Modul)
+    (["r_rxd1", "r_txd1"], [(-20.6, -14.8, -5.2, -10.1)]),
+    # ESD-Schutz und Eingangsdiode direkt am Host-Stecker
+    (["esd_host", "c_in", "d_in"], [(17.5, -14.8, 29.6, -5.4)]),
+    # USB: Schutz, CC, V_USB-Regler vor der Buchse
     (["esd_usb", "c_usb_in", "ldo_usb", "c_usb_out", "r_vusb", "r_cc1", "r_cc2"],
-     [(7.4, -9.0, 16.8, 4.0), (5.2, -9.0, 16.8, -1.6)]),
+     [(21.0, -4.6, 33.9, 6.4), (15.0, -4.6, 33.9, 6.4)]),
     # Versorgung und Pufferzelle
     (["ldo", "c_ldo_in", "c_ldo_out", "d_usb", "d_bckp", "r_bckp", "c_bckp"],
-     [(7.4, 4.6, 10.2, 14.4), (5.0, 15.0, 18.6, 19.4), (5.4, 6.0, 10.2, 14.4),
-      (17.9, 4.6, 25.4, 12.8)]),
+     [(5.2, -14.8, 17.0, -5.4), (1.4, -5.0, 14.6, 8.6), (-20.6, -14.8, -5.2, -10.1)]),
 ]
 
 # Jedes GND-Pad (außer am F9P, die hängen am Massefeld darunter) bekommt vor dem Routing einen
@@ -470,7 +476,9 @@ def main():
             add_via(board, gnd, U_X + 1.05 + 2.1 * i, U_Y + 1.05 + 2.1 * k)
     # Via-Zaun entlang der HF-Leitung (beidseits, 1 mm Abstand zur Mitte)
     # (u-blox: HF-Leitung beidseits mit Masse-Vias einfassen, RF_IN umgeben)
-    for x, d in ((-20.0, 1.4), (-17.6, 1.0), (-16.3, 1.0), (-14.9, 1.1)):
+    for x, d in ((SMA_X + 3.5, 1.4), (-35.6, 1.0), (-34.3, 1.0), (-33.0, 1.0), (-31.7, 1.0),
+                 (-28.4, 1.0), (-27.2, 1.0), (-26.0, 1.0), (-24.8, 1.0),
+                 (-23.6, 1.0), (-22.4, 1.0), (-21.2, 1.0)):
         for dy in (-d, d):
             add_via(board, gnd, x, RF_Y + dy)
 
@@ -491,7 +499,7 @@ def main():
     txt.SetText("minimo Nav (ZED-F9P)")
     txt.SetLayer(pcbnew.B_SilkS)
     txt.SetMirrored(True)
-    txt.SetPosition(pt(0.0, 0.0))
+    txt.SetPosition(pt(4.0, 0.0))
     txt.SetTextSize(pcbnew.VECTOR2I(mm(1.5), mm(1.5)))
     board.Add(txt)
 

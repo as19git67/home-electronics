@@ -8357,7 +8357,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_Molex:Molex_Micro-Fit_3.0_43045-0412_2x02_P3.00mm_Vertical"
+		(property "Footprint" "Connector_Molex:Molex_Micro-Fit_3.0_43045-0400_2x02_P3.00mm_Horizontal"
 			(at 35.56 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -8389,7 +8389,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C277721"
+		(property "LCSC" "C122413"
 			(at 35.56 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -9492,80 +9492,6 @@
 			(project "navplatine"
 				(path "/532ccd3c-d91c-5a1b-8ae8-1fd7f159f9ff"
 					(reference "#PWR25")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Mechanical:MountingHole")
-		(at 381 81.28 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "690e0bca-c539-503e-94e8-f1bdae15e1bd")
-		(property "Reference" "H4"
-			(at 382.27 80.01 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "M3"
-			(at 382.27 82.55 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
-			(at 381 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 381 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 381 81.28 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(instances
-			(project "navplatine"
-				(path "/532ccd3c-d91c-5a1b-8ae8-1fd7f159f9ff"
-					(reference "H4")
 					(unit 1)
 				)
 			)
@@ -11676,7 +11602,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "M3"
+		(property "Value" "No.6"
 			(at 382.27 52.07 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11687,7 +11613,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+		(property "Footprint" "MountingHole:MountingHole_3.7mm"
 			(at 381 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -12806,80 +12732,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Mechanical:MountingHole")
-		(at 381 66.04 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "d750546e-6d08-5b39-a261-1d6de840bbf1")
-		(property "Reference" "H3"
-			(at 382.27 64.77 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "M3"
-			(at 382.27 67.31 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
-			(at 381 66.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 381 66.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 381 66.04 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(instances
-			(project "navplatine"
-				(path "/532ccd3c-d91c-5a1b-8ae8-1fd7f159f9ff"
-					(reference "H3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:D_Schottky")
 		(at 254 45.72 0)
 		(unit 1)
@@ -13424,7 +13276,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "M3"
+		(property "Value" "No.6"
 			(at 382.27 36.83 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13435,7 +13287,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+		(property "Footprint" "MountingHole:MountingHole_3.7mm"
 			(at 381 35.56 0)
 			(hide yes)
 			(show_name no)
