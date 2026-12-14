@@ -6,7 +6,7 @@ erzeugt daraus die JLCPCB-Stückliste und die Bestückdaten. Gesucht am
 14.12.2026 über lcsc.com und jlcpcb.com. Lagerbestand und Basic/Extended
 ändern sich laufend: vor der Bestellung in der JLCPCB-Vorschau prüfen.
 
-Stand Hauptplatine: 252 von 269 Teilen mit LCSC-Nummer.
+Stand Hauptplatine: 257 von 272 Teilen mit LCSC-Nummer (L1, U1, U4, L3 geändert, siehe unten).
 
 ## Ohne LCSC-Nummer (selbst besorgen und von Hand löten)
 
@@ -18,9 +18,17 @@ Stand Hauptplatine: 252 von 269 Teilen mit LCSC-Nummer.
 | J5, J13, J14 | Stiftleisten 1x02, 1x05, 1x07 | bei Bedarf bestücken |
 | JP1–JP3 | Lötbrücken Hall 5 V/3,3 V | kein Bauteil |
 | BZ1 | Magnetsummer 3,6 V, 12 × 9,5 mm, RM 7,6 | kein passender 3,6-V-Typ gefunden (nur 3 V/5 V) |
-| L1 | 3,9 µH, I_sat ≥ 2,7 A, NR-40xx (z. B. NRS4018T3R9MDGJ) | bei LCSC nicht gefunden |
-| L3 | Bourns SRP7028A-6R8M | bei LCSC nicht gefunden |
 | R26 | Shunt 5 mΩ 1 W, Vishay WSK2512R0050FEA (Kelvin, 4 Pads) | bei LCSC nicht gefunden |
+
+## Änderungen vom 14.12.2026 (Teile nicht lieferbar)
+
+- U1: AP63200WU-7 (C2071868) statt AP63203WU-7. Gleiche Pinbelegung, aber einstellbar:
+  R1 196k (C22930), R2 62k (C23221), C 100 pF (C14858), Drossel L1 6,8 µH
+  ANR5040T6R8M (C7427137, 5 × 5 mm, größer als das frühere NR-40xx).
+- U4: LMR33640DDDA (C1852154, 1 MHz) statt LMR33640ADDA. L3 jetzt 3,3 µH
+  (Bourns SRP7028A-3R3M, C913186) statt 6,8 µH, Tabelle 9-2 im TI-Datenblatt.
+- Frequenz des 5-V-Wandlers 1 MHz: Erwärmung und Störungen am Prototyp prüfen.
+- Platine neu geroutet (0 offen).
 
 ## Abweichungen vom Schaltplanwert
 

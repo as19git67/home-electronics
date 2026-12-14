@@ -14,7 +14,7 @@ Blöcke:
 - Lader MPS MP2759A (nur Buck, FETs integriert): 5S, Ladeschluss 20,75 V,
   1,2 A, Eingangsstrom 0,9 A; Ladeende per Firmware über den Akkustrom
   (INA181 am 5-mOhm-Shunt), Abschalten über VLIM (docs/lader-mp2759.md)
-- 3,3 V dauernd (AP63203WU) für Mikrocontroller und Sensoren
+- 3,3 V dauernd (AP63200WU) für Mikrocontroller und Sensoren
 - 5,1 V / 4 A (LMR33640) für Pi und Nav-Platine, standardmäßig an,
   der Mikrocontroller kann sie abschalten (Pi nach dem Herunterfahren)
 - STM32G474VET6 (LQFP-100): FOC für drei Motoren, Sicherheit, Lader, IMU
@@ -254,9 +254,10 @@ def charger_mp2759(gnd, v3v3, dock_in, vbat, bat_prot, ctl):
 # 5 V für Pi und Nav-Platine
 # ---------------------------------------------------------------------------
 def supply_5v(vbat, v5, v3v3, gnd, pwr_off, pg):
-    """LMR33640ADDA, 400 kHz, 4 A. EN über Teiler an VBAT (an), der
+    """LMR33640DDDA, 1 MHz, 4 A (ADDA mit 400 kHz war nicht lieferbar; gleiche
+    Pinbelegung, nur L 3,3 statt 6,8 µH, Datenblatt Tabelle 9-2). EN über Teiler an VBAT (an), der
     Mikrocontroller schaltet über einen N-FET ab (High = aus)."""
-    u = Part("Regulator_Switching", "LMR33640ADDA", tag="u_5v", value="LMR33640ADDA")
+    u = Part("Regulator_Switching", "LMR33640ADDA", tag="u_5v", value="LMR33640DDDA")
     sw, bst, fb, en, vcc = (Net(f"BUCK5V_{n}") for n in ("SW", "BST", "FB", "EN", "VCC"))
     vcc.drive = POWER
     for pin in u["GND"]:
@@ -282,11 +283,11 @@ def supply_5v(vbat, v5, v3v3, gnd, pwr_off, pg):
     cap("c_5v_in_hf", "220nF 50V")[1, 2] += vbat, gnd
     cap("c_5v_bst", "100nF")[1, 2] += bst, sw
     cap("c_5v_vcc", "1uF")[1, 2] += vcc, gnd
-    Part("Device", "L", tag="l_5v", value="6.8uH Isat>=7A", footprint=FP_L_7028)[1, 2] += sw, v5
+    Part("Device", "L", tag="l_5v", value="3.3uH Isat>=6A", footprint=FP_L_7028)[1, 2] += sw, v5
     # FB: 1,0 V x (1 + 100k/24,3k) = 5,12 V (Reserve für Kabel und Steckverbinder)
     res("r_5v_fb1", "100k")[1, 2] += v5, fb
     res("r_5v_fb2", "24.3k")[1, 2] += fb, gnd
-    # Datenblatt Tabelle 9-2 (5 V, 400 kHz): 4 x 22 µF, mind. 16 V
+    # Datenblatt Tabelle 9-2 (5 V, 1 MHz): 3 x 22 µF (mind. 2), mind. 16 V; wir haben 4
     for i in range(1, 5):
         cap(f"c_5v_out{i}", "22uF 16V", "Capacitor_SMD:C_1206_3216Metric")[1, 2] += v5, gnd
     Part("Device", "C_Polarized", tag="c_5v_bulk", value="220uF 10V",
@@ -816,6 +817,7 @@ _SOT23 = "Package_TO_SOT_SMD:SOT-23"
 _SOD123 = "Diode_SMD:D_SOD-123"
 LCSC = {
     # Widerstände 0603
+    ("196k", _R): "C22930", ("62k", _R): "C23221",
     ("33", _R): "C23140", ("47", _R): "C23182", ("100", _R): "C22775",
     ("330", _R): "C23138", ("1k", _R): "C21190", ("4.7k", _R): "C23162",
     ("5.1k", _R): "C23186", ("10k", _R): "C25804", ("12k", _R): "C22790",
@@ -827,7 +829,7 @@ LCSC = {
     ("3.3k 1/4W", "Resistor_SMD:R_1206_3216Metric"): "C26032",
     ("20m 1% (LVK12)", FP_SHUNT_1206): "C3954451",          # LVK12R020CER (0,25 %)
     # Kondensatoren
-    ("22pF", _C): "C1653", ("1nF", _C): "C1588", ("10nF 50V", _C): "C57112",
+    ("22pF", _C): "C1653", ("100pF", _C): "C14858", ("1nF", _C): "C1588", ("10nF 50V", _C): "C57112",
     ("47nF 100V X7R", _C): "C43254", ("100nF", _C): "C14663",
     ("100nF 50V", _C): "C14663", ("220nF 50V", _C): "C64705",
     ("1uF", _C): "C15849", ("1uF 10V X7R", _C): "C15849", ("1uF 16V", _C): "C15849",   # Basic, 50 V X5R
@@ -843,8 +845,8 @@ LCSC = {
     ("STM32G474VET6", "Package_QFP:LQFP-100_14x14mm_P0.5mm"): "C431632",
     ("DRV8316CTRGFR", "esp-hardware:Texas_RGF0040E_VQFN-40-1EP_5x7mm_P0.5mm_EP3.52x5.52mm"): "C6602057",
     ("MP2759AGQ", FP_MP2759): "C3682898",                    # MP2759AGQ-0000-Z
-    ("LMR33640ADDA", "Package_SO:Texas_HSOP-8-1EP_3.9x4.9mm_P1.27mm_ThermalVias"): "C2836966",
-    ("AP63203WU", "Package_TO_SOT_SMD:TSOT-23-6"): "C780769",
+    ("LMR33640DDDA", "Package_SO:Texas_HSOP-8-1EP_3.9x4.9mm_P1.27mm_ThermalVias"): "C1852154",
+    ("AP63200WU", "Package_TO_SOT_SMD:TSOT-23-6"): "C2071868",
     ("LSM6DS3TR-C", "Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y"): "C967633",
     ("MAX98357AETE+", "Package_DFN_QFN:TQFN-16-1EP_3x3mm_P0.5mm_EP1.23x1.23mm"): "C910544",
     ("INA181A3", "Package_TO_SOT_SMD:SOT-23-6"): "C2652255",
@@ -864,6 +866,8 @@ LCSC = {
     ("BLM18PG221SN1 (220R, 1,4 A)", "Inductor_SMD:L_0603_1608Metric"): "C80165",
     ("47uH", "Inductor_SMD:L_Taiyo-Yuden_NR-40xx"): "C222886",  # NRS4018T470MDGJ
     ("10uH Isat>5A", FP_L_7028): "C2687402",                  # SRP7028A-100M
+    ("3.3uH Isat>=6A", FP_L_7028): "C913186",                 # SRP7028A-3R3M
+    ("6.8uH Isat>=2.7A", "Inductor_SMD:L_Taiyo-Yuden_NR-50xx"): "C7427137",  # ANR5040T6R8M 5x5
     ("0.5A", "Fuse:Fuse_1206_3216Metric"): "C2692000",
     ("10A Mini-Flachsicherung", "Fuse:Fuseholder_Blade_Mini_Keystone_3568"): "C5249699",
     # Steckverbinder
@@ -914,12 +918,12 @@ for _n, _t in tp.CHANNELS:
 # Akku, 3,3 V, Akkumessung (oben Mitte, wie Testplatine)
 for t in ("j_bat", "fuse", "q_rev", "z_rev", "r_rev_gate", "tvs", "c_bulk",
           "c_3v3_in", "c_3v3_in_hf", "u_3v3", "c_3v3_bst", "l_3v3", "c_3v3_out1",
-          "c_3v3_out2", "r_vbat_hi", "r_vbat_lo", "c_vbat", "r_ntc_pu", "c_ntc",
+          "c_3v3_out2", "r_3v3_fb1", "r_3v3_fb2", "c_3v3_ff", "r_vbat_hi", "r_vbat_lo", "c_vbat", "r_ntc_pu", "c_ntc",
           "r_id_pu", "c_id"):
     LAYOUT[t] = tp.LAYOUT[t]
 LAYOUT["c_bulk_sys"] = g(204, 16, 0)
 note(120, 6, "Akku 5S (15-21 V): Sicherung, Verpolschutz, TVS -> BAT_PROT")
-note(120, 25, "3,3 V dauernd (AP63203WU)")
+note(120, 25, "3,3 V dauernd (AP63200WU)")
 note(120, 43, "Akku: Spannung, NTC, Kennwiderstand")
 
 # Mikrocontroller (Mitte)
