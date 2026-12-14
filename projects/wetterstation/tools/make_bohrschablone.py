@@ -19,11 +19,14 @@ o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W + 20:g}mm" height="{H +
      "<title>Bohrschablone Zustands-LEDs, Maßstab 1:1 (Draufsicht, Bestückungsseite)</title>",
      f'<text x="0" y="-12" font-size="3.5" {F}>Bohrschablone Zustands-LEDs (Bewässerung) – 1:1 drucken, '
      "Lichtleiter 3 mm</text>",
-     f'<text x="0" y="-7" font-size="2.5" {F}>Rahmen = Platinenkontur {W:g} × {H:g} mm, gestrichelt = '
-     "Gehäuse innen (+0,5 mm). Oben = Sensor-Stecker. Prüfmaß: Balken unten = 50 mm.</text>",
+     f'<text x="0" y="-7" font-size="2.5" {F}>Rahmen = Platinenkontur {W:g} × {H:g} mm, Strichpunkt = '
+     "Gehäusemitte (CNMB/6), gestrichelt = Deckelbereich 45 mm. Oben = Sensor-Stecker. "
+     "Prüfmaß: Balken unten = 50 mm.</text>",
      f'<rect x="0" y="0" width="{W:g}" height="{H:g}" rx="2" fill="none" stroke="black" stroke-width="0.2"/>',
-     f'<rect x="-0.5" y="-0.5" width="{W + 1:g}" height="{H + 1:g}" rx="2.5" fill="none" stroke="gray" '
-     'stroke-width="0.1" stroke-dasharray="1 1"/>']
+     f'<path d="M{W / 2:g} -3V{H + 3:g}M-3 {H / 2:g}H{W + 3:g}" stroke="gray" stroke-width="0.15" '
+     'stroke-dasharray="4 1 1 1"/>',
+     f'<path d="M0 {H / 2 - 22.5:g}H{W:g}M0 {H / 2 + 22.5:g}H{W:g}" stroke="gray" stroke-width="0.1" '
+     'stroke-dasharray="1 1"/>']
 cy = y + H / 2
 for i, name in enumerate(NAMES):
     cx = x0 + pitch * i + W / 2
@@ -32,8 +35,8 @@ for i, name in enumerate(NAMES):
              'stroke="black" stroke-width="0.1"/>')
     o.append(f'<text x="{cx:g}" y="{cy + 5:g}" font-size="2" text-anchor="middle" {F}>{name}</text>')
     o.append(f'<text x="{cx:g}" y="{cy + 7.5:g}" font-size="1.6" text-anchor="middle" {F}>{cx:.1f}</text>')
-o.append(f'<text x="2" y="{cy - 4:g}" font-size="2" {F}>Mitten {cy:.1f} mm von oben, '
-         f'Abstand {pitch:g} mm (Zahlen: mm von links)</text>')
+o.append(f'<text x="2" y="{cy - 4:g}" font-size="2" {F}>Mitten {cy:.1f} mm von oben '
+         f'({H / 2 - cy:.1f} mm über der Gehäusemitte), Abstand {pitch:g} mm (Zahlen: mm von links)</text>')
 o.append(f'<path d="M0 {H + 5:g}h50" stroke="black" stroke-width="0.4"/>'
          f'<text x="52" y="{H + 6:g}" font-size="2.5" {F}>50 mm</text>')
 o.append("</svg>")

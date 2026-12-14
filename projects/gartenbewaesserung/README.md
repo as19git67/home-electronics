@@ -74,7 +74,8 @@ Trafo 24 V AC ── J15 ── F 2 A träge ── je Ventil F 0,5 A flink ─�
 ## Stecker (Molex Micro-Fit 3.0, rechtwinklig)
 
 Zusätzlich zu den Steckern der Wetterstation (Belegung dort). J10, J11, J13,
-J14 und J15 sitzen an der Unterkante neben J1, J12 oben zwischen J6 und J7.
+J14 und J15 sitzen an der Unterkante neben J1 (J11, J15, J14 rechts vom
+Mittelsteg des Gehäuses CNMB/6), J12 oben zwischen J6 und J7.
 Die Programmierleiste J2 sitzt dafür etwa 12 mm von der Unterkante entfernt
 über J14, J3 rechts unten.
 
