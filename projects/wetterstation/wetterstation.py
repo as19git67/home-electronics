@@ -809,31 +809,77 @@ def build_sensorkopf():
     sht["SCL"] += scl
     c = cap("c_sht", "100nF")
     c[1, 2] += v3v3, gnd
+    assign_lcsc()
 
 
 # ---------------------------------------------------------------------------
-# LCSC-Teilenummern (JLCPCB), nur sicher zugeordnete; Rest siehe README
+# LCSC-Teilenummern (JLCPCB-Bestückung), gesucht 2026-12-14 über lcsc.com.
+# Schlüssel: (Wert, Footprint). Ohne Eintrag: Stiftleisten, Befestigungslöcher,
+# Shunt 120 Ohm 0,1 % (2512, bei LCSC nicht lieferbar), SHT45-AD1F (bei LCSC
+# nicht geführt), Klemme des Windkopfs – siehe docs/bestueckung-jlcpcb.md.
+# Werte der Variante „Bewaesserung“ (3 A, SMBJ28CA) stehen bei VARIANTS.
 # ---------------------------------------------------------------------------
 _SOT23_5 = "Package_TO_SOT_SMD:SOT-23-5"
+_MF = "Connector_Molex:Molex_Micro-Fit_3.0_"
+_MF2X1 = _MF + "43045-0200_2x01_P3.00mm_Horizontal"
+_MF2X2 = _MF + "43045-0400_2x02_P3.00mm_Horizontal"
 LCSC = {
+    # Widerstände
     ("100R", FP_R0603): "C22775",
-    ("390R", FP_R0603): "C23151",
+    ("330R", FP_R0603): "C23138",
+    ("680R", FP_R0603): "C23228",
     ("1k", FP_R0603): "C21190",
+    ("2k2", FP_R0603): "C4190",
     ("4k7", FP_R0603): "C23162",
     ("10k", FP_R0603): "C25804",
     ("100k", FP_R0603): "C25803",
+    ("0R", FP_R1206): "C19290",
+    # Kondensatoren
     ("100nF", FP_C0603): "C14663",
     ("1uF", FP_C0603): "C15849",
-    ("47uF 16V X5R", FP_C1210): "C2961286",
-    ("2k2", FP_R0603): "C4190",
     ("10uF", FP_C0805): "C15850",
     ("22uF", FP_C0805): "C45783",
+    ("2.2uF 50V", FP_C1206): "C50254",
+    ("10uF 50V", FP_C1210): "C138687",
+    ("47uF 16V X5R", FP_C1210): "C2961286",
+    # Halbleiter
+    ("ESP32-WROOM-32UE-N4", "esp-hardware:ESP32-WROOM-32UE_Via0.3"): "C701344",
     ("AP7361C-33E", "Package_TO_SOT_SMD:SOT-223-3_TabPin2"): "C500795",
-    ("AP2112K-3.3", _SOT23_5): "C51118",
-    ("ESP32-WROOM-32E-N4", "esp-hardware:ESP32-WROOM-32E_Antenne_kompakt"): "C701341",
-    ("SS34", "Diode_SMD:D_SMA"): "C8678",
+    ("LMR16006YQ5", "Package_TO_SOT_SMD:SOT-23-6"): "C962072",   # LMR16006YQ5DDCRQ1
     ("ADS1115", "Package_SO:TSSOP-10_3x3mm_P0.5mm"): "C37593",
+    ("BMP390", "esp-hardware:Bosch_BMP390_LGA-10_2x2mm"): "C5124834",
+    ("74LVC2G17", "Package_TO_SOT_SMD:SOT-363_SC-70-6"): "C80500",  # 74LVC2G17GW,125
+    ("74AHCT1G125", _SOT23_5): "C12494",                      # 74AHCT1G125GV,125
+    ("ULN2003A", "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm"): "C7512",  # ULN2003ADR
+    ("CPC1019N", "Package_SO:SOP-4_3.8x4.1mm_P2.54mm"): "C1854946",  # CPC1019NTR
+    ("DMN6075S", "Package_TO_SOT_SMD:SOT-23"): "C155242",       # DMN6075S-7
     ("PRTR5V0U2X", "Package_TO_SOT_SMD:SOT-143"): "C12333",
+    ("PESD5V0S1BA", "Diode_SMD:D_SOD-323"): "C19224",
+    ("SS34", "Diode_SMD:D_SMA"): "C8678",
+    ("B360", "Diode_SMD:D_SMA"): "C94193",                     # B360A-13-F
+    ("SMAJ40CA", "Diode_SMD:D_SMA"): "C223989",
+    ("SMBJ5.0CA", "Diode_SMD:D_SMB"): "C83323",
+    ("grün", "LED_SMD:LED_0603_1608Metric"): "C12624",
+    **{(f"grün {n}", "LED_SMD:LED_0805_2012Metric"): "C2297"   # KT-0805G
+       for n in ("DC", "AC1", "AC2", "AC3", "AC4", "Trafo")},
+    ("VEML7700-TT", "esp-hardware:Vishay_VEML7700-TT"): "C1850416",
+    # Induktivitäten, Sicherungen
+    ("BLM18PG221SN1", "Inductor_SMD:L_0603_1608Metric"): "C80165",
+    ("6.8uH Isat>=1.6A", "Inductor_SMD:L_Changjiang_FNR5040S"): "C167965",  # FNR5040S6R8MT
+    ("1A", FP_1206_FUSE): "C151135",                           # 0466001.NRHF, 63 V
+    ("2A träge", FP_1206_FUSE): "C99538",                      # 0437002.WR
+    ("0,5A flink", FP_1206_FUSE): "C151133",                   # 0466.500NRHF
+    ("PTC 50mA", FP_1206_FUSE): "C315892",                     # 1206L005/60WR
+    ("PTC 100mA", FP_1206_FUSE): "C2153714",                   # 1206L010/60WR
+    ("PTC 200mA", FP_1206_FUSE): "C207035",                    # 1206L020YR, 24 V
+    # Steckverbinder Micro-Fit 3.0 (THT, liegend)
+    ("5V/24V DC", _MF + "43650-0200_1x02_P3.00mm_Horizontal"): "C17257630",  # 43650-0202
+    **{(v, _MF2X1): "C587558" for v in (                       # 43045-0202
+        "Windmesser", "Regenwippe", "Ausgang 24V", "4-20mA", "Trafo 24VAC")},
+    **{(v, _MF2X2): "C587568" for v in (                       # 43045-0402
+        "Sensorkopf", "SMT50", "Windkopf", "GNSS F9P", "1-Wire")},
+    ("Relais 24V", _MF + "43045-0600_2x03_P3.00mm_Horizontal"): "C587577",   # 43045-0602
+    ("Ventile 24VAC", _MF + "43045-0800_2x04_P3.00mm_Horizontal"): "C505074",  # 43045-0802
 }
 
 
@@ -1027,8 +1073,8 @@ VARIANTS = {
     "Bewaesserung": {
         **{t: {"dnp": False} for t in IRRIGATION_ONLY},
         **{t: {"dnp": True} for t in WEATHER_ONLY},
-        "f_in": {"Value": "3A"},
-        "tvs_in": {"Value": "SMBJ28CA"},
+        "f_in": {"Value": "3A", "LCSC": "C14165"},           # 0466003.NRHF, 32 V
+        "tvs_in": {"Value": "SMBJ28CA", "LCSC": "C133664"},
     },
 }
 
