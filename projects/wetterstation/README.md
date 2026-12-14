@@ -147,6 +147,8 @@ Rundsteckverbinder an (empfohlen Weipu SP13 mit je eigener Polzahl,
 alternativ Binder M12/M8; GNSS-Antenne SMA, Druckausgleichselement):
 Teile, Artikelnummern und Pinbelegung in
 [`docs/aussensteckverbinder.md`](docs/aussensteckverbinder.md).
+Wie alles im RK-Verteiler zusammengesteckt wird (Netzteil, Hauptplatine,
+Nav-Platine, Einbaubuchsen): [`docs/anschlussplan.md`](docs/anschlussplan.md).
 
 Footprints aus der KiCad-Bibliothek `Connector_Molex` (43650-0200, 43045-0200,
 43045-0400; die bestellten Varianten unterscheiden sich nur in der
