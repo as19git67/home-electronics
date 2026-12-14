@@ -20122,7 +20122,7 @@
 		(layer "F.Cu")
 		(uuid "6a441c0f-eeb2-47d9-8a0c-d3709a7c4493")
 		(at 214.35 81.7 90)
-		(descr "Molex Easy-On 52807-1610, FFC/FPC 1,00 mm, 16-polig, liegend (90 Grad), Non-ZIF, Kontakte oben, THT mit gekroepften Pins in zwei versetzten Reihen (Reihenabstand 2,0 mm, Raster je Reihe 2,0 mm). Pin- und Gehaeuselage aus dem Molex-3D-Modell 528071610.stp abgeleitet: Pin 1 vordere Reihe, Steckoeffnung Richtung +Y (Gehaeusekante 4,53 mm vor Pin 1), Gehaeuse 19,0 x 6,7 mm. Bohrung 0,8 mm (Pin 0,45 x 0,2 mm, Knick 0,45 mm, ANNAHME, Molex-Zeichnung SD-52807-xx10 nicht geprueft). Teil: https://www.molex.com/en-us/products/part-detail/528071610")
+		(descr "Molex Easy-On 52807-1610, FFC/FPC 1,00 mm, 16-polig, liegend (90 Grad), Non-ZIF, Kontakte oben, THT mit gekroepften Pins in zwei versetzten Reihen (Reihenabstand 2,0 mm, Raster je Reihe 2,0 mm). Pin- und Gehaeuselage aus dem Molex-3D-Modell 528071610.stp abgeleitet: Pin 1 vordere Reihe, Steckoeffnung Richtung +Y (Gehaeusekante 4,53 mm vor Pin 1), Gehaeuse 19,0 x 6,7 mm. Bohrung 0,7 mm laut Molex-Zeichnung SD-52807-xx10 (empfohlenes Lochbild, Platine 1,6 mm). Teil: https://www.molex.com/en-us/products/part-detail/528071610")
 		(tags "FFC FPC 1.00mm Molex 52807 Easy-On right angle")
 		(property "Reference" "J2"
 			(at 7.5 -3.4 90)
@@ -20288,7 +20288,7 @@
 		(pad "1" thru_hole rect
 			(at 0 0 90)
 			(size 1.25 1.25)
-			(drill 0.8)
+			(drill 0.7)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "GND")
@@ -20297,7 +20297,7 @@
 		(pad "2" thru_hole circle
 			(at 1 -2 90)
 			(size 1.25 1.25)
-			(drill 0.8)
+			(drill 0.7)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/PWR_RAW")
@@ -20306,7 +20306,7 @@
 		(pad "3" thru_hole circle
 			(at 2 0 90)
 			(size 1.25 1.25)
-			(drill 0.8)
+			(drill 0.7)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "GND")
@@ -20315,7 +20315,7 @@
 		(pad "4" thru_hole circle
 			(at 3 -2 90)
 			(size 1.25 1.25)
-			(drill 0.8)
+			(drill 0.7)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/PWR_RAW")
@@ -20324,7 +20324,7 @@
 		(pad "5" thru_hole circle
 			(at 4 0 90)
 			(size 1.25 1.25)
-			(drill 0.8)
+			(drill 0.7)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/LED_POWER_A")
@@ -20333,7 +20333,7 @@
 		(pad "6" thru_hole circle
 			(at 5 -2 90)
 			(size 1.25 1.25)
-			(drill 0.8)
+			(drill 0.7)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "GND")
@@ -20342,7 +20342,7 @@
 		(pad "7" thru_hole circle
 			(at 6 0 90)
 			(size 1.25 1.25)
-			(drill 0.8)
+			(drill 0.7)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/KEY_START_RAW")
@@ -20351,7 +20351,7 @@
 		(pad "8" thru_hole circle
 			(at 7 -2 90)
 			(size 1.25 1.25)
-			(drill 0.8)
+			(drill 0.7)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/LED_START_A")
@@ -20360,7 +20360,7 @@
 		(pad "9" thru_hole circle
 			(at 8 0 90)
 			(size 1.25 1.25)
-			(drill 0.8)
+			(drill 0.7)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/KEY_OK_RAW")
@@ -20369,7 +20369,7 @@
 		(pad "10" thru_hole circle
 			(at 9 -2 90)
 			(size 1.25 1.25)
-			(drill 0.8)
+			(drill 0.7)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/LED_OK_A")
@@ -20378,7 +20378,7 @@
 		(pad "11" thru_hole circle
 			(at 10 0 90)
 			(size 1.25 1.25)
-			(drill 0.8)
+			(drill 0.7)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/KEY_KALENDER_RAW")
@@ -20387,7 +20387,7 @@
 		(pad "12" thru_hole circle
 			(at 11 -2 90)
 			(size 1.25 1.25)
-			(drill 0.8)
+			(drill 0.7)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/LED_KALENDER_A")
@@ -20396,7 +20396,7 @@
 		(pad "13" thru_hole circle
 			(at 12 0 90)
 			(size 1.25 1.25)
-			(drill 0.8)
+			(drill 0.7)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/KEY_HOME_RAW")
@@ -20405,7 +20405,7 @@
 		(pad "14" thru_hole circle
 			(at 13 -2 90)
 			(size 1.25 1.25)
-			(drill 0.8)
+			(drill 0.7)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/LED_HOME_A")
@@ -20414,7 +20414,7 @@
 		(pad "15" thru_hole circle
 			(at 14 0 90)
 			(size 1.25 1.25)
-			(drill 0.8)
+			(drill 0.7)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(J2-Pin_15-Pad15)")
@@ -20423,7 +20423,7 @@
 		(pad "16" thru_hole circle
 			(at 15 -2 90)
 			(size 1.25 1.25)
-			(drill 0.8)
+			(drill 0.7)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(J2-Pin_16-Pad16)")
