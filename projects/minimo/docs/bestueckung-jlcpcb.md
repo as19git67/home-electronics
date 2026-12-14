@@ -25,10 +25,12 @@ Stand Hauptplatine: 252 von 269 Teilen mit LCSC-Nummer.
 ## Abweichungen vom Schaltplanwert
 
 - R16 (20 mΩ LVK12): LVK12R020**C**ER, 0,25 % statt 1 %.
-- 1 µF 10 V X7R: CL10B105KO8NNNC (16 V).
+- 1 µF 16 V (C31, C46, C61) und 1 µF 10 V X7R (C33, C48, C63): CL10A105KB8NNNC (C15849, 50 V X5R, Basic) statt CL10B105KO8NNNC (Extended).
+- 22 µF 16 V 1206 (C26–C29): CL31A226KAHNNNE (C12891, 25 V X5R, Basic).
+- 220 µF Elko C30: RVT1C221M0607 (C3342, 16 V statt 10 V, 6,3 × 7,7 mm), weil C59929 nicht lieferbar war.
 - 470 µF 35 V (C1, C11): JIERR ERG35V470M10X13, 10 × 13 mm. Höhe unter der
   Schale prüfen.
-- Pi-Buchse J9: einfache 2x20-Buchsenleiste 2,54 mm (C50982), Höhe ca. 8,5 mm.
+- Pi-Buchse J9: 2x20-Buchsenleiste 2,54 mm, BOOMELE 2.54-2*20P (C5124634, 8,5 mm hoch; C50982 war nicht lieferbar).
 - U2 MP2759A: C3682898 ist **MP2759AGQ-0000-Z**, die gewünschte OTP-Variante
   (4,15 V/Zelle).
 
