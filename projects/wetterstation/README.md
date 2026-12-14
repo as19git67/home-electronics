@@ -79,8 +79,7 @@ Nacharbeiten** in KiCad.
   WLAN-Antenne (2,4 GHz, z. B. Stabantenne außen am Verteiler über ein
   kurzes U.FL-auf-SMA/RP-SMA-Pigtail). Footprint
   `esp-hardware:ESP32-WROOM-32UE_Via0.3` (KiCad-Footprint
-  `RF_Module:ESP32-WROOM-32UE`, Wärmevias auf 0,3 mm aufgebohrt); gleiche Pinbelegung wie der 32E, eine
-  LCSC-Nummer ist noch nicht hinterlegt.
+  `RF_Module:ESP32-WROOM-32UE`, Wärmevias auf 0,3 mm aufgebohrt); gleiche Pinbelegung wie der 32E, LCSC C701344.
 - Vier M3-Löcher für die Schraubdome (Ø 3 mm, außen Ø 4,8 mm): H1/H2 7 mm vom
   linken / 16 mm vom unteren und 7 mm vom rechten / 16 mm vom oberen Rand
   der Innenwand, H3/H4 dieselben Maße gespiegelt (andere Diagonale). Ohne
@@ -302,11 +301,9 @@ Hunderte Meter, damit ist die RTK-Lösung schnell und stabil.
 
 ## Bauteile
 
-LCSC-Nummern stehen im Code (`LCSC = {...}`) nur, wo sie sicher sind
-(Widerstände/Kondensatoren aus der Basic-Liste, AP7361C, AP2112K, ESP32,
-SS34, ADS1115, PRTR5V0U2X). Noch zu ergänzen: BMP390, 74LVC2G17GW,
-SHT45-AD1F, SMBJ5.0CA, Sicherung und PTCs (1206), VEML7700-TT.
-Ebenso der PTC 200 mA (J9).
+LCSC-Nummern stehen im Code (`LCSC = {...}`) für alle Teile außer
+Stiftleisten, Shunt R22 (120 Ω 0,1 %) und SHT45; Liste und Hinweise in
+[`docs/bestueckung-jlcpcb.md`](docs/bestueckung-jlcpcb.md).
 Bedrahtet bzw. von Hand: Micro-Fit-Leisten (Hauptplatine), Schraubklemmen
 (Windkopf), Stiftleisten. ADS1115-Eingang AIN3 und GPIO27 sind frei.
 
