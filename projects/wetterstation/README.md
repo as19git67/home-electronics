@@ -142,6 +142,12 @@ und Pin 3 (GND), rechts Pin 2 und Pin 4:
 J10–J15 gehören zur Gartenbewässerung (bei der Wetterstation unbestückt),
 Belegung im [README der Bewässerung](../gartenbewaesserung/README.md).
 
+**Außen am Verteiler** kommen die Sensoren über wasserdichte
+Rundsteckverbinder an (empfohlen Weipu SP13 mit je eigener Polzahl,
+alternativ Binder M12/M8; GNSS-Antenne SMA, Druckausgleichselement):
+Teile, Artikelnummern und Pinbelegung in
+[`docs/aussensteckverbinder.md`](docs/aussensteckverbinder.md).
+
 Footprints aus der KiCad-Bibliothek `Connector_Molex` (43650-0200, 43045-0200,
 43045-0400; die bestellten Varianten unterscheiden sich nur in der
 Oberfläche bzw. sind laut Bibliothek kompatibel – vor der Bestellung im
@@ -250,7 +256,8 @@ kleinen **Sensorkopf** in einem belüfteten Strahlungsschutz
 
 Luftdruck misst der **BMP390** auf der Hauptplatine (I²C 0x76, relativ
 ±0,03 hPa): Druck hängt nicht von der Gehäusewärme ab, der Sensor misst also
-auch im Verteiler richtig. Eigener Footprint
+auch im Verteiler richtig, wenn dieser ein Druckausgleichselement hat
+(siehe [`docs/aussensteckverbinder.md`](docs/aussensteckverbinder.md)). Eigener Footprint
 `esp-hardware:Bosch_BMP390_LGA-10_2x2mm` (Padmaße mit Abb. 26 im
 Bosch-Datenblatt abgeglichen). Die Öffnung im Deckel
 frei lassen, beim Lackieren abdecken. Der Verteiler darf nicht luftdicht
