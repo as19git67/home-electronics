@@ -49,9 +49,11 @@ Tabelle `LCSC` in `navplatine.py`, ergänzt am 14.12.2026: alle Teile außer
 
 | Ref | Teil | Grund |
 | --- | --- | --- |
-| U1 | u-blox ZED-F9P | eigenes Modul einlöten. Bei JLCPCB als ZED-F9P-04B (C5120257) erhältlich, aber teuer |
 | BT1 | Pufferzelle Seiko MS621FE (mit Lötfahnen) | bei LCSC nicht gefunden |
 | J4 | Lötpunkte UART2 | nur Pads |
 | H1–H4 | Bohrungen M3 | kein Bauteil |
+
+U1 ZED-F9P steht mit C5120257 (ZED-F9P-04B) in der Stückliste. Wer ein eigenes Modul
+einlötet, wählt U1 in der JLCPCB-Vorschau ab.
 
 Die übrigen 30 Teile haben eine Nummer, darunter die SMA-Kantenbuchse Amphenol 132289 (C3172723) und die Drossel LQG15HS47NJ02D (C97998).
