@@ -8,8 +8,10 @@
 //   tilt <Grad>   Neigung (IMU)
 //   load<m> <x>   Gegenmoment am Motor m (0 Mähmotor, 1 links, 2 rechts), rad/s²
 //   lock<m> 0|1   Motor m blockiert
+//   key<k> 0|1    Taste k der Folie gedrückt (0 Power, 1 Start, 2 OK, 3 Kalender, 4 Home)
 // Auf stdout steht jede Änderung der Motorfreigabe ("motors 0|1") und der
-// Tiefentladeschutz ("poweroff") und jeder Summerton ("buzzer <Hz>").
+// Tiefentladeschutz ("poweroff"), jeder Summerton ("buzzer <Hz>") und die
+// LEDs der Folie ("leds <Bitmaske>", Bit wie keypad::Key).
 // Die drei Motoren sind durch motor::Model nachgebildet; ein eigener Thread
 // ruft den Regeltakt wie der Timer-Interrupt auf dem STM32 mit 10 kHz auf.
 #include <chrono>
@@ -23,7 +25,9 @@
 
 #include "diff_drive_service.hpp"
 #include "emergency_service.hpp"
+#include "high_level_service.hpp"
 #include "imu_service.hpp"
+#include "input_service.hpp"
 #include "power_service.hpp"
 #include "sensors.hpp"
 #include "sound_service.hpp"
@@ -92,12 +96,16 @@ int main(int argc, char** argv) {
   static ImuService imu{4};
   static PowerService power{5};
   static SoundService sound_svc{13};
+  static InputService input_svc{7};
+  static HighLevelService high_level{8};
   emergency.start();
   diff_drive.start();
   mower.start();
   imu.start();
   power.start();
   sound_svc.start();
+  input_svc.start();
+  high_level.start();
   std::thread(sensor_loop).detach();
   std::thread(motor_loop).detach();
   if (!xbot::service::Io::start(bind_ip)) {
@@ -119,6 +127,9 @@ int main(int argc, char** argv) {
     for (int m = 0; m < motors::kCount; ++m) {
       if (cmd == "load" + std::to_string(m)) sim::set_motor_load(m, value);
       if (cmd == "lock" + std::to_string(m)) sim::set_motor_locked(m, value != 0);
+    }
+    for (int k = 0; k < 5; ++k) {
+      if (cmd == "key" + std::to_string(k)) sim::set_key(k, value != 0);
     }
   }
   // Ohne Aufräumen beenden: die Dienst-Threads laufen noch.

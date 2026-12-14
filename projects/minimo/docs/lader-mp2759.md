@@ -197,7 +197,7 @@ näher am Treiber legen.
 - **NTC** des Laders fest 10k/13k an VCC (57 %, mittig zwischen VWARM 48 % und
   VCOOL 66 %); den Akku-NTC
   wertet weiter der STM32 aus.
-- **STAT → PD4, ~ACOK → PD3** (interne Pull-ups). PF0, PD1, PD7 werden frei.
+- **STAT → PD4, ~ACOK → PD3** (interne Pull-ups). PF0, PD1, PD7 werden frei (jetzt Folientastatur).
 - **TVS an den Ladekontakten SMBJ28CA** (in der BQ-Platine weiter SMBJ33CA).
   Die SMBJ33CA klemmt bei vollem Pulsstrom bis 53 V, der MP2759A verträgt
   45 V abs. max. Die SMBJ28CA sperrt bis 28 V, bricht ab 31,1 V durch und

@@ -2,7 +2,7 @@
 //
 // Aufgaben (FreeRTOS):
 //  - power (höchste Priorität, 1 ms): Selbsthaltung, Taster, Herunterfahren
-//    des Pi, Status-LED
+//    des Pi, Status-LED, Power-LED der Folie
 //  - Regeltakt der Motoren: TIM6-Interrupt mit 10 kHz (außerhalb FreeRTOS)
 //  - sensors (10 ms): ADC, IMU, Ladesteuerung, Kipperkennung
 //  - Watchdog (IWDG, 1 s): nur nachgetriggert, solange Regeltakt und
@@ -25,7 +25,10 @@
 #include "emergency_service.hpp"
 #include "gpio.hpp"
 #include "hal_target.hpp"
+#include "high_level_service.hpp"
 #include "imu_service.hpp"
+#include "input_service.hpp"
+#include "keypad_logic.hpp"
 #include "analog_hw.hpp"
 #include "motor_hw.hpp"
 #include "mower_service.hpp"
@@ -61,6 +64,13 @@ void safe_outputs() {
   gpio::output(board::kImuCs, true);
 
   gpio::input(board::kPowerButton, gpio::Pull::kNone);  // externer Teiler 220k/47k
+  // Folientastatur: Tasten mit Teiler 100k/22k (22k nach GND), LEDs aus
+  for (board::Pin p : {board::kKeyStart, board::kKeyOk, board::kKeyCalendar, board::kKeyHome}) {
+    gpio::input(p, gpio::Pull::kNone);
+  }
+  for (board::Pin p : {board::kLedPower, board::kLedStart, board::kLedOk, board::kLedCalendar, board::kLedHome}) {
+    gpio::output(p, false);
+  }
   gpio::input(board::kPiAlive, gpio::Pull::kDown);      // ohne Pi: "läuft noch"
   gpio::input(board::kChgNAcok, gpio::Pull::kUp);
   gpio::input(board::kChgStat, gpio::Pull::kUp);
@@ -80,6 +90,14 @@ bool led_pattern(power::State s, uint32_t now) {
     default:
       return true;
   }
+}
+
+// Power-LED der Folie: an, solange der Mäher läuft, schnell blinkend beim
+// Herunterfahren (wie keypad::leds())
+bool power_led(power::State s, uint32_t now) {
+  const keypad::LedInputs in{now, s != power::State::kWaitRelease && s != power::State::kOn, false, false, 0,
+                             false, false};
+  return keypad::leds(in) & (1u << keypad::kPower);
 }
 
 volatile uint32_t g_sensor_runs = 0;
@@ -132,6 +150,7 @@ void power_task(void*) {
     gpio::write(board::kPi5vOff, o.rail_5v_off);
     gpio::write(board::kPowerHold, o.hold);
     gpio::write(board::kLed, led_pattern(pwr.state(), now));
+    gpio::write(board::kLedPower, power_led(pwr.state(), now));
   }
 }
 
@@ -154,9 +173,15 @@ void start_task(void*) {
   mower.start();
   alignas(8) CCM static uint8_t sound_stack[2048];
   static SoundService sound_svc{xbot::service_ids::SOUND, sound_stack, sizeof(sound_stack)};
+  alignas(8) CCM static uint8_t input_stack[2048];
+  static InputService input_svc{xbot::service_ids::INPUT, input_stack, sizeof(input_stack)};
+  alignas(8) CCM static uint8_t high_level_stack[1536];
+  static HighLevelService high_level{xbot::service_ids::HIGH_LEVEL, high_level_stack, sizeof(high_level_stack)};
   imu.start();
   sound_svc.start();
   power_svc.start();
+  input_svc.start();
+  high_level.start();
 
   xbot::service::Io::start(net::kMcuIp);
   vTaskDelete(nullptr);

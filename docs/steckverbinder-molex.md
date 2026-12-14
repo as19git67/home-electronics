@@ -67,9 +67,11 @@ mit Goldkontakten (0,76 µm) im Tray und passt auf den Footprint
 | 39-28-1083 | 5566-08A | J7, J8 Räder | 2 |
 | 39-28-1103 | 5566-10A | J6 Mähmotor | 1 |
 
-Kein Gegenstück nötig: Darauf kommen die Originalkabel des Mähers. Die
-Molex-FFC-Buchse J2 (200528-0160) ist ein Platzhalter für den
-Folientastatur-Stecker und wird erst bestellt, wenn dessen Maße feststehen.
+Kein Gegenstück nötig: Darauf kommen die Originalkabel des Mähers.
+
+Folientastatur: J2 Molex 52807-1610 (Easy-On, 1,0 mm, 16-polig, liegend,
+THT, Non-ZIF, Kontakte oben), 1 Stück; die Folie wird direkt eingesteckt.
+Bei Molex „Not Recommended For New Design“, bei DigiKey noch lieferbar.
 
 ## Werkzeug
 

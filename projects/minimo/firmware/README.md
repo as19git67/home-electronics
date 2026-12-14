@@ -69,15 +69,32 @@ App, Kartierung) unverändert läuft.
   Klangdefinitionen von ROS (`soundctl`) werden angenommen, aber nicht
   genutzt ([`include/sound_logic.hpp`](include/sound_logic.hpp)).
   **Annahme:** Resonanz des Summers um 2,7 kHz.
+- **Folientastatur** ([`include/keypad_logic.hpp`](include/keypad_logic.hpp)):
+  **InputService** (Dienst 7) meldet die Tasten Start, OK, Kalender, Home
+  (und Power, falls eingetragen) wie fw-openmower-v2: Drücken `ACTIVE`,
+  Loslassen `INACTIVE` und `SHORT` oder `LONG` (Register „Long Press
+  Time“), dazu die Bitmaske „Active Inputs“ und „Simulated Inputs“ von ROS.
+  Die Liste der Eingänge schickt ROS als heatshrink-komprimiertes JSON;
+  Treiber `minimo`, `id` = `power`, `start`, `ok`, `calendar`, `home`. Die
+  Nummer eines Eingangs ist seine Stelle in dieser Liste über alle Treiber
+  (so zählt auch `mower_comms_v2`); Eingänge anderer Treiber belegen nur
+  ihre Nummer. Was die Tasten in ROS auslösen, steht in
+  [`../pi/setup/inputs.yaml`](../pi/setup/inputs.yaml). Power schaltet
+  weiter in der Firmware aus (2 s halten).
+  **HighLevelService** (Dienst 8) nimmt den Zustand von ROS an (Leerlauf,
+  Mähen, Kartieren) für die LEDs. **LEDs** (Vorschlag): Power an, solange der
+  Mäher läuft, blinkt beim Herunterfahren; OK an mit ROS, blinkt bei Notaus;
+  Start an beim Mähen; Kalender an beim Kartieren; Home an auf der Station,
+  blinkt beim Laden; nach dem Einschalten 1 s alle an.
 - **Kein Regensensor:** Der Minimo hat keinen; an OpenMower geht immer
   „kein Regen“. Der Steckplatz (PE10) bleibt als Reserve.
 - Die Pinbelegung steht in [`include/board.hpp`](include/board.hpp) und wird
   in der CI gegen [`../hauptplatine.py`](../hauptplatine.py) und
   [`../docs/pinbelegung-mp2759.md`](../docs/pinbelegung-mp2759.md) geprüft.
 
-Speicher (STM32): rund 70 KB Flash, 73 KB von 96 KB RAM (davon 16 KB
+Speicher (STM32): rund 78 KB Flash, 80 KB von 96 KB RAM (davon 16 KB
 FreeRTOS-Heap für lwIP, 9 KB Paketpuffer xbot, 9 KB Pbuf-Pool lwIP),
-14 KB der 32 KB CCM-SRAM für die Stacks der Dienste.
+18 KB der 32 KB CCM-SRAM für die Stacks der Dienste.
 
 ```sh
 # Build STM32 (arm-none-eabi-gcc, CMake >= 3.22, Python 3 mit venv)
@@ -91,6 +108,8 @@ python3 -m venv /tmp/venv && /tmp/venv/bin/pip install ./build-sim/_deps/xbot_fr
 /tmp/venv/bin/python test/sim_motors.py build-sim/minimo-sim build-sim/_deps/om_definitions-src
 /tmp/venv/bin/python test/sim_power.py build-sim/minimo-sim build-sim/_deps/om_definitions-src
 /tmp/venv/bin/python test/sim_sound.py build-sim/minimo-sim build-sim/_deps/om_definitions-src
+/tmp/venv/bin/pip install heatshrink2
+/tmp/venv/bin/python test/sim_input.py build-sim/minimo-sim build-sim/_deps/om_definitions-src
 # Logiktests und Pinprüfung
 cmake -S test -B build-test && cmake --build build-test && ctest --test-dir build-test
 python3 tools/check_pins.py
@@ -135,7 +154,7 @@ Pi 4 (open_mower_ros, HARDWARE_PLATFORM=2, mower_comms_v2)
  ├─ UART0 ── ZED-F9P (Nav-Platine)  ── GPS-Dienst als Linux-Prozess auf dem Pi
  └─ UART3 ══ SLIP (UDP/IP) ══ USART1 PE0/PE1 ── STM32G474
                                                  ├─ Dienste: Emergency, Power, DiffDrive,
-                                                 │  Mower, IMU, Input, Meta
+                                                 │  Mower, IMU, Input, HighLevel, Sound
                                                  ├─ 3× DRV8316CT: Hall-Block-Kommutierung
                                                  ├─ Lader MP2759A, Akku, Ladekontakte
                                                  └─ Ein/Aus, Hall-Schalter, Summer
@@ -180,7 +199,8 @@ Pi 4 (open_mower_ros, HARDWARE_PLATFORM=2, mower_comms_v2)
   Messung im Mäher festlegen, Kippen über die IMU
 4. ✓ IMU, Power (Akku, Lader, Ladekontakte), Kipperkennung, Watchdog,
    Integrationstest `sim_power.py`; Summer mit `sim_sound.py`.
-   **Offen:** Input (Folientastatur), Temperaturen. ✓ Motorstrom synchron
+   ✓ Folientastatur (InputService, LEDs, `sim_input.py`).
+   **Offen:** Temperaturen, Tasten und LEDs an der echten Folie prüfen. ✓ Motorstrom synchron
    zur PWM mit Stromgrenze und Blockade-Erkennung (`test_motor`,
    `sim_motors.py` mit Last und Blockade)
 5. GPS-Dienst auf dem Pi, Einrichtung des Pi (`config.txt`, `slattach`)

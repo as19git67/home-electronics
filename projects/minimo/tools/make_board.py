@@ -137,6 +137,11 @@ GROUPS = [
       "d_pwr_hold", "r_pwr_s1", "r_pwr_s2"],
      [(60.0, 8.0, 92.0, 22.0), (12.0, 76.0, 33.0, 86.0),
                                               (92.0, 24.0, 125.0, 54.0), (125.0, 38.0, 165.0, 57.0)]),
+    # Folientastatur: Tastenteiler und LED-Widerstände (nach dem Ein/Aus-Teil)
+    ([f"r_key_{k}_{t}" for k in ("start", "ok", "kalender", "home") for t in ("s", "pd")]
+     + [f"r_led_{k}" for k in ("power", "start", "ok", "kalender", "home")],
+     # nicht zwischen die Bausteine M2/M3 (dort laufen deren Hall- und PWM-Leitungen)
+     [(125.0, 38.0, 165.0, 57.0), (92.0, 24.0, 125.0, 54.0), (176.0, 74.0, 194.0, 90.0)]),
     (["j_swd", "j_stop", "j_rain", "r_rain_pu", "c_rain"], [(36.0, 22.0, 56.0, 43.0),
                                                                      (12.0, 66.0, 33.0, 76.0)]),
     (["u_usb_esd", "r_usb_cc1", "r_usb_cc2", "r_usb_vbus_hi", "r_usb_vbus_lo"],
@@ -185,7 +190,9 @@ if DRV_BLOCK:
     PLACE["m2_drv"] = (178.0, 35.0, 180, "F")
 # Folienstecker und USB-C an die Schmalseite gegenüber der Lasche: nur dort
 # sind sie im eingebauten Zustand erreichbar (Steckseite zum Rand)
-PLACE["j_pwr"] = (W - 4.45, 48.0, 90, "F")
+# Folienbuchse Molex 52807-1610: Ursprung = Pin 1 (vordere Reihe), Steckseite
+# 4,53 mm davor, 0,1 mm hinter der Kante; Pin 1 unten (von der Kante aus links)
+PLACE["j_pwr"] = (W - 4.65, 40.5, 90, "F")
 PLACE["j_usb"] = (W - 3.6, 26.0, 90, "F")
 NEAR += [(t, "u_chg") for t in (
     "chg_c_pmid", "chg_d_pmid", "chg_c_in", "chg_c_bst", "chg_l", "chg_c_vcc",

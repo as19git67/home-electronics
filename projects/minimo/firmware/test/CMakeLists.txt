@@ -31,3 +31,8 @@ add_executable(test_sound test_sound.cpp)
 target_include_directories(test_sound PRIVATE ../include)
 target_compile_options(test_sound PRIVATE -Wall -Wextra -Werror)
 add_test(NAME sound COMMAND test_sound)
+
+add_executable(test_keypad test_keypad.cpp)
+target_include_directories(test_keypad PRIVATE ../include)
+target_compile_options(test_keypad PRIVATE -Wall -Wextra -Werror)
+add_test(NAME keypad COMMAND test_keypad)
