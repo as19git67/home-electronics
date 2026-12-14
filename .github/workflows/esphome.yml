@@ -47,6 +47,7 @@ jobs:
           - projects/wetterstation/wetterstation.yaml
           - projects/gartenbewaesserung/gartenbewaesserung.yaml
           - projects/badheizkoerper-ir/badheizkoerper-ir.yaml
+          - projects/e-paper-anzeige/paper-1.yaml
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -63,6 +64,8 @@ jobs:
             echo 'wifi_ssid: "ci"'
             echo 'wifi_password: "ci-platzhalter"'
             echo "api_key: \"$(head -c 32 /dev/urandom | base64)\""
+            echo 'ota_password: "ci-platzhalter"'
+            echo 'ap_password: "ci-platzhalter"'
           } > "$d/secrets.yaml"
       - name: Konfiguration prüfen
         run: esphome config "${{ matrix.config }}" > /dev/null
