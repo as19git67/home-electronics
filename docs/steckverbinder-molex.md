@@ -72,6 +72,8 @@ Kein Gegenstück nötig: Darauf kommen die Originalkabel des Mähers.
 Folientastatur: J2 Molex 52807-1610 (Easy-On, 1,0 mm, 16-polig, liegend,
 THT, Non-ZIF, Kontakte oben), 1 Stück; die Folie wird direkt eingesteckt.
 Bei Molex „Not Recommended For New Design“, bei DigiKey noch lieferbar.
+Maßzeichnung mit empfohlenem Lochbild:
+[SD-52807-xx10](https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/528/52807/528071610_sd.pdf).
 
 ## Werkzeug
 
