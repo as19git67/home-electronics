@@ -71,6 +71,14 @@ Trafo 24 V AC ── J15 ── F 2 A träge ── je Ventil F 0,5 A flink ─�
                                                     +3,3 V ── PTC ── J13 1-Wire ── DS18B20
 ```
 
+## Anschlussplan Verteilergehäuse
+
+Wie Netzteil, Koppelrelais, Trafo, Schalter, Steckdose, Platine und
+Reihenklemmen im zweireihigen Hutschienengehäuse verdrahtet werden (Erdkabel
+L1–L3/N/PE, Pumpe, Ventile, Sensoren im Brunnenschacht):
+[`docs/anschlussplan.md`](docs/anschlussplan.md) mit Zeichnung
+[`docs/anschlussplan.pdf`](docs/anschlussplan.pdf).
+
 ## Stecker (Molex Micro-Fit 3.0, rechtwinklig)
 
 Zusätzlich zu den Steckern der Wetterstation (Belegung dort). J10, J11, J13,
