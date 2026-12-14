@@ -66,6 +66,19 @@ LCSC = {
     ("USBLC6-2SC6", "Package_TO_SOT_SMD:SOT-23-6"): "C7519",
     ("B5819W", FP_SOD123): "C8598",
     ("TYPE-C-31-M-12", "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12"): "C165948",
+    # ergänzt 2026-12-14 (lcsc.com/jlcpcb.com); ohne Nummer: ZED-F9P (eigenes
+    # Modul), Pufferzelle MS621FE, Lötpunkte J4, Bohrungen – siehe docs/bestueckung-jlcpcb.md
+    ("10", FP_R): "C22859",
+    ("100", FP_R): "C22775",
+    ("2.2uF", FP_C): "C23630",
+    ("grün", FP_LED): "C12624",
+    ("blau", FP_LED): "C2288",
+    ("orange", FP_LED): "C111340",
+    ("BAT54WS", FP_SOD323): "C438012",
+    ("PESD0402-140", "Diode_SMD:D_0402_1005Metric"): "C10662",
+    ("47nH LQG15HS47NJ02", "Inductor_SMD:L_0402_1005Metric"): "C97998",
+    ("SMA (Antenne)", "Connector_Coaxial:SMA_Amphenol_132289_EdgeMount"): "C3172723",
+    ("Host (J10/J9)", "Connector_Molex:Molex_Micro-Fit_3.0_43045-0412_2x02_P3.00mm_Vertical"): "C277721",
 }
 
 
@@ -334,6 +347,10 @@ if __name__ == "__main__":
                                  write_schematic)
 
     build()
+    for _p in builtins.default_circuit.parts:   # auch Teile ohne part()-Helfer
+        _nr = LCSC.get((_p.value, _p.footprint))
+        if _nr:
+            _p.fields["LCSC"] = _nr
     ERC()
     out = HERE / "out"
     out.mkdir(exist_ok=True)
