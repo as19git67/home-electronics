@@ -8,7 +8,8 @@ und dient unverändert auch als RTK-Basis an J9 der Wetterstation.
 Konzept und Annahmen: docs/navplatine.md.
 
 Blöcke:
-- Stecker J1 (Micro-Fit 3.0 2x2, stehend, wie J10 der Hauptplatine):
+- Stecker J1 (Micro-Fit 3.0 2x2, liegend 43045-0400, Öffnung zur Platinenkante;
+  gleiche Belegung und gleicher Kabelstecker wie J10 der Hauptplatine):
   1 +5 V, 2 TX Host -> F9P (UART1 RXD), 3 GND, 4 RX Host <- F9P (UART1 TXD).
   ESD-Schutz (USBLC6-2SC6) direkt am Stecker, Serienwiderstände in beiden
   Datenleitungen.
@@ -66,6 +67,20 @@ LCSC = {
     ("USBLC6-2SC6", "Package_TO_SOT_SMD:SOT-23-6"): "C7519",
     ("B5819W", FP_SOD123): "C8598",
     ("TYPE-C-31-M-12", "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12"): "C165948",
+    # ergänzt 2026-12-14 (lcsc.com/jlcpcb.com); ohne Nummer: Pufferzelle MS621FE,
+    # Lötpunkte J4, Bohrungen – siehe docs/bestueckung-jlcpcb.md
+    ("ZED-F9P", "RF_GPS:ublox_ZED"): "C5120257",   # ZED-F9P-04B; eigenes Modul: bei JLCPCB abwählen
+    ("10", FP_R): "C22859",
+    ("100", FP_R): "C22775",
+    ("2.2uF", FP_C): "C23630",
+    ("grün", FP_LED): "C12624",
+    ("blau", FP_LED): "C2288",
+    ("orange", FP_LED): "C111340",
+    ("BAT54WS", FP_SOD323): "C438012",
+    ("PESD0402-140", "Diode_SMD:D_0402_1005Metric"): "C10662",
+    ("47nH LQG15HS47NJ02", "Inductor_SMD:L_0402_1005Metric"): "C97998",
+    ("SMA (Antenne)", "Connector_Coaxial:SMA_Amphenol_132289_EdgeMount"): "C3172723",
+    ("Host (J10/J9)", "Connector_Molex:Molex_Micro-Fit_3.0_43045-0400_2x02_P3.00mm_Horizontal"): "C122413",
 }
 
 
@@ -115,7 +130,7 @@ def build():
     host_tx, host_rx = Net("HOST_TX"), Net("HOST_RX")    # Sicht des Hosts
     rxd1, txd1 = Net("F9P_RXD1"), Net("F9P_TXD1")
     j = part("Connector_Generic", "Conn_02x02_Odd_Even", "j_host", "Host (J10/J9)",
-             "Connector_Molex:Molex_Micro-Fit_3.0_43045-0412_2x02_P3.00mm_Vertical")
+             "Connector_Molex:Molex_Micro-Fit_3.0_43045-0400_2x02_P3.00mm_Horizontal")
     j[1] += v5_in
     j[2] += host_tx
     j[3] += gnd
@@ -253,9 +268,11 @@ def build():
         if pin.name == "Reserved":
             pin += NC
 
-    for i in range(1, 5):
-        Part("Mechanical", "MountingHole", tag=f"hole{i}", value="M3",
-             footprint="MountingHole:MountingHole_3.2mm_M3")
+    # Zwei Bohrungen für die Schraubdome im Boden des Hutschienengehäuses
+    # Camdenboss CNMB/2 (Blechschraube Nr. 6 x 1/4", Ø 3,5 mm)
+    for i in range(1, 3):
+        Part("Mechanical", "MountingHole", tag=f"hole{i}", value="No.6",
+             footprint="MountingHole:MountingHole_3.7mm")
 
 
 # ---------------------------------------------------------------------------
@@ -307,8 +324,6 @@ LAYOUT = {
     "j_test":     g(132, 88, 0),
     "hole1":      g(150, 14, 0, "R"),
     "hole2":      g(150, 20, 0, "R"),
-    "hole3":      g(150, 26, 0, "R"),
-    "hole4":      g(150, 32, 0, "R"),
 }
 
 
@@ -334,6 +349,10 @@ if __name__ == "__main__":
                                  write_schematic)
 
     build()
+    for _p in builtins.default_circuit.parts:   # auch Teile ohne part()-Helfer
+        _nr = LCSC.get((_p.value, _p.footprint))
+        if _nr:
+            _p.fields["LCSC"] = _nr
     ERC()
     out = HERE / "out"
     out.mkdir(exist_ok=True)

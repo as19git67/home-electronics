@@ -7160,6 +7160,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C5120257"
+			(at 203.2 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "1e9d5902-4ee0-5924-8a74-5da38f1dc3ba")
 		)
@@ -7568,6 +7579,17 @@
 		)
 		(property "Description" ""
 			(at 294.64 198.12 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2288"
+			(at 294.64 198.12 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8067,6 +8089,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C3172723"
+			(at 335.28 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "de7dbd47-a50c-52a3-9c9c-ca0bffa3d131")
 		)
@@ -8324,7 +8357,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_Molex:Molex_Micro-Fit_3.0_43045-0412_2x02_P3.00mm_Vertical"
+		(property "Footprint" "Connector_Molex:Molex_Micro-Fit_3.0_43045-0400_2x02_P3.00mm_Horizontal"
 			(at 35.56 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -8348,6 +8381,17 @@
 		)
 		(property "Description" ""
 			(at 35.56 101.6 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C122413"
+			(at 35.56 101.6 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9351,6 +9395,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C111340"
+			(at 294.64 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "97e2492e-fab0-5974-8f21-99406144be5e")
 		)
@@ -9437,80 +9492,6 @@
 			(project "navplatine"
 				(path "/532ccd3c-d91c-5a1b-8ae8-1fd7f159f9ff"
 					(reference "#PWR25")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Mechanical:MountingHole")
-		(at 381 81.28 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "690e0bca-c539-503e-94e8-f1bdae15e1bd")
-		(property "Reference" "H4"
-			(at 382.27 80.01 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "M3"
-			(at 382.27 82.55 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
-			(at 381 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 381 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 381 81.28 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(instances
-			(project "navplatine"
-				(path "/532ccd3c-d91c-5a1b-8ae8-1fd7f159f9ff"
-					(reference "H4")
 					(unit 1)
 				)
 			)
@@ -10083,6 +10064,17 @@
 		)
 		(property "Description" ""
 			(at 111.76 127 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C22775"
+			(at 111.76 127 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10829,6 +10821,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C97998"
+			(at 299.72 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "60eb0197-1fcf-556c-b6a6-9eb780ded531")
 		)
@@ -11551,6 +11554,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C22859"
+			(at 279.4 101.6 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "16e92a5c-1be6-5395-9ba6-93998c88f8da")
 		)
@@ -11588,7 +11602,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "M3"
+		(property "Value" "No.6"
 			(at 382.27 52.07 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11599,7 +11613,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+		(property "Footprint" "MountingHole:MountingHole_3.7mm"
 			(at 381 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -12353,6 +12367,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C23630"
+			(at 309.88 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "3b3ad248-5489-557c-a770-43dff3e34c4d")
 		)
@@ -12600,6 +12625,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C12624"
+			(at 223.52 66.04 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "3c6f06d8-e706-539e-ba06-8cfcabcfe777")
 		)
@@ -12696,80 +12732,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Mechanical:MountingHole")
-		(at 381 66.04 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "d750546e-6d08-5b39-a261-1d6de840bbf1")
-		(property "Reference" "H3"
-			(at 382.27 64.77 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "M3"
-			(at 382.27 67.31 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
-			(at 381 66.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 381 66.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 381 66.04 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(instances
-			(project "navplatine"
-				(path "/532ccd3c-d91c-5a1b-8ae8-1fd7f159f9ff"
-					(reference "H3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:D_Schottky")
 		(at 254 45.72 0)
 		(unit 1)
@@ -12824,6 +12786,17 @@
 		)
 		(property "Description" ""
 			(at 254 45.72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C438012"
+			(at 254 45.72 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13166,6 +13139,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C10662"
+			(at 314.96 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "7a77eb6a-ee78-5bbb-bab1-1700d13fedb3")
 		)
@@ -13292,7 +13276,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "M3"
+		(property "Value" "No.6"
 			(at 382.27 36.83 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13303,7 +13287,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+		(property "Footprint" "MountingHole:MountingHole_3.7mm"
 			(at 381 35.56 0)
 			(hide yes)
 			(show_name no)

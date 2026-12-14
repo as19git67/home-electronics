@@ -291,6 +291,46 @@ durch den Deckel nach vorne in den Raum.
 - Bohrpositionen erst an der bestückten Platine anzeichnen (Deckel aufsetzen,
   LED-Spitzen mit Farbe markieren).
 
+## EnOcean-Empfang (TCM 310)
+
+Das TCM 310 hängt an UART2 (GPIO16/17, 57600 Baud, ESP3-Protokoll), Reset an
+GPIO26. ESPHome hat dafür keine fertige Komponente; die eigene liegt in
+[`components/enocean`](components/enocean) und wird in
+[`badheizkoerper-ir.yaml`](badheizkoerper-ir.yaml) als `external_components`
+eingebunden.
+
+Unterstützt werden:
+
+| Gerät | EEP | ESPHome |
+|---|---|---|
+| Fenster-/Türkontakt | D5-00-01 (1BS) | `binary_sensor`, `type: contact`, ein = offen |
+| Wippschalter (z. B. PTM 210) | F6-02-01/02 (RPS) | `binary_sensor`, `type: rocker`, `button: A0/A1/B0/B1`, ein solange gedrückt |
+| Wippschalter | F6-02-01/02 (RPS) | `event` mit `press_a0`, `press_a1`, `press_b0`, `press_b1`, `release` |
+| Fenstergriff (z. B. Hoppe SecuSignal) | F6-10-00 (RPS) | `text_sensor` mit „offen“, „gekippt“, „geschlossen“; oder `binary_sensor`, `type: window_handle`, ein = offen oder gekippt |
+| Temperaturfühler (z. B. STM 330) | A5-02-01 bis A5-02-0B (4BS) | `sensor`, `eep: A5-02-05` (Vorgabe, 0 bis 40 °C) |
+
+Jedes Gerät wird über seine Sender-ID eingetragen (`sender_id: "01:82:34:56"`
+oder `0x01823456`; siebenstellige Adressen wie `0x1940c01` mit führender Null
+als `"01:94:0C:01"` schreiben). Die ID steht meist auf dem Gerät; sonst Gerät betätigen
+und im Log nach `Unbekannter Sender ...` suchen. Beim Start fragt die
+Komponente Firmware-Version und Basis-ID des TCM ab und schreibt sie ins Log;
+fehlt diese Zeile, antwortet das Modul nicht.
+
+Tasten nach EEP: A1 = linke Wippe oben („AI“), A0 = unten, B1/B0 die rechte
+Wippe. Welche Seite bei einem Schalter oben ist, hängt vom Einbau ab; im Log
+nachsehen. Das Loslassen meldet der Schalter ohne Tastennummer, deshalb gehen
+alle Tasten eines Senders dann aus.
+
+Lerntelegramme des Temperaturfühlers (LRN-Taste) enthalten keinen Messwert und
+werden nur geloggt. Der Fühler sendet ohne Änderung nur etwa alle 15 bis 30
+Minuten; nach einem Neustart dauert der erste Wert entsprechend.
+
+Die Dekodierung (`esp3.cpp`) hängt nicht von ESPHome ab und wird in der CI auf
+dem PC getestet (`tests/test_esp3.cpp`). Die CI baut außerdem die
+Beispielgeräte aus der YAML mit (Block zwischen `## Beispiel Anfang/Ende`).
+Quellen: [ESP3-Spezifikation](https://enocean.com/esp),
+[EnOcean Equipment Profiles 3.1](https://www.enocean-alliance.org/wp-content/uploads/2020/07/EnOcean-Equipment-Profiles-3-1.pdf).
+
 ## Netzteil
 
 RECOM **RAC05-05SK** (Serie RAC05-K): 5 V / 1 A, 85–264 VAC,

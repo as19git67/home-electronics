@@ -7,10 +7,14 @@ on:
     branches: [main]
     paths:
       - "projects/**/*.yaml"
+      - "projects/**/components/**"
+      - "projects/**/tests/**"
       - ".github/workflows/esphome.yml"
   pull_request:
     paths:
       - "projects/**/*.yaml"
+      - "projects/**/components/**"
+      - "projects/**/tests/**"
       - ".github/workflows/esphome.yml"
   workflow_dispatch:
 
@@ -22,6 +26,18 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Dekodierung der EnOcean-Telegramme (ESP3) auf dem PC testen
+  enocean-test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: ESP3-Test bauen und ausführen
+        working-directory: projects/badheizkoerper-ir
+        run: |
+          g++ -std=c++17 -Wall -Wextra -Werror -I components/enocean \
+            tests/test_esp3.cpp components/enocean/esp3.cpp -o test_esp3
+          ./test_esp3
+
   esphome:
     runs-on: ubuntu-24.04
     strategy:
@@ -65,3 +81,10 @@ jobs:
           d=$(dirname "${{ matrix.config }}")
           sed 's/^  # \(luft\|boden\|regen\):/  \1:/' "${{ matrix.config }}" > "$d/gartenbewaesserung-voll.yaml"
           esphome config "$d/gartenbewaesserung-voll.yaml" > /dev/null
+      - name: EnOcean-Beispielgeräte mitbauen
+        if: contains(matrix.config, 'badheizkoerper-ir')
+        run: |
+          d=$(dirname "${{ matrix.config }}")
+          sed '/## Beispiel Anfang/,/## Beispiel Ende/ s/^\( *\)# /\1/' "${{ matrix.config }}" > "$d/badheizkoerper-ir-beispiel.yaml"
+          esphome config "$d/badheizkoerper-ir-beispiel.yaml" > /dev/null
+          esphome compile "$d/badheizkoerper-ir-beispiel.yaml"

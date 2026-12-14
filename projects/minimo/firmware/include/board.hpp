@@ -83,6 +83,18 @@ constexpr Pin kPiAlive{'D', 9};        // <- Pi GPIO26 (gpio-poweroff)
 constexpr Pin kPowerHold{'D', 5};    // High = Selbsthaltung
 constexpr Pin kPowerButton{'D', 6};  // High = gedrückt
 
+// Folientastatur (Teiler 100k/22k, High = gedrückt; LEDs über 47R, High = an).
+// Reihenfolge wie keypad::Key: Power, Start, OK, Kalender, Home
+constexpr Pin kKeyStart{'D', 1};
+constexpr Pin kKeyOk{'F', 0};
+constexpr Pin kKeyCalendar{'C', 14};
+constexpr Pin kKeyHome{'C', 15};
+constexpr Pin kLedPower{'D', 7};
+constexpr Pin kLedStart{'D', 8};
+constexpr Pin kLedOk{'D', 11};
+constexpr Pin kLedCalendar{'F', 9};
+constexpr Pin kLedHome{'F', 10};
+
 // Sensoren, Summer
 constexpr Pin kHallStop{'E', 2};  // Low = Magnet (Stopptaste)
 constexpr Pin kHallLift[4]{{'E', 3}, {'E', 4}, {'E', 5}, {'E', 6}};

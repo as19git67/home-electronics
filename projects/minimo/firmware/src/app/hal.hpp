@@ -28,8 +28,9 @@ struct Analog {
   float ibat;          // PC4 (INA181)
   float ntc;           // PB15
   float bat_id;        // PB11
-  float phase[3][3];   // Strommessausgänge SOA/SOB/SOC je Motor (motors::Id)
 };
+// Motorströme laufen nicht hier durch, sondern PWM-synchron im Regeltakt
+// (motors::tick_all).
 Analog read_analog();
 
 // Lader MP2759A freigeben (false = PD10 hoch, VLIM tief)
@@ -45,6 +46,13 @@ Imu read_imu();
 
 // Summer: Rechteck mit freq_hz und Tastgrad duty (0 ... 0,5); freq 0 = aus
 void set_buzzer(uint16_t freq_hz, float duty);
+
+// Folientastatur: Rohzustand der Tasten (true = gedrückt) in der
+// Reihenfolge von keypad::Key, LEDs als Bitmaske (Bit = keypad::Key). Die
+// Power-LED schaltet auf dem STM32 die Power-Aufgabe selbst (Bit 0 wird
+// dort ignoriert).
+void read_keys(bool pressed[5]);
+void set_keypad_leds(uint8_t mask);
 
 // Tiefentladeschutz: Pi herunterfahren und Strom aus
 void request_power_off();

@@ -60,5 +60,30 @@ for i in 1 2 3; do
 done
 drc $R out/drc.rpt
 $KPY tools/rest_cleanup.py thermal $R out/drc.rpt
+# Noch offen: Rasterrouter mit Rip-up (fremde Bahnen dürfen weichen und werden
+# neu verbunden), je Block drei Runden, danach wie oben aufräumen; höchstens
+# vier Blöcke. Nach dem Umbau der Folientastatur blieb sonst je nach
+# Durchgangszahl 1-6 offen.
+for b in 1 2 3 4; do
+  drc $R out/drc.rpt
+  [ "$(grep -c '^\[unconnected_items\]' out/drc.rpt)" -eq 0 ] && break
+  for i in 1 2 3; do
+    $KPY tools/rest_dump.py $R out/obstacles.json
+    $KPY tools/rest_cleanup.py ids $R out/ids.json
+    REST_RIPUP=1 REST_RES=${REST_RES:-0.05} python3 tools/rest_route.py out/obstacles.json out/drc.rpt out/rest.json
+    $KPY tools/rest_apply.py $R out/rest.json $R
+    $KPY tools/rest_cleanup.py dedup $R
+    drc $R out/drc.rpt
+    $KPY tools/rest_cleanup.py rmnew $R out/drc.rpt out/ids.json
+    drc $R out/drc.rpt
+    echo "Rip-up $b.$i: $(grep -c '^\[unconnected_items\]' out/drc.rpt) offen"
+  done
+  for i in 1 2 3; do
+    drc $R out/drc.rpt
+    $KPY tools/rest_cleanup.py dangling $R out/drc.rpt
+  done
+  drc $R out/drc.rpt
+  $KPY tools/rest_cleanup.py thermal $R out/drc.rpt
+done
 cp $R $B.kicad_pcb
 rm -f $B.net out/board.dsn out/board.ses out/routed.kicad_pcb out/routed.kicad_pro out/finished.kicad_pcb

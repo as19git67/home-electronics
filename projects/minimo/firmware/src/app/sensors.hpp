@@ -1,4 +1,5 @@
-// Langsame Sensoren (100 Hz): Akku, Lader, IMU, Kippen, Motorströme.
+// Langsame Sensoren (100 Hz): Akku, Lader, IMU, Kippen. Motorströme kommen
+// aus dem Regeltakt (motors::state).
 // update() ruft auf dem STM32 eine eigene Aufgabe auf, in der Simulation
 // ein Thread. Die Dienste lesen nur die Ergebnisse.
 #pragma once
@@ -29,7 +30,7 @@ struct Imu {
 Imu imu();
 bool tilted();
 
-float motor_current(uint8_t motor_id);  // Effektivwert in A
+float motor_current(uint8_t motor_id);  // Effektivwert in A (aus motors::state)
 
 // Von den Diensten gesetzt
 void set_charge_params(const charge::Params& p);

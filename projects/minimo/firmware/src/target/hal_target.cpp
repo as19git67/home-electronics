@@ -45,3 +45,18 @@ void hal::set_charger_enabled(bool enabled) { gpio::write(board::kChgOff, !enabl
 void hal::request_power_off() { g_power_off = true; }
 
 bool hal_target::power_off_requested() { return g_power_off; }
+
+namespace {
+constexpr board::Pin kKeys[5] = {board::kPowerButton, board::kKeyStart, board::kKeyOk, board::kKeyCalendar,
+                                 board::kKeyHome};
+constexpr board::Pin kLeds[5] = {board::kLedPower, board::kLedStart, board::kLedOk, board::kLedCalendar,
+                                 board::kLedHome};
+}  // namespace
+
+void hal::read_keys(bool pressed[5]) {
+  for (int i = 0; i < 5; ++i) pressed[i] = gpio::read(kKeys[i]);
+}
+
+void hal::set_keypad_leds(uint8_t mask) {
+  for (int i = 1; i < 5; ++i) gpio::write(kLeds[i], (mask >> i) & 1u);  // Power-LED: Power-Aufgabe
+}

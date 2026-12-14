@@ -53,7 +53,7 @@ jobs:
       - name: Integrationstest (Simulation gegen xbot-Python-Client)
         run: |
           python3 -m venv /tmp/venv
-          /tmp/venv/bin/pip install -q ./build-sim/_deps/xbot_framework-src/xbot_service_interface_py
+          /tmp/venv/bin/pip install -q ./build-sim/_deps/xbot_framework-src/xbot_service_interface_py heatshrink2
           timeout 120 /tmp/venv/bin/python test/sim_emergency.py build-sim/minimo-sim \
             build-sim/_deps/om_definitions-src/emergency_service.json
           timeout 120 /tmp/venv/bin/python test/sim_motors.py build-sim/minimo-sim \
@@ -61,6 +61,8 @@ jobs:
           timeout 150 /tmp/venv/bin/python test/sim_power.py build-sim/minimo-sim \
             build-sim/_deps/om_definitions-src
           timeout 120 /tmp/venv/bin/python test/sim_sound.py build-sim/minimo-sim \
+            build-sim/_deps/om_definitions-src
+          timeout 120 /tmp/venv/bin/python test/sim_input.py build-sim/minimo-sim \
             build-sim/_deps/om_definitions-src
       - name: Build STM32G474
         run: |

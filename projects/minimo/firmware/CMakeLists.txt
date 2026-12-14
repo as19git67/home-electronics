@@ -35,7 +35,9 @@ add_library(app OBJECT
   src/app/sensors.cpp
   src/app/power_service.cpp
   src/app/imu_service.cpp
-  src/app/sound_service.cpp)
+  src/app/sound_service.cpp
+  src/app/input_service.cpp
+  src/app/high_level_service.cpp)
 target_include_directories(app PUBLIC include src/app)
 target_add_service(app EmergencyService ${OM_SERVICES}/emergency_service.json)
 target_add_service(app DiffDriveService ${OM_SERVICES}/diff_drive_service.json)
@@ -43,6 +45,8 @@ target_add_service(app MowerService ${OM_SERVICES}/mower_service.json)
 target_add_service(app ImuService ${OM_SERVICES}/imu_service.json)
 target_add_service(app PowerService ${OM_SERVICES}/power_service.json)
 target_add_service(app SoundService ${OM_SERVICES}/sound_service.json)
+target_add_service(app InputService ${OM_SERVICES}/input_service.json)
+target_add_service(app HighLevelService ${OM_SERVICES}/high_level_service.json)
 target_compile_options(app PRIVATE -Wall -Wextra -Werror)
 if(CMAKE_CROSSCOMPILING)
   target_link_libraries(app PUBLIC freertos_kernel lwip_port cmsis)

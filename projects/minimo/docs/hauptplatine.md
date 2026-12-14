@@ -27,6 +27,7 @@ Die Motorkanäle, der Akkueingang und die 3,3-V-Versorgung kommen aus
 | IMU | **LSM6DS3TR-C** auf der Hauptplatine, nahe der Radachse | Wie OpenMower v2 (Treiber vorhanden). Auf der Hauptplatine statt auf der Nav-Platine: Kipp- und Anhebeerkennung funktioniert auch ohne Nav-Platine, die Hauptplatine ist fest verschraubt (weniger Schwingung als ein Steckmodul), die Nav-Platine bleibt identisch mit der RTK-Basis an der Wetterstation. Kein Magnetometer (Motoren, Akku und Ströme stören; OpenMower nutzt GNSS-Bewegung und Gyro). Ersetzt den bisher geplanten BMI088. |
 | Mikrocontroller | STM32G474**VET6** (LQFP-100) statt RET6 | Die 64 Pins der Testplatine reichen nicht für Lader, IMU, Pi, USB, Sensoren. Gleiche Familie, gleiche Firmware, Motorpins unverändert. |
 | Ein/Aus | Power-Taster der Original-Folientastatur, Selbsthaltung per Schaltung (PD5 halten, PD6 lesen) | Original schaltet so; Details im Abschnitt „Ein/Aus“. |
+| Folientastatur | Start, OK, Kalender, Home an GPIO (Teiler), fünf LEDs an GPIO | Belegung im Abschnitt „Folientastatur“. |
 | Hall-Versorgung | Lötbrücke je Kanal: 5 V oder 3,3 V | Sensortyp der Originalmotoren nicht ermittelbar (Stand 26.11.2026). |
 | Ladeschaltung | bleibt auf der Hauptplatine, nicht auf der USB-Zusatzplatine | siehe „USB-Zusatzplatine“. |
 | Bauteilzahl | 250 → 240 (Lader-Statuswiderstände, Treiber-C, Pi-Links entfallen; Hall-Pull-ups bleiben) | Pull-ups der Lader-Status intern per Firmware; SWD/NRST/BOOT0 direkt zum Pi. |
@@ -124,37 +125,89 @@ Micro-Fit 3.0 2×2 wie J9 der Wetterstation (in der MP2759-Variante stehend, Kab
 von oben steckbar): 1 +5 V über PTC 0,5 A,
 2 TX (Pi → F9P), 3 GND, 4 RX (F9P → Pi).
 
+### Folientastatur: Belegung
+
+Die Original-Folientastatur (fünf Tasten, fünf LEDs) hängt mit einem 16-poligen
+Folienende (1,0 mm Raster, Pin 1 bis 16 Mitte–Mitte 15 mm) an der Platine. Gemessen
+am abgezogenen Kabel (13.12.2026, Pin 1 = von vorne oben gesehen links):
+
+| Pin | Folie | Platine |
+|---|---|---|
+| 1, 3 | gemeinsame Kathode der LEDs Kalender, OK, Home, Start; Innenkontakt Power (siehe unten) | GND |
+| 2, 4 | gemeinsamer Außenring aller Tasten (Kalender, Power, Home, Start, OK) | `PWR_RAW` (3,3k an VBAT) |
+| 5 | LED Power Anode | 47 Ω → PD7 |
+| 6 | LED Power Kathode | GND |
+| 7 | Taster Start innen | 100k/22k → PD1 |
+| 8 | LED Start Anode | 47 Ω → PD8 |
+| 9 | Taster OK innen | 100k/22k → PF0 |
+| 10 | LED OK Anode | 47 Ω → PD11 |
+| 11 | Taster Kalender innen | 100k/22k → PC14 |
+| 12 | LED Kalender Anode | 47 Ω → PF9 |
+| 13 | Taster Home innen | 100k/22k → PC15 |
+| 14 | LED Home Anode | 47 Ω → PF10 |
+| 15, 16 | unbelegt | offen |
+
+**Power-Taster:** Sein Innenkontakt liegt auf Pin 1/3 (bestätigt). Zwischen Pin 1 und 2
+misst man gedrückt ca. 280 Ω (Ruhe ca. 100 kΩ), Power verbindet also den Außenring mit
+Pin 1/3. Die 280 Ω sind der Widerstand der Karbon- und Silberbahnen; die früher an der
+Originalplatine gemessenen 11 kΩ (Ruhe) saßen auf der Originalplatine. Pin 1/3 ist hier
+deshalb Masse; das passt auch zu den LED-Kathoden dort.
+
+**Diodentest:** Pin 1 (+) gegen die Anoden 8/10/12/14 zeigt je ca. 0,75 V, also in
+Sperrrichtung der LEDs leitend. Das spricht für SMD-LEDs mit eingebauter Schutzdiode
+antiparallel (typisch für weiße/blaue LEDs); die Belegung oben stimmt damit. Ob auf der
+Folie Vorwiderstände sitzen, ist offen: bei 3,3 V direkt fließen ca. 11 mA. Mit 47 Ω am GPIO
+(3,3 V) bleibt der Strom darunter, die LEDs werden etwas dunkler; zu dunkel: 47 Ω durch
+0 Ω ersetzen (der GPIO liefert dann höchstens die gemessenen ca. 11 mA).
+
+**Stecker:** Original ist eine liegende THT-Buchse ohne Verriegelung (Folie nur
+eingesteckt), Lötpads in zwei versetzten Reihen. Auf der Platine sitzt jetzt `J2`
+**Molex 52807-1610** (Easy-On, 1,0 mm, 16 Pole, liegend, Non-ZIF, Kontakte oben, für
+0,3 mm dicke Folienenden; Folie: Leiterbahnen oben, 0,3 mm, beides bestätigt), Teil:
+<https://www.molex.com/en-us/products/part-detail/528071610>, lieferbar z. B. bei
+[DigiKey](https://www.digikey.co.uk/en/products/detail/molex/0528071610/3263010)
+(Molex-Status „Not Recommended For New Design“). Footprint
+`esp-hardware:Molex_52807-1610_1x16_P1.00mm_Horizontal`: Pin- und Gehäuselage aus dem
+Molex-3D-Modell (STEP) abgeleitet: zwei Reihen mit je 2,0 mm Raster, 2,0 mm Reihenabstand,
+um 1,0 mm versetzt; Pin 1 in der vorderen Reihe; Gehäuse 19,0 × 6,7 mm, Steckseite 4,53 mm
+vor Pin 1. Bohrung 0,7 mm, Pad 1,25 mm. Lochbild, 1,0 mm Versatz und 2,0 mm Reihenabstand
+stimmen mit der Molex-Zeichnung überein
+([SD-52807-xx10](https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/528/52807/528071610_sd.pdf),
+„Recommended P.C. Board Hole Dimension“: Ø0,7 ± 0,05 mm bei 1,6 mm Platinendicke). Die Buchse sitzt an der Schmalseite gegenüber
+der Lasche, Steckseite 0,1 mm hinter der Kante; von der Kante aus gesehen liegt Pin 1 links.
+
 ### Ein/Aus (Power-Taster mit Selbsthaltung)
 
-Der Originalmäher schaltet mit dem Power-Taster der Folientastatur. Die Folie ist 17 mm breit und hat 16 Kontakte (die zwei äußeren ohne Leitung, also 14
-Leitungen), Raster daher ca. 1,0 mm; auf der Platine `J_PWR` als FFC-Platzhalter, 16 Pole,
-1,0 mm (Molex 200528-0160 als Footprint, Gegenstück noch festzulegen). Die Pinnummern
-stammen aus Antons Messung am 2 × 8-Pad-Feld der Originalplatine (18,5 mm Gehäusebreite) und
-sind noch dem FFC zuzuordnen. Pin 1 (quadratisch) ist Masse. An der
-Originalplatine (Kabel angeschlossen) hat Anton an Pin 2 und Pin 4 jeweils gegen Pin 1 gemessen:
-ca. 11 kΩ in Ruhe, ca. 0,5 kΩ bei gedrücktem Power-Taster. Pin 2 und 4 sind hier parallel
-auf `PWR_BTN` gelegt, alle anderen Pins offen.
+Schaltung: 3,3k (1206) von VBAT auf den Außenring (`PWR_BTN`, über 100 Ω von `PWR_RAW`):
+Ruhe ca. 0,97·VBAT (Folie ca. 100 kΩ), Power gedrückt ca. 0,08·VBAT. Der PNP (BC857, Emitter
+an VBAT) bekommt seinen Basisstrom über 10k und eine 8,2-V-Zenerdiode; er schaltet erst bei
+etwa 9 V Differenz zwischen VBAT und dem Außenring, also nur bei Power. Über eine BAT54 liegt
+dann EN des 3,3-V-Wandlers (AP63203) auf VBAT. Sobald der STM32 läuft, hält er EN über PD5
+(`PWR_HOLD`, BAT54) und liest den Taster an PD6 über einen Teiler 220k/47k am Kollektor (hoch =
+gedrückt, bis 3,9 V bei 21 V, Pin ist 5-V-tolerant). Beim Ausschalten (Power 2 s halten) lässt
+die Firmware PD5 los (und schaltet vorher den Pi über `gpio-shutdown` und PD14 ab); ist der
+Taster nicht gedrückt, zieht ein 100k EN auf Low, der Mäher ist stromlos bis auf Leckströme
+(ca. 0,2 mA über die 100 kΩ der Folie). Beim Einschalten muss die Firmware PD5 innerhalb der
+Tasterdauer setzen.
 
 Entstörung (die Folie wirkt als Antenne): TVS 24 V (bidirektional, SOD-323) und 10 nF gegen
-Masse direkt am Stecker auf `PWR_RAW`, dahinter 100 Ω auf `PWR_BTN`; Masse-Pin 1 ist
-niederohmig an die Massefläche anzubinden, die Entstörteile gehören unmittelbar an den
-Stecker (Placer: Gruppe `j_pwr`). Die nicht verwendeten Folienleitungen bleiben offen.
+Masse direkt am Stecker auf `PWR_RAW`; die Entstörteile gehören unmittelbar an den Stecker
+(Placer: Gruppe `j_pwr`).
 
-Schaltung: 3,3k (1206) von VBAT auf `PWR_BTN`: Ruhe ca. 0,77·VBAT, gedrückt ca. 0,13·VBAT. Der
-PNP (BC857, Emitter an VBAT) bekommt seinen Basisstrom über 10k und eine 8,2-V-Zenerdiode; er
-schaltet erst bei etwa 9 V Differenz zwischen VBAT und der Taste, also nur beim Drücken (nicht
-durch den 11k-Ruhewert). Über eine BAT54 liegt dann EN des 3,3-V-Wandlers (AP63203) auf VBAT.
-Sobald der STM32 läuft, hält er EN über PD5 (`PWR_HOLD`, BAT54) und liest den Taster an PD6 über
-einen Teiler 220k/47k am Kollektor (hoch = gedrückt, bis 3,9 V bei 21 V, Pin ist 5-V-tolerant).
-Beim Ausschalten lässt die Firmware PD5 los (und schaltet vorher den Pi über `gpio-shutdown`
-und PD14 ab); ist der Taster nicht gedrückt, zieht ein 100k EN auf Low, der Mäher ist stromlos
-bis auf Leckströme. Beim Einschalten muss die Firmware PD5 innerhalb der Tasterdauer setzen.
-Solange die Folie angeschlossen ist, fließen im Ruhezustand ca. 1,5 mA (21 V über 3,3k + 11k),
-wenn der 11k-Wert wirklich auf der Folie sitzt; sitzt er auf der Originalplatine, entfällt das.
+### Folientastatur: übrige Tasten und LEDs
 
-**Annahmen/offen:** Ob die 11 kΩ auf der Folie oder auf der Originalplatine liegen (Messung
-am abgezogenen Kabel: Pin 2 und 4 gegen Pin 1, im Ruhezustand und gedrückt), Raster des
-Gegensteckers (angenommen 2,0 mm), Entprellung und Langdruck in der Firmware.
+Start, OK, Kalender und Home verbinden beim Drücken ihren Innenkontakt mit dem Außenring,
+der über 3,3k an VBAT liegt (15–21 V). Je Taste ein Teiler 100k/22k an einen
+5-V-toleranten STM32-Pin (PD1, PF0, PC14, PC15): 21 V → 3,8 V, 15 V → 2,7 V, 13 V → 2,3 V;
+ungedrückt 0 V über die 22k (hoch = gedrückt). Der Teiler belastet den Außenring nur mit
+122k, der Ein-Schalter reagiert nicht auf diese Tasten. PC14/PC15 (Backup-Domäne) dienen nur
+als Eingänge. Die LEDs (gemeinsame Kathode an Masse) schalten PD7, PD8, PD11, PF9 und PF10
+über je 47 Ω. Dafür ist PD11 von der Erweiterungsleiste weggefallen (jetzt 7-polig:
+3,3 V, PA4, PA5, PC5, PC6, PC9, GND).
+
+Firmware: Tasten als OpenMower-InputService, LEDs siehe `firmware/README.md` und
+`firmware/include/keypad_logic.hpp`; Belegung der Tasten in ROS:
+`pi/setup/inputs.yaml`.
 
 Zur Erkundung (Fotos, 23.11.2026): Auf der Originalplatine ist neben einem FFC-Stecker (ca. 14
 Kontakte) ein Lötpad-Feld 2 × 8 mit quadratischem Pin 1 und einer Reihe SOT-Bauteile (ESD-Schutz)
@@ -185,7 +238,7 @@ zu sehen; das 2 × 8-Feld entspricht dem Kabelstecker der Tastatur.
   HSI48 mit CRS, kein Quarz). VBUS versorgt nichts, wird nur über 10k/20k
   an PE8 erkannt. ESD USBLC6-2SC6. In der MP2759-Variante an der Schmalseite
   gegenüber der Lasche, damit sie im eingebauten Zustand erreichbar ist.
-- SWD-Stiftleiste, Erweiterungsleiste mit PA4 PA5 PC5 PC6 PC9 PD11,
+- SWD-Stiftleiste, Erweiterungsleiste mit PA4 PA5 PC5 PC6 PC9,
   Status-LED an PF1.
 
 ## Abschaltbare Komponenten
@@ -198,7 +251,7 @@ zu sehen; das 2 × 8-Feld entspricht dem Kabelstecker der Tastatur.
 
 ## Firmware-Hinweise
 
-- Interne Pull-ups für Lader ~INT, ~PG, STAT1, STAT2 (PD1, PD3, PD4, PD7).
+- Interne Pull-ups für Lader STAT und ~ACOK (PD4, PD3).
 - PD5 = PWR_HOLD: nach dem Boot während des Tastendrucks setzen. PD6 = Taster lesen (high = gedrückt, bis 3,9 V bei 21 V, FT-Pin).
 - Pi: GPIO22–25 ohne Pull als Eingang (`gpio=22-25=ip,np` in config.txt), weil SWD/NRST/BOOT0 direkt am STM32 hängen. `gpio-shutdown` auf GPIO6 (PD15), `gpio-poweroff` auf GPIO26 (PD9).
 - Ladeende bei Umstieg auf MP2759A siehe PR #16 (Eingangsstrom auf ca. 0,9 A, Netzteil der Station 28 V/1 A).
@@ -217,8 +270,10 @@ Motorpins: siehe [pinbelegung-mp2759.md](pinbelegung-mp2759.md) (getauscht für 
 | Ladekontakte (Spannung) | PD13 (ADC3_IN10) |
 | Treiber: EN / nSLEEP / DRVOFF setzen / lesen | PB7 / PC10 / PC11 / **PD0** |
 | nFAULT M1/M2/M3 | PC12 / PD2 / PC13 |
-| Lader I2C2 SCL / SDA | PC4 / PF0 |
-| Lader ~INT / ~PG / STAT1 / STAT2 / ~CE | PD1 / PD3 / PD4 / PD7 / PD10 |
+| Lader ~ACOK / STAT / Abschalten / Akkustrom | PD3 / PD4 / PD10 / PC4 (ADC2_IN5) |
+| Folie: Tasten Start / OK / Kalender / Home | PD1 / PF0 / PC14 / PC15 |
+| Folie: LEDs Power / Start / OK / Kalender / Home | PD7 / PD8 / PD11 / PF9 / PF10 |
+| Ein/Aus: Selbsthaltung / Power-Taster | PD5 / PD6 |
 | IMU SPI4 SCK / MISO / MOSI / CS | PE12 / PE13 / PE14 / PE11 |
 | IMU INT1 / INT2 | PE7 / PE9 |
 | Pi UART (USART1) TX / RX | **PE0 / PE1** |
@@ -308,7 +363,8 @@ Hand geprüft und nachgezogen.
 - [ ] Lage der IMU nahe der Radachse in `kontur.py` eintragen (im Layout bei 150 / 51 mm)
 - [ ] Freie Höhe für den Pi 4 kopfüber unter der Schale prüfen (siehe
       erkenntnisse.md, „Lage des Pi“); Pi 4 braucht Kühlung
-- [ ] LCSC-Nummern, Lagenzahl (4 Lagen), Schaltplan auf mehrere Blätter
-      aufteilen, falls A1 unübersichtlich wird
+- [x] LCSC-Nummern (252 von 269 Teilen, Rest siehe
+      [bestueckung-jlcpcb.md](bestueckung-jlcpcb.md)), 4 Lagen
+- [ ] Schaltplan auf mehrere Blätter aufteilen, falls A1 unübersichtlich wird
 - [ ] ERC: 7× `power_pin_not_driven` (fehlende PWR_FLAGs, wie in allen
       Projekten im Repo)
