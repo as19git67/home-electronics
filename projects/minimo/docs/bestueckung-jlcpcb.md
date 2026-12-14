@@ -18,9 +18,11 @@ Stand Hauptplatine: 252 von 269 Teilen mit LCSC-Nummer.
 | J5, J13, J14 | Stiftleisten 1x02, 1x05, 1x07 | bei Bedarf bestücken |
 | JP1–JP3 | Lötbrücken Hall 5 V/3,3 V | kein Bauteil |
 | BZ1 | Magnetsummer 3,6 V, 12 × 9,5 mm, RM 7,6 | kein passender 3,6-V-Typ gefunden (nur 3 V/5 V) |
-| L1 | 3,9 µH, I_sat ≥ 2,7 A, NR-40xx (z. B. NRS4018T3R9MDGJ) | bei LCSC nicht gefunden |
+| L1 | 3,9 µH, I_sat ≥ 2,7 A, NR-40xx | kein passendes Teil (NRS4018 gibt es nicht mit 3,9 µH), siehe [bestellung-digikey.md](bestellung-digikey.md) |
 | L3 | Bourns SRP7028A-6R8M | bei LCSC nicht gefunden |
-| R26 | Shunt 5 mΩ 1 W, Vishay WSK2512R0050FEA (Kelvin, 4 Pads) | bei LCSC nicht gefunden |
+| R26 | Shunt 5 mΩ 1 W, Vishay WSK25125L000FEA (Kelvin, 4 Pads) | bei JLCPCB als C1517444 geführt (Bestand prüfen) |
+
+DigiKey-Bestellnummern für alle selbst bestückten Teile: [bestellung-digikey.md](bestellung-digikey.md).
 
 ## Abweichungen vom Schaltplanwert
 
