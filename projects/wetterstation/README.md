@@ -66,8 +66,9 @@ aus `fabrication-toolkit/` gelten nur für den Standard-Stand (Wetterstation).
 
 ## Platine (Hauptplatine)
 
-98 × 81 mm für ein Hutschienengehäuse mit 99 × 82 mm Innenmaß (105 mm
-außen), Ecken mit 2 mm Radius, 2 Lagen. Die erste Fassung wurde aus Code
+98 × 86 mm für das Hutschienengehäuse Camdenboss CNMB/6/2 (Platinenebene A,
+103 × 86,5 mm; Maße und Einbau in [docs/gehaeuse-cnmb6.md](docs/gehaeuse-cnmb6.md)),
+Ecken mit 2 mm Radius, 2 Lagen. Die erste Fassung wurde aus Code
 erzeugt und automatisch geroutet; sie ist ein **Startpunkt zum Prüfen und
 Nacharbeiten** in KiCad.
 
@@ -80,10 +81,11 @@ Nacharbeiten** in KiCad.
   kurzes U.FL-auf-SMA/RP-SMA-Pigtail). Footprint
   `esp-hardware:ESP32-WROOM-32UE_Via0.3` (KiCad-Footprint
   `RF_Module:ESP32-WROOM-32UE`, Wärmevias auf 0,3 mm aufgebohrt); gleiche Pinbelegung wie der 32E, LCSC C701344.
-- Vier M3-Löcher für die Schraubdome (Ø 3 mm, außen Ø 4,8 mm): H1/H2 7 mm vom
-  linken / 16 mm vom unteren und 7 mm vom rechten / 16 mm vom oberen Rand
-  der Innenwand, H3/H4 dieselben Maße gespiegelt (andere Diagonale). Ohne
-  Gehäusezeichnung ist offen, welche Lesart stimmt; benutzt werden nur zwei.
+- Vier Löcher Ø 3,7 mm für die Schraubdome des CNMB/6 (No.6-Schraube) bei
+  ±42,5 / ±25 mm von der Mitte, für beide Diagonalen; benutzt werden zwei.
+- Die Micro-Fit-Buchsen stehen 1,3 mm über die Längskanten, damit sie in die
+  Klemmenkammern passen, und liegen mit ihren Gegenstücken vor den
+  Seitenfenstern, nicht vor dem Mittelsteg (Terminal Covers dort ausklinken).
 - `tools/make_board.py` – Kontur, Löcher, Sperrstreifen für Leiterbahnen am Rand (0,6 mm), Platzierung, Netzklassen
   (+5 V und +3,3 V 0,5 mm, Lastpfad 24 V und gemeinsamer 24-V-AC-Pfad der Bewässerung 0,8 mm, sonst
   0,25 mm; BMP390, ADS1115 und 74LVC2G17 hängen an +3V3_S hinter einer
@@ -104,7 +106,8 @@ Nacharbeiten** in KiCad.
   `kicad-cli pcb export pos --exclude-dnp --variant Bewaesserung`.
 
 Vor der Bestellung im PCB-Editor: Leitungen glätten, Bestückungsdruck
-aufräumen, Lage der Stecker und Dome am echten Gehäuse nachmessen.
+aufräumen, Lage der Stecker und Dome am echten Gehäuse nachmessen
+(Prüfliste in [docs/gehaeuse-cnmb6.md](docs/gehaeuse-cnmb6.md)).
 
 ## Platine (Sensorkopf)
 

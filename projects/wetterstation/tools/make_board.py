@@ -1,6 +1,7 @@
 """
 Erzeugt die Hauptplatine kicad/wetterstation.kicad_pcb als Startpunkt fürs
-Layout: Kontur für das Hutschienengehäuse (innen 82 × 99 mm), Befestigungslöcher,
+Layout: Kontur für das Hutschienengehäuse Camdenboss CNMB/6/2 (Platinenebene A
+103 × 86,5 mm), Befestigungslöcher,
 alle Bauteile platziert. Danach routet Freerouting (siehe route_board.sh) und
 finish_board.py legt die GND-Flächen an.
 
@@ -33,32 +34,43 @@ PROJECT = "wetterstation"
 FP_SYS = Path(os.environ.get("KICAD_FOOTPRINT_DIR", "/usr/share/kicad/footprints"))
 OX, OY = 100.0, 100.0          # Platinenmitte auf dem Blatt
 
-# Gehäuse innen 99 × 82 mm (99 mm entlang der Hutschiene angenommen),
-# Platine rundum 0,5 mm kleiner, Ecken mit 2 mm Radius
-BOARD_W, BOARD_H, CORNER_R = 98.0, 81.0, 2.0
+# Gehäuse Camdenboss CNMB/6/2 (Zeichnung CNMB-6-2, Links in docs/gehaeuse-cnmb6.md):
+# unterste Platinenebene A 103 × 86,5 mm (103 mm entlang der Hutschiene), Dome
+# 5 mm hoch. Die Platine bleibt 98 mm lang und nutzt quer 86 mm, damit die
+# Micro-Fit-Buchsen ganz außen in den Klemmenkammern sitzen. Ecken 2 mm Radius.
+BOARD_W, BOARD_H, CORNER_R = 98.0, 86.0, 2.0
+
+# Klemmenkammern an beiden Längsseiten: Innenwand bei ±31 mm (62 mm breit),
+# Außenwand ±43,5…45 mm mit zwei Seitenfenstern je Seite (ca. 3,8…46,5 mm von
+# der Mitte), dazwischen der Mittelsteg (|x| < 3,8 mm). Die Fenster werden von
+# den Terminal Covers CNMB/3/TGS verdeckt und für die Stecker ausgeklinkt.
+# Die gesteckte Buchse 43025 muss ganz durch ein Fenster passen.
 
 # --------------------------------------------------------------------------
 # Feste Positionen: tag -> (x, y, Drehung in Grad)  (Footprint-Ursprung = Pin 1)
 # Molex Micro-Fit 3.0 rechtwinklig: bei 0° zeigt die Steckseite nach −y. Die
-# Vorderkante des Steckers schließt mit der Platinenkante ab.
+# Vorderkante des Steckers steht 1,3 mm über die Platinenkante (bis ±44,3 mm,
+# also in die Ebene der Außenwand): Nur so bleibt die hintere Pinreihe
+# (Padrand bei ±31,6 mm) vor der Innenwand der Klemmenkammer (±31 mm).
 # --------------------------------------------------------------------------
-MF_Y = -BOARD_H / 2 + 9.2          # Pin-1-Reihe der oberen Stecker
+MF_OVERHANG = 1.3
+MF_Y = -BOARD_H / 2 - MF_OVERHANG + 8.92   # Pin-1-Reihe der oberen Stecker
 ZLED_X0, ZLED_PITCH, ZLED_Y = -29.5, 4.5, -15.5   # Zustands-LEDs (Lichtleiter)
 PLACE = {
     "j_wk":   (-38.3, MF_Y, 0),       # Windkopf, I²C B (2x2), Platz für Loch H3
     "j_wind": (-27.0, MF_Y, 0),       # Windmesser (2x1)
-    "j_rain": (-17.0, MF_Y, 0),       # Regenwippe (2x1)
-    "j_th":   (-3.0, MF_Y, 0),        # Sensorkopf, I²C A (2x2)
+    "j_rain": (-18.6, MF_Y, 0),       # Regenwippe (2x1)
+    "j_th":   (-10.2, MF_Y, 0),       # Sensorkopf, I²C A (2x2), links vom Mittelsteg
     "j_smt":  (20.0, MF_Y, 0),        # SMT50 (2x2)
     "j_gnss": (33.0, MF_Y, 0),        # GNSS-Basis F9P, UART2 (2x2) – Lage noch nicht geprüft
-    "j_420":  (10.0, MF_Y, 0),        # Bewässerung: 4–20 mA (2x1), Lücke zwischen J6 und J7
+    "j_420":  (10.0, MF_Y, 0),        # Bewässerung: 4–20 mA (2x1), rechts vom Mittelsteg
     "j_dc":   (-40.0, -MF_Y, 180),    # 5 V / 24 V vom Hutschienen-Netzteil, Steckseite unten
     # Bewässerung unten, Steckseite unten (bei 180° liegt Pin 1 rechts)
     "j_ow":   (-28.0, -MF_Y, 180),    # 1-Wire (2x2)
     "j_rel":  (-12.4, -MF_Y, 180),    # Relais (2x3)
-    "j_out":  (0.0, -MF_Y, 180),      # Ausgang 24 V (2x1)
-    "j_trafo": (9.2, -MF_Y, 180),     # Trafo 24 V AC (2x1)
-    "j_ac":   (27.4, -MF_Y, 180),     # Ventile 24 V AC mit Rückleiter (2x4)
+    "j_out":  (7.0, -MF_Y, 180),      # Ausgang 24 V (2x1), rechts vom Mittelsteg
+    "j_trafo": (15.3, -MF_Y, 180),    # Trafo 24 V AC (2x1)
+    "j_ac":   (32.6, -MF_Y, 180),     # Ventile 24 V AC mit Rückleiter (2x4)
     "esp":    (32.6, 8.0, 270),       # WROOM-32UE, U.FL-Buchse nach rechts
     "j_prog": (23.0, 24.5, 90),       # Programmierleiste waagerecht über J14 (FT232 1:1)
     "j_boot": (38.8, 36.5, 90),       # 5V / frei / GND / IO0
@@ -67,14 +79,14 @@ PLACE = {
     # in docs/bohrschablone-leds.md. Widerstände je LED direkt darunter.
     **{f"zled{i}": (ZLED_X0 + ZLED_PITCH * (i - 1), ZLED_Y, 90) for i in range(1, 7)},
     **{f"r_zled{i}": (ZLED_X0 + ZLED_PITCH * (i - 1), ZLED_Y + 3.6, 90) for i in range(1, 7)},
-    # Schraubdome laut Gehäuse (Innenmaß 99 × 82, Blick auf die Bestückungsseite):
-    # 7 mm von links / 16 mm von unten und 7 mm von rechts / 16 mm von oben
-    "hole1":  (-49.5 + 7.0, 41.0 - 16.0, 0),
-    "hole2":  (49.5 - 7.0, -41.0 + 16.0, 0),
-    # dieselben Maße gespiegelt gelesen (andere Diagonale), falls die Dome
-    # spiegelverkehrt sitzen; es werden nur zwei Löcher benutzt
-    "hole3":  (-49.5 + 7.0, -41.0 + 16.0, 0),
-    "hole4":  (49.5 - 7.0, 41.0 - 16.0, 0),
+    # Schraubdome CNMB/6: zwei Dome diagonal, 85 mm (entlang der Schiene) ×
+    # 50 mm auseinander, symmetrisch zur Gehäusemitte -> ±42,5 / ±25 mm.
+    # Beide Diagonalen gebohrt, es werden nur zwei Löcher benutzt. Bohrung
+    # 3,7 mm für die Bodenschraube No.6 × 1/4" (ca. 3,5 mm).
+    "hole1":  (-42.5, 25.0, 0),
+    "hole2":  (42.5, -25.0, 0),
+    "hole3":  (-42.5, -25.0, 0),
+    "hole4":  (42.5, 25.0, 0),
 }
 
 # Kleinteile werden in diese Bereiche gepackt (x0, y0, x1, y1), der Reihe nach
@@ -115,7 +127,7 @@ GROUPS = [
     (["f_ac", "ssr1", "ssr2", "ssr3", "ssr4", "tvs_ac1", "tvs_ac2", "tvs_ac3", "tvs_ac4",
       "r_ssr1", "r_ssr2", "r_ssr3", "r_ssr4"],
      [(-8.0, -1.5, 21.0, 10.5), (-33.0, 2.5, -9.0, 8.7)]),
-    # Einzelsicherungen der Ventile (0,5 A) über J15, wo die Phase vom Trafo ankommt
+    # Einzelsicherungen der Ventile (0,5 A) über J11/J15, nahe der Phase vom Trafo
     (["f_ac1", "f_ac2", "f_ac3", "f_ac4"], [(3.0, 19.5, 15.5, 26.5)]),
     # 4–20 mA (unter J12)
     (["ptc_420", "r_shunt", "tvs_420", "r_ain3", "c_ain3"], [(-6.0, -11.0, 18.0, -2.0)]),

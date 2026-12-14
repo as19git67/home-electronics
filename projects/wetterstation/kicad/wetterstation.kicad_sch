@@ -13051,6 +13051,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C2297"
+			(at 266.7 381 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "ab9a2e77-df9d-59f9-bdb6-5d5e282ed995")
 		)
@@ -13743,6 +13754,17 @@
 		)
 		(property "Description" ""
 			(at 93.98 381 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2297"
+			(at 93.98 381 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14993,6 +15015,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C2297"
+			(at 223.52 381 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "820b6b35-5040-50ba-85a8-eaa7c84740ba")
 		)
@@ -15996,6 +16029,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C23228"
+			(at 78.74 381 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "e3a09e80-47f5-59ff-a36c-5b3ef5425573")
 		)
@@ -16382,7 +16426,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C151135"
+		(property "LCSC" "C99538"
 			(at 233.68 299.72 90)
 			(hide yes)
 			(show_name no)
@@ -17119,6 +17163,17 @@
 		)
 		(property "Description" ""
 			(at 251.46 381 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23228"
+			(at 251.46 381 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19479,6 +19534,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C151133"
+			(at 76.2 335.28 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "00934ad2-f664-590d-8722-6ef8b8c6c49d")
 		)
@@ -20288,7 +20354,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+		(property "Footprint" "MountingHole:MountingHole_3.7mm"
 			(at 553.72 386.08 0)
 			(hide yes)
 			(show_name no)
@@ -20551,6 +20617,17 @@
 		)
 		(property "Description" ""
 			(at 137.16 381 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2297"
+			(at 137.16 381 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20823,6 +20900,17 @@
 		)
 		(property "Description" ""
 			(at 180.34 381 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2297"
+			(at 180.34 381 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -21175,6 +21263,17 @@
 		)
 		(property "Description" ""
 			(at 121.92 381 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23228"
+			(at 121.92 381 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -22157,6 +22256,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C2297"
+			(at 50.8 381 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "5c714b57-0f4b-5cee-8f19-f3fb1194d30f")
 		)
@@ -22677,7 +22787,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+		(property "Footprint" "MountingHole:MountingHole_3.7mm"
 			(at 568.96 386.08 0)
 			(hide yes)
 			(show_name no)
@@ -23454,6 +23564,17 @@
 		)
 		(property "Description" ""
 			(at 167.64 304.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C151133"
+			(at 167.64 304.8 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -26085,6 +26206,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C151133"
+			(at 167.64 335.28 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "0c73d706-8995-5304-8424-b9f3f0959331")
 		)
@@ -26317,7 +26449,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+		(property "Footprint" "MountingHole:MountingHole_3.7mm"
 			(at 538.48 386.08 0)
 			(hide yes)
 			(show_name no)
@@ -28066,6 +28198,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C151133"
+			(at 76.2 304.8 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "b6edf1b4-c8e1-5fc0-abbd-3ce27a658a77")
 		)
@@ -29303,7 +29446,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+		(property "Footprint" "MountingHole:MountingHole_3.7mm"
 			(at 523.24 386.08 0)
 			(hide yes)
 			(show_name no)
@@ -30371,6 +30514,17 @@
 		)
 		(property "Description" ""
 			(at 35.56 381 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23228"
+			(at 35.56 381 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -31545,6 +31699,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C23228"
+			(at 208.28 381 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "712e30cf-1baf-5d69-911f-4048d0d1e189")
 		)
@@ -32167,6 +32332,17 @@
 		)
 		(property "Description" ""
 			(at 165.1 381 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23228"
+			(at 165.1 381 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

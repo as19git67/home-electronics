@@ -705,7 +705,7 @@ def mounting_holes():
     # Diagonalen (H1/H2 wie gemessen, H3/H4 gespiegelt), es werden zwei benutzt.
     for i in range(1, 5):
         Part("Mechanical", "MountingHole", tag=f"hole{i}", value="Befestigung",
-             footprint="MountingHole:MountingHole_3.2mm_M3")
+             footprint="MountingHole:MountingHole_3.7mm")
 
 
 def build_main():
