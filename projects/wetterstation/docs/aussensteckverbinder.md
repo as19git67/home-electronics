@@ -194,12 +194,12 @@ Alles 1:1, wie bisher zwischen J6 und Sensorkopf.
 ### 5 GNSS-Antenne und Nav-Platine
 
 Die Nav-Platine (ZED-F9P, [`../../minimo/docs/navplatine.md`](../../minimo/docs/navplatine.md))
-sitzt mit im Verteiler, z. B. auf einem Hutschienen-Träger oder der
-Montageplatte neben dem Hutschienengehäuse.
+sitzt in ihrem eigenen Hutschienengehäuse (CNMB/2) mit im Verteiler neben
+der Hauptplatine.
 
 - **Antenne:** Einfachste Lösung ist das fertige Kabel RF Solutions
   CBA-SMAMR-SMAF2IP (SMA-Einbaubuchse IP67, 200 mm RG316, SMA-Winkelstecker
-  auf die Kantenbuchse J3 der Nav-Platine). Alternativ SMA-Durchführung
+  auf die SMA-Kantenbuchse der Nav-Platine). Alternativ SMA-Durchführung
   132170-12-EE und ein kurzes SMA-Kabel Stecker/Stecker. Außen das Antennenkabel
   mit SMA-Stecker (z. B. u-blox ANN-MB-00) direkt auf die Durchführung. Die
   3,3-V-Fernspeisung der aktiven Antenne geht durch die Durchführung. Die
