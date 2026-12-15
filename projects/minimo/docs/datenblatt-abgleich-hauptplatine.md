@@ -86,10 +86,27 @@ MPS MP2759A „PCB Layout Guidelines“.
 | MP2759A: PMID-Kondensator nah an PMID/PGND, Bahn der Spulen-Eingangsseite klein | `NEAR` (frühere Durchläufe) | nicht neu geprüft |
 | GND-Lage | In1 durchgehend | nicht geprüft |
 
+## DRV8316 Layout (TI SLVSF16B, [Kap. 11, S. 83–84](https://www.ti.com/lit/ds/symlink/drv8316.pdf))
+
+Anton hat die Seiten am 15.12.2026 bereitgestellt. Messung je Treiber (U5, U6, U7 gleich):
+
+| Vorgabe TI | Platine | Bewertung |
+| --- | --- | --- |
+| Bulk-C so nah wie möglich, Bahnen so breit wie möglich, viele Vias | 10 µF 6,4 mm vom VM-Pad, 100 nF 4,0 / 4,8 / 6,2 mm; Bahnen am Pin 0,25–0,3 mm, ein Via je VM-Pin (VBAT-Fläche liegt auf In2) | zu weit und zu schmal, Abweichung |
+| CP-, AVDD-, VREF-C keramisch, dicht am Pin | CP 2,7 mm, C_FLY 2,3 mm, AVDD 2,0 mm, 100 nF AVDD 1,6 mm | erfüllt |
+| Ausgänge breit | 0,6–0,8 mm (nur am Pad 0,25 mm) | erfüllt |
+| PGND/AGND trennen, Thermal-Pad an AGND, Verbindung über Net-Tie oder breiten Widerstand | eine gemeinsame GND-Fläche, Thermal-Pad und alle GND-Pins daran | nicht umgesetzt |
+| Thermal-Pad oben an GND-Fläche, mehrere Vias zur unteren GND-Fläche | Pad an GND, aber nur etwa 1 Via im Padbereich | Abweichung (Thermik) |
+| SW_BUCK und FB_BUCK durch GND trennen, FB_BUCK so breit wie möglich | Ausgangsnetz +5V_HALL 0,25–0,4 mm; kleinster Abstand der Bahnen 0,6 mm, GND dazwischen nicht geprüft | Abweichung |
+
+Folgerung: Bei den Motorströmen (etwa 1–3 A je Kanal) ist das voraussichtlich tragbar, die
+Thermik am Thermal-Pad und die Zuleitung VM sind die Punkte, die man beim ersten Aufbau
+messen sollte. Verbesserung wäre ein Via-Feld im Thermal-Pad (Via-in-Pad: bei JLCPCB
+verfüllen lassen, sonst Lot-Abfluss) und breitere VM-Bahnen mit mehr Vias.
+
 Nicht umgesetzt oder nicht nachprüfbar:
 
-- **DRV8316:** das Layoutkapitel (TI Kap. 11) war über die Abrufwege nicht lesbar,
-  die Platzierung folgt nur der Pinbeschaltung (Abblock-C je VM-Pin, CP/CPH, Buck).
+- **DRV8316:** siehe eigener Abschnitt oben, vom Layoutbeispiel (S. 84) sind nur die Textregeln ausgewertet.
 - **Thermik:** 4 × 4 Thermal-Vias unter dem LMR33640-Pad (TI) und 2-oz-Kupfer außen
   wurden nicht geprüft. 70 µm Kupfer ist als offener Punkt vermerkt.
 - Der Boot-Kondensator C25 hängt mit 2 Vias über die Unterseite an SW: der
