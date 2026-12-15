@@ -18,7 +18,9 @@ Stand Hauptplatine: 257 von 272 Teilen mit LCSC-Nummer (L1, U1, U4, L3 geändert
 | J5, J13, J14 | Stiftleisten 1x02, 1x05, 1x07 | bei Bedarf bestücken |
 | JP1–JP3 | Lötbrücken Hall 5 V/3,3 V | kein Bauteil |
 | BZ1 | Magnetsummer 3,6 V, 12 × 9,5 mm, RM 7,6 | kein passender 3,6-V-Typ gefunden (nur 3 V/5 V) |
-| R26 | Shunt 5 mΩ 1 W, Vishay WSK2512R0050FEA (Kelvin, 4 Pads) | bei LCSC nicht gefunden |
+| R26 | Shunt 5 mΩ 1 W, Vishay WSK25125L000FEA (Kelvin, 4 Pads) | bei JLCPCB als C1517444 geführt (Bestand prüfen) |
+
+DigiKey-Bestellnummern für alle selbst bestückten Teile: [bestellung-digikey.md](bestellung-digikey.md).
 
 ## Änderungen vom 14.12.2026 (Teile nicht lieferbar)
 
