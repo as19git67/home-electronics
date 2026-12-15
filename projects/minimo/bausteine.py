@@ -7,7 +7,7 @@ der Testplatine (Tischaufbau), die durch die Hauptplatine überholt ist.
 
 - Akku 5S (15-21 V): Sicherung, Verpolschutz (P-FET), TVS, Pufferelko,
   Spannungsteiler, NTC- und Kennwiderstand-Eingang (power_input, battery_sense)
-- 3,3 V: AP63203WU (Buck, Festspannung) (logic_supply)
+- 3,3 V: AP63200WU (Buck, Teiler auf 3,3 V) (logic_supply)
 - Motorkanal: TI DRV8316CT (VQFN-40), 3x-PWM-Modus, drei integrierte
   Strommessverstärker; der eingebaute Buck (5,0 V) versorgt die Hall-Sensoren
   des jeweiligen Motors (motor_channel)
@@ -66,6 +66,7 @@ FP_C = "Capacitor_SMD:C_0805_2012Metric"
 FP_C1210 = "Capacitor_SMD:C_1210_3225Metric"
 FP_ELKO = "Capacitor_THT:CP_Radial_D10.0mm_P5.00mm"
 FP_L_4040 = "Inductor_SMD:L_Taiyo-Yuden_NR-40xx"
+FP_L_5050 = "Inductor_SMD:L_Taiyo-Yuden_NR-50xx"
 FP_DRV = "esp-hardware:Texas_RGF0040E_VQFN-40-1EP_5x7mm_P0.5mm_EP3.52x5.52mm"
 # Molex Mini-Fit Jr. (4,2 mm), am Original bestätigt (Motoren und Akku).
 FP_MOTOR_8 = "Connector_Molex:Molex_Mini-Fit_Jr_5566-08A_2x04_P4.20mm_Vertical"
@@ -166,8 +167,9 @@ def power_input(vbat, gnd, bat_id, bat_ntc):
 
 
 def logic_supply(vbat, v3v3, gnd, en=None):
-    """AP63203WU: 3,8-32 V Eingang, 3,3 V fest, bis 2 A (gebraucht < 100 mA)."""
-    u = Part("Regulator_Switching", "AP63203WU", tag="u_3v3", value="AP63203WU",
+    """AP63200WU: 3,8-32 V Eingang, 3,3 V über Teiler, bis 2 A (gebraucht < 100 mA).
+    Gleiche Pinbelegung wie der AP63203WU (der nicht lieferbar war)."""
+    u = Part("Regulator_Switching", "AP63200WU", tag="u_3v3", value="AP63200WU",
              footprint="Package_TO_SOT_SMD:TSOT-23-6")
     sw, bst = Net("BUCK3V3_SW"), Net("BUCK3V3_BST")
     u["IN"] += vbat
@@ -175,13 +177,18 @@ def logic_supply(vbat, v3v3, gnd, en=None):
     u["GND"] += gnd
     u["SW"] += sw
     u["BST"] += bst
-    u["FB"] += v3v3
+    fb = Net("BUCK3V3_FB")
+    u["FB"] += fb
+    # Datenblatt DS41326 (AP63200, 500 kHz): Vout = 0,8 V x (1 + R1/R2) = 3,33 V
+    res("r_3v3_fb1", "196k")[1, 2] += v3v3, fb
+    res("r_3v3_fb2", "62k")[1, 2] += fb, gnd
+    cap("c_3v3_ff", "100pF")[1, 2] += v3v3, fb         # C4 laut Datenblatt-Beispiel
     cap("c_3v3_in", "10uF 50V", FP_C1210)[1, 2] += vbat, gnd
     cap("c_3v3_in_hf", "100nF 50V")[1, 2] += vbat, gnd
     cap("c_3v3_bst", "100nF")[1, 2] += bst, sw
-    # Datenblatt DS41326 Tabelle 2: AP63203 (feste 3,3 V, interne Kompensation)
-    # mit 3,9 µH, C1 10 µF, C2 2 x 22 µF, C3 100 nF
-    lbuck = Part("Device", "L", tag="l_3v3", value="3.9uH Isat>=2.7A", footprint=FP_L_4040)
+    # Datenblatt DS41326 Tabelle 1: AP63200 bei 3,3 V: L 6,8 µH, C1 10 µF,
+    # C2 2 x 22 µF, C3 100 nF, C4 100 pF (AP63203 mit 1,1 MHz: 3,9 µH)
+    lbuck = Part("Device", "L", tag="l_3v3", value="6.8uH Isat>=2.7A", footprint=FP_L_5050)
     lbuck[1, 2] += sw, v3v3
     cap("c_3v3_out1", "22uF 10V")[1, 2] += v3v3, gnd
     cap("c_3v3_out2", "22uF 10V")[1, 2] += v3v3, gnd
@@ -380,6 +387,9 @@ LAYOUT = {
     "l_3v3":       g(182, 35, 90),
     "c_3v3_out1":  g(192, 36, 0),
     "c_3v3_out2":  g(198, 36, 0),
+    "r_3v3_fb1":   g(186, 43, 0),
+    "r_3v3_fb2":   g(192, 43, 0),
+    "c_3v3_ff":    g(198, 43, 0),
     # Akku-Messung
     "r_vbat_hi":   g(124, 52, 0),
     "r_vbat_lo":   g(131, 52, 0),

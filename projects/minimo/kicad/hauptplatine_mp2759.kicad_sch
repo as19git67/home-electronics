@@ -10637,7 +10637,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Regulator_Switching:AP63203WU"
+		(symbol "Regulator_Switching:AP63200WU"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -10653,7 +10653,7 @@
 					)
 				)
 			)
-			(property "Value" "AP63203WU"
+			(property "Value" "AP63200WU"
 				(at 2.54 6.35 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -10685,7 +10685,7 @@
 					)
 				)
 			)
-			(property "Description" "2A, 1.1MHz Buck DC/DC Converter, fixed 3.3V output voltage, TSOT-23-6"
+			(property "Description" "2A, 500kHz Buck DC/DC Converter, adjustable output voltage, TSOT-23-6"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -10718,7 +10718,7 @@
 					)
 				)
 			)
-			(symbol "AP63203WU_0_1"
+			(symbol "AP63200WU_0_1"
 				(rectangle
 					(start -7.62 5.08)
 					(end 7.62 -5.08)
@@ -10731,7 +10731,7 @@
 					)
 				)
 			)
-			(symbol "AP63203WU_1_1"
+			(symbol "AP63200WU_1_1"
 				(pin input line
 					(at 10.16 -2.54 180)
 					(length 2.54)
@@ -14480,6 +14480,18 @@
 		)
 		(uuid "66c15334-6380-52c4-b1d7-5fee1caea4ae")
 	)
+	(text "3,3 V dauernd (AP63200WU)"
+		(exclude_from_sim no)
+		(at 304.8 63.5 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "7218ae06-08b0-5aaf-b414-080c4a7ab9b3")
+	)
 	(text "SWD, Erweiterung, LED"
 		(exclude_from_sim no)
 		(at 558.8 172.72 0)
@@ -14503,18 +14515,6 @@
 			(justify left bottom)
 		)
 		(uuid "91d7a27a-39a0-5cc4-baef-6319d24344f1")
-	)
-	(text "3,3 V dauernd (AP63203WU)"
-		(exclude_from_sim no)
-		(at 304.8 63.5 0)
-		(effects
-			(font
-				(size 2 2)
-				(bold yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "95ba12d4-6440-5570-829b-5df70dc8fc8f")
 	)
 	(text "Lautsprecher IP67 dicht ins Gehäuse geklebt, Summer bleibt für den Mikrocontroller"
 		(exclude_from_sim no)
@@ -15258,6 +15258,16 @@
 	)
 	(wire
 		(pts
+			(xy 487.68 105.41) (xy 487.68 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0d6996e5-888e-5937-8bd8-0a6a3e41a727")
+	)
+	(wire
+		(pts
 			(xy 203.2 463.55) (xy 203.2 461.01)
 		)
 		(stroke
@@ -15898,6 +15908,16 @@
 	)
 	(wire
 		(pts
+			(xy 502.92 113.03) (xy 502.92 115.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "22400374-34df-57f8-bc77-c190c4fc15b7")
+	)
+	(wire
+		(pts
 			(xy 27.94 312.42) (xy 25.4 312.42)
 		)
 		(stroke
@@ -16495,6 +16515,16 @@
 			(type default)
 		)
 		(uuid "32c92bb9-e543-583a-995d-a20e5d03e084")
+	)
+	(wire
+		(pts
+			(xy 487.68 113.03) (xy 487.68 115.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "32e28bdb-47ab-5f79-bd9f-8fbe28072f06")
 	)
 	(wire
 		(pts
@@ -19178,6 +19208,16 @@
 	)
 	(wire
 		(pts
+			(xy 472.44 113.03) (xy 472.44 115.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7a9ee42b-5ebb-5477-96bf-414d8d36874d")
+	)
+	(wire
+		(pts
 			(xy 769.62 495.3) (xy 772.16 495.3)
 		)
 		(stroke
@@ -20678,6 +20718,16 @@
 	)
 	(wire
 		(pts
+			(xy 502.92 105.41) (xy 502.92 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a7977526-3427-5fa2-b17c-b15d60d9bb1a")
+	)
+	(wire
+		(pts
 			(xy 287.02 195.58) (xy 289.56 195.58)
 		)
 		(stroke
@@ -22015,6 +22065,16 @@
 			(type default)
 		)
 		(uuid "c8c7db42-0053-52d9-a670-58a31895acb6")
+	)
+	(wire
+		(pts
+			(xy 472.44 105.41) (xy 472.44 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c8d16dc7-fcdd-5caf-ae15-7fff793fc842")
 	)
 	(wire
 		(pts
@@ -24556,6 +24616,16 @@
 		)
 		(uuid "1580f55c-eb4c-5e3d-b91d-e86022b995f8")
 	)
+	(label "BUCK3V3_FB"
+		(at 502.92 115.57 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "1842f63f-472e-5723-960d-96c2d6420a0a")
+	)
 	(label "USB_DM"
 		(at 68.58 530.86 0)
 		(effects
@@ -25445,6 +25515,16 @@
 			(justify right bottom)
 		)
 		(uuid "3cfa3b03-ab59-5dda-a6ca-816c64f6561b")
+	)
+	(label "BUCK3V3_FB"
+		(at 487.68 102.87 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "3ea15dc9-a7b1-5c34-ad7b-81ed701181ff")
 	)
 	(label "PWR_COLL"
 		(at 996.95 116.84 0)
@@ -29036,6 +29116,16 @@
 		)
 		(uuid "d5a3cb0a-0dad-5fcc-8d76-92c1f2326635")
 	)
+	(label "BUCK3V3_FB"
+		(at 378.46 88.9 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d6365068-aa53-5312-a994-2ddfa858d223")
+	)
 	(label "M2_IC"
 		(at 132.08 219.71 90)
 		(effects
@@ -29656,6 +29746,16 @@
 		)
 		(uuid "f1bf87de-460c-5f65-9680-f5d35c6dd4aa")
 	)
+	(label "BUCK3V3_FB"
+		(at 472.44 115.57 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "f1d61e71-1327-588f-b600-25517cbcf66a")
+	)
 	(label "CHG_BATT"
 		(at 812.8 165.1 180)
 		(effects
@@ -29947,7 +30047,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "00bb7060-e703-555a-bfba-42cf9e27293d")
-		(property "Reference" "#PWR150"
+		(property "Reference" "#PWR151"
 			(at 355.6 427.99 0)
 			(hide yes)
 			(show_name no)
@@ -30006,7 +30106,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR150")
+					(reference "#PWR151")
 					(unit 1)
 				)
 			)
@@ -30023,7 +30123,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "00c337c6-b9dc-5af8-898e-dbdcf702cbe1")
-		(property "Reference" "#PWR178"
+		(property "Reference" "#PWR180"
 			(at 553.72 544.83 0)
 			(hide yes)
 			(show_name no)
@@ -30082,7 +30182,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR178")
+					(reference "#PWR180")
 					(unit 1)
 				)
 			)
@@ -30099,7 +30199,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "00f50b1f-ff68-5701-b539-ae3f946e3552")
-		(property "Reference" "R7"
+		(property "Reference" "R9"
 			(at 1069.09 115.57 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30173,7 +30273,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R7")
+					(reference "R9")
 					(unit 1)
 				)
 			)
@@ -30190,7 +30290,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "010e9612-4388-538d-8d87-6e9770a7155c")
-		(property "Reference" "C26"
+		(property "Reference" "C27"
 			(at 750.062 369.57 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30264,7 +30364,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C26")
+					(reference "C27")
 					(unit 1)
 				)
 			)
@@ -30281,7 +30381,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "011c6263-c2d8-5733-ba24-1a7ab81a92b6")
-		(property "Reference" "C42"
+		(property "Reference" "C43"
 			(at 135.382 100.33 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30355,7 +30455,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C42")
+					(reference "C43")
 					(unit 1)
 				)
 			)
@@ -30372,7 +30472,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "01527747-1d1c-5006-9b7d-9c2015b27d78")
-		(property "Reference" "#PWR192"
+		(property "Reference" "#PWR194"
 			(at 629.92 377.19 0)
 			(hide yes)
 			(show_name no)
@@ -30431,7 +30531,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR192")
+					(reference "#PWR194")
 					(unit 1)
 				)
 			)
@@ -30775,7 +30875,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0241861c-dafd-5c6b-a486-6c68d2282e8c")
-		(property "Reference" "C39"
+		(property "Reference" "C40"
 			(at 206.502 49.53 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30849,7 +30949,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C39")
+					(reference "C40")
 					(unit 1)
 				)
 			)
@@ -30866,7 +30966,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "03089eda-949c-5395-9b95-7b57f79d637a")
-		(property "Reference" "#PWR57"
+		(property "Reference" "#PWR58"
 			(at 751.84 278.13 0)
 			(hide yes)
 			(show_name no)
@@ -30925,7 +31025,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR57")
+					(reference "#PWR58")
 					(unit 1)
 				)
 			)
@@ -30942,7 +31042,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "04216c97-fde2-5ae0-ac34-5f5a95b6b8b4")
-		(property "Reference" "#PWR171"
+		(property "Reference" "#PWR172"
 			(at 487.68 97.79 0)
 			(hide yes)
 			(show_name no)
@@ -31001,7 +31101,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR171")
+					(reference "#PWR172")
 					(unit 1)
 				)
 			)
@@ -31112,7 +31212,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "04ccc1a2-6dcc-505f-b93a-efd7acd981fe")
-		(property "Reference" "#PWR145"
+		(property "Reference" "#PWR146"
 			(at 330.2 43.18 0)
 			(hide yes)
 			(show_name no)
@@ -31173,7 +31273,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR145")
+					(reference "#PWR146")
 					(unit 1)
 				)
 			)
@@ -31312,7 +31412,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "053f992a-0aec-521a-b263-f5ece5d6bb22")
-		(property "Reference" "C28"
+		(property "Reference" "C29"
 			(at 775.462 369.57 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31386,7 +31486,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C28")
+					(reference "C29")
 					(unit 1)
 				)
 			)
@@ -31403,7 +31503,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "05427591-ae1c-5033-a474-2d6fae69c436")
-		(property "Reference" "C38"
+		(property "Reference" "C39"
 			(at 188.722 49.53 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31477,7 +31577,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C38")
+					(reference "C39")
 					(unit 1)
 				)
 			)
@@ -31494,7 +31594,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "05d303ca-ae07-5ccf-9f3d-15b9028ca7cd")
-		(property "Reference" "R68"
+		(property "Reference" "R70"
 			(at 169.926 349.25 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31568,7 +31668,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R68")
+					(reference "R70")
 					(unit 1)
 				)
 			)
@@ -31585,7 +31685,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0651847c-e094-589e-bbc0-f491d0e9aa5f")
-		(property "Reference" "R25"
+		(property "Reference" "R27"
 			(at 677.926 242.57 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31659,7 +31759,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R25")
+					(reference "R27")
 					(unit 1)
 				)
 			)
@@ -31676,7 +31776,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "06cd433e-33bd-51f1-9f74-6dc012fa51a1")
-		(property "Reference" "#PWR203"
+		(property "Reference" "#PWR205"
 			(at 690.88 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -31735,7 +31835,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR203")
+					(reference "#PWR205")
 					(unit 1)
 				)
 			)
@@ -31762,7 +31862,7 @@
 				)
 			)
 		)
-		(property "Value" "6.8uH Isat>=7A"
+		(property "Value" "3.3uH Isat>=6A"
 			(at 746.76 322.58 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31796,6 +31896,17 @@
 		)
 		(property "Description" ""
 			(at 746.76 320.04 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C913186"
+			(at 746.76 320.04 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -31914,7 +32025,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "07d0fc2d-56c7-53d3-9773-83463a460df7")
-		(property "Reference" "#PWR212"
+		(property "Reference" "#PWR214"
 			(at 754.38 469.9 0)
 			(hide yes)
 			(show_name no)
@@ -31975,7 +32086,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR212")
+					(reference "#PWR214")
 					(unit 1)
 				)
 			)
@@ -31992,7 +32103,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0814f012-6d7c-5138-ae4e-ce88a97964ec")
-		(property "Reference" "#PWR215"
+		(property "Reference" "#PWR217"
 			(at 759.46 377.19 0)
 			(hide yes)
 			(show_name no)
@@ -32051,7 +32162,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR215")
+					(reference "#PWR217")
 					(unit 1)
 				)
 			)
@@ -32068,7 +32179,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0848fd57-6d9f-5845-a78a-239810bff089")
-		(property "Reference" "R101"
+		(property "Reference" "R103"
 			(at 1028.45 181.61 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32142,7 +32253,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R101")
+					(reference "R103")
 					(unit 1)
 				)
 			)
@@ -32159,7 +32270,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "09182b54-aba4-588f-9fa9-5b025e0d0033")
-		(property "Reference" "#PWR232"
+		(property "Reference" "#PWR234"
 			(at 855.98 162.56 0)
 			(hide yes)
 			(show_name no)
@@ -32220,7 +32331,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR232")
+					(reference "#PWR234")
 					(unit 1)
 				)
 			)
@@ -32237,7 +32348,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "09bfb421-5156-5f8f-ab30-b6a590995990")
-		(property "Reference" "#PWR116"
+		(property "Reference" "#PWR117"
 			(at 203.2 181.61 0)
 			(hide yes)
 			(show_name no)
@@ -32296,7 +32407,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR116")
+					(reference "#PWR117")
 					(unit 1)
 				)
 			)
@@ -32313,7 +32424,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0a7cab7d-006c-51f9-8bc7-4e677fdf156a")
-		(property "Reference" "C41"
+		(property "Reference" "C42"
 			(at 242.062 49.53 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32387,7 +32498,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C41")
+					(reference "C42")
 					(unit 1)
 				)
 			)
@@ -32404,7 +32515,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0aa84e30-c946-5ef1-a202-20a72a46a97f")
-		(property "Reference" "#PWR202"
+		(property "Reference" "#PWR204"
 			(at 685.8 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -32463,7 +32574,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR202")
+					(reference "#PWR204")
 					(unit 1)
 				)
 			)
@@ -32556,7 +32667,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0b6bc899-3986-5267-823c-e03491d56743")
-		(property "Reference" "#PWR84"
+		(property "Reference" "#PWR85"
 			(at 55.88 433.07 0)
 			(hide yes)
 			(show_name no)
@@ -32615,7 +32726,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR84")
+					(reference "#PWR85")
 					(unit 1)
 				)
 			)
@@ -32799,7 +32910,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0c97d880-8d73-5614-9236-d28a30b9c2ef")
-		(property "Reference" "#PWR59"
+		(property "Reference" "#PWR60"
 			(at 810.26 364.49 0)
 			(hide yes)
 			(show_name no)
@@ -32858,7 +32969,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR59")
+					(reference "#PWR60")
 					(unit 1)
 				)
 			)
@@ -32875,7 +32986,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0cceb6bb-8d6b-56c1-80ba-eb6ccdae4464")
-		(property "Reference" "#PWR184"
+		(property "Reference" "#PWR186"
 			(at 599.44 250.19 0)
 			(hide yes)
 			(show_name no)
@@ -32934,7 +33045,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR184")
+					(reference "#PWR186")
 					(unit 1)
 				)
 			)
@@ -32951,7 +33062,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0d3925a6-e29d-50b2-950f-a4432fcac98d")
-		(property "Reference" "#PWR61"
+		(property "Reference" "#PWR62"
 			(at 568.96 532.13 0)
 			(hide yes)
 			(show_name no)
@@ -33010,7 +33121,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR61")
+					(reference "#PWR62")
 					(unit 1)
 				)
 			)
@@ -33027,7 +33138,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0db38dd3-8d52-52d3-8d64-37a52c3f1b75")
-		(property "Reference" "#PWR122"
+		(property "Reference" "#PWR123"
 			(at 220.98 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -33086,7 +33197,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR122")
+					(reference "#PWR123")
 					(unit 1)
 				)
 			)
@@ -33179,7 +33290,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0e23e9a7-06d9-57e4-9f96-a4c7ffb1c509")
-		(property "Reference" "R96"
+		(property "Reference" "R98"
 			(at 926.846 181.61 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -33253,7 +33364,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R96")
+					(reference "R98")
 					(unit 1)
 				)
 			)
@@ -33270,7 +33381,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0e540f2a-d664-52d6-8aa0-5d044cbc1f50")
-		(property "Reference" "R56"
+		(property "Reference" "R58"
 			(at 96.52 231.394 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -33342,7 +33453,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R56")
+					(reference "R58")
 					(unit 1)
 				)
 			)
@@ -33359,7 +33470,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0ea187ec-4d4a-5642-8a90-863605a25aaa")
-		(property "Reference" "#PWR208"
+		(property "Reference" "#PWR210"
 			(at 736.6 290.83 0)
 			(hide yes)
 			(show_name no)
@@ -33418,7 +33529,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR208")
+					(reference "#PWR210")
 					(unit 1)
 				)
 			)
@@ -33435,7 +33546,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0f1a4a97-6ee7-5afb-899c-d5658363abbf")
-		(property "Reference" "C35"
+		(property "Reference" "C36"
 			(at 153.162 49.53 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -33509,7 +33620,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C35")
+					(reference "C36")
 					(unit 1)
 				)
 			)
@@ -33526,7 +33637,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0fa3b8a6-7c13-5a60-aec3-9513fd5f815c")
-		(property "Reference" "R4"
+		(property "Reference" "R6"
 			(at 891.286 115.57 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -33600,7 +33711,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R4")
+					(reference "R6")
 					(unit 1)
 				)
 			)
@@ -33617,7 +33728,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0fe1bb3c-7c37-5b59-ab2f-e33ab1e223db")
-		(property "Reference" "#PWR231"
+		(property "Reference" "#PWR233"
 			(at 855.98 154.94 0)
 			(hide yes)
 			(show_name no)
@@ -33678,7 +33789,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR231")
+					(reference "#PWR233")
 					(unit 1)
 				)
 			)
@@ -33695,7 +33806,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "1211003a-7b8c-55d1-b36c-28d8a94671fa")
-		(property "Reference" "#PWR94"
+		(property "Reference" "#PWR95"
 			(at 132.08 356.87 0)
 			(hide yes)
 			(show_name no)
@@ -33754,7 +33865,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR94")
+					(reference "#PWR95")
 					(unit 1)
 				)
 			)
@@ -33771,7 +33882,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "12421dac-2598-5664-bedd-2c29a6f39b4d")
-		(property "Reference" "C67"
+		(property "Reference" "C68"
 			(at 153.162 374.65 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -33845,7 +33956,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C67")
+					(reference "C68")
 					(unit 1)
 				)
 			)
@@ -33862,7 +33973,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "126a734f-dd69-51ab-aebb-41facbf73967")
-		(property "Reference" "R76"
+		(property "Reference" "R78"
 			(at 665.48 465.074 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -33934,7 +34045,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R76")
+					(reference "R78")
 					(unit 1)
 				)
 			)
@@ -33951,7 +34062,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "129e130d-09a2-5496-b777-f4069912f4a7")
-		(property "Reference" "#PWR112"
+		(property "Reference" "#PWR113"
 			(at 193.04 529.59 0)
 			(hide yes)
 			(show_name no)
@@ -34010,7 +34121,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR112")
+					(reference "#PWR113")
 					(unit 1)
 				)
 			)
@@ -34027,7 +34138,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "13b80345-aef7-5dbe-a775-0872651a2599")
-		(property "Reference" "#PWR58"
+		(property "Reference" "#PWR59"
 			(at 774.7 243.84 0)
 			(hide yes)
 			(show_name no)
@@ -34086,7 +34197,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR58")
+					(reference "#PWR59")
 					(unit 1)
 				)
 			)
@@ -34103,7 +34214,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "15698f82-7f36-51ef-ae57-d8d5e8292fe7")
-		(property "Reference" "#PWR211"
+		(property "Reference" "#PWR213"
 			(at 756.92 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -34162,7 +34273,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR211")
+					(reference "#PWR213")
 					(unit 1)
 				)
 			)
@@ -34179,7 +34290,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "158f7e03-4641-5b1a-be7c-6f92c5353f80")
-		(property "Reference" "R91"
+		(property "Reference" "R93"
 			(at 543.56 495.554 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -34251,7 +34362,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R91")
+					(reference "R93")
 					(unit 1)
 				)
 			)
@@ -34268,7 +34379,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "1635b71c-8aa2-53d2-9fff-f08d52439c88")
-		(property "Reference" "R78"
+		(property "Reference" "R80"
 			(at 154.686 466.09 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -34342,7 +34453,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R78")
+					(reference "R80")
 					(unit 1)
 				)
 			)
@@ -34359,7 +34470,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "169981cd-60e8-53c5-b9a0-20d37f07bb57")
-		(property "Reference" "#PWR47"
+		(property "Reference" "#PWR46"
 			(at 468.63 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -34419,7 +34530,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR47")
+					(reference "#PWR46")
 					(unit 1)
 				)
 			)
@@ -34436,7 +34547,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "169c65f2-0b29-5c67-9ddc-44d8cd385585")
-		(property "Reference" "#PWR174"
+		(property "Reference" "#PWR176"
 			(at 502.92 97.79 0)
 			(hide yes)
 			(show_name no)
@@ -34495,7 +34606,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR174")
+					(reference "#PWR176")
 					(unit 1)
 				)
 			)
@@ -34512,7 +34623,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "16c8599f-5904-54b1-971b-932a7e5df788")
-		(property "Reference" "C66"
+		(property "Reference" "C67"
 			(at 135.382 374.65 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -34586,7 +34697,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C66")
+					(reference "C67")
 					(unit 1)
 				)
 			)
@@ -34603,7 +34714,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "17071740-a4ee-54e5-a898-0d55723aa146")
-		(property "Reference" "R99"
+		(property "Reference" "R101"
 			(at 987.806 181.61 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -34677,7 +34788,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R99")
+					(reference "R101")
 					(unit 1)
 				)
 			)
@@ -34694,7 +34805,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "1708f66f-0f87-5373-8aa7-ad55b6f28731")
-		(property "Reference" "#PWR139"
+		(property "Reference" "#PWR140"
 			(at 274.32 473.71 0)
 			(hide yes)
 			(show_name no)
@@ -34753,7 +34864,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR139")
+					(reference "#PWR140")
 					(unit 1)
 				)
 			)
@@ -34770,7 +34881,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "1754366a-cc5e-5c67-8afe-3e6c2d63f00b")
-		(property "Reference" "#PWR237"
+		(property "Reference" "#PWR239"
 			(at 1066.8 123.19 0)
 			(hide yes)
 			(show_name no)
@@ -34829,7 +34940,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR237")
+					(reference "#PWR239")
 					(unit 1)
 				)
 			)
@@ -34846,7 +34957,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "17a01630-d0b9-512b-8dc5-a89a0ae6df73")
-		(property "Reference" "R103"
+		(property "Reference" "R105"
 			(at 1069.09 181.61 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -34920,7 +35031,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R103")
+					(reference "R105")
 					(unit 1)
 				)
 			)
@@ -35013,7 +35124,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "1998e4b7-6035-5306-bc57-7c2634121ce3")
-		(property "Reference" "R18"
+		(property "Reference" "R20"
 			(at 616.966 242.57 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -35087,7 +35198,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R18")
+					(reference "R20")
 					(unit 1)
 				)
 			)
@@ -35195,7 +35306,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "1b0927e4-eb35-53b4-805c-b981be7891c6")
-		(property "Reference" "#PWR134"
+		(property "Reference" "#PWR135"
 			(at 238.76 356.87 0)
 			(hide yes)
 			(show_name no)
@@ -35254,7 +35365,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR134")
+					(reference "#PWR135")
 					(unit 1)
 				)
 			)
@@ -35271,7 +35382,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "1b659959-b47d-5441-b58e-f876e49cd89c")
-		(property "Reference" "C70"
+		(property "Reference" "C71"
 			(at 224.282 298.45 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -35345,7 +35456,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C70")
+					(reference "C71")
 					(unit 1)
 				)
 			)
@@ -35362,7 +35473,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "1bb2dea4-817b-5150-8c6d-01250f0db315")
-		(property "Reference" "#PWR110"
+		(property "Reference" "#PWR111"
 			(at 185.42 181.61 0)
 			(hide yes)
 			(show_name no)
@@ -35421,7 +35532,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR110")
+					(reference "#PWR111")
 					(unit 1)
 				)
 			)
@@ -35521,7 +35632,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "1c8c8ac6-f43a-50e4-865e-2c6bea946e03")
-		(property "Reference" "R22"
+		(property "Reference" "R24"
 			(at 647.446 100.33 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -35595,7 +35706,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R22")
+					(reference "R24")
 					(unit 1)
 				)
 			)
@@ -35612,7 +35723,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "1cae1ba5-0f89-558d-a1af-2f24e9376375")
-		(property "Reference" "#PWR189"
+		(property "Reference" "#PWR191"
 			(at 614.68 250.19 0)
 			(hide yes)
 			(show_name no)
@@ -35671,7 +35782,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR189")
+					(reference "#PWR191")
 					(unit 1)
 				)
 			)
@@ -35764,7 +35875,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "1e57e5c0-aabe-5516-acc6-19b5f569fbf3")
-		(property "Reference" "R85"
+		(property "Reference" "R87"
 			(at 180.086 521.97 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -35838,7 +35949,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R85")
+					(reference "R87")
 					(unit 1)
 				)
 			)
@@ -35855,7 +35966,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "1e6ad974-41b9-5811-92ba-f29c3fe8c3a8")
-		(property "Reference" "R70"
+		(property "Reference" "R72"
 			(at 187.706 349.25 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -35929,7 +36040,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R70")
+					(reference "R72")
 					(unit 1)
 				)
 			)
@@ -35946,7 +36057,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "2043f20a-99d0-5643-9b4b-0b7c3b2deea3")
-		(property "Reference" "R57"
+		(property "Reference" "R59"
 			(at 169.926 224.79 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -36020,7 +36131,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R57")
+					(reference "R59")
 					(unit 1)
 				)
 			)
@@ -36037,7 +36148,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "2086e101-7cfd-537e-b867-be654b1eaaad")
-		(property "Reference" "#PWR235"
+		(property "Reference" "#PWR237"
 			(at 985.52 189.23 0)
 			(hide yes)
 			(show_name no)
@@ -36096,7 +36207,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR235")
+					(reference "#PWR237")
 					(unit 1)
 				)
 			)
@@ -36113,7 +36224,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "214e107e-4f64-5cf8-9ead-385bb830dd77")
-		(property "Reference" "#PWR172"
+		(property "Reference" "#PWR174"
 			(at 492.76 427.99 0)
 			(hide yes)
 			(show_name no)
@@ -36172,7 +36283,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR172")
+					(reference "#PWR174")
 					(unit 1)
 				)
 			)
@@ -36189,7 +36300,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "21a08a47-8ef6-5afa-b663-d46f18f53f61")
-		(property "Reference" "C21"
+		(property "Reference" "C22"
 			(at 602.742 369.57 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -36263,7 +36374,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C21")
+					(reference "C22")
 					(unit 1)
 				)
 			)
@@ -36280,7 +36391,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "22b444b9-6872-5713-a4f3-71d99fc950bd")
-		(property "Reference" "R80"
+		(property "Reference" "R82"
 			(at 225.806 466.09 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -36354,7 +36465,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R80")
+					(reference "R82")
 					(unit 1)
 				)
 			)
@@ -36371,7 +36482,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "23af4990-0ef0-5e2b-963e-1c079c75e702")
-		(property "Reference" "#PWR168"
+		(property "Reference" "#PWR169"
 			(at 477.52 427.99 0)
 			(hide yes)
 			(show_name no)
@@ -36430,7 +36541,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR168")
+					(reference "#PWR169")
 					(unit 1)
 				)
 			)
@@ -36447,7 +36558,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "243e3b09-63b9-5c0f-b772-c1b696f4efaf")
-		(property "Reference" "R72"
+		(property "Reference" "R74"
 			(at 665.48 434.594 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -36519,7 +36630,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R72")
+					(reference "R74")
 					(unit 1)
 				)
 			)
@@ -36536,7 +36647,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "245f2966-27d8-561f-b651-9f8b69b10ce7")
-		(property "Reference" "#PWR191"
+		(property "Reference" "#PWR193"
 			(at 629.92 250.19 0)
 			(hide yes)
 			(show_name no)
@@ -36595,7 +36706,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR191")
+					(reference "#PWR193")
 					(unit 1)
 				)
 			)
@@ -36706,7 +36817,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "2513812d-64af-5211-99d7-1aa715235c3d")
-		(property "Reference" "#PWR73"
+		(property "Reference" "#PWR74"
 			(at 25.4 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -36767,7 +36878,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR73")
+					(reference "#PWR74")
 					(unit 1)
 				)
 			)
@@ -36867,7 +36978,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "277ce043-15b7-5056-89af-a31ed51decf3")
-		(property "Reference" "#PWR187"
+		(property "Reference" "#PWR189"
 			(at 612.14 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -36928,7 +37039,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR187")
+					(reference "#PWR189")
 					(unit 1)
 				)
 			)
@@ -36945,7 +37056,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "2805f470-99b2-51c7-9415-00804aa218c3")
-		(property "Reference" "C83"
+		(property "Reference" "C84"
 			(at 277.622 466.09 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -37019,7 +37130,98 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C83")
+					(reference "C84")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 502.92 109.22 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "280c0107-949b-5e97-8e3e-2b8bab7e2f5e")
+		(property "Reference" "C2"
+			(at 506.222 107.95 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100pF"
+			(at 506.222 110.49 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 502.92 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 502.92 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 502.92 109.22 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14858"
+			(at 502.92 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "4d4b1c3f-71b2-5675-a08d-c76ce7c5c025")
+		)
+		(pin "2"
+			(uuid "6a9d2e83-7439-55e1-b248-c0153853ed96")
+		)
+		(instances
+			(project "hauptplatine_mp2759"
+				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
+					(reference "C2")
 					(unit 1)
 				)
 			)
@@ -37036,7 +37238,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "2819cecb-2ace-5505-b900-f47671875d20")
-		(property "Reference" "#PWR169"
+		(property "Reference" "#PWR170"
 			(at 482.6 46.99 0)
 			(hide yes)
 			(show_name no)
@@ -37095,7 +37297,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR169")
+					(reference "#PWR170")
 					(unit 1)
 				)
 			)
@@ -37188,7 +37390,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "288ae792-2ac7-5c9d-933a-9c82aba40b60")
-		(property "Reference" "#PWR86"
+		(property "Reference" "#PWR87"
 			(at 76.2 454.66 0)
 			(hide yes)
 			(show_name no)
@@ -37247,7 +37449,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR86")
+					(reference "#PWR87")
 					(unit 1)
 				)
 			)
@@ -37264,7 +37466,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "290db932-8952-5d26-bc6a-55799b88e43a")
-		(property "Reference" "C19"
+		(property "Reference" "C20"
 			(at 739.902 283.21 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -37338,7 +37540,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C19")
+					(reference "C20")
 					(unit 1)
 				)
 			)
@@ -37355,7 +37557,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "29e06248-90b8-5b5b-9c0f-4eb266484b5e")
-		(property "Reference" "#PWR160"
+		(property "Reference" "#PWR161"
 			(at 416.56 427.99 0)
 			(hide yes)
 			(show_name no)
@@ -37414,7 +37616,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR160")
+					(reference "#PWR161")
 					(unit 1)
 				)
 			)
@@ -37431,7 +37633,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "2a0326ba-2fc0-5a75-b2c6-74f78facf736")
-		(property "Reference" "#PWR204"
+		(property "Reference" "#PWR206"
 			(at 703.58 378.46 0)
 			(hide yes)
 			(show_name no)
@@ -37490,7 +37692,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR204")
+					(reference "#PWR206")
 					(unit 1)
 				)
 			)
@@ -37596,7 +37798,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "2b838eaf-c14d-5d2d-8640-bfb0780c58f9")
-		(property "Reference" "#PWR43"
+		(property "Reference" "#PWR42"
 			(at 431.8 415.29 0)
 			(hide yes)
 			(show_name no)
@@ -37655,7 +37857,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR43")
+					(reference "#PWR42")
 					(unit 1)
 				)
 			)
@@ -37672,7 +37874,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "2c6ac4a1-9a1a-5352-9eb7-8d63fccadfac")
-		(property "Reference" "#PWR67"
+		(property "Reference" "#PWR68"
 			(at 759.46 364.49 0)
 			(hide yes)
 			(show_name no)
@@ -37731,14 +37933,14 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR67")
+					(reference "#PWR68")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "Regulator_Switching:AP63203WU")
+		(lib_id "Regulator_Switching:AP63200WU")
 		(at 365.76 86.36 0)
 		(unit 1)
 		(body_style 1)
@@ -37758,7 +37960,7 @@
 				)
 			)
 		)
-		(property "Value" "AP63203WU"
+		(property "Value" "AP63200WU"
 			(at 365.76 80.01 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -37800,7 +38002,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C780769"
+		(property "LCSC" "C2071868"
 			(at 365.76 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -37849,7 +38051,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "2ca6629a-fdd7-5b3a-80b5-c0c62cde6330")
-		(property "Reference" "C84"
+		(property "Reference" "C85"
 			(at 313.182 466.09 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -37923,7 +38125,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C84")
+					(reference "C85")
 					(unit 1)
 				)
 			)
@@ -37940,7 +38142,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "2d42d81d-d7e6-5100-9a2b-b94cd375467d")
-		(property "Reference" "#PWR229"
+		(property "Reference" "#PWR231"
 			(at 838.2 270.51 0)
 			(hide yes)
 			(show_name no)
@@ -37999,7 +38201,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR229")
+					(reference "#PWR231")
 					(unit 1)
 				)
 			)
@@ -38016,7 +38218,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "2d439d1e-baa0-57ed-84aa-4aa76b0b31ca")
-		(property "Reference" "#PWR183"
+		(property "Reference" "#PWR185"
 			(at 599.44 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -38075,7 +38277,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR183")
+					(reference "#PWR185")
 					(unit 1)
 				)
 			)
@@ -38092,7 +38294,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "2d9344d2-4c37-50df-aa8d-328bd5dc2b77")
-		(property "Reference" "#PWR125"
+		(property "Reference" "#PWR126"
 			(at 220.98 306.07 0)
 			(hide yes)
 			(show_name no)
@@ -38151,7 +38353,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR125")
+					(reference "#PWR126")
 					(unit 1)
 				)
 			)
@@ -38168,7 +38370,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "2dc697bd-6105-547e-9694-e54a23547496")
-		(property "Reference" "#PWR75"
+		(property "Reference" "#PWR76"
 			(at 25.4 320.04 0)
 			(hide yes)
 			(show_name no)
@@ -38229,7 +38431,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR75")
+					(reference "#PWR76")
 					(unit 1)
 				)
 			)
@@ -38246,7 +38448,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "2e195828-837e-5adb-9015-72205fb3951d")
-		(property "Reference" "#PWR101"
+		(property "Reference" "#PWR102"
 			(at 149.86 306.07 0)
 			(hide yes)
 			(show_name no)
@@ -38305,7 +38507,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR101")
+					(reference "#PWR102")
 					(unit 1)
 				)
 			)
@@ -38416,7 +38618,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "2f560826-d999-5c3c-8253-71225d81ee67")
-		(property "Reference" "R62"
+		(property "Reference" "R64"
 			(at 96.52 315.214 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -38488,7 +38690,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R62")
+					(reference "R64")
 					(unit 1)
 				)
 			)
@@ -38505,7 +38707,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "300161e7-85af-5394-89b8-ffa0256af6e4")
-		(property "Reference" "R61"
+		(property "Reference" "R63"
 			(at 96.52 305.054 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -38577,7 +38779,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R61")
+					(reference "R63")
 					(unit 1)
 				)
 			)
@@ -38594,7 +38796,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "3006b236-906c-5e37-8bf6-8b6f7e17d52d")
-		(property "Reference" "R17"
+		(property "Reference" "R19"
 			(at 601.726 242.57 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -38668,7 +38870,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R17")
+					(reference "R19")
 					(unit 1)
 				)
 			)
@@ -38774,7 +38976,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "30c30107-c2f2-5f23-874b-c51d26ba9d30")
-		(property "Reference" "R52"
+		(property "Reference" "R54"
 			(at 96.52 200.914 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -38846,7 +39048,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R52")
+					(reference "R54")
 					(unit 1)
 				)
 			)
@@ -38863,7 +39065,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "30fa0c4a-61a4-5992-bce0-a4b95cd690f1")
-		(property "Reference" "#PWR193"
+		(property "Reference" "#PWR195"
 			(at 635 453.39 0)
 			(hide yes)
 			(show_name no)
@@ -38922,7 +39124,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR193")
+					(reference "#PWR195")
 					(unit 1)
 				)
 			)
@@ -38939,7 +39141,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "31f86114-bc9d-544f-89e0-3177fdd4993d")
-		(property "Reference" "#PWR177"
+		(property "Reference" "#PWR179"
 			(at 538.48 544.83 0)
 			(hide yes)
 			(show_name no)
@@ -38998,7 +39200,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR177")
+					(reference "#PWR179")
 					(unit 1)
 				)
 			)
@@ -39015,7 +39217,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "32467195-481c-5e91-9ad0-e8e1647e10ea")
-		(property "Reference" "R71"
+		(property "Reference" "R73"
 			(at 96.52 376.174 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -39087,7 +39289,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R71")
+					(reference "R73")
 					(unit 1)
 				)
 			)
@@ -39198,7 +39400,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "32837b88-6f83-5907-8a3b-744d1f7bef03")
-		(property "Reference" "#PWR207"
+		(property "Reference" "#PWR209"
 			(at 734.06 377.19 0)
 			(hide yes)
 			(show_name no)
@@ -39257,7 +39459,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR207")
+					(reference "#PWR209")
 					(unit 1)
 				)
 			)
@@ -39274,7 +39476,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "33b6d708-32dc-5dd9-a5ac-67b0cead350d")
-		(property "Reference" "C23"
+		(property "Reference" "C24"
 			(at 633.222 369.57 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -39348,7 +39550,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C23")
+					(reference "C24")
 					(unit 1)
 				)
 			)
@@ -39365,7 +39567,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "33e67d7d-996a-5b4c-92f8-269ace1be92c")
-		(property "Reference" "C94"
+		(property "Reference" "C95"
 			(at 450.342 420.37 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -39439,7 +39641,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C94")
+					(reference "C95")
 					(unit 1)
 				)
 			)
@@ -39759,7 +39961,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "353efd69-8da7-555d-8c86-f5af40ebf4d6")
-		(property "Reference" "#PWR121"
+		(property "Reference" "#PWR122"
 			(at 220.98 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -39818,7 +40020,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR121")
+					(reference "#PWR122")
 					(unit 1)
 				)
 			)
@@ -39835,7 +40037,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "353fe89c-6caa-5c61-bfe3-04da2a953a1c")
-		(property "Reference" "C30"
+		(property "Reference" "C31"
 			(at 801.116 369.57 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -39909,7 +40111,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C30")
+					(reference "C31")
 					(unit 1)
 				)
 			)
@@ -39926,7 +40128,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "35a0bf35-aac1-5d6d-95ee-7e0e7daa59ca")
-		(property "Reference" "#PWR149"
+		(property "Reference" "#PWR150"
 			(at 347.98 138.43 0)
 			(hide yes)
 			(show_name no)
@@ -39985,7 +40187,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR149")
+					(reference "#PWR150")
 					(unit 1)
 				)
 			)
@@ -40002,7 +40204,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "35c60adb-1262-58df-bdbe-d3956af858cb")
-		(property "Reference" "C98"
+		(property "Reference" "C99"
 			(at 572.262 537.21 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -40076,7 +40278,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C98")
+					(reference "C99")
 					(unit 1)
 				)
 			)
@@ -40375,7 +40577,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "37880de0-821e-578a-8fe3-890d95030e25")
-		(property "Reference" "R51"
+		(property "Reference" "R53"
 			(at 96.52 190.754 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -40447,7 +40649,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R51")
+					(reference "R53")
 					(unit 1)
 				)
 			)
@@ -40464,7 +40666,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "37dfe034-bec9-5000-a7d1-ff97827a90c5")
-		(property "Reference" "#PWR199"
+		(property "Reference" "#PWR201"
 			(at 668.02 109.22 0)
 			(hide yes)
 			(show_name no)
@@ -40523,7 +40725,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR199")
+					(reference "#PWR201")
 					(unit 1)
 				)
 			)
@@ -40540,7 +40742,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "381905e3-b412-5f75-9d53-c0e21bcf581a")
-		(property "Reference" "#PWR103"
+		(property "Reference" "#PWR104"
 			(at 162.56 449.58 0)
 			(hide yes)
 			(show_name no)
@@ -40599,7 +40801,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR103")
+					(reference "#PWR104")
 					(unit 1)
 				)
 			)
@@ -40616,7 +40818,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "3860cd14-a2ac-512c-8a47-75153224eae9")
-		(property "Reference" "#PWR194"
+		(property "Reference" "#PWR196"
 			(at 640.08 46.99 0)
 			(hide yes)
 			(show_name no)
@@ -40675,7 +40877,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR194")
+					(reference "#PWR196")
 					(unit 1)
 				)
 			)
@@ -40692,7 +40894,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "38f0fe8b-8618-5209-b6b9-6296b5df1b62")
-		(property "Reference" "#PWR152"
+		(property "Reference" "#PWR153"
 			(at 365.76 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -40751,7 +40953,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR152")
+					(reference "#PWR153")
 					(unit 1)
 				)
 			)
@@ -40768,7 +40970,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "39e82b4b-b5c3-5951-9011-b9f11d346dda")
-		(property "Reference" "#PWR83"
+		(property "Reference" "#PWR84"
 			(at 50.8 558.8 0)
 			(hide yes)
 			(show_name no)
@@ -40827,7 +41029,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR83")
+					(reference "#PWR84")
 					(unit 1)
 				)
 			)
@@ -40844,7 +41046,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "3ad23fd1-cc14-5e4a-a94f-e9e0fca719cb")
-		(property "Reference" "C3"
+		(property "Reference" "C4"
 			(at 333.502 85.09 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -40918,7 +41120,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C3")
+					(reference "C4")
 					(unit 1)
 				)
 			)
@@ -40935,7 +41137,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "3b5b035d-e501-5861-8f34-de710c2a8d79")
-		(property "Reference" "R63"
+		(property "Reference" "R65"
 			(at 96.52 325.374 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -41007,7 +41209,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R63")
+					(reference "R65")
 					(unit 1)
 				)
 			)
@@ -41024,7 +41226,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "3c2b0639-61e2-5933-b4d4-120e02bb8cbb")
-		(property "Reference" "#PWR195"
+		(property "Reference" "#PWR197"
 			(at 645.16 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -41083,7 +41285,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR195")
+					(reference "#PWR197")
 					(unit 1)
 				)
 			)
@@ -41100,7 +41302,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "3c578477-56a4-59fd-bcc3-9b71d3bac6a9")
-		(property "Reference" "R14"
+		(property "Reference" "R16"
 			(at 743.966 39.37 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -41174,7 +41376,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R14")
+					(reference "R16")
 					(unit 1)
 				)
 			)
@@ -41191,7 +41393,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "3d1c1a71-c06a-5dc2-98ca-5791045068da")
-		(property "Reference" "#PWR64"
+		(property "Reference" "#PWR65"
 			(at 721.36 364.49 0)
 			(hide yes)
 			(show_name no)
@@ -41250,7 +41452,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR64")
+					(reference "#PWR65")
 					(unit 1)
 				)
 			)
@@ -41267,7 +41469,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "3e6defa9-66d0-5218-ade3-f47c6d49f54d")
-		(property "Reference" "R47"
+		(property "Reference" "R49"
 			(at 96.52 117.094 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -41339,7 +41541,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R47")
+					(reference "R49")
 					(unit 1)
 				)
 			)
@@ -41356,7 +41558,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "3fa0ff98-bb89-5557-9202-0991d253c1e9")
-		(property "Reference" "#PWR186"
+		(property "Reference" "#PWR188"
 			(at 612.14 528.32 0)
 			(hide yes)
 			(show_name no)
@@ -41415,7 +41617,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR186")
+					(reference "#PWR188")
 					(unit 1)
 				)
 			)
@@ -41432,7 +41634,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "41565767-6bf1-5d72-bd1a-d31f2dd1a450")
-		(property "Reference" "#PWR136"
+		(property "Reference" "#PWR137"
 			(at 243.84 529.59 0)
 			(hide yes)
 			(show_name no)
@@ -41491,7 +41693,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR136")
+					(reference "#PWR137")
 					(unit 1)
 				)
 			)
@@ -41610,7 +41812,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "42074ab5-90b0-5aff-b26b-5c45e7cf5ae7")
-		(property "Reference" "R6"
+		(property "Reference" "R8"
 			(at 1043.69 115.57 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -41684,7 +41886,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R6")
+					(reference "R8")
 					(unit 1)
 				)
 			)
@@ -41701,7 +41903,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "422e379f-e1ee-5718-9d35-ee9172c6587b")
-		(property "Reference" "#PWR42"
+		(property "Reference" "#PWR41"
 			(at 426.72 515.62 0)
 			(hide yes)
 			(show_name no)
@@ -41761,7 +41963,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR42")
+					(reference "#PWR41")
 					(unit 1)
 				)
 			)
@@ -41778,7 +41980,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "427b54b4-78d1-51b7-8aae-b815fc936df0")
-		(property "Reference" "R21"
+		(property "Reference" "R23"
 			(at 632.206 100.33 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -41852,7 +42054,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R21")
+					(reference "R23")
 					(unit 1)
 				)
 			)
@@ -41869,7 +42071,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "428b300c-15ef-5db2-a57e-8b3bb8daad2b")
-		(property "Reference" "R104"
+		(property "Reference" "R106"
 			(at 926.846 237.49 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -41943,7 +42145,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R104")
+					(reference "R106")
 					(unit 1)
 				)
 			)
@@ -41960,7 +42162,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "42c4aa61-ddcb-5958-816e-1512e5181679")
-		(property "Reference" "#PWR144"
+		(property "Reference" "#PWR145"
 			(at 314.96 92.71 0)
 			(hide yes)
 			(show_name no)
@@ -42019,7 +42221,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR144")
+					(reference "#PWR145")
 					(unit 1)
 				)
 			)
@@ -42036,7 +42238,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4325ce2a-f52e-5f25-ac9a-db854ba0def2")
-		(property "Reference" "R94"
+		(property "Reference" "R96"
 			(at 525.526 537.21 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -42110,7 +42312,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R94")
+					(reference "R96")
 					(unit 1)
 				)
 			)
@@ -42127,7 +42329,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "435a758c-8ae8-5fd9-8210-7fa6af97b2e7")
-		(property "Reference" "R44"
+		(property "Reference" "R46"
 			(at 152.146 100.33 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -42201,7 +42403,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R44")
+					(reference "R46")
 					(unit 1)
 				)
 			)
@@ -42284,6 +42486,82 @@
 		)
 	)
 	(symbol
+		(lib_id "power:+3V3")
+		(at 472.44 102.87 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "448fae68-5912-56b9-acf8-5bc9a78684e5")
+		(property "Reference" "#PWR47"
+			(at 472.44 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 472.44 97.79 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 472.44 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 472.44 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 472.44 102.87 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "cb0c51ff-d23e-5ce6-83a8-2a98fd6b2ff2")
+		)
+		(instances
+			(project "hauptplatine_mp2759"
+				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
+					(reference "#PWR47")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 132.08 107.95 0)
 		(unit 1)
@@ -42294,7 +42572,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "44bb793f-bddb-58e0-a59a-776690b551d3")
-		(property "Reference" "#PWR88"
+		(property "Reference" "#PWR89"
 			(at 132.08 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -42353,7 +42631,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR88")
+					(reference "#PWR89")
 					(unit 1)
 				)
 			)
@@ -42370,7 +42648,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4583f495-a259-5904-a436-024a7971bbbd")
-		(property "Reference" "#PWR90"
+		(property "Reference" "#PWR91"
 			(at 132.08 181.61 0)
 			(hide yes)
 			(show_name no)
@@ -42429,7 +42707,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR90")
+					(reference "#PWR91")
 					(unit 1)
 				)
 			)
@@ -42446,7 +42724,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "45f24df9-2a57-5065-815d-92fff7a1433b")
-		(property "Reference" "#PWR52"
+		(property "Reference" "#PWR53"
 			(at 523.24 415.29 0)
 			(hide yes)
 			(show_name no)
@@ -42505,7 +42783,83 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR52")
+					(reference "#PWR53")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 502.92 102.87 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4615b7ff-4aab-5cba-a69b-9838c29bdf33")
+		(property "Reference" "#PWR51"
+			(at 502.92 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 502.92 97.79 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 502.92 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 502.92 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 502.92 102.87 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8d44bd81-581f-5e04-b2ba-afa7e2e32531")
+		)
+		(instances
+			(project "hauptplatine_mp2759"
+				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
+					(reference "#PWR51")
 					(unit 1)
 				)
 			)
@@ -42611,7 +42965,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "491e314b-ff1f-5883-a576-147f0d16b374")
-		(property "Reference" "C68"
+		(property "Reference" "C69"
 			(at 188.722 298.45 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -42685,7 +43039,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C68")
+					(reference "C69")
 					(unit 1)
 				)
 			)
@@ -42702,7 +43056,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "49460e5c-3a42-534d-9037-85b78d6feb92")
-		(property "Reference" "#PWR104"
+		(property "Reference" "#PWR105"
 			(at 167.64 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -42761,7 +43115,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR104")
+					(reference "#PWR105")
 					(unit 1)
 				)
 			)
@@ -42778,7 +43132,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "49e3d61f-74aa-581b-b477-d9a134178da9")
-		(property "Reference" "#PWR38"
+		(property "Reference" "#PWR37"
 			(at 401.32 415.29 0)
 			(hide yes)
 			(show_name no)
@@ -42837,7 +43191,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR38")
+					(reference "#PWR37")
 					(unit 1)
 				)
 			)
@@ -42854,7 +43208,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4a1e26a8-14ae-5094-b500-e3709bc09bb0")
-		(property "Reference" "C11"
+		(property "Reference" "C12"
 			(at 521.716 39.37 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -42928,7 +43282,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C11")
+					(reference "C12")
 					(unit 1)
 				)
 			)
@@ -43021,7 +43375,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4af4fa22-bdb0-5f36-9f84-5d065b127d3a")
-		(property "Reference" "C44"
+		(property "Reference" "C45"
 			(at 224.282 100.33 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -43095,7 +43449,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C44")
+					(reference "C45")
 					(unit 1)
 				)
 			)
@@ -43112,7 +43466,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4b50d4c2-bff3-51c2-b9a0-7bbc47362c2f")
-		(property "Reference" "C48"
+		(property "Reference" "C49"
 			(at 170.942 173.99 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -43186,7 +43540,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C48")
+					(reference "C49")
 					(unit 1)
 				)
 			)
@@ -43203,7 +43557,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4b6c3758-3033-575f-ad6e-ce4a75dcceb7")
-		(property "Reference" "#PWR163"
+		(property "Reference" "#PWR164"
 			(at 449.58 358.14 0)
 			(hide yes)
 			(show_name no)
@@ -43262,7 +43616,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR163")
+					(reference "#PWR164")
 					(unit 1)
 				)
 			)
@@ -43355,7 +43709,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4b9853ea-b0de-5648-b810-21a0ef864168")
-		(property "Reference" "#PWR216"
+		(property "Reference" "#PWR218"
 			(at 767.08 290.83 0)
 			(hide yes)
 			(show_name no)
@@ -43414,7 +43768,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR216")
+					(reference "#PWR218")
 					(unit 1)
 				)
 			)
@@ -43431,7 +43785,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4ba87ed0-d0b0-5fe4-9964-4534c5c91944")
-		(property "Reference" "C22"
+		(property "Reference" "C23"
 			(at 617.982 369.57 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -43505,7 +43859,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C22")
+					(reference "C23")
 					(unit 1)
 				)
 			)
@@ -43522,7 +43876,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4c959861-0b9a-5d61-9f00-81f40a7f9b57")
-		(property "Reference" "C96"
+		(property "Reference" "C97"
 			(at 480.822 420.37 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -43596,7 +43950,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C96")
+					(reference "C97")
 					(unit 1)
 				)
 			)
@@ -43613,7 +43967,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4ce56f92-65cc-5a50-b345-ace870f6abe6")
-		(property "Reference" "C7"
+		(property "Reference" "C8"
 			(at 1120.9 115.57 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -43687,7 +44041,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C7")
+					(reference "C8")
 					(unit 1)
 				)
 			)
@@ -43704,7 +44058,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4cefb10d-86a9-5ad6-9b10-fc641c424023")
-		(property "Reference" "R87"
+		(property "Reference" "R89"
 			(at 215.646 521.97 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -43778,7 +44132,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R87")
+					(reference "R89")
 					(unit 1)
 				)
 			)
@@ -43795,7 +44149,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4d70593d-c0c3-5ddb-939a-98184fc4662b")
-		(property "Reference" "#PWR77"
+		(property "Reference" "#PWR78"
 			(at 38.1 220.98 0)
 			(hide yes)
 			(show_name no)
@@ -43854,7 +44208,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR77")
+					(reference "#PWR78")
 					(unit 1)
 				)
 			)
@@ -43871,7 +44225,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4dc63e7c-2c8b-58bd-8d04-21e2b85fa366")
-		(property "Reference" "R37"
+		(property "Reference" "R39"
 			(at 373.126 466.09 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -43945,7 +44299,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R37")
+					(reference "R39")
 					(unit 1)
 				)
 			)
@@ -43962,7 +44316,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4e45347d-06b4-5c2f-90cb-2548eee5180a")
-		(property "Reference" "#PWR44"
+		(property "Reference" "#PWR43"
 			(at 444.5 208.28 0)
 			(hide yes)
 			(show_name no)
@@ -44021,7 +44375,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR44")
+					(reference "#PWR43")
 					(unit 1)
 				)
 			)
@@ -44127,7 +44481,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4efd5fbf-d081-571a-8b22-af7b2782d89d")
-		(property "Reference" "R11"
+		(property "Reference" "R13"
 			(at 373.126 130.81 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -44201,7 +44555,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R11")
+					(reference "R13")
 					(unit 1)
 				)
 			)
@@ -44218,7 +44572,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4f0e1c3c-5f5f-5477-940c-1cbacc017a66")
-		(property "Reference" "R48"
+		(property "Reference" "R50"
 			(at 187.706 100.33 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -44292,7 +44646,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R48")
+					(reference "R50")
 					(unit 1)
 				)
 			)
@@ -44309,7 +44663,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4f662527-49f2-51e7-a8b0-dc2e6bf29a96")
-		(property "Reference" "#PWR209"
+		(property "Reference" "#PWR211"
 			(at 746.76 377.19 0)
 			(hide yes)
 			(show_name no)
@@ -44368,7 +44722,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR209")
+					(reference "#PWR211")
 					(unit 1)
 				)
 			)
@@ -44385,7 +44739,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "516db6f6-36a9-5326-88d2-dcfe66f08fee")
-		(property "Reference" "C31"
+		(property "Reference" "C32"
 			(at 96.52 24.638 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -44457,7 +44811,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C31")
+					(reference "C32")
 					(unit 1)
 				)
 			)
@@ -44474,7 +44828,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "52935083-b71e-5f0b-abd9-a3cee9f8233d")
-		(property "Reference" "#PWR218"
+		(property "Reference" "#PWR220"
 			(at 772.16 474.98 0)
 			(hide yes)
 			(show_name no)
@@ -44535,7 +44889,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR218")
+					(reference "#PWR220")
 					(unit 1)
 				)
 			)
@@ -44552,7 +44906,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "52d9be07-3900-5c7d-9c8a-23d7d7006796")
-		(property "Reference" "R84"
+		(property "Reference" "R86"
 			(at 469.646 547.37 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -44626,7 +44980,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R84")
+					(reference "R86")
 					(unit 1)
 				)
 			)
@@ -44643,7 +44997,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "5312a666-59fb-5b5c-a9b4-fb67c3d5eba2")
-		(property "Reference" "R38"
+		(property "Reference" "R40"
 			(at 388.366 466.09 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -44717,7 +45071,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R38")
+					(reference "R40")
 					(unit 1)
 				)
 			)
@@ -44823,7 +45177,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "5412f462-7ce3-5b05-a9ee-c6e54d646dd6")
-		(property "Reference" "C15"
+		(property "Reference" "C16"
 			(at 760.222 100.33 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -44897,7 +45251,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C15")
+					(reference "C16")
 					(unit 1)
 				)
 			)
@@ -44914,7 +45268,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "5429e05a-7d19-529b-a867-3444691602b7")
-		(property "Reference" "C14"
+		(property "Reference" "C15"
 			(at 618.236 100.33 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -44988,7 +45342,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C14")
+					(reference "C15")
 					(unit 1)
 				)
 			)
@@ -45094,7 +45448,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "5595f9e4-3074-54a2-8aef-d27f3ae56db0")
-		(property "Reference" "#PWR188"
+		(property "Reference" "#PWR190"
 			(at 614.68 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -45153,7 +45507,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR188")
+					(reference "#PWR190")
 					(unit 1)
 				)
 			)
@@ -45170,7 +45524,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "55dc3228-2279-5d61-b87d-da29e09e824b")
-		(property "Reference" "R45"
+		(property "Reference" "R47"
 			(at 96.52 106.934 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -45242,7 +45596,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R45")
+					(reference "R47")
 					(unit 1)
 				)
 			)
@@ -45259,7 +45613,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "5602c91a-e020-5c98-9fbe-dfc1e39baa87")
-		(property "Reference" "#PWR225"
+		(property "Reference" "#PWR227"
 			(at 784.86 377.19 0)
 			(hide yes)
 			(show_name no)
@@ -45318,7 +45672,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR225")
+					(reference "#PWR227")
 					(unit 1)
 				)
 			)
@@ -45335,7 +45689,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "566961f1-dbb9-57d4-9144-ccefaed995cc")
-		(property "Reference" "#PWR185"
+		(property "Reference" "#PWR187"
 			(at 599.44 377.19 0)
 			(hide yes)
 			(show_name no)
@@ -45394,7 +45748,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR185")
+					(reference "#PWR187")
 					(unit 1)
 				)
 			)
@@ -45411,7 +45765,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "56766e08-2bd1-5c8b-b93f-dedab7f82e22")
-		(property "Reference" "R82"
+		(property "Reference" "R84"
 			(at 296.926 466.09 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -45485,7 +45839,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R82")
+					(reference "R84")
 					(unit 1)
 				)
 			)
@@ -45502,7 +45856,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "567c3e2a-aaf0-5895-9235-f43fc2b7f3f5")
-		(property "Reference" "#PWR164"
+		(property "Reference" "#PWR165"
 			(at 447.04 427.99 0)
 			(hide yes)
 			(show_name no)
@@ -45561,7 +45915,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR164")
+					(reference "#PWR165")
 					(unit 1)
 				)
 			)
@@ -45667,7 +46021,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "591d448a-f999-5e13-9a41-e9c7850ea132")
-		(property "Reference" "#PWR98"
+		(property "Reference" "#PWR99"
 			(at 149.86 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -45726,7 +46080,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR98")
+					(reference "#PWR99")
 					(unit 1)
 				)
 			)
@@ -45743,7 +46097,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "59dd95c7-054d-54af-bc87-db14f84b9d0e")
-		(property "Reference" "R39"
+		(property "Reference" "R41"
 			(at 96.52 56.134 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -45815,7 +46169,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R39")
+					(reference "R41")
 					(unit 1)
 				)
 			)
@@ -45832,7 +46186,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "5a0fe678-93dd-5e09-9eeb-2d821d0224c6")
-		(property "Reference" "C97"
+		(property "Reference" "C98"
 			(at 557.022 537.21 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -45906,7 +46260,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C97")
+					(reference "C98")
 					(unit 1)
 				)
 			)
@@ -45923,7 +46277,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "5a1939e7-caf9-541d-a3d6-828faa15fcf3")
-		(property "Reference" "R12"
+		(property "Reference" "R14"
 			(at 411.226 130.81 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -45997,7 +46351,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R12")
+					(reference "R14")
 					(unit 1)
 				)
 			)
@@ -46014,7 +46368,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "5a4cbb85-5f65-52f3-a245-c0fa72ad66c1")
-		(property "Reference" "#PWR81"
+		(property "Reference" "#PWR82"
 			(at 45.72 220.98 0)
 			(hide yes)
 			(show_name no)
@@ -46073,7 +46427,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR81")
+					(reference "#PWR82")
 					(unit 1)
 				)
 			)
@@ -46090,7 +46444,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "5a77a8de-390f-54bb-805a-3d2b3745d2f3")
-		(property "Reference" "#PWR69"
+		(property "Reference" "#PWR70"
 			(at 772.16 364.49 0)
 			(hide yes)
 			(show_name no)
@@ -46149,7 +46503,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR69")
+					(reference "#PWR70")
 					(unit 1)
 				)
 			)
@@ -46166,7 +46520,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "5ac9dd3b-7e9f-5fdc-be35-d9aa88b547b0")
-		(property "Reference" "C5"
+		(property "Reference" "C6"
 			(at 490.982 90.17 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -46240,7 +46594,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C5")
+					(reference "C6")
 					(unit 1)
 				)
 			)
@@ -46333,7 +46687,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "5b64b5c8-cf22-5bfd-83a8-3951600de0b2")
-		(property "Reference" "R33"
+		(property "Reference" "R35"
 			(at 677.926 369.57 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -46407,7 +46761,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R33")
+					(reference "R35")
 					(unit 1)
 				)
 			)
@@ -46424,7 +46778,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "5c03fcfd-fe74-53fa-a692-dae62b4bfff7")
-		(property "Reference" "#PWR224"
+		(property "Reference" "#PWR226"
 			(at 774.7 264.16 0)
 			(hide yes)
 			(show_name no)
@@ -46483,7 +46837,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR224")
+					(reference "#PWR226")
 					(unit 1)
 				)
 			)
@@ -46500,7 +46854,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "5de56db1-e6e4-51c9-bc8a-090e19ec771a")
-		(property "Reference" "#PWR120"
+		(property "Reference" "#PWR121"
 			(at 203.2 473.71 0)
 			(hide yes)
 			(show_name no)
@@ -46559,7 +46913,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR120")
+					(reference "#PWR121")
 					(unit 1)
 				)
 			)
@@ -46652,7 +47006,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "5f2dc360-4b84-566b-8ff0-32c5e47fa1fa")
-		(property "Reference" "C53"
+		(property "Reference" "C54"
 			(at 188.722 173.99 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -46726,7 +47080,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C53")
+					(reference "C54")
 					(unit 1)
 				)
 			)
@@ -46743,7 +47097,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "60b85462-9bec-58da-81e7-46b1870abae4")
-		(property "Reference" "#PWR137"
+		(property "Reference" "#PWR138"
 			(at 269.24 449.58 0)
 			(hide yes)
 			(show_name no)
@@ -46802,7 +47156,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR137")
+					(reference "#PWR138")
 					(unit 1)
 				)
 			)
@@ -46819,7 +47173,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "613d0f12-c5b6-5cc1-a2ea-826976c428dd")
-		(property "Reference" "#PWR214"
+		(property "Reference" "#PWR216"
 			(at 754.38 508 0)
 			(hide yes)
 			(show_name no)
@@ -46880,7 +47234,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR214")
+					(reference "#PWR216")
 					(unit 1)
 				)
 			)
@@ -46897,7 +47251,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "614c6603-9090-54a1-a0e3-036a92544f94")
-		(property "Reference" "#PWR142"
+		(property "Reference" "#PWR143"
 			(at 304.8 449.58 0)
 			(hide yes)
 			(show_name no)
@@ -46956,7 +47310,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR142")
+					(reference "#PWR143")
 					(unit 1)
 				)
 			)
@@ -46973,7 +47327,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "6273b2f7-4078-5080-b65a-72c5d87551c9")
-		(property "Reference" "#PWR217"
+		(property "Reference" "#PWR219"
 			(at 772.16 464.82 0)
 			(hide yes)
 			(show_name no)
@@ -47034,7 +47388,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR217")
+					(reference "#PWR219")
 					(unit 1)
 				)
 			)
@@ -47142,7 +47496,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "62d08be2-907e-5fe9-bd12-43987929c88d")
-		(property "Reference" "#PWR240"
+		(property "Reference" "#PWR242"
 			(at 1149.35 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -47203,7 +47557,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR240")
+					(reference "#PWR242")
 					(unit 1)
 				)
 			)
@@ -47296,7 +47650,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "62fb41a3-548c-58de-b20d-e1e65df5383d")
-		(property "Reference" "#PWR55"
+		(property "Reference" "#PWR56"
 			(at 566.42 226.06 0)
 			(hide yes)
 			(show_name no)
@@ -47356,7 +47710,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR55")
+					(reference "#PWR56")
 					(unit 1)
 				)
 			)
@@ -47373,7 +47727,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "632f32a3-89bb-500c-bbd1-f350041d719c")
-		(property "Reference" "#PWR70"
+		(property "Reference" "#PWR71"
 			(at 784.86 364.49 0)
 			(hide yes)
 			(show_name no)
@@ -47432,7 +47786,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR70")
+					(reference "#PWR71")
 					(unit 1)
 				)
 			)
@@ -47449,7 +47803,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "63694135-80a9-5d12-8bb6-b426fa20b942")
-		(property "Reference" "#PWR162"
+		(property "Reference" "#PWR163"
 			(at 431.8 427.99 0)
 			(hide yes)
 			(show_name no)
@@ -47508,7 +47862,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR162")
+					(reference "#PWR163")
 					(unit 1)
 				)
 			)
@@ -47616,7 +47970,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "643ebfb8-c9d7-5fa8-b6db-be21402196d5")
-		(property "Reference" "#PWR93"
+		(property "Reference" "#PWR94"
 			(at 132.08 306.07 0)
 			(hide yes)
 			(show_name no)
@@ -47675,7 +48029,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR93")
+					(reference "#PWR94")
 					(unit 1)
 				)
 			)
@@ -47768,7 +48122,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "6513fc34-2386-510c-8bd3-deed81bb4f8f")
-		(property "Reference" "C37"
+		(property "Reference" "C38"
 			(at 153.162 125.73 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -47842,7 +48196,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C37")
+					(reference "C38")
 					(unit 1)
 				)
 			)
@@ -47859,7 +48213,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "6559a880-358b-50b3-a9bf-da40cacc8e1a")
-		(property "Reference" "R86"
+		(property "Reference" "R88"
 			(at 195.326 521.97 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -47933,7 +48287,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R86")
+					(reference "R88")
 					(unit 1)
 				)
 			)
@@ -47950,7 +48304,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "6611f2cd-3767-59ed-a85b-29c98734a076")
-		(property "Reference" "C49"
+		(property "Reference" "C50"
 			(at 135.382 173.99 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -48024,7 +48378,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C49")
+					(reference "C50")
 					(unit 1)
 				)
 			)
@@ -48117,7 +48471,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "66eecd23-df9f-509b-a149-fa2822cc2fbd")
-		(property "Reference" "R69"
+		(property "Reference" "R71"
 			(at 96.52 366.014 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -48189,7 +48543,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R69")
+					(reference "R71")
 					(unit 1)
 				)
 			)
@@ -48206,7 +48560,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "67694580-e551-53b3-adb5-b2b954696737")
-		(property "Reference" "#PWR227"
+		(property "Reference" "#PWR229"
 			(at 797.56 377.19 0)
 			(hide yes)
 			(show_name no)
@@ -48265,7 +48619,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR227")
+					(reference "#PWR229")
 					(unit 1)
 				)
 			)
@@ -48282,7 +48636,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "67a081b2-249f-574d-ab6b-5b58cda426a1")
-		(property "Reference" "R35"
+		(property "Reference" "R37"
 			(at 736.346 369.57 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -48356,7 +48710,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R35")
+					(reference "R37")
 					(unit 1)
 				)
 			)
@@ -48373,7 +48727,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "67af9b9d-e38c-556a-81f4-45a6236012d5")
-		(property "Reference" "#PWR76"
+		(property "Reference" "#PWR77"
 			(at 38.1 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -48432,7 +48786,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR76")
+					(reference "#PWR77")
 					(unit 1)
 				)
 			)
@@ -48525,7 +48879,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "68825d7d-6160-58b7-8b25-417f8c8cde7a")
-		(property "Reference" "#PWR230"
+		(property "Reference" "#PWR232"
 			(at 855.98 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -48586,7 +48940,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR230")
+					(reference "#PWR232")
 					(unit 1)
 				)
 			)
@@ -48603,7 +48957,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "68dcb6f3-371f-5a5a-9120-8ee2d801f2f8")
-		(property "Reference" "#PWR161"
+		(property "Reference" "#PWR162"
 			(at 424.18 138.43 0)
 			(hide yes)
 			(show_name no)
@@ -48662,7 +49016,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR161")
+					(reference "#PWR162")
 					(unit 1)
 				)
 			)
@@ -48679,7 +49033,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "6a52b1cd-5501-5b28-ab75-23085254be52")
-		(property "Reference" "R89"
+		(property "Reference" "R91"
 			(at 558.8 277.114 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -48751,7 +49105,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R89")
+					(reference "R91")
 					(unit 1)
 				)
 			)
@@ -48768,7 +49122,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "6a97cd25-2f8a-5e39-9793-baf6daef0e0a")
-		(property "Reference" "#PWR108"
+		(property "Reference" "#PWR109"
 			(at 177.8 529.59 0)
 			(hide yes)
 			(show_name no)
@@ -48827,7 +49181,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR108")
+					(reference "#PWR109")
 					(unit 1)
 				)
 			)
@@ -48844,7 +49198,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "6c3ee884-ea57-534b-b6f5-c2cfd98fe586")
-		(property "Reference" "#PWR80"
+		(property "Reference" "#PWR81"
 			(at 45.72 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -48903,7 +49257,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR80")
+					(reference "#PWR81")
 					(unit 1)
 				)
 			)
@@ -48920,7 +49274,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "6cb17e1d-0d4e-5208-8ca9-f371357e55c1")
-		(property "Reference" "#PWR176"
+		(property "Reference" "#PWR178"
 			(at 523.24 427.99 0)
 			(hide yes)
 			(show_name no)
@@ -48979,7 +49333,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR176")
+					(reference "#PWR178")
 					(unit 1)
 				)
 			)
@@ -49090,7 +49444,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "70d0aefd-c5b4-54b8-a735-bc8bb19e5312")
-		(property "Reference" "R67"
+		(property "Reference" "R69"
 			(at 96.52 355.854 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -49162,7 +49516,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R67")
+					(reference "R69")
 					(unit 1)
 				)
 			)
@@ -49179,7 +49533,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "70e4a299-d891-5b0e-bef9-c2c19b1736b4")
-		(property "Reference" "#PWR89"
+		(property "Reference" "#PWR90"
 			(at 132.08 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -49238,7 +49592,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR89")
+					(reference "#PWR90")
 					(unit 1)
 				)
 			)
@@ -49255,7 +49609,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "70ecd78b-2a57-5c18-8c5e-c4d1043846e2")
-		(property "Reference" "#PWR233"
+		(property "Reference" "#PWR235"
 			(at 944.88 189.23 0)
 			(hide yes)
 			(show_name no)
@@ -49314,7 +49668,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR233")
+					(reference "#PWR235")
 					(unit 1)
 				)
 			)
@@ -49331,7 +49685,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "719095b2-77df-51f5-a16f-d08e3ed8b317")
-		(property "Reference" "C95"
+		(property "Reference" "C96"
 			(at 465.582 420.37 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -49405,7 +49759,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C95")
+					(reference "C96")
 					(unit 1)
 				)
 			)
@@ -49422,7 +49776,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "71da1021-b86d-5498-bc3f-fa01f6be177a")
-		(property "Reference" "C80"
+		(property "Reference" "C81"
 			(at 170.942 466.09 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -49496,7 +49850,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C80")
+					(reference "C81")
 					(unit 1)
 				)
 			)
@@ -49513,7 +49867,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "72377aca-3c4b-50ec-9f01-fefea20f89cb")
-		(property "Reference" "#PWR60"
+		(property "Reference" "#PWR61"
 			(at 553.72 532.13 0)
 			(hide yes)
 			(show_name no)
@@ -49572,7 +49926,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR60")
+					(reference "#PWR61")
 					(unit 1)
 				)
 			)
@@ -49589,7 +49943,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "72a2e351-0049-58d5-b208-bf2c89c7f017")
-		(property "Reference" "#PWR236"
+		(property "Reference" "#PWR238"
 			(at 1026.16 189.23 0)
 			(hide yes)
 			(show_name no)
@@ -49648,7 +50002,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR236")
+					(reference "#PWR238")
 					(unit 1)
 				)
 			)
@@ -49665,7 +50019,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "72caaed1-637f-5b69-b554-410b5c84215d")
-		(property "Reference" "#PWR45"
+		(property "Reference" "#PWR44"
 			(at 452.12 208.28 0)
 			(hide yes)
 			(show_name no)
@@ -49724,7 +50078,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR45")
+					(reference "#PWR44")
 					(unit 1)
 				)
 			)
@@ -49741,7 +50095,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "72e53767-ae40-574d-949e-79532a11a827")
-		(property "Reference" "#PWR128"
+		(property "Reference" "#PWR129"
 			(at 233.68 449.58 0)
 			(hide yes)
 			(show_name no)
@@ -49800,7 +50154,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR128")
+					(reference "#PWR129")
 					(unit 1)
 				)
 			)
@@ -49817,7 +50171,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "73252258-796e-5d29-a69f-20e51e932b6d")
-		(property "Reference" "C92"
+		(property "Reference" "C93"
 			(at 419.862 420.37 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -49891,7 +50245,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C92")
+					(reference "C93")
 					(unit 1)
 				)
 			)
@@ -49908,7 +50262,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "7340abaf-8313-5894-aa6e-19d7926e7181")
-		(property "Reference" "#PWR158"
+		(property "Reference" "#PWR159"
 			(at 386.08 524.51 0)
 			(hide yes)
 			(show_name no)
@@ -49967,7 +50321,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR158")
+					(reference "#PWR159")
 					(unit 1)
 				)
 			)
@@ -50120,7 +50474,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "74357fc5-8980-5779-8d4b-a6c3c88fe190")
-		(property "Reference" "C43"
+		(property "Reference" "C44"
 			(at 206.502 100.33 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -50194,7 +50548,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C43")
+					(reference "C44")
 					(unit 1)
 				)
 			)
@@ -50211,7 +50565,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "743b5e32-1f35-56c3-b5e7-024d6ecdcb83")
-		(property "Reference" "R54"
+		(property "Reference" "R56"
 			(at 96.52 221.234 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -50283,7 +50637,98 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R54")
+					(reference "R56")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 487.68 109.22 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7479b913-1b34-5e71-980c-aaf579a5c3d4")
+		(property "Reference" "R3"
+			(at 489.966 107.95 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "62k"
+			(at 489.966 110.49 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 487.68 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 487.68 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 487.68 109.22 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23221"
+			(at 487.68 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f98613e7-e76b-5097-8d46-c3753a62f0fd")
+		)
+		(pin "2"
+			(uuid "61bed29f-f479-5640-b01d-746e8c2a5940")
+		)
+		(instances
+			(project "hauptplatine_mp2759"
+				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
+					(reference "R3")
 					(unit 1)
 				)
 			)
@@ -50376,7 +50821,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "74fb3830-398f-50bb-9ad1-499d9ed56252")
-		(property "Reference" "R36"
+		(property "Reference" "R38"
 			(at 357.886 466.09 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -50450,7 +50895,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R36")
+					(reference "R38")
 					(unit 1)
 				)
 			)
@@ -50467,7 +50912,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "7625689a-bc90-58b6-80f9-b93cc5b82d50")
-		(property "Reference" "C72"
+		(property "Reference" "C73"
 			(at 135.382 349.25 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -50541,7 +50986,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C72")
+					(reference "C73")
 					(unit 1)
 				)
 			)
@@ -50634,7 +51079,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "76cb40a3-89c9-57d7-9b18-e2af445467dd")
-		(property "Reference" "R66"
+		(property "Reference" "R68"
 			(at 152.146 349.25 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -50708,7 +51153,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R66")
+					(reference "R68")
 					(unit 1)
 				)
 			)
@@ -50725,7 +51170,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "774d220a-c67c-59ed-abb1-10d8fe87e82b")
-		(property "Reference" "R58"
+		(property "Reference" "R60"
 			(at 96.52 241.554 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -50797,7 +51242,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R58")
+					(reference "R60")
 					(unit 1)
 				)
 			)
@@ -50814,7 +51259,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "778c5daa-7e88-5f75-877f-1fbb73016c93")
-		(property "Reference" "#PWR238"
+		(property "Reference" "#PWR240"
 			(at 1066.8 189.23 0)
 			(hide yes)
 			(show_name no)
@@ -50873,7 +51318,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR238")
+					(reference "#PWR240")
 					(unit 1)
 				)
 			)
@@ -50890,7 +51335,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "77c66a08-9f01-5cdd-9515-40ad4ecc3ce3")
-		(property "Reference" "#PWR62"
+		(property "Reference" "#PWR63"
 			(at 609.6 497.84 0)
 			(hide yes)
 			(show_name no)
@@ -50949,7 +51394,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR62")
+					(reference "#PWR63")
 					(unit 1)
 				)
 			)
@@ -50966,7 +51411,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "782f1e9d-2169-5d40-9207-172aa4aef270")
-		(property "Reference" "#PWR147"
+		(property "Reference" "#PWR148"
 			(at 332.74 138.43 0)
 			(hide yes)
 			(show_name no)
@@ -51025,7 +51470,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR147")
+					(reference "#PWR148")
 					(unit 1)
 				)
 			)
@@ -51042,7 +51487,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "78cb4014-ad06-5dc6-948b-abde74fc119f")
-		(property "Reference" "R30"
+		(property "Reference" "R32"
 			(at 812.546 369.57 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -51116,7 +51561,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R30")
+					(reference "R32")
 					(unit 1)
 				)
 			)
@@ -51133,7 +51578,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "78cdd56e-6b75-51c1-8b95-95957893127d")
-		(property "Reference" "C17"
+		(property "Reference" "C18"
 			(at 805.942 100.33 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -51207,7 +51652,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C17")
+					(reference "C18")
 					(unit 1)
 				)
 			)
@@ -51224,7 +51669,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "7932e0a4-1a58-544b-84c9-e389b31444a1")
-		(property "Reference" "#PWR117"
+		(property "Reference" "#PWR118"
 			(at 203.2 232.41 0)
 			(hide yes)
 			(show_name no)
@@ -51283,7 +51728,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR117")
+					(reference "#PWR118")
 					(unit 1)
 				)
 			)
@@ -51300,7 +51745,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "79e74dc0-0e90-559c-b659-13737b3a4adb")
-		(property "Reference" "R42"
+		(property "Reference" "R44"
 			(at 96.52 86.614 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -51372,7 +51817,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R42")
+					(reference "R44")
 					(unit 1)
 				)
 			)
@@ -51389,7 +51834,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "7a91bce8-c8e6-5f76-8c88-0d9c9ffcb048")
-		(property "Reference" "C74"
+		(property "Reference" "C75"
 			(at 224.282 349.25 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -51463,7 +51908,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C74")
+					(reference "C75")
 					(unit 1)
 				)
 			)
@@ -51647,7 +52092,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "7bbfb3d9-6a8c-58c5-8eb1-83745215bee8")
-		(property "Reference" "C55"
+		(property "Reference" "C56"
 			(at 224.282 173.99 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -51721,7 +52166,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C55")
+					(reference "C56")
 					(unit 1)
 				)
 			)
@@ -51738,7 +52183,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "7bd81fb8-9112-546d-94bf-7341636f1d1e")
-		(property "Reference" "C61"
+		(property "Reference" "C62"
 			(at 96.52 273.558 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -51810,7 +52255,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C61")
+					(reference "C62")
 					(unit 1)
 				)
 			)
@@ -52033,7 +52478,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "7d249428-5bd4-5298-a53a-fe8b4218ffa3")
-		(property "Reference" "#PWR87"
+		(property "Reference" "#PWR88"
 			(at 132.08 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -52092,7 +52537,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR87")
+					(reference "#PWR88")
 					(unit 1)
 				)
 			)
@@ -52185,7 +52630,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "7f38b37f-bc35-508f-97b9-9b4eca3b80e8")
-		(property "Reference" "R64"
+		(property "Reference" "R66"
 			(at 96.52 335.534 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -52257,7 +52702,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R64")
+					(reference "R66")
 					(unit 1)
 				)
 			)
@@ -52284,7 +52729,7 @@
 				)
 			)
 		)
-		(property "Value" "3.9uH Isat>=2.7A"
+		(property "Value" "6.8uH Isat>=2.7A"
 			(at 462.28 91.44 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -52294,7 +52739,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Inductor_SMD:L_Taiyo-Yuden_NR-40xx"
+		(property "Footprint" "Inductor_SMD:L_Taiyo-Yuden_NR-50xx"
 			(at 462.28 88.9 90)
 			(hide yes)
 			(show_name no)
@@ -52318,6 +52763,17 @@
 		)
 		(property "Description" ""
 			(at 462.28 88.9 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C7427137"
+			(at 462.28 88.9 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -52352,7 +52808,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "8054b073-a00b-58b8-a14c-dfa6f6d04a8f")
-		(property "Reference" "#PWR123"
+		(property "Reference" "#PWR124"
 			(at 220.98 181.61 0)
 			(hide yes)
 			(show_name no)
@@ -52411,7 +52867,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR123")
+					(reference "#PWR124")
 					(unit 1)
 				)
 			)
@@ -52428,7 +52884,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "80d0c436-f1df-5cf6-8747-69ddc25b179e")
-		(property "Reference" "#PWR234"
+		(property "Reference" "#PWR236"
 			(at 965.2 123.19 0)
 			(hide yes)
 			(show_name no)
@@ -52487,7 +52943,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR234")
+					(reference "#PWR236")
 					(unit 1)
 				)
 			)
@@ -52504,7 +52960,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "815f4a13-8719-5ffe-bb7e-22d2ae53b8d4")
-		(property "Reference" "#PWR68"
+		(property "Reference" "#PWR69"
 			(at 772.16 462.28 0)
 			(hide yes)
 			(show_name no)
@@ -52564,7 +53020,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR68")
+					(reference "#PWR69")
 					(unit 1)
 				)
 			)
@@ -52675,7 +53131,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "81724c23-1890-57e5-9521-771fbd5b0d08")
-		(property "Reference" "#PWR132"
+		(property "Reference" "#PWR133"
 			(at 238.76 232.41 0)
 			(hide yes)
 			(show_name no)
@@ -52734,7 +53190,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR132")
+					(reference "#PWR133")
 					(unit 1)
 				)
 			)
@@ -52751,7 +53207,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "82bdde39-177f-52f9-876d-0721f2348aed")
-		(property "Reference" "C50"
+		(property "Reference" "C51"
 			(at 153.162 173.99 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -52825,7 +53281,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C50")
+					(reference "C51")
 					(unit 1)
 				)
 			)
@@ -53028,7 +53484,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "83705988-01ed-5290-a43b-7b83e0776612")
-		(property "Reference" "#PWR106"
+		(property "Reference" "#PWR107"
 			(at 167.64 306.07 0)
 			(hide yes)
 			(show_name no)
@@ -53087,7 +53543,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR106")
+					(reference "#PWR107")
 					(unit 1)
 				)
 			)
@@ -53104,7 +53560,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "83da5d42-0ab8-5b24-a625-e88c55e78672")
-		(property "Reference" "#PWR180"
+		(property "Reference" "#PWR182"
 			(at 566.42 241.3 0)
 			(hide yes)
 			(show_name no)
@@ -53165,7 +53621,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR180")
+					(reference "#PWR182")
 					(unit 1)
 				)
 			)
@@ -53182,7 +53638,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "83f55655-6a6e-534c-ae39-5cef2596bbc2")
-		(property "Reference" "#PWR175"
+		(property "Reference" "#PWR177"
 			(at 518.16 46.99 0)
 			(hide yes)
 			(show_name no)
@@ -53241,7 +53697,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR175")
+					(reference "#PWR177")
 					(unit 1)
 				)
 			)
@@ -53258,7 +53714,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "8631af7b-7411-50ca-9a9d-4cf92a9dcb86")
-		(property "Reference" "C78"
+		(property "Reference" "C79"
 			(at 43.942 425.45 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -53332,7 +53788,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C78")
+					(reference "C79")
 					(unit 1)
 				)
 			)
@@ -53349,7 +53805,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "86f50855-423d-5b1d-a065-cc49dab1aac6")
-		(property "Reference" "#PWR96"
+		(property "Reference" "#PWR97"
 			(at 137.16 543.56 0)
 			(hide yes)
 			(show_name no)
@@ -53408,7 +53864,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR96")
+					(reference "#PWR97")
 					(unit 1)
 				)
 			)
@@ -53425,7 +53881,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "87ec1ea9-cedb-558c-8acb-3aee984feca2")
-		(property "Reference" "C18"
+		(property "Reference" "C19"
 			(at 790.702 100.33 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -53499,7 +53955,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C18")
+					(reference "C19")
 					(unit 1)
 				)
 			)
@@ -53516,7 +53972,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "8863c4e0-bfd1-56d0-ad99-4f62bd3af259")
-		(property "Reference" "#PWR82"
+		(property "Reference" "#PWR83"
 			(at 45.72 345.44 0)
 			(hide yes)
 			(show_name no)
@@ -53575,7 +54031,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR82")
+					(reference "#PWR83")
 					(unit 1)
 				)
 			)
@@ -53592,7 +54048,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "8895fc04-f89b-5d81-850b-ad902b623b3b")
-		(property "Reference" "#PWR131"
+		(property "Reference" "#PWR132"
 			(at 238.76 181.61 0)
 			(hide yes)
 			(show_name no)
@@ -53651,7 +54107,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR131")
+					(reference "#PWR132")
 					(unit 1)
 				)
 			)
@@ -53668,7 +54124,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "88b2e618-5431-5dbf-96e3-c9577ea631c0")
-		(property "Reference" "R92"
+		(property "Reference" "R94"
 			(at 543.56 505.714 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -53740,7 +54196,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R92")
+					(reference "R94")
 					(unit 1)
 				)
 			)
@@ -53833,7 +54289,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "8a2a88a5-ee7a-56d3-8680-35dd6d2d5602")
-		(property "Reference" "#PWR148"
+		(property "Reference" "#PWR149"
 			(at 342.9 520.7 0)
 			(hide yes)
 			(show_name no)
@@ -53894,7 +54350,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR148")
+					(reference "#PWR149")
 					(unit 1)
 				)
 			)
@@ -53911,7 +54367,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "8a6c21f4-1a3b-5d3c-b069-a50ef39b4bf7")
-		(property "Reference" "#PWR140"
+		(property "Reference" "#PWR141"
 			(at 289.56 195.58 0)
 			(hide yes)
 			(show_name no)
@@ -53972,7 +54428,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR140")
+					(reference "#PWR141")
 					(unit 1)
 				)
 			)
@@ -53989,7 +54445,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "8ad1f68c-991e-5d83-9efe-82b61c1920b7")
-		(property "Reference" "C87"
+		(property "Reference" "C88"
 			(at 526.542 420.37 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -54063,7 +54519,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C87")
+					(reference "C88")
 					(unit 1)
 				)
 			)
@@ -54080,7 +54536,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "8becece0-90f8-506b-b02a-ae258c884ba6")
-		(property "Reference" "C79"
+		(property "Reference" "C80"
 			(at 59.182 425.45 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -54154,7 +54610,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C79")
+					(reference "C80")
 					(unit 1)
 				)
 			)
@@ -54171,7 +54627,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "8c383376-e74e-5ede-b799-0a14b55a5478")
-		(property "Reference" "C91"
+		(property "Reference" "C92"
 			(at 404.622 420.37 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -54245,7 +54701,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C91")
+					(reference "C92")
 					(unit 1)
 				)
 			)
@@ -54262,7 +54718,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "8d52231f-8773-5754-9dbb-20968b5a489a")
-		(property "Reference" "C90"
+		(property "Reference" "C91"
 			(at 389.382 420.37 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -54336,7 +54792,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C90")
+					(reference "C91")
 					(unit 1)
 				)
 			)
@@ -54353,7 +54809,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "8d6fa388-8d5f-57d0-9992-62eb2540cb24")
-		(property "Reference" "#PWR219"
+		(property "Reference" "#PWR221"
 			(at 772.16 482.6 0)
 			(hide yes)
 			(show_name no)
@@ -54414,7 +54870,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR219")
+					(reference "#PWR221")
 					(unit 1)
 				)
 			)
@@ -54431,7 +54887,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "8e23bef1-fb67-5daa-a3c4-fd92efe9de57")
-		(property "Reference" "C88"
+		(property "Reference" "C89"
 			(at 358.902 420.37 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -54505,7 +54961,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C88")
+					(reference "C89")
 					(unit 1)
 				)
 			)
@@ -54522,7 +54978,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "90378d60-e0be-5298-b2d9-c5571e3564af")
-		(property "Reference" "R20"
+		(property "Reference" "R22"
 			(at 647.446 242.57 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -54596,7 +55052,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R20")
+					(reference "R22")
 					(unit 1)
 				)
 			)
@@ -54716,7 +55172,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "9232fcff-1d1e-5516-8d33-1c79b23a9ca8")
-		(property "Reference" "C16"
+		(property "Reference" "C17"
 			(at 775.462 100.33 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -54790,7 +55246,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C16")
+					(reference "C17")
 					(unit 1)
 				)
 			)
@@ -54807,7 +55263,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "92ec2efb-2d3a-5c88-a0de-3dc77f968adf")
-		(property "Reference" "#PWR155"
+		(property "Reference" "#PWR156"
 			(at 386.08 138.43 0)
 			(hide yes)
 			(show_name no)
@@ -54866,7 +55322,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR155")
+					(reference "#PWR156")
 					(unit 1)
 				)
 			)
@@ -54884,7 +55340,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "93d6140a-eb78-5836-ab30-3e1f088be9ed")
-		(property "Reference" "R16"
+		(property "Reference" "R18"
 			(at 820.166 161.29 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -54964,7 +55420,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R16")
+					(reference "R18")
 					(unit 1)
 				)
 			)
@@ -54981,7 +55437,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "948513ee-db80-5cb6-8fc7-be5c8fb78108")
-		(property "Reference" "#PWR41"
+		(property "Reference" "#PWR40"
 			(at 416.56 415.29 0)
 			(hide yes)
 			(show_name no)
@@ -55040,7 +55496,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR41")
+					(reference "#PWR40")
 					(unit 1)
 				)
 			)
@@ -55057,7 +55513,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "94860ef6-9e48-52bf-899c-19415d5af916")
-		(property "Reference" "R8"
+		(property "Reference" "R10"
 			(at 967.486 115.57 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -55131,7 +55587,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R8")
+					(reference "R10")
 					(unit 1)
 				)
 			)
@@ -55148,7 +55604,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "948c5725-84cb-5061-ac53-e8928752298b")
-		(property "Reference" "#PWR95"
+		(property "Reference" "#PWR96"
 			(at 132.08 382.27 0)
 			(hide yes)
 			(show_name no)
@@ -55207,7 +55663,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR95")
+					(reference "#PWR96")
 					(unit 1)
 				)
 			)
@@ -55224,7 +55680,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "958e2156-ceab-5a80-9b31-e4f7bfa5f180")
-		(property "Reference" "C12"
+		(property "Reference" "C13"
 			(at 775.462 39.37 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -55298,7 +55754,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C12")
+					(reference "C13")
 					(unit 1)
 				)
 			)
@@ -55315,7 +55771,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "95a2127e-77a8-5eba-a7d4-1bf968911382")
-		(property "Reference" "R93"
+		(property "Reference" "R95"
 			(at 543.56 515.874 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -55387,7 +55843,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R93")
+					(reference "R95")
 					(unit 1)
 				)
 			)
@@ -55404,7 +55860,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "9615c2e7-15d7-5079-b71f-0689cc6cf170")
-		(property "Reference" "R41"
+		(property "Reference" "R43"
 			(at 96.52 76.454 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -55476,7 +55932,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R41")
+					(reference "R43")
 					(unit 1)
 				)
 			)
@@ -55493,7 +55949,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "9665ef66-2939-550f-868d-0ba86348ed4a")
-		(property "Reference" "C32"
+		(property "Reference" "C33"
 			(at 96.52 34.798 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -55565,7 +56021,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C32")
+					(reference "C33")
 					(unit 1)
 				)
 			)
@@ -55582,7 +56038,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "96b55474-e4f4-5fbc-8d29-59b4cff7689e")
-		(property "Reference" "#PWR102"
+		(property "Reference" "#PWR103"
 			(at 149.86 382.27 0)
 			(hide yes)
 			(show_name no)
@@ -55641,7 +56097,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR102")
+					(reference "#PWR103")
 					(unit 1)
 				)
 			)
@@ -55658,7 +56114,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "973b1b31-086b-515b-ba2d-37c80c1401a9")
-		(property "Reference" "#PWR53"
+		(property "Reference" "#PWR54"
 			(at 552.45 279.4 0)
 			(hide yes)
 			(show_name no)
@@ -55718,7 +56174,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR53")
+					(reference "#PWR54")
 					(unit 1)
 				)
 			)
@@ -55811,7 +56267,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "9881d3f0-a58a-5075-a018-9873a4ab8632")
-		(property "Reference" "C20"
+		(property "Reference" "C21"
 			(at 841.502 262.89 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -55885,7 +56341,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C20")
+					(reference "C21")
 					(unit 1)
 				)
 			)
@@ -56069,7 +56525,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "991ea290-a98b-5765-b24d-4638cc5195c6")
-		(property "Reference" "C86"
+		(property "Reference" "C87"
 			(at 247.142 521.97 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -56143,7 +56599,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C86")
+					(reference "C87")
 					(unit 1)
 				)
 			)
@@ -56160,7 +56616,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "992201bc-212b-5abc-bd2b-40d3fdf57316")
-		(property "Reference" "C54"
+		(property "Reference" "C55"
 			(at 206.502 173.99 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -56234,7 +56690,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C54")
+					(reference "C55")
 					(unit 1)
 				)
 			)
@@ -56329,7 +56785,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "9c266a6e-a8ef-5918-955c-3344cb13f649")
-		(property "Reference" "#PWR54"
+		(property "Reference" "#PWR55"
 			(at 566.42 187.96 0)
 			(hide yes)
 			(show_name no)
@@ -56389,7 +56845,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR54")
+					(reference "#PWR55")
 					(unit 1)
 				)
 			)
@@ -56609,7 +57065,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "9c728239-0615-5bc9-befb-fffe53f4525d")
-		(property "Reference" "C9"
+		(property "Reference" "C10"
 			(at 389.382 130.81 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -56683,7 +57139,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C9")
+					(reference "C10")
 					(unit 1)
 				)
 			)
@@ -56700,7 +57156,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "9cc6861f-61fe-5176-9c9e-3fba4a70cb97")
-		(property "Reference" "#PWR109"
+		(property "Reference" "#PWR110"
 			(at 185.42 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -56759,7 +57215,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR109")
+					(reference "#PWR110")
 					(unit 1)
 				)
 			)
@@ -56776,7 +57232,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "9d6b2981-490c-5827-84cb-59153cd45f6a")
-		(property "Reference" "C58"
+		(property "Reference" "C59"
 			(at 206.502 224.79 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -56850,7 +57306,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C58")
+					(reference "C59")
 					(unit 1)
 				)
 			)
@@ -56867,7 +57323,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "9d786dc8-9c71-5016-9e68-f721851a3bee")
-		(property "Reference" "#PWR127"
+		(property "Reference" "#PWR128"
 			(at 228.6 529.59 0)
 			(hide yes)
 			(show_name no)
@@ -56926,7 +57382,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR127")
+					(reference "#PWR128")
 					(unit 1)
 				)
 			)
@@ -56943,7 +57399,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "9d899470-39ac-5563-8828-bc6a5d623056")
-		(property "Reference" "#PWR66"
+		(property "Reference" "#PWR67"
 			(at 753.11 320.04 0)
 			(hide yes)
 			(show_name no)
@@ -57003,7 +57459,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR66")
+					(reference "#PWR67")
 					(unit 1)
 				)
 			)
@@ -57172,7 +57628,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "9ffdadce-d01d-51dd-9e8c-23f7c2def989")
-		(property "Reference" "R97"
+		(property "Reference" "R99"
 			(at 947.166 181.61 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -57246,7 +57702,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R97")
+					(reference "R99")
 					(unit 1)
 				)
 			)
@@ -57274,7 +57730,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "LMR33640ADDA"
+		(property "Value" "LMR33640DDDA"
 			(at 661.67 327.66 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -57317,7 +57773,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2836966"
+		(property "LCSC" "C1852154"
 			(at 650.24 325.12 0)
 			(hide yes)
 			(show_name no)
@@ -57375,7 +57831,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a03c5892-989a-53a4-bad1-c4c9a1173638")
-		(property "Reference" "#PWR133"
+		(property "Reference" "#PWR134"
 			(at 238.76 306.07 0)
 			(hide yes)
 			(show_name no)
@@ -57434,7 +57890,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR133")
+					(reference "#PWR134")
 					(unit 1)
 				)
 			)
@@ -57527,7 +57983,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a126631f-07dd-53a7-912b-e608d62b800a")
-		(property "Reference" "#PWR190"
+		(property "Reference" "#PWR192"
 			(at 614.68 377.19 0)
 			(hide yes)
 			(show_name no)
@@ -57586,7 +58042,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR190")
+					(reference "#PWR192")
 					(unit 1)
 				)
 			)
@@ -57603,7 +58059,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a1f272d4-a531-5310-87f2-34373f53c7bb")
-		(property "Reference" "#PWR167"
+		(property "Reference" "#PWR168"
 			(at 467.36 554.99 0)
 			(hide yes)
 			(show_name no)
@@ -57662,7 +58118,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR167")
+					(reference "#PWR168")
 					(unit 1)
 				)
 			)
@@ -57679,7 +58135,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a1f9b579-a80a-55b2-bdc5-054d3659b4da")
-		(property "Reference" "#PWR65"
+		(property "Reference" "#PWR66"
 			(at 746.76 364.49 0)
 			(hide yes)
 			(show_name no)
@@ -57738,7 +58194,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR65")
+					(reference "#PWR66")
 					(unit 1)
 				)
 			)
@@ -57755,7 +58211,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a2005084-a91f-55ef-9b97-68e881c1a003")
-		(property "Reference" "C73"
+		(property "Reference" "C74"
 			(at 206.502 349.25 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -57829,7 +58285,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C73")
+					(reference "C74")
 					(unit 1)
 				)
 			)
@@ -57846,7 +58302,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a280b592-3bac-5cd9-a8f2-14097e0fb0ac")
-		(property "Reference" "R95"
+		(property "Reference" "R97"
 			(at 540.766 537.21 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -57920,7 +58376,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R95")
+					(reference "R97")
 					(unit 1)
 				)
 			)
@@ -57937,7 +58393,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a2bc5115-ce87-59ef-8a0f-ddea3feef643")
-		(property "Reference" "#PWR91"
+		(property "Reference" "#PWR92"
 			(at 132.08 232.41 0)
 			(hide yes)
 			(show_name no)
@@ -57996,7 +58452,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR91")
+					(reference "#PWR92")
 					(unit 1)
 				)
 			)
@@ -58013,7 +58469,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a32f48d3-e28c-5085-b38d-cae17027c1df")
-		(property "Reference" "C57"
+		(property "Reference" "C58"
 			(at 135.382 224.79 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -58087,7 +58543,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C57")
+					(reference "C58")
 					(unit 1)
 				)
 			)
@@ -58104,7 +58560,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a39d6d4f-62ac-5133-a031-8d0d6930ada4")
-		(property "Reference" "#PWR99"
+		(property "Reference" "#PWR100"
 			(at 149.86 181.61 0)
 			(hide yes)
 			(show_name no)
@@ -58163,7 +58619,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR99")
+					(reference "#PWR100")
 					(unit 1)
 				)
 			)
@@ -58180,7 +58636,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a42e34b8-4dae-5b1c-987a-0758f16dc7cb")
-		(property "Reference" "#PWR141"
+		(property "Reference" "#PWR142"
 			(at 289.56 320.04 0)
 			(hide yes)
 			(show_name no)
@@ -58241,7 +58697,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR141")
+					(reference "#PWR142")
 					(unit 1)
 				)
 			)
@@ -58335,7 +58791,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a5a4832d-3f22-5a13-8276-5c7ac7514d47")
-		(property "Reference" "#PWR239"
+		(property "Reference" "#PWR241"
 			(at 1117.6 123.19 0)
 			(hide yes)
 			(show_name no)
@@ -58394,7 +58850,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR239")
+					(reference "#PWR241")
 					(unit 1)
 				)
 			)
@@ -58411,7 +58867,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a65b3e60-7ce5-5535-bfdc-6fd0dbb6dbc5")
-		(property "Reference" "#PWR201"
+		(property "Reference" "#PWR203"
 			(at 675.64 377.19 0)
 			(hide yes)
 			(show_name no)
@@ -58470,7 +58926,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR201")
+					(reference "#PWR203")
 					(unit 1)
 				)
 			)
@@ -58487,7 +58943,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a6f08ad1-fb12-5bf7-bbb8-a2d0aa01429a")
-		(property "Reference" "#PWR181"
+		(property "Reference" "#PWR183"
 			(at 568.96 544.83 0)
 			(hide yes)
 			(show_name no)
@@ -58546,7 +59002,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR181")
+					(reference "#PWR183")
 					(unit 1)
 				)
 			)
@@ -58657,7 +59113,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a8389427-b908-552e-9224-e5ebd5849d0d")
-		(property "Reference" "R3"
+		(property "Reference" "R5"
 			(at 865.886 115.57 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -58731,7 +59187,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R3")
+					(reference "R5")
 					(unit 1)
 				)
 			)
@@ -58748,7 +59204,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a8b75cc4-4e82-5fdf-b897-2204916d6ba9")
-		(property "Reference" "R32"
+		(property "Reference" "R34"
 			(at 662.686 369.57 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -58822,7 +59278,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R32")
+					(reference "R34")
 					(unit 1)
 				)
 			)
@@ -58839,7 +59295,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a976d6cb-5867-50e4-a13c-f4c8a293f2a5")
-		(property "Reference" "C6"
+		(property "Reference" "C7"
 			(at 506.222 90.17 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -58913,7 +59369,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C6")
+					(reference "C7")
 					(unit 1)
 				)
 			)
@@ -58930,7 +59386,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "aa34b2c8-0021-5f40-85f1-4b5335b9ed64")
-		(property "Reference" "#PWR143"
+		(property "Reference" "#PWR144"
 			(at 309.88 473.71 0)
 			(hide yes)
 			(show_name no)
@@ -58989,7 +59445,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR143")
+					(reference "#PWR144")
 					(unit 1)
 				)
 			)
@@ -59006,7 +59462,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "aaa331b1-c64c-50dc-8081-7e5e9fdbcabc")
-		(property "Reference" "R40"
+		(property "Reference" "R42"
 			(at 96.52 66.294 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -59078,7 +59534,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R40")
+					(reference "R42")
 					(unit 1)
 				)
 			)
@@ -59095,7 +59551,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ab232170-475c-5ebc-a906-ebb492004ba2")
-		(property "Reference" "R79"
+		(property "Reference" "R81"
 			(at 190.246 466.09 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -59169,7 +59625,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R79")
+					(reference "R81")
 					(unit 1)
 				)
 			)
@@ -59186,7 +59642,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ac30ae86-ad3e-5a3a-aa36-bdf1a66fb8d0")
-		(property "Reference" "#PWR228"
+		(property "Reference" "#PWR230"
 			(at 802.64 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -59245,7 +59701,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR228")
+					(reference "#PWR230")
 					(unit 1)
 				)
 			)
@@ -59262,7 +59718,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "acc291d3-ccf8-5ed3-b3c3-fb8b731e56fd")
-		(property "Reference" "C82"
+		(property "Reference" "C83"
 			(at 242.062 466.09 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -59336,7 +59792,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C82")
+					(reference "C83")
 					(unit 1)
 				)
 			)
@@ -59442,7 +59898,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "aec2bff5-a162-50fd-b9da-b71fc54f1b7f")
-		(property "Reference" "#PWR165"
+		(property "Reference" "#PWR166"
 			(at 462.28 46.99 0)
 			(hide yes)
 			(show_name no)
@@ -59501,7 +59957,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR165")
+					(reference "#PWR166")
 					(unit 1)
 				)
 			)
@@ -59518,7 +59974,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "afca69d8-3edd-5ccd-9588-b015bf51a2af")
-		(property "Reference" "#PWR56"
+		(property "Reference" "#PWR57"
 			(at 736.6 278.13 0)
 			(hide yes)
 			(show_name no)
@@ -59577,84 +60033,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR56")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 378.46 88.9 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "b0bae279-d860-5930-a0a1-1438d781c8fc")
-		(property "Reference" "#PWR36"
-			(at 378.46 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 382.27 88.9 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 378.46 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 378.46 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 378.46 88.9 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "4a4740c4-369e-516f-a105-e4f93a5da461")
-		)
-		(instances
-			(project "hauptplatine_mp2759"
-				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR36")
+					(reference "#PWR57")
 					(unit 1)
 				)
 			)
@@ -59671,7 +60050,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b28a0d6b-6dac-5b42-9bcf-3e79d4382d19")
-		(property "Reference" "#PWR159"
+		(property "Reference" "#PWR160"
 			(at 401.32 427.99 0)
 			(hide yes)
 			(show_name no)
@@ -59730,7 +60109,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR159")
+					(reference "#PWR160")
 					(unit 1)
 				)
 			)
@@ -59747,7 +60126,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b2984980-b5b6-5506-a3af-05582a4f5a35")
-		(property "Reference" "#PWR92"
+		(property "Reference" "#PWR93"
 			(at 132.08 257.81 0)
 			(hide yes)
 			(show_name no)
@@ -59806,7 +60185,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR92")
+					(reference "#PWR93")
 					(unit 1)
 				)
 			)
@@ -59823,7 +60202,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b2b8cb1a-d6fb-5160-a538-8aaec7b255f1")
-		(property "Reference" "#PWR107"
+		(property "Reference" "#PWR108"
 			(at 167.64 473.71 0)
 			(hide yes)
 			(show_name no)
@@ -59882,7 +60261,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR107")
+					(reference "#PWR108")
 					(unit 1)
 				)
 			)
@@ -59899,7 +60278,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b3ba0793-4f18-5838-8192-e9d01147d7fe")
-		(property "Reference" "#PWR135"
+		(property "Reference" "#PWR136"
 			(at 238.76 473.71 0)
 			(hide yes)
 			(show_name no)
@@ -59958,7 +60337,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR135")
+					(reference "#PWR136")
 					(unit 1)
 				)
 			)
@@ -60069,7 +60448,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b48a2bc0-4cce-5e05-93fc-e2935bb7f547")
-		(property "Reference" "R50"
+		(property "Reference" "R52"
 			(at 96.52 180.594 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -60141,7 +60520,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R50")
+					(reference "R52")
 					(unit 1)
 				)
 			)
@@ -60158,7 +60537,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b5e30644-9d7f-539d-a46e-3c611c4c891d")
-		(property "Reference" "#PWR100"
+		(property "Reference" "#PWR101"
 			(at 149.86 257.81 0)
 			(hide yes)
 			(show_name no)
@@ -60217,7 +60596,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR100")
+					(reference "#PWR101")
 					(unit 1)
 				)
 			)
@@ -60234,7 +60613,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b68a44e7-4d6d-5e34-a70e-2de5e27d4011")
-		(property "Reference" "#PWR40"
+		(property "Reference" "#PWR39"
 			(at 408.94 467.36 0)
 			(hide yes)
 			(show_name no)
@@ -60294,7 +60673,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR40")
+					(reference "#PWR39")
 					(unit 1)
 				)
 			)
@@ -60311,7 +60690,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b6e15c31-d34f-599c-be85-9b31c2817ad2")
-		(property "Reference" "R10"
+		(property "Reference" "R12"
 			(at 335.026 130.81 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -60385,7 +60764,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R10")
+					(reference "R12")
 					(unit 1)
 				)
 			)
@@ -60402,7 +60781,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b73fed9c-5925-5089-bdbc-fcd943365198")
-		(property "Reference" "#PWR153"
+		(property "Reference" "#PWR154"
 			(at 370.84 427.99 0)
 			(hide yes)
 			(show_name no)
@@ -60461,7 +60840,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR153")
+					(reference "#PWR154")
 					(unit 1)
 				)
 			)
@@ -60478,7 +60857,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b7abf75e-9f28-562c-815b-f30ee80d9bbd")
-		(property "Reference" "C93"
+		(property "Reference" "C94"
 			(at 435.102 420.37 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -60552,7 +60931,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C93")
+					(reference "C94")
 					(unit 1)
 				)
 			)
@@ -60569,7 +60948,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b817f89b-19c2-54e8-a9ac-99f33e2e9a4d")
-		(property "Reference" "R105"
+		(property "Reference" "R107"
 			(at 947.166 237.49 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -60643,7 +61022,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R105")
+					(reference "R107")
 					(unit 1)
 				)
 			)
@@ -60843,7 +61222,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b892f857-6d37-50be-8f43-1174f4e1def9")
-		(property "Reference" "C45"
+		(property "Reference" "C46"
 			(at 242.062 100.33 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -60917,7 +61296,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C45")
+					(reference "C46")
 					(unit 1)
 				)
 			)
@@ -60935,7 +61314,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b933f8aa-683d-5fdf-b4da-0cd5e4d6609e")
-		(property "Reference" "R26"
+		(property "Reference" "R28"
 			(at 754.126 227.33 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -61004,7 +61383,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R26")
+					(reference "R28")
 					(unit 1)
 				)
 			)
@@ -61021,7 +61400,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b947a5c4-aaaa-5320-9157-3995e4dfd4e6")
-		(property "Reference" "R106"
+		(property "Reference" "R108"
 			(at 967.486 237.49 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -61095,7 +61474,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R106")
+					(reference "R108")
 					(unit 1)
 				)
 			)
@@ -61112,7 +61491,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b9910fdf-5a51-5014-8778-6f4af4312320")
-		(property "Reference" "C8"
+		(property "Reference" "C9"
 			(at 351.282 130.81 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -61186,7 +61565,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C8")
+					(reference "C9")
 					(unit 1)
 				)
 			)
@@ -61203,7 +61582,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ba296384-124a-5262-a188-36cbb752f56b")
-		(property "Reference" "R81"
+		(property "Reference" "R83"
 			(at 261.366 466.09 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -61277,7 +61656,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R81")
+					(reference "R83")
 					(unit 1)
 				)
 			)
@@ -61294,7 +61673,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ba35c1f9-54af-590d-b60e-2a9c7b4a4826")
-		(property "Reference" "R27"
+		(property "Reference" "R29"
 			(at 754.126 283.21 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -61368,7 +61747,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R27")
+					(reference "R29")
 					(unit 1)
 				)
 			)
@@ -61385,7 +61764,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "bbfb9719-cb01-52e8-8443-7e26d84dc17b")
-		(property "Reference" "#PWR72"
+		(property "Reference" "#PWR73"
 			(at 25.4 433.07 0)
 			(hide yes)
 			(show_name no)
@@ -61444,7 +61823,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR72")
+					(reference "#PWR73")
 					(unit 1)
 				)
 			)
@@ -61461,7 +61840,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "bc965700-2ff1-54c1-a498-522c23b1513d")
-		(property "Reference" "C36"
+		(property "Reference" "C37"
 			(at 135.382 125.73 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -61535,7 +61914,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C36")
+					(reference "C37")
 					(unit 1)
 				)
 			)
@@ -61628,7 +62007,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "bd543cb5-30c7-540b-aee0-f2c037513630")
-		(property "Reference" "#PWR130"
+		(property "Reference" "#PWR131"
 			(at 238.76 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -61687,7 +62066,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR130")
+					(reference "#PWR131")
 					(unit 1)
 				)
 			)
@@ -61704,7 +62083,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "bdad0e4f-9fb8-562b-8a23-49e888b1388f")
-		(property "Reference" "#PWR105"
+		(property "Reference" "#PWR106"
 			(at 167.64 181.61 0)
 			(hide yes)
 			(show_name no)
@@ -61763,7 +62142,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR105")
+					(reference "#PWR106")
 					(unit 1)
 				)
 			)
@@ -61780,7 +62159,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c18f8857-aeb8-52b8-9ef2-b1f39273261e")
-		(property "Reference" "R88"
+		(property "Reference" "R90"
 			(at 230.886 521.97 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -61854,7 +62233,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R88")
+					(reference "R90")
 					(unit 1)
 				)
 			)
@@ -61871,7 +62250,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c1c3e0a1-fbe2-5af9-be10-328f40b39576")
-		(property "Reference" "R2"
+		(property "Reference" "R4"
 			(at 1094.49 115.57 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -61945,7 +62324,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R2")
+					(reference "R4")
 					(unit 1)
 				)
 			)
@@ -61962,7 +62341,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c1ced3ef-c8e1-56d5-a741-a0ac1ce4229c")
-		(property "Reference" "C34"
+		(property "Reference" "C35"
 			(at 135.382 49.53 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -62036,7 +62415,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C34")
+					(reference "C35")
 					(unit 1)
 				)
 			)
@@ -62142,7 +62521,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c2cfe105-c185-5411-9ebd-cbde3f924408")
-		(property "Reference" "C89"
+		(property "Reference" "C90"
 			(at 374.142 420.37 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -62216,7 +62595,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C89")
+					(reference "C90")
 					(unit 1)
 				)
 			)
@@ -62327,7 +62706,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c4b41072-60e0-573d-9a8e-300e88a5fff2")
-		(property "Reference" "C63"
+		(property "Reference" "C64"
 			(at 170.942 298.45 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -62401,7 +62780,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C63")
+					(reference "C64")
 					(unit 1)
 				)
 			)
@@ -62956,7 +63335,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c6438f33-6ce7-54ff-9e52-95f476994fe7")
-		(property "Reference" "R15"
+		(property "Reference" "R17"
 			(at 759.206 39.37 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -63030,7 +63409,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R15")
+					(reference "R17")
 					(unit 1)
 				)
 			)
@@ -63125,7 +63504,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c687804c-0be5-5226-b0e7-b7a5148a7553")
-		(property "Reference" "C51"
+		(property "Reference" "C52"
 			(at 135.382 250.19 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -63199,7 +63578,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C51")
+					(reference "C52")
 					(unit 1)
 				)
 			)
@@ -63216,7 +63595,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c68bd929-cfc1-59e8-a0e5-d3e4acd798be")
-		(property "Reference" "R28"
+		(property "Reference" "R30"
 			(at 769.366 283.21 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -63290,7 +63669,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R28")
+					(reference "R30")
 					(unit 1)
 				)
 			)
@@ -63307,7 +63686,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c702eaa6-ccfd-5ddb-98ec-79ba03c173d0")
-		(property "Reference" "C60"
+		(property "Reference" "C61"
 			(at 242.062 224.79 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -63381,7 +63760,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C60")
+					(reference "C61")
 					(unit 1)
 				)
 			)
@@ -63493,7 +63872,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c73efb2d-9d5c-5a3d-b380-8d694022360b")
-		(property "Reference" "C69"
+		(property "Reference" "C70"
 			(at 206.502 298.45 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -63567,7 +63946,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C69")
+					(reference "C70")
 					(unit 1)
 				)
 			)
@@ -63584,7 +63963,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c7e6d5f5-c5c2-5dbd-afc4-8fa14fc1714f")
-		(property "Reference" "R90"
+		(property "Reference" "R92"
 			(at 495.046 420.37 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -63658,7 +64037,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R90")
+					(reference "R92")
 					(unit 1)
 				)
 			)
@@ -63675,7 +64054,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c7f47c81-a75f-5219-9c56-87f3014c5c48")
-		(property "Reference" "R34"
+		(property "Reference" "R36"
 			(at 723.646 369.57 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -63749,7 +64128,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R34")
+					(reference "R36")
 					(unit 1)
 				)
 			)
@@ -63766,7 +64145,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c8c3d10b-504e-569f-a00f-e15aa29480b3")
-		(property "Reference" "C29"
+		(property "Reference" "C30"
 			(at 788.162 369.57 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -63840,7 +64219,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C29")
+					(reference "C30")
 					(unit 1)
 				)
 			)
@@ -63857,7 +64236,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c8ffcdef-c047-59de-9173-83789d475904")
-		(property "Reference" "R49"
+		(property "Reference" "R51"
 			(at 96.52 127.254 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -63929,7 +64308,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R49")
+					(reference "R51")
 					(unit 1)
 				)
 			)
@@ -63946,7 +64325,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c961fce5-afa1-5080-93ec-7eab63a2e931")
-		(property "Reference" "#PWR157"
+		(property "Reference" "#PWR158"
 			(at 386.08 473.71 0)
 			(hide yes)
 			(show_name no)
@@ -64005,7 +64384,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR157")
+					(reference "#PWR158")
 					(unit 1)
 				)
 			)
@@ -64022,7 +64401,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ca359888-3e07-51aa-b790-4e771f9b9c59")
-		(property "Reference" "C10"
+		(property "Reference" "C11"
 			(at 427.482 130.81 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -64096,7 +64475,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C10")
+					(reference "C11")
 					(unit 1)
 				)
 			)
@@ -64113,7 +64492,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "cd5a15ea-d287-59de-8149-3cf218efecdf")
-		(property "Reference" "C76"
+		(property "Reference" "C77"
 			(at 638.302 445.77 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -64187,7 +64566,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C76")
+					(reference "C77")
 					(unit 1)
 				)
 			)
@@ -64204,7 +64583,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "cdb99301-1e48-5b7d-8fdc-129a8eee6a94")
-		(property "Reference" "#PWR39"
+		(property "Reference" "#PWR38"
 			(at 408.94 125.73 0)
 			(hide yes)
 			(show_name no)
@@ -64263,7 +64642,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR39")
+					(reference "#PWR38")
 					(unit 1)
 				)
 			)
@@ -64280,7 +64659,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "cdbe103c-5510-5bb8-bc5a-aa2144fa30a3")
-		(property "Reference" "#PWR124"
+		(property "Reference" "#PWR125"
 			(at 220.98 232.41 0)
 			(hide yes)
 			(show_name no)
@@ -64339,7 +64718,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR124")
+					(reference "#PWR125")
 					(unit 1)
 				)
 			)
@@ -64356,7 +64735,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "cdef52eb-ab42-59ae-aa09-ca7231d278b0")
-		(property "Reference" "C77"
+		(property "Reference" "C78"
 			(at 28.702 425.45 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -64430,7 +64809,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C77")
+					(reference "C78")
 					(unit 1)
 				)
 			)
@@ -64447,7 +64826,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ce132bfc-ddf6-5a5c-ba09-42d87f0d690e")
-		(property "Reference" "R31"
+		(property "Reference" "R33"
 			(at 647.446 369.57 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -64521,7 +64900,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R31")
+					(reference "R33")
 					(unit 1)
 				)
 			)
@@ -64614,7 +64993,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ce3fc811-1f0f-59cd-acc3-4a9a7d3124e6")
-		(property "Reference" "#PWR151"
+		(property "Reference" "#PWR152"
 			(at 355.6 473.71 0)
 			(hide yes)
 			(show_name no)
@@ -64673,7 +65052,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR151")
+					(reference "#PWR152")
 					(unit 1)
 				)
 			)
@@ -64690,7 +65069,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ce4a9fa4-59ba-5ae2-b3f8-8deec477bd92")
-		(property "Reference" "C33"
+		(property "Reference" "C34"
 			(at 170.942 49.53 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -64764,7 +65143,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C33")
+					(reference "C34")
 					(unit 1)
 				)
 			)
@@ -64781,7 +65160,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "cec5aaaa-b3f2-58f6-a807-a9754f7b482a")
-		(property "Reference" "#PWR51"
+		(property "Reference" "#PWR52"
 			(at 508 416.56 0)
 			(hide yes)
 			(show_name no)
@@ -64840,7 +65219,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR51")
+					(reference "#PWR52")
 					(unit 1)
 				)
 			)
@@ -64953,7 +65332,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "cfb42f77-754d-547b-8cd2-7015f3964a5e")
-		(property "Reference" "#PWR173"
+		(property "Reference" "#PWR175"
 			(at 500.38 46.99 0)
 			(hide yes)
 			(show_name no)
@@ -65012,7 +65391,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR173")
+					(reference "#PWR175")
 					(unit 1)
 				)
 			)
@@ -65029,7 +65408,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d0c4b6f9-a405-544f-9fcc-ffb4e77c533e")
-		(property "Reference" "C24"
+		(property "Reference" "C25"
 			(at 706.12 306.578 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -65101,7 +65480,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C24")
+					(reference "C25")
 					(unit 1)
 				)
 			)
@@ -65118,7 +65497,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d135c722-ddf9-5ecf-8cd6-8900715b4972")
-		(property "Reference" "#PWR113"
+		(property "Reference" "#PWR114"
 			(at 198.12 449.58 0)
 			(hide yes)
 			(show_name no)
@@ -65177,7 +65556,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR113")
+					(reference "#PWR114")
 					(unit 1)
 				)
 			)
@@ -65194,7 +65573,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d242446e-a1e6-5d92-a3ac-c4e7fc064a35")
-		(property "Reference" "#PWR198"
+		(property "Reference" "#PWR200"
 			(at 660.4 377.19 0)
 			(hide yes)
 			(show_name no)
@@ -65253,7 +65632,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR198")
+					(reference "#PWR200")
 					(unit 1)
 				)
 			)
@@ -65270,7 +65649,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d278123a-a065-5d6d-87b9-47d12e472a8b")
-		(property "Reference" "#PWR196"
+		(property "Reference" "#PWR198"
 			(at 645.16 250.19 0)
 			(hide yes)
 			(show_name no)
@@ -65329,7 +65708,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR196")
+					(reference "#PWR198")
 					(unit 1)
 				)
 			)
@@ -65346,7 +65725,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d3b90a55-cfa0-5d25-82ba-1e4922c8805c")
-		(property "Reference" "C85"
+		(property "Reference" "C86"
 			(at 389.382 516.89 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -65420,7 +65799,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C85")
+					(reference "C86")
 					(unit 1)
 				)
 			)
@@ -65437,7 +65816,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d3cf318e-e69f-589d-9cf1-c5f1670671f3")
-		(property "Reference" "C65"
+		(property "Reference" "C66"
 			(at 153.162 298.45 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -65511,7 +65890,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C65")
+					(reference "C66")
 					(unit 1)
 				)
 			)
@@ -65528,7 +65907,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d3e4eb6a-ede5-55e4-ad95-90535acef1c9")
-		(property "Reference" "#PWR78"
+		(property "Reference" "#PWR79"
 			(at 38.1 345.44 0)
 			(hide yes)
 			(show_name no)
@@ -65587,7 +65966,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR78")
+					(reference "#PWR79")
 					(unit 1)
 				)
 			)
@@ -65604,7 +65983,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d3f72f73-5fe6-5117-9299-48a138c46b2b")
-		(property "Reference" "R46"
+		(property "Reference" "R48"
 			(at 169.926 100.33 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -65678,7 +66057,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R46")
+					(reference "R48")
 					(unit 1)
 				)
 			)
@@ -65695,7 +66074,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d4add6a4-eeb3-5dea-a989-1cd4bd4f9ac7")
-		(property "Reference" "#PWR146"
+		(property "Reference" "#PWR147"
 			(at 330.2 92.71 0)
 			(hide yes)
 			(show_name no)
@@ -65754,7 +66133,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR146")
+					(reference "#PWR147")
 					(unit 1)
 				)
 			)
@@ -65860,7 +66239,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d53efa26-3724-51cc-9027-9af4c89eb741")
-		(property "Reference" "#PWR221"
+		(property "Reference" "#PWR223"
 			(at 772.16 500.38 0)
 			(hide yes)
 			(show_name no)
@@ -65921,7 +66300,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR221")
+					(reference "#PWR223")
 					(unit 1)
 				)
 			)
@@ -65938,7 +66317,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d56b7600-9c6a-5d40-94ba-53ee6670caba")
-		(property "Reference" "C71"
+		(property "Reference" "C72"
 			(at 242.062 298.45 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -66012,7 +66391,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C71")
+					(reference "C72")
 					(unit 1)
 				)
 			)
@@ -66029,7 +66408,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d56ff09a-836b-526a-8069-0404bc092bee")
-		(property "Reference" "C13"
+		(property "Reference" "C14"
 			(at 602.742 100.33 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -66103,7 +66482,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C13")
+					(reference "C14")
 					(unit 1)
 				)
 			)
@@ -66120,7 +66499,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d577f8c8-25a3-5223-851b-bb77dff740ac")
-		(property "Reference" "R59"
+		(property "Reference" "R61"
 			(at 187.706 224.79 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -66194,7 +66573,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R59")
+					(reference "R61")
 					(unit 1)
 				)
 			)
@@ -66432,7 +66811,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d60b54f4-5405-5357-9850-ee0ce7490abe")
-		(property "Reference" "#PWR37"
+		(property "Reference" "#PWR36"
 			(at 386.08 415.29 0)
 			(hide yes)
 			(show_name no)
@@ -66491,7 +66870,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR37")
+					(reference "#PWR36")
 					(unit 1)
 				)
 			)
@@ -66508,7 +66887,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d6263d8a-397d-5008-82a8-b24ed3a1ae8a")
-		(property "Reference" "#PWR154"
+		(property "Reference" "#PWR155"
 			(at 370.84 473.71 0)
 			(hide yes)
 			(show_name no)
@@ -66567,7 +66946,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR154")
+					(reference "#PWR155")
 					(unit 1)
 				)
 			)
@@ -66584,7 +66963,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d64aaf33-a018-5bc5-a4a2-60b8f891fbc6")
-		(property "Reference" "R100"
+		(property "Reference" "R102"
 			(at 1008.13 181.61 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -66658,7 +67037,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R100")
+					(reference "R102")
 					(unit 1)
 				)
 			)
@@ -66675,7 +67054,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d67b4f17-1d46-5aac-b160-d50210755282")
-		(property "Reference" "#PWR114"
+		(property "Reference" "#PWR115"
 			(at 203.2 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -66734,7 +67113,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR114")
+					(reference "#PWR115")
 					(unit 1)
 				)
 			)
@@ -66751,7 +67130,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d6b00ad3-35b2-52c9-90a5-508707203879")
-		(property "Reference" "#PWR170"
+		(property "Reference" "#PWR171"
 			(at 485.14 541.02 0)
 			(hide yes)
 			(show_name no)
@@ -66810,7 +67189,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR170")
+					(reference "#PWR171")
 					(unit 1)
 				)
 			)
@@ -66827,7 +67206,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d6e4b3b9-21e0-5e61-894e-662be3eb80fb")
-		(property "Reference" "R9"
+		(property "Reference" "R11"
 			(at 317.246 130.81 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -66901,7 +67280,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R9")
+					(reference "R11")
 					(unit 1)
 				)
 			)
@@ -66918,7 +67297,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d7340d7f-d8e1-5e25-9395-c4695e06b059")
-		(property "Reference" "C75"
+		(property "Reference" "C76"
 			(at 242.062 349.25 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -66992,7 +67371,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C75")
+					(reference "C76")
 					(unit 1)
 				)
 			)
@@ -67009,7 +67388,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d73a033f-d0b3-5b97-be0e-55bfdbea964a")
-		(property "Reference" "R75"
+		(property "Reference" "R77"
 			(at 665.48 454.914 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -67081,7 +67460,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R75")
+					(reference "R77")
 					(unit 1)
 				)
 			)
@@ -67098,7 +67477,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d7a4f493-ab9b-5ae7-9959-79c756f8a814")
-		(property "Reference" "#PWR220"
+		(property "Reference" "#PWR222"
 			(at 772.16 495.3 0)
 			(hide yes)
 			(show_name no)
@@ -67159,7 +67538,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR220")
+					(reference "#PWR222")
 					(unit 1)
 				)
 			)
@@ -67176,7 +67555,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d84e5fdf-f95d-5266-a8e2-d94e77ab77c6")
-		(property "Reference" "C56"
+		(property "Reference" "C57"
 			(at 242.062 173.99 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -67250,7 +67629,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C56")
+					(reference "C57")
 					(unit 1)
 				)
 			)
@@ -67267,7 +67646,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d931c855-dc36-5b82-91ca-fc62fa4ab19c")
-		(property "Reference" "R83"
+		(property "Reference" "R85"
 			(at 373.126 516.89 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -67341,7 +67720,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R83")
+					(reference "R85")
 					(unit 1)
 				)
 			)
@@ -67358,7 +67737,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d9c3b659-b4d4-532a-a060-83d4bcdb3e71")
-		(property "Reference" "#PWR179"
+		(property "Reference" "#PWR181"
 			(at 566.42 198.12 0)
 			(hide yes)
 			(show_name no)
@@ -67419,7 +67798,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR179")
+					(reference "#PWR181")
 					(unit 1)
 				)
 			)
@@ -67436,7 +67815,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "db0743ab-e317-596f-b84c-3ac46143411a")
-		(property "Reference" "R65"
+		(property "Reference" "R67"
 			(at 96.52 345.694 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -67508,7 +67887,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R65")
+					(reference "R67")
 					(unit 1)
 				)
 			)
@@ -67525,7 +67904,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "db26cd04-b75a-5a95-9c2f-66888ffe4410")
-		(property "Reference" "R98"
+		(property "Reference" "R100"
 			(at 967.486 181.61 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -67599,7 +67978,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R98")
+					(reference "R100")
 					(unit 1)
 				)
 			)
@@ -67616,7 +67995,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "db6c236a-1734-5359-a96d-c4387b2b37cf")
-		(property "Reference" "C46"
+		(property "Reference" "C47"
 			(at 96.52 149.098 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -67688,7 +68067,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C46")
+					(reference "C47")
 					(unit 1)
 				)
 			)
@@ -67705,7 +68084,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "dc4e94c2-5ea4-5406-b4fe-89627dd9f943")
-		(property "Reference" "C27"
+		(property "Reference" "C28"
 			(at 762.762 369.57 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -67779,7 +68158,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C27")
+					(reference "C28")
 					(unit 1)
 				)
 			)
@@ -67872,7 +68251,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "dcd13fd0-b233-58de-aa66-abbb069361a4")
-		(property "Reference" "C64"
+		(property "Reference" "C65"
 			(at 135.382 298.45 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -67946,7 +68325,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C64")
+					(reference "C65")
 					(unit 1)
 				)
 			)
@@ -67963,7 +68342,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "dcfcd6c0-2822-5419-8211-c34ac6509c5b")
-		(property "Reference" "R107"
+		(property "Reference" "R109"
 			(at 987.806 237.49 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -68037,7 +68416,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R107")
+					(reference "R109")
 					(unit 1)
 				)
 			)
@@ -68054,7 +68433,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "dddb5c32-4973-566a-8757-12f908d847e1")
-		(property "Reference" "C40"
+		(property "Reference" "C41"
 			(at 224.282 49.53 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -68128,7 +68507,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C40")
+					(reference "C41")
 					(unit 1)
 				)
 			)
@@ -68145,7 +68524,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "de00a70d-3c73-575d-aee9-95f0d4272500")
-		(property "Reference" "#PWR79"
+		(property "Reference" "#PWR80"
 			(at 40.64 433.07 0)
 			(hide yes)
 			(show_name no)
@@ -68204,7 +68583,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR79")
+					(reference "#PWR80")
 					(unit 1)
 				)
 			)
@@ -68221,7 +68600,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "de011566-d346-5870-bb3f-e7375b2cca3e")
-		(property "Reference" "R77"
+		(property "Reference" "R79"
 			(at 665.48 475.234 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -68293,7 +68672,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R77")
+					(reference "R79")
 					(unit 1)
 				)
 			)
@@ -68310,7 +68689,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "df8cb4bf-48ef-50e7-8af0-d6148bd753bc")
-		(property "Reference" "R43"
+		(property "Reference" "R45"
 			(at 96.52 96.774 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -68382,7 +68761,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R43")
+					(reference "R45")
 					(unit 1)
 				)
 			)
@@ -68476,7 +68855,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e0fbfb5f-2d03-58f0-a99a-851d2ff58760")
-		(property "Reference" "C59"
+		(property "Reference" "C60"
 			(at 224.282 224.79 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -68550,7 +68929,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C59")
+					(reference "C60")
 					(unit 1)
 				)
 			)
@@ -68567,7 +68946,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e215521d-d458-5152-9965-e332955dfa84")
-		(property "Reference" "#PWR205"
+		(property "Reference" "#PWR207"
 			(at 721.36 46.99 0)
 			(hide yes)
 			(show_name no)
@@ -68626,7 +69005,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR205")
+					(reference "#PWR207")
 					(unit 1)
 				)
 			)
@@ -68643,7 +69022,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e2931579-3657-5c06-aa2c-53fdfaaba4e1")
-		(property "Reference" "#PWR210"
+		(property "Reference" "#PWR212"
 			(at 756.92 46.99 0)
 			(hide yes)
 			(show_name no)
@@ -68702,7 +69081,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR210")
+					(reference "#PWR212")
 					(unit 1)
 				)
 			)
@@ -68795,7 +69174,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e378b0f7-2866-5fa9-9145-1f86321d7dc2")
-		(property "Reference" "R108"
+		(property "Reference" "R110"
 			(at 1008.13 237.49 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -68869,7 +69248,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R108")
+					(reference "R110")
 					(unit 1)
 				)
 			)
@@ -68886,7 +69265,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e3efda49-5454-5f30-9b32-3d5160783419")
-		(property "Reference" "#PWR138"
+		(property "Reference" "#PWR139"
 			(at 271.78 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -68947,7 +69326,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR138")
+					(reference "#PWR139")
 					(unit 1)
 				)
 			)
@@ -68964,7 +69343,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e3fd213b-8b3b-5d91-a2d5-d8f043d1218e")
-		(property "Reference" "C62"
+		(property "Reference" "C63"
 			(at 96.52 283.718 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -69036,7 +69415,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C62")
+					(reference "C63")
 					(unit 1)
 				)
 			)
@@ -69294,7 +69673,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e5f87db1-36bc-50c0-a8e3-3a4202b7b1d3")
-		(property "Reference" "#PWR111"
+		(property "Reference" "#PWR112"
 			(at 185.42 306.07 0)
 			(hide yes)
 			(show_name no)
@@ -69353,7 +69732,83 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR111")
+					(reference "#PWR112")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 487.68 115.57 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e6a33795-dbd2-5c34-b01f-adf954e115df")
+		(property "Reference" "#PWR173"
+			(at 487.68 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 487.68 120.65 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 487.68 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 487.68 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 487.68 115.57 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f91d710d-62e4-5e17-8f33-4aefb0c9196a")
+		)
+		(instances
+			(project "hauptplatine_mp2759"
+				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
+					(reference "#PWR173")
 					(unit 1)
 				)
 			)
@@ -69370,7 +69825,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e7156296-49da-59e2-a2d0-ec8f3ae22604")
-		(property "Reference" "C47"
+		(property "Reference" "C48"
 			(at 96.52 159.258 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -69442,7 +69897,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C47")
+					(reference "C48")
 					(unit 1)
 				)
 			)
@@ -69459,7 +69914,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e77d50a3-4f88-5c0c-90d3-079c44b7133c")
-		(property "Reference" "#PWR126"
+		(property "Reference" "#PWR127"
 			(at 220.98 356.87 0)
 			(hide yes)
 			(show_name no)
@@ -69518,7 +69973,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR126")
+					(reference "#PWR127")
 					(unit 1)
 				)
 			)
@@ -69535,7 +69990,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e8029918-7926-54d7-909e-fe0fc8244e25")
-		(property "Reference" "C25"
+		(property "Reference" "C26"
 			(at 724.662 334.01 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -69609,7 +70064,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C25")
+					(reference "C26")
 					(unit 1)
 				)
 			)
@@ -69626,7 +70081,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e8a436d5-4ab2-5104-8199-3f4b0bbd42e1")
-		(property "Reference" "#PWR71"
+		(property "Reference" "#PWR72"
 			(at 797.56 364.49 0)
 			(hide yes)
 			(show_name no)
@@ -69685,7 +70140,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR71")
+					(reference "#PWR72")
 					(unit 1)
 				)
 			)
@@ -69702,7 +70157,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e8ca372d-6fbc-580e-9ebb-5115bb14b784")
-		(property "Reference" "#PWR182"
+		(property "Reference" "#PWR184"
 			(at 581.66 439.42 0)
 			(hide yes)
 			(show_name no)
@@ -69763,7 +70218,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR182")
+					(reference "#PWR184")
 					(unit 1)
 				)
 			)
@@ -69986,7 +70441,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e9622f4e-69c8-54a7-af5a-58072c352a17")
-		(property "Reference" "#PWR46"
+		(property "Reference" "#PWR45"
 			(at 457.2 511.81 0)
 			(hide yes)
 			(show_name no)
@@ -70045,7 +70500,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR46")
+					(reference "#PWR45")
 					(unit 1)
 				)
 			)
@@ -70157,7 +70612,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e9f128bd-fe3e-5797-931b-48df1ac619e9")
-		(property "Reference" "#PWR223"
+		(property "Reference" "#PWR225"
 			(at 772.16 377.19 0)
 			(hide yes)
 			(show_name no)
@@ -70216,7 +70671,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR223")
+					(reference "#PWR225")
 					(unit 1)
 				)
 			)
@@ -70233,7 +70688,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ea46359a-5d82-5fd2-8888-1e4fe1733eed")
-		(property "Reference" "R53"
+		(property "Reference" "R55"
 			(at 96.52 211.074 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -70305,7 +70760,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R53")
+					(reference "R55")
 					(unit 1)
 				)
 			)
@@ -70322,7 +70777,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "eaa9bcbe-1439-5c32-9e99-4704c00463bd")
-		(property "Reference" "R74"
+		(property "Reference" "R76"
 			(at 665.48 424.434 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -70394,7 +70849,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R74")
+					(reference "R76")
 					(unit 1)
 				)
 			)
@@ -70411,7 +70866,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "eb800fb3-aa2a-563e-aca9-7f1651b3b6b9")
-		(property "Reference" "#PWR119"
+		(property "Reference" "#PWR120"
 			(at 203.2 356.87 0)
 			(hide yes)
 			(show_name no)
@@ -70470,7 +70925,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR119")
+					(reference "#PWR120")
 					(unit 1)
 				)
 			)
@@ -70487,7 +70942,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "eb85c3a7-fc38-5efe-9933-b6c8d467cbf6")
-		(property "Reference" "#PWR226"
+		(property "Reference" "#PWR228"
 			(at 787.4 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -70546,7 +71001,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR226")
+					(reference "#PWR228")
 					(unit 1)
 				)
 			)
@@ -70563,7 +71018,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ec899f80-f3f5-5724-88fb-8979ad4a6d34")
-		(property "Reference" "#PWR166"
+		(property "Reference" "#PWR167"
 			(at 462.28 427.99 0)
 			(hide yes)
 			(show_name no)
@@ -70622,7 +71077,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR166")
+					(reference "#PWR167")
 					(unit 1)
 				)
 			)
@@ -70715,7 +71170,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ed639381-6528-5e51-a31c-991073693d22")
-		(property "Reference" "R23"
+		(property "Reference" "R25"
 			(at 693.166 100.33 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -70789,7 +71244,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R23")
+					(reference "R25")
 					(unit 1)
 				)
 			)
@@ -70895,7 +71350,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "edfe7b17-49bd-5fc9-a5ce-87a878d7d109")
-		(property "Reference" "#PWR97"
+		(property "Reference" "#PWR98"
 			(at 149.86 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -70954,7 +71409,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR97")
+					(reference "#PWR98")
 					(unit 1)
 				)
 			)
@@ -70971,7 +71426,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ee066ecb-51d8-55bf-87e2-ea0cd64b198b")
-		(property "Reference" "R60"
+		(property "Reference" "R62"
 			(at 96.52 251.714 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -71043,7 +71498,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R60")
+					(reference "R62")
 					(unit 1)
 				)
 			)
@@ -71060,7 +71515,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ee1f8a8f-9f3a-5666-aa79-99b4036d1a26")
-		(property "Reference" "R73"
+		(property "Reference" "R75"
 			(at 665.48 444.754 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -71132,7 +71587,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R73")
+					(reference "R75")
 					(unit 1)
 				)
 			)
@@ -71149,7 +71604,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ef65f0c3-4c5a-5419-94c3-aba86ecf02cd")
-		(property "Reference" "R102"
+		(property "Reference" "R104"
 			(at 1048.77 181.61 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -71223,7 +71678,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R102")
+					(reference "R104")
 					(unit 1)
 				)
 			)
@@ -71240,7 +71695,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "efa0e3e0-0865-535c-bc31-7a115e91ac4a")
-		(property "Reference" "R13"
+		(property "Reference" "R15"
 			(at 723.646 39.37 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -71314,7 +71769,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R13")
+					(reference "R15")
 					(unit 1)
 				)
 			)
@@ -71331,7 +71786,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "effe9d5a-aa04-51b4-aa8d-1f7ce825b35f")
-		(property "Reference" "R19"
+		(property "Reference" "R21"
 			(at 632.206 242.57 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -71405,7 +71860,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R19")
+					(reference "R21")
 					(unit 1)
 				)
 			)
@@ -71422,7 +71877,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f1cd975d-6e66-54d9-bdbf-ee2b6263a5d5")
-		(property "Reference" "#PWR156"
+		(property "Reference" "#PWR157"
 			(at 386.08 427.99 0)
 			(hide yes)
 			(show_name no)
@@ -71481,7 +71936,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR156")
+					(reference "#PWR157")
 					(unit 1)
 				)
 			)
@@ -71592,7 +72047,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f32e7e5e-4488-5e99-934a-d541ca389d82")
-		(property "Reference" "#PWR206"
+		(property "Reference" "#PWR208"
 			(at 721.36 341.63 0)
 			(hide yes)
 			(show_name no)
@@ -71651,7 +72106,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR206")
+					(reference "#PWR208")
 					(unit 1)
 				)
 			)
@@ -71668,7 +72123,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f3ddb3db-a9bb-56d1-9514-f968d17141db")
-		(property "Reference" "#PWR85"
+		(property "Reference" "#PWR86"
 			(at 58.42 434.34 0)
 			(hide yes)
 			(show_name no)
@@ -71729,7 +72184,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR85")
+					(reference "#PWR86")
 					(unit 1)
 				)
 			)
@@ -71746,7 +72201,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f41ea9cf-7274-5e94-b293-330f00e4dd1e")
-		(property "Reference" "C2"
+		(property "Reference" "C3"
 			(at 318.262 85.09 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -71820,7 +72275,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C2")
+					(reference "C3")
 					(unit 1)
 				)
 			)
@@ -71837,7 +72292,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f435af90-a007-51f9-93b9-1a5613ecaf91")
-		(property "Reference" "R5"
+		(property "Reference" "R7"
 			(at 916.686 115.57 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -71911,7 +72366,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R5")
+					(reference "R7")
 					(unit 1)
 				)
 			)
@@ -72094,7 +72549,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f4e51c22-bc2a-5cd6-abe0-3a70c5697fb9")
-		(property "Reference" "R55"
+		(property "Reference" "R57"
 			(at 152.146 224.79 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -72168,7 +72623,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R55")
+					(reference "R57")
 					(unit 1)
 				)
 			)
@@ -72185,7 +72640,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f53661e7-86f7-5c5d-843e-9340d55e4124")
-		(property "Reference" "C81"
+		(property "Reference" "C82"
 			(at 206.502 466.09 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -72259,7 +72714,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C81")
+					(reference "C82")
 					(unit 1)
 				)
 			)
@@ -72276,7 +72731,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f53b92b4-b293-5da0-b3b3-ce11552af1e5")
-		(property "Reference" "#PWR213"
+		(property "Reference" "#PWR215"
 			(at 754.38 490.22 0)
 			(hide yes)
 			(show_name no)
@@ -72337,7 +72792,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR213")
+					(reference "#PWR215")
 					(unit 1)
 				)
 			)
@@ -72354,7 +72809,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f541ea02-612a-5d54-a2b9-d147b6a22002")
-		(property "Reference" "R24"
+		(property "Reference" "R26"
 			(at 662.686 242.57 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -72428,7 +72883,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R24")
+					(reference "R26")
 					(unit 1)
 				)
 			)
@@ -72445,7 +72900,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f59037ae-809e-5cea-a39b-37d863f67e11")
-		(property "Reference" "#PWR118"
+		(property "Reference" "#PWR119"
 			(at 203.2 306.07 0)
 			(hide yes)
 			(show_name no)
@@ -72504,7 +72959,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR118")
+					(reference "#PWR119")
 					(unit 1)
 				)
 			)
@@ -72521,7 +72976,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f636f478-98f0-5281-8ab8-7fe4206bd396")
-		(property "Reference" "R29"
+		(property "Reference" "R31"
 			(at 817.88 246.634 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -72593,7 +73048,98 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "R29")
+					(reference "R31")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 472.44 109.22 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f691d83e-bc55-5df8-b876-7f60c9dd0900")
+		(property "Reference" "R2"
+			(at 474.726 107.95 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "196k"
+			(at 474.726 110.49 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 472.44 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 472.44 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 472.44 109.22 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C22930"
+			(at 472.44 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "06f178c2-45f0-5712-b9f7-5a698cefcba3")
+		)
+		(pin "2"
+			(uuid "06fd878b-c9cf-545b-8019-eabcbbfe438c")
+		)
+		(instances
+			(project "hauptplatine_mp2759"
+				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
+					(reference "R2")
 					(unit 1)
 				)
 			)
@@ -72699,7 +73245,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f6a827fa-f176-506e-8cb9-856aa18758ed")
-		(property "Reference" "#PWR115"
+		(property "Reference" "#PWR116"
 			(at 203.2 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -72758,7 +73304,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR115")
+					(reference "#PWR116")
 					(unit 1)
 				)
 			)
@@ -72775,7 +73321,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f6e644ef-f0ba-5902-9aec-9551afba9414")
-		(property "Reference" "#PWR74"
+		(property "Reference" "#PWR75"
 			(at 25.4 195.58 0)
 			(hide yes)
 			(show_name no)
@@ -72836,7 +73382,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR74")
+					(reference "#PWR75")
 					(unit 1)
 				)
 			)
@@ -72853,7 +73399,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f77fbcf5-24a8-5814-a3e2-f990409e1c61")
-		(property "Reference" "#PWR129"
+		(property "Reference" "#PWR130"
 			(at 238.76 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -72912,7 +73458,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR129")
+					(reference "#PWR130")
 					(unit 1)
 				)
 			)
@@ -72929,7 +73475,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f7da3bcd-75db-5c00-9998-70883b91f2f2")
-		(property "Reference" "#PWR197"
+		(property "Reference" "#PWR199"
 			(at 650.24 337.82 0)
 			(hide yes)
 			(show_name no)
@@ -72988,7 +73534,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR197")
+					(reference "#PWR199")
 					(unit 1)
 				)
 			)
@@ -73094,7 +73640,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f8c2a0db-e784-56a1-9806-31ccaf9b1a3b")
-		(property "Reference" "#PWR63"
+		(property "Reference" "#PWR64"
 			(at 613.41 426.72 0)
 			(hide yes)
 			(show_name no)
@@ -73154,7 +73700,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR63")
+					(reference "#PWR64")
 					(unit 1)
 				)
 			)
@@ -73248,7 +73794,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "fb7d920e-b54a-5443-85ce-134c1a46afe6")
-		(property "Reference" "C52"
+		(property "Reference" "C53"
 			(at 153.162 250.19 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -73322,7 +73868,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C52")
+					(reference "C53")
 					(unit 1)
 				)
 			)
@@ -73339,7 +73885,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "fc803321-fe9b-55a2-bd9a-b80af06be2eb")
-		(property "Reference" "C4"
+		(property "Reference" "C5"
 			(at 416.56 80.518 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -73411,7 +73957,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "C4")
+					(reference "C5")
 					(unit 1)
 				)
 			)
@@ -73428,7 +73974,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "fce0ff66-38d1-5162-a62c-97d0c5a432f7")
-		(property "Reference" "#PWR200"
+		(property "Reference" "#PWR202"
 			(at 675.64 250.19 0)
 			(hide yes)
 			(show_name no)
@@ -73487,7 +74033,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR200")
+					(reference "#PWR202")
 					(unit 1)
 				)
 			)
@@ -73504,7 +74050,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ff394204-dee0-526f-bfcb-2432125c7057")
-		(property "Reference" "#PWR222"
+		(property "Reference" "#PWR224"
 			(at 772.16 46.99 0)
 			(hide yes)
 			(show_name no)
@@ -73563,7 +74109,7 @@
 		(instances
 			(project "hauptplatine_mp2759"
 				(path "/8e7e8e47-7a91-511b-bc80-8b3729da8e7b"
-					(reference "#PWR222")
+					(reference "#PWR224")
 					(unit 1)
 				)
 			)

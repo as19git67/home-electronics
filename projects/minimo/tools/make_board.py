@@ -127,7 +127,8 @@ GROUPS = [
       "c_nrst", "r_boot0", "r_en_pd", "r_nsleep_pd", "r_drvoff_pd", "d_drvoff", "q_stop",
       "led", "r_led"],
      [(58.0, 25.0, 90.0, 60.0)]),
-    (["u_3v3", "l_3v3", "c_3v3_in", "c_3v3_in_hf", "c_3v3_bst", "c_3v3_out1", "c_3v3_out2"],
+    (["u_3v3", "l_3v3", "c_3v3_in", "c_3v3_in_hf", "c_3v3_bst", "c_3v3_out1", "c_3v3_out2",
+     "r_3v3_fb1", "r_3v3_fb2", "c_3v3_ff"],
      [(36.0, 8.0, 60.0, 22.0)]),
     (["j_ext"], [(34.6, 0.8, 65.0, 7.5)]),
     (["j_pwr"], [(1.0, 1.0, 34.0, 12.0), (96.0, 1.0, 140.0, 12.0), (115.0, 96.0, 160.0, 101.0),
@@ -208,6 +209,7 @@ NEAR += [("c_5v_out1", "l_5v"), ("c_5v_out2", "l_5v"), ("c_5v_out3", "l_5v"), ("
          ("q_5v_off", "r_5v_en_lo"), ("r_5v_off_pd", "q_5v_off")]
 NEAR += [(t, "u_3v3") for t in ("c_3v3_in_hf", "c_3v3_in", "c_3v3_bst", "l_3v3")]
 NEAR += [("c_3v3_out1", "l_3v3"), ("c_3v3_out2", "l_3v3")]
+NEAR += [(t, "u_3v3") for t in ("r_3v3_fb2",)] + [("r_3v3_fb1", "r_3v3_fb2"), ("c_3v3_ff", "r_3v3_fb1")]
 NEAR += [(t, "mcu") for t in ("c_vdd1", "c_vdd2", "c_vdd3", "c_vdd4", "c_vdd5", "c_vdda_hf",
                               "c_vdda", "c_vdd_bulk", "c_nrst", "r_boot0", "fb_vdda",
                               "c_mcu_vbat")]

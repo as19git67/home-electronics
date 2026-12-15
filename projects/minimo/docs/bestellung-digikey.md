@@ -19,8 +19,6 @@ Preise ändern sich: vor der Bestellung im Warenkorb prüfen.
 | (F1) | Mini-Flachsicherung 10 A, 32 V | Littelfuse 0297010.WXNV | F991-ND | 5 |
 | J5, J13, J14 | Stiftleiste 1x40, 2,54 mm, zum Abbrechen (1x2 + 1x5 + 1x7 je Platine) | Sullins PRPC040SAAN-RC | S1011EC-40-ND | 2 |
 | BZ1 | Magnetsummer 12 mm, 3,5 V (3–5 V), fremderregt | Same Sky CEM-1203(42) | 102-1153-ND | 3 |
-| L3 | 6,8 µH, 4,5 A, SRP7028A | Bourns SRP7028A-6R8M | SRP7028A-6R8MCT-ND | 3 |
-| L1 | 3,9 µH, I_sat ≥ 2,7 A, 4 × 4 mm | – | **offen** | 2 |
 | R26 | Shunt 5 mΩ 1 W, Kelvin (4 Pads) | Vishay WSK25125L000FEA | 541-WSK25125L000FEACT-ND, **nicht lieferbar** | 2 |
 
 Die Mini-Fit-Buchsen haben kein Gegenstück: Darauf kommen die Originalkabel
@@ -40,10 +38,6 @@ Crimpkontakte fürs Verbindungskabel stehen in
 
 ## Offene Punkte
 
-- **L1:** Die bisher genannte NRS4018T3R9MDGJ gibt es nicht. Die NRS4018-Reihe
-  springt von 3,3 µH (I_sat 2,3 A) auf 4,7 µH (2,0 A); keine Spule dieser
-  Bauform erreicht 2,7 A. Entweder die Anforderung lockern (3,3-V-Last ist
-  klein) oder eine größere Spule mit anderem Footprint wählen.
 - **R26:** Die richtige Vishay-Nummer für 5 mΩ ist WSK25125L000FEA
   (nicht WSK2512R0050FEA). Bei DigiKey 0 Stück, 53 Wochen Lieferzeit.
   JLCPCB führt sie als C1517444 (Extended, Bestand dort prüfen); dann könnte
@@ -51,5 +45,6 @@ Crimpkontakte fürs Verbindungskabel stehen in
 - **BZ1:** Rastermaß der Pins (Footprint RM 7,6 mm) und Polung im Datenblatt
   der CEM-1203(42) vor dem Bestellen prüfen. Höhe 9,0 mm statt 9,5 mm ist
   unkritisch.
-- **F1** und **U1/U4** (AP63203, LMR33640) waren bei JLCPCB nicht auf Lager.
-  F1 steht deshalb oben; U1/U4 bleiben als Vorbestellung bei JLCPCB.
+- **F1** (Keystone 3568) war bei JLCPCB nicht auf Lager und steht deshalb oben.
+  L1 und L3 bestückt JLCPCB seit der Umstellung von U1/U4 auf lieferbare
+  Teile (siehe bestueckung-jlcpcb.md).
