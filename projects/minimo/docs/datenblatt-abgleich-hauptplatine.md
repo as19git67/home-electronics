@@ -67,3 +67,47 @@ Die Datenblätter liegen nicht im Repo, nur die Links:
   (empfiehlt auch das AP63203-Datenblatt für die Wärmeabfuhr, S. 15).
 - **INA181 REF** hängt an einem 10k/10k-Teiler; der Nullpunkt wird in der
   Firmware abgeglichen.
+
+## Layoutvorgaben der Hersteller (Stand 15.12.2026)
+
+`tools/layout_check.py kicad/hauptplatine_mp2759.kicad_pcb` misst sie an der fertigen
+Platine (Pad-zu-Pad). Quellen: TI LMR33640 Kap. 11.1, Diodes DS41326 S. 15 (AP63200),
+MPS MP2759A „PCB Layout Guidelines“.
+
+| Vorgabe | Umsetzung | Messung |
+| --- | --- | --- |
+| LMR33640: Eingangs-C so nah wie möglich an VIN/GND | 220 nF und 10 µF direkt an VIN | 2,3 mm / 4,3 mm |
+| LMR33640: CBOOT nah, kurze breite Bahnen zu BOOT und SW | `NEAR` an BST-Pad | 2,3 mm |
+| LMR33640: FB-Teiler nah am Pin, VOUT-Zweig weg vom SW-Knoten | `NEAR` an FB-Pad | 2,8 / 4,1 mm |
+| LMR33640: SW kurz und breit, kleine Fläche | Netzklasse 1,5 mm, nur Oberseite (`tools/dsn_layer_rules.py`) | 9,2 mm; ohne Via bis auf die Boot-Kondensator-Anbindung (2 Vias, 0,25 mm) |
+| AP63200: VIN-Kondensatoren nah am Pin | `NEAR` | 2,1 mm / 3,9 mm |
+| AP63200: Rückkopplungsteile nah an FB | FB-Teile vor allen anderen platziert | 2,1 / 2,2 / 3,4 mm (vorher 3,8 / 5,7 / 8,6) |
+| AP63200: SW nur Oberseite | wie oben | 6,2 mm, ohne Via |
+| MP2759A: PMID-Kondensator nah an PMID/PGND, Bahn der Spulen-Eingangsseite klein | `NEAR` (frühere Durchläufe) | nicht neu geprüft |
+| GND-Lage | In1 durchgehend | nicht geprüft |
+
+## DRV8316 Layout (TI SLVSF16B, [Kap. 11, S. 83–84](https://www.ti.com/lit/ds/symlink/drv8316.pdf))
+
+Seiten am 15.12.2026 bereitgestellt. Messung je Treiber (U5, U6, U7 gleich):
+
+| Vorgabe TI | Platine | Bewertung |
+| --- | --- | --- |
+| Bulk-C so nah wie möglich, Bahnen so breit wie möglich, viele Vias | 10 µF 6,4 mm vom VM-Pad, 100 nF 4,0 / 4,8 / 6,2 mm; Bahnen am Pin 0,25–0,3 mm, ein Via je VM-Pin (VBAT-Fläche liegt auf In2) | zu weit und zu schmal, Abweichung |
+| CP-, AVDD-, VREF-C keramisch, dicht am Pin | CP 2,7 mm, C_FLY 2,3 mm, AVDD 2,0 mm, 100 nF AVDD 1,6 mm | erfüllt |
+| Ausgänge breit | 0,6–0,8 mm (nur am Pad 0,25 mm) | erfüllt |
+| PGND/AGND trennen, Thermal-Pad an AGND, Verbindung über Net-Tie oder breiten Widerstand | eine gemeinsame GND-Fläche, Thermal-Pad und alle GND-Pins daran | nicht umgesetzt |
+| Thermal-Pad oben an GND-Fläche, mehrere Vias zur unteren GND-Fläche | Pad an GND, aber nur etwa 1 Via im Padbereich | Abweichung (Thermik) |
+| SW_BUCK und FB_BUCK durch GND trennen, FB_BUCK so breit wie möglich | Ausgangsnetz +5V_HALL 0,25–0,4 mm; kleinster Abstand der Bahnen 0,6 mm, GND dazwischen nicht geprüft | Abweichung |
+
+Folgerung: Bei den Motorströmen (etwa 1–3 A je Kanal) ist das voraussichtlich tragbar, die
+Thermik am Thermal-Pad und die Zuleitung VM sind die Punkte, die man beim ersten Aufbau
+messen sollte. Verbesserung wäre ein Via-Feld im Thermal-Pad (Via-in-Pad: bei JLCPCB
+verfüllen lassen, sonst Lot-Abfluss) und breitere VM-Bahnen mit mehr Vias.
+
+Nicht umgesetzt oder nicht nachprüfbar:
+
+- **DRV8316:** siehe eigener Abschnitt oben, vom Layoutbeispiel (S. 84) sind nur die Textregeln ausgewertet.
+- **Thermik:** 4 × 4 Thermal-Vias unter dem LMR33640-Pad (TI) und 2-oz-Kupfer außen
+  wurden nicht geprüft. 70 µm Kupfer ist als offener Punkt vermerkt.
+- Der Boot-Kondensator C25 hängt mit 2 Vias über die Unterseite an SW: der
+  Router fand an der Oberseite keinen Weg.

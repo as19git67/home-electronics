@@ -26,6 +26,8 @@ $KPY tools/make_board.py $B.net out/tags.json --force
 # GND-/VBAT-Pads schon vor dem Routing mit Via an die Innenlagen (gesperrt)
 $KPY tools/fanout_planes.py --vorab $B.kicad_pcb $B.kicad_pcb
 $KPY -c "import pcbnew; b=pcbnew.LoadBoard('$B.kicad_pcb'); pcbnew.ExportSpecctraDSN(b, 'out/board.dsn')"
+# Schaltknoten der Wandler nur auf der Bauteilseite, ohne Via (Datenblätter: SW kurz und breit)
+python3 tools/dsn_layer_rules.py out/board.dsn /BUCK5V_SW /BUCK3V3_SW /CHG_SW
 # 60 Durchgänge (mit 25 blieb nach dem Umbau von J10 eine Leitung offen, mit 40 und
 # 45 nach dem Lautsprecherverstärker je 1-2)
 PASSES=60

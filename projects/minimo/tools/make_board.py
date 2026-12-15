@@ -207,9 +207,11 @@ NEAR += [(t, "u_5v") for t in (
 NEAR += [("c_5v_out1", "l_5v"), ("c_5v_out2", "l_5v"), ("c_5v_out3", "l_5v"), ("c_5v_out4", "l_5v"),
          ("c_5v_bulk", "l_5v"), ("r_5v_fb1", "r_5v_fb2"), ("r_5v_en_hi", "r_5v_en_lo"),
          ("q_5v_off", "r_5v_en_lo"), ("r_5v_off_pd", "q_5v_off")]
-NEAR += [(t, "u_3v3") for t in ("c_3v3_in_hf", "c_3v3_in", "c_3v3_bst", "l_3v3")]
+# AP63200: Teiler und Kondensator an FB zuerst, direkt an den Pin (Datenblatt:
+# "Place the feedback components as close to FB as possible")
+NEAR += [(t, "u_3v3") for t in ("r_3v3_fb2", "r_3v3_fb1", "c_3v3_ff", "c_3v3_in_hf", "c_3v3_in",
+                                "c_3v3_bst", "l_3v3")]
 NEAR += [("c_3v3_out1", "l_3v3"), ("c_3v3_out2", "l_3v3")]
-NEAR += [(t, "u_3v3") for t in ("r_3v3_fb2",)] + [("r_3v3_fb1", "r_3v3_fb2"), ("c_3v3_ff", "r_3v3_fb1")]
 NEAR += [(t, "mcu") for t in ("c_vdd1", "c_vdd2", "c_vdd3", "c_vdd4", "c_vdd5", "c_vdda_hf",
                               "c_vdda", "c_vdd_bulk", "c_nrst", "r_boot0", "fb_vdda",
                               "c_mcu_vbat")]
