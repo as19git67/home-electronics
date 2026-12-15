@@ -67,3 +67,30 @@ Die Datenblätter liegen nicht im Repo, nur die Links:
   (empfiehlt auch das AP63203-Datenblatt für die Wärmeabfuhr, S. 15).
 - **INA181 REF** hängt an einem 10k/10k-Teiler; der Nullpunkt wird in der
   Firmware abgeglichen.
+
+## Layoutvorgaben der Hersteller (Stand 15.12.2026)
+
+`tools/layout_check.py kicad/hauptplatine_mp2759.kicad_pcb` misst sie an der fertigen
+Platine (Pad-zu-Pad). Quellen: TI LMR33640 Kap. 11.1, Diodes DS41326 S. 15 (AP63200),
+MPS MP2759A „PCB Layout Guidelines“.
+
+| Vorgabe | Umsetzung | Messung |
+| --- | --- | --- |
+| LMR33640: Eingangs-C so nah wie möglich an VIN/GND | 220 nF und 10 µF direkt an VIN | 2,3 mm / 4,3 mm |
+| LMR33640: CBOOT nah, kurze breite Bahnen zu BOOT und SW | `NEAR` an BST-Pad | 2,3 mm |
+| LMR33640: FB-Teiler nah am Pin, VOUT-Zweig weg vom SW-Knoten | `NEAR` an FB-Pad | 2,8 / 4,1 mm |
+| LMR33640: SW kurz und breit, kleine Fläche | Netzklasse 1,5 mm, nur Oberseite (`tools/dsn_layer_rules.py`) | 9,2 mm; ohne Via bis auf die Boot-Kondensator-Anbindung (2 Vias, 0,25 mm) |
+| AP63200: VIN-Kondensatoren nah am Pin | `NEAR` | 2,1 mm / 3,9 mm |
+| AP63200: Rückkopplungsteile nah an FB | FB-Teile vor allen anderen platziert | 2,1 / 2,2 / 3,4 mm (vorher 3,8 / 5,7 / 8,6) |
+| AP63200: SW nur Oberseite | wie oben | 6,2 mm, ohne Via |
+| MP2759A: PMID-Kondensator nah an PMID/PGND, Bahn der Spulen-Eingangsseite klein | `NEAR` (frühere Durchläufe) | nicht neu geprüft |
+| GND-Lage | In1 durchgehend | nicht geprüft |
+
+Nicht umgesetzt oder nicht nachprüfbar:
+
+- **DRV8316:** das Layoutkapitel (TI Kap. 11) war über die Abrufwege nicht lesbar,
+  die Platzierung folgt nur der Pinbeschaltung (Abblock-C je VM-Pin, CP/CPH, Buck).
+- **Thermik:** 4 × 4 Thermal-Vias unter dem LMR33640-Pad (TI) und 2-oz-Kupfer außen
+  wurden nicht geprüft. 70 µm Kupfer ist als offener Punkt vermerkt.
+- Der Boot-Kondensator C25 hängt mit 2 Vias über die Unterseite an SW: der
+  Router fand an der Oberseite keinen Weg.
