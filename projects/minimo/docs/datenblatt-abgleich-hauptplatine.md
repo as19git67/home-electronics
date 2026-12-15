@@ -88,7 +88,7 @@ MPS MP2759A „PCB Layout Guidelines“.
 
 ## DRV8316 Layout (TI SLVSF16B, [Kap. 11, S. 83–84](https://www.ti.com/lit/ds/symlink/drv8316.pdf))
 
-Anton hat die Seiten am 15.12.2026 bereitgestellt. Messung je Treiber (U5, U6, U7 gleich):
+Seiten am 15.12.2026 bereitgestellt. Messung je Treiber (U5, U6, U7 gleich):
 
 | Vorgabe TI | Platine | Bewertung |
 | --- | --- | --- |
