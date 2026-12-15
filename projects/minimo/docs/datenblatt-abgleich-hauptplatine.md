@@ -32,7 +32,7 @@ Die Datenblätter liegen nicht im Repo, nur die Links:
 | STM32 VDDA/VREF+ | direkt an +3V3 | Ferritperle, eigenes Netz +3V3A | ADCs messen die Motorströme; AN5093 S. 28, 31 |
 | USBLC6 VBUS | ohne C | 100 nF | Datenblatt USBLC6 |
 | INA181 Abblock-C | 36 mm vom IC | direkt am IC | Abblockung am Pin |
-| AP63203 Spule | 6,8 µH | 3,9 µH, Isat ≥ 2,7 A | Tabelle 2 (S. 13): 3,9 µH für die Festspannungsvariante (interne Kompensation); 6,8 µH gilt nur für AP63200/01 mit Teiler |
+| 3,3-V-Wandler Spule | 6,8 µH | 6,8 µH, Isat ≥ 2,7 A | seit 14.12.2026 AP63200WU (500 kHz) mit Teiler 196k/62k und 100 pF statt AP63203 (nicht lieferbar); Tabelle 1: 6,8 µH |
 | Motorphasen | 0,4 mm | 0,8 mm (Netzklasse Motor) | 0,4 mm auf 35 µm trägt etwa 1,5 A |
 | Akku, 5 V (Netzklasse Leistung) | 1,0 mm | 1,5 mm | Summenstrom Motoren, 5 V / 4 A |
 
@@ -49,8 +49,8 @@ Die Datenblätter liegen nicht im Repo, nur die Links:
 - **DRV8316:** CP 1 µF 16 V, VM 10 µF 50 V, MODE 47k an AVDD (3x PWM),
   OCP an GND (16 A), GAIN, SLEW offen (50 V/µs), VSEL_BK offen (5,0 V), 47 µH,
   nFAULT 5,1k an AVDD, SOx 330 Ω + 22 pF (nur kapazitive Last erlaubt).
-- **AP63203:** VIN 3,8–32 V (Akku bis 21 V), EN bis 35 V, Eingang 10 µF 50 V + 100 nF,
-  Ausgang 2 × 22 µF, BST 100 nF (Tabelle 2, S. 13).
+- **AP63200 (3,3 V):** VIN 3,8–32 V (Akku bis 21 V), EN bis 35 V, Eingang 10 µF 50 V + 100 nF,
+  Ausgang 2 × 22 µF, BST 100 nF, Teiler 196k/62k = 3,33 V, 100 pF parallel zu 196k (Tabelle 1).
 - **STM32G474:** 5 × 100 nF an VDD, 4,7 µF Bulk (AN5093 Tabelle 9), VDDA 1 µF +
   100 nF, NRST 100 nF, BOOT0 10k nach GND.
 

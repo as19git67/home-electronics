@@ -81,7 +81,7 @@ Ladekontakte ─ TVS ─ P-FET ─ DOCK_IN ─ 5 mΩ ─ BQ25756 ─────
 ### Versorgung
 
 - 3,3 V dauernd (AP63203WU) wie auf der Testplatine.
-- 5,1 V / 4 A (LMR33640ADDA, 400 kHz) für Pi 4 (bis 3 A) und Nav-Platine.
+- 5,1 V / 4 A (LMR33640DDDA, 1 MHz; Drossel 3,3 µH) für Pi 4 (bis 3 A) und Nav-Platine.
   EN über 100k/33k an VBAT, also **standardmäßig an** (damit der Pi den
   STM32 auch mit leerem Flash programmieren kann). Der Mikrocontroller
   schaltet über einen 2N7002 ab (PD14 High = aus), z. B. nachdem der Pi
