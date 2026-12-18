@@ -157,10 +157,10 @@ J6 = {1: 166, 2: 171, 3: 176, 4: 181}
 J5 = {1: 194, 2: 199}
 J4 = {1: 212, 2: 217}
 J8 = {3: 225, 1: 230, 2: 235, 4: 240}
-conn_bottom("J9", [(J9[1], 1, "+5 V PTC"), (J9[2], 2, "TX→F9P"), (J9[3], 3, "GND"), (J9[4], 4, "RX←F9P")],
-            "GNSS (UART2)")
+conn_bottom("J9", [(J9[1], 1, "+5 V PTC"), (J9[2], 2, "TX→F9P"), (J9[3], 4, "GND"), (J9[4], 5, "RX←F9P")],
+            "GNSS (2×3, Pin 3/6 frei)")
 conn_bottom("J7", [(J7[1], 1, "+5 V PTC"), (J7[2], 2, "Feuchte"), (J7[3], 3, "GND"),
-                   (J7[4], 4, "Temp.")], "SMT50")
+                   (J7[4], 4, "Temp.")], "SMT50 (1×4)")
 conn_bottom("J6", [(J6[1], 1, "+3,3 V"), (J6[2], 2, "SDA A"), (J6[3], 3, "GND"), (J6[4], 4, "SCL A")],
             "Sensorkopf")
 conn_bottom("J5", [(J5[1], 1, "Reed"), (J5[2], 2, "GND")], "Regen")
@@ -253,11 +253,11 @@ wire([(J1[1], DY0), (J1[1], 52), (G_P, 52), (G_P, DY0)], "P5")
 wire([(J1[2], DY0), (J1[2], 49), (G_M, 49), (G_M, DY0)], "GND")
 text(262, 47.5, "0,5 mm², Micro-Fit 43645-0200", 1.6, "middle", color="#555555")
 
-# Nav J1 <-> J9, 4 Adern 1:1, verschachtelt ohne Kreuzung
+# Nav J1 <-> J9, 4 Adern (J9 1/2/4/5 -> Nav 1/2/3/4), verschachtelt ohne Kreuzung
 kinds = {1: "P5", 2: "UART", 3: "GND", 4: "UART"}
 for k, y in ((1, 146), (2, 149), (3, 152), (4, 155)):
     wire([(NAV[k], DY1), (NAV[k], y), (J9[k], y), (J9[k], DY1)], kinds[k])
-text(89, 159, "Kabel 1:1, 4 × 0,25–0,5 mm², 43025-0400 beidseitig (A6)", 1.6, "middle", color="#555555")
+text(89, 159, "4 × 0,25–0,5 mm², J9: 43025-0600 (Pin 1/2/4/5), Nav: 43025-0400 (A6)", 1.6, "middle", color="#555555")
 
 # SMA: Nav oben -> Durchführung B5 unten
 wire([(SMA_X, DY0), (SMA_X, 48), (B5_X, 48), (B5_X, WY + 4)], "HF", sw=0.9)

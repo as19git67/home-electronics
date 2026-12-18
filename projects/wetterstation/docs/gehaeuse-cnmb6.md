@@ -44,6 +44,12 @@ bemaßt.
 - Keine Buchse liegt mit ihrem Gegenstück vor dem Mittelsteg: J6 (Sensorkopf)
   sitzt jetzt links, J11 (24-V-Ausgang) rechts davon; J5, J15 und J14 sind
   dafür nachgerückt.
+- Seit dem Verwechslungsschutz (18.12.2026, `docs/verwechslungsschutz.md`)
+  sind J7 einreihig 1×4, J9 2×3 und J15 einreihig 1×3. Oben liegen J12, J7
+  und J9 dichter (Kabelstecker J12 ab ca. 6,5 mm von der Mitte), unten sind
+  J15 und J14 nach rechts gerückt, J3 steht senkrecht am rechten Rand. Die
+  Breite der einreihigen Kabelgehäuse 43645 steht nicht in der Tabelle oben:
+  am echten Teil prüfen, ob sie durch die Fenster passen.
 - Die gesteckten Buchsen ragen durch die Seitenfenster nach außen. Die
   geschlossenen Terminal Covers werden an diesen Stellen ausgeklinkt (oder
   weggelassen). Das ist vertretbar, weil das Gehäuse im geschlossenen

@@ -19,8 +19,9 @@ Datenblätter (nur Links, nicht im Repo):
 
 Molex Micro-Fit 3.0 2×2, **liegend** (43045-0400, Zinn, LCSC C122413), Öffnung
 zur rechten Schmalseite, damit das Kabel durch die Gehäusewand kommt. Belegung
-und Kabelstecker (43025-0400) 1:1 wie an J10 der Hauptplatine und J9 der
-Wetterstation:
+und Kabelstecker (43025-0400) 1:1 wie an J10 der Hauptplatine. J9 der
+Wetterstation ist seit dem 18.12.2026 2×3 (Verwechslungsschutz): Kabel
+J9 Pin 1/2/4/5 → J1 Pin 1/2/3/4, am J9-Ende Gehäuse 43025-0600.
 
 | Pin | Signal | auf der Nav-Platine |
 |---|---|---|

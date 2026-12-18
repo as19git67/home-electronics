@@ -127,17 +127,20 @@ aufräumen, Lage der Stecker und Dome am echten Gehäuse nachmessen
 
 Steckseite jeweils zur Platinenkante. Pinbelegung in Draufsicht auf die
 Platine, Steckseite oben; bei den 2×2-Leisten links Pin 1 (VCC, hinten an der Kante)
-und Pin 3 (GND), rechts Pin 2 und Pin 4:
+und Pin 3 (GND), rechts Pin 2 und Pin 4. Die beiden 5-V-Stecker für Sensoren
+(J7, J9) haben eine eigene Bauform, damit kein Kabel mit 3,3-V-Sensor
+(Sensorkopf, Windkopf) an die 5 V kommt; Begründung in
+[`docs/verwechslungsschutz.md`](docs/verwechslungsschutz.md):
 
-| Stecker | Leiste | Pin 1 | Pin 2 | Pin 3 | Pin 4 |
-|---|---|---|---|---|---|
+| Stecker | Leiste | Pin 1 | Pin 2 | Pin 3 | Pin 4 | Pin 5 | Pin 6 |
+|---|---|---|---|---|---|---|---|
 | J1 5 V DC (unten) | 43650-0202 (1×2) | +5 V | GND | | |
 | J4 Windmesser | 43045-0202 (2×1) | Reed | GND | | |
 | J5 Regenwippe | 43045-0202 (2×1) | Reed | GND | | |
 | J6 Sensorkopf (I²C A) | 43045-0402 (2×2) | +3,3 V | SDA | GND | SCL |
-| J7 SMT50 | 43045-0402 (2×2) | +5 V (PTC) | ADC1 Feuchte | GND | ADC2 Temperatur |
+| J7 SMT50 | 43650-0402 (1×4) | +5 V (PTC) | ADC1 Feuchte | GND | ADC2 Temperatur |
 | J8 Windkopf (I²C B) | 43045-0402 (2×2) | +3,3 V (PTC) | SDA | GND | SCL |
-| J9 GNSS-Basis (UART2) | 43045-0402 (2×2) | +5 V (PTC 200 mA) | TX (ESP → F9P RXD1) | GND | RX (F9P TXD1 → ESP) |
+| J9 GNSS-Basis (UART2) | 43045-0602 (2×3) | +5 V (PTC 200 mA) | TX (ESP → F9P RXD1) | frei | GND | RX (F9P TXD1 → ESP) | frei |
 
 J10–J15 gehören zur Gartenbewässerung (bei der Wetterstation unbestückt),
 Belegung im [README der Bewässerung](../gartenbewaesserung/README.md).
@@ -150,8 +153,8 @@ Teile, Artikelnummern und Pinbelegung in
 Wie alles im RK-Verteiler zusammengesteckt wird (Netzteil, Hauptplatine,
 Nav-Platine, Einbaubuchsen): [`docs/anschlussplan.md`](docs/anschlussplan.md).
 
-Footprints aus der KiCad-Bibliothek `Connector_Molex` (43650-0200, 43045-0200,
-43045-0400; die bestellten Varianten unterscheiden sich nur in der
+Footprints aus der KiCad-Bibliothek `Connector_Molex` (43650-0200/-0400,
+43045-0200/-0400/-0600; die bestellten Varianten unterscheiden sich nur in der
 Oberfläche bzw. sind laut Bibliothek kompatibel – vor der Bestellung im
 Molex-Datenblatt gegenprüfen). Gegenstücke fürs Kabel: Steckergehäuse
 Micro-Fit 43645 (1-reihig) bzw. 43025 (2-reihig) mit Crimpkontakten 43030.
@@ -284,7 +287,8 @@ stabil, Kabel 10 m (Verlängerung bis 20 m).
 
 Die Wetterstation steht an einem festen, freien Platz und eignet sich als
 Referenzstation für RTK-GNSS. Ein ZED-F9P (eigene Platine, z. B. die
-Nav-Platine des Mähroboters, oder ein fertiges Modul) hängt an J9:
+Nav-Platine des Mähroboters, oder ein fertiges Modul) hängt an J9
+(2×3; Kabel zur 2×2-Buchse der Nav-Platine: J9 Pin 1/2/4/5 → Nav J1 Pin 1/2/3/4):
 
 - **Versorgung** +5 V über PTC 200 mA. F9P-Platinen haben einen eigenen
   3,3-V-Regler und speisen die aktive Antenne (zusammen ca. 150 mA). Die

@@ -205,15 +205,17 @@ der Hauptplatine.
   3,3-V-Fernspeisung der aktiven Antenne geht durch die Durchführung. Die
   Steckverbindung außen mit Selbstverschweißband umwickeln.
 - **Nav-Platine ↔ Hauptplatine** (innen, nicht wasserdicht nötig):
-  4-adriges Kabel 1:1 von J9 der Hauptplatine zu J1 der Nav-Platine, an
-  beiden Enden Micro-Fit-Gehäuse 43025-0400 mit Crimpkontakten 43030.
+  4-adriges Kabel von J9 der Hauptplatine (2×3, Gehäuse 43025-0600) zu J1
+  der Nav-Platine (2×2, Gehäuse 43025-0400), Crimpkontakte 43030. J9 ist
+  2×3, damit dort kein 2×2-Kabel eines 3,3-V-Sensors an die 5 V kommt.
 
-| Pin | J9 Hauptplatine | J1 Nav-Platine |
+| Signal | J9 Hauptplatine (2×3) | J1 Nav-Platine (2×2) |
 |---|---|---|
-| 1 | +5 V (PTC 200 mA) | +5 V |
-| 2 | TX ESP32 | RXD UART1 |
-| 3 | GND | GND |
-| 4 | RX ESP32 | TXD UART1 |
+| +5 V (PTC 200 mA) | 1 | 1 |
+| TX ESP32 → RXD UART1 | 2 | 2 |
+| GND | 4 | 3 |
+| RX ESP32 ← TXD UART1 | 5 | 4 |
+| frei | 3, 6 | – |
 
 ### WLAN-Antenne (ESP32-WROOM-32UE)
 

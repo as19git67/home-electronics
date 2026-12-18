@@ -61,19 +61,19 @@ PLACE = {
     "j_wind": (-27.0, MF_Y, 0),       # Windmesser (2x1)
     "j_rain": (-18.6, MF_Y, 0),       # Regenwippe (2x1)
     "j_th":   (-10.2, MF_Y, 0),       # Sensorkopf, I²C A (2x2), links vom Mittelsteg
-    "j_smt":  (20.0, MF_Y, 0),        # SMT50 (2x2)
-    "j_gnss": (33.0, MF_Y, 0),        # GNSS-Basis F9P, UART2 (2x2) – Lage noch nicht geprüft
-    "j_420":  (10.0, MF_Y, 0),        # Bewässerung: 4–20 mA (2x1), rechts vom Mittelsteg
+    "j_smt":  (17.0, MF_Y, 0),        # SMT50 (1x4, einreihig: nicht mit 2x2 verwechselbar)
+    "j_gnss": (34.5, MF_Y, 0),        # GNSS-Basis F9P, UART2 (2x3, nur Wetterstation)
+    "j_420":  (8.5, MF_Y, 0),         # Bewässerung: 4–20 mA (2x1), rechts vom Mittelsteg
     "j_dc":   (-40.0, -MF_Y, 180),    # 5 V / 24 V vom Hutschienen-Netzteil, Steckseite unten
     # Bewässerung unten, Steckseite unten (bei 180° liegt Pin 1 rechts)
     "j_ow":   (-28.0, -MF_Y, 180),    # 1-Wire (2x2)
     "j_rel":  (-12.4, -MF_Y, 180),    # Relais (2x3)
     "j_out":  (7.0, -MF_Y, 180),      # Ausgang 24 V (2x1), rechts vom Mittelsteg
-    "j_trafo": (15.3, -MF_Y, 180),    # Trafo 24 V AC (2x1)
-    "j_ac":   (32.6, -MF_Y, 180),     # Ventile 24 V AC mit Rückleiter (2x4)
+    "j_trafo": (21.3, -MF_Y, 180),    # Trafo 24 V AC (1x3, Mitte frei: nicht verwechselbar)
+    "j_ac":   (38.6, -MF_Y, 180),     # Ventile 24 V AC mit Rückleiter (2x4)
     "esp":    (32.6, 8.0, 270),       # WROOM-32UE, U.FL-Buchse nach rechts
     "j_prog": (23.0, 24.5, 90),       # Programmierleiste waagerecht über J14 (FT232 1:1)
-    "j_boot": (38.8, 36.5, 90),       # 5V / frei / GND / IO0
+    "j_boot": (46.3, 32.0, 0),        # 5V / frei / GND / IO0, senkrecht am rechten Rand
     # Zustands-LEDs (Bewässerung) in einer Reihe, Raster 4,5 mm, für Lichtleiter
     # durch den Deckel: DC, AC1–AC4, Trafo (links nach rechts); Bohrschablone
     # in docs/bohrschablone-leds.md. Widerstände je LED direkt darunter.

@@ -26,7 +26,9 @@ Stand Hauptplatine: alle Teile außer den unten genannten, in beiden Varianten
 
 - Micro-Fit-Buchsen (THT, liegend, Gold) haben LCSC-Nummern: 43650-0202
   C17257630 (J1), 43045-0202 C587558, 43045-0402 C587568, 43045-0602 C587577,
-  43045-0802 C505074. Bestand bei LCSC teils klein (43650-0202 und 43045-0202
+  43045-0802 C505074 (auch J9). Ohne LCSC-Nummer (lcsc.com ist aus der
+  Cloud gesperrt, noch nicht gesucht): 43650-0302 (J15, 1×3) und
+  43650-0402 (J7, 1×4). Bestand bei LCSC teils klein (43650-0202 und 43045-0202
   unter 100 Stück). Bestückung bei JLCPCB nur als THT-Lötung; wer sie selbst
   lötet, wählt sie in der Vorschau ab. Kabelseite siehe
   [docs/steckverbinder-molex.md](../../../docs/steckverbinder-molex.md).
