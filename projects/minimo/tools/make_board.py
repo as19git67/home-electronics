@@ -212,7 +212,7 @@ NEAR += [("c_5v_out1", "l_5v"), ("c_5v_out2", "l_5v"), ("c_5v_out3", "l_5v"), ("
 NEAR += [(t, "u_3v3") for t in ("r_3v3_fb2", "r_3v3_fb1", "c_3v3_ff", "c_3v3_in_hf", "c_3v3_in",
                                 "c_3v3_bst", "l_3v3")]
 NEAR += [("c_3v3_out1", "l_3v3"), ("c_3v3_out2", "l_3v3")]
-# Layout um U1 nach Datenblatt AP63200 (Abb. 25), Wunsch Anton 2026-12-18; Lage
+# Layout um U1 nach Datenblatt AP63200 (Abb. 25), Wunsch 2026-12-18; Lage
 # relativ zum IC in Platinenkoordinaten (x nach rechts, y nach unten), Drehung wie
 # in KiCad: FF-Kondensator neben dem oberen Teilerwiderstand, BST-Kondensator
 # oben rechts, Eingangskondensatoren direkt unter VIN/GND, Ausgangskondensatoren
@@ -354,7 +354,7 @@ def parse_netlist(path):
 # Offset“ „x,y“ in mm im Footprint-System, y nach oben), zusätzlich zu dessen
 # eigener Tabelle (SOT-23: 180°). Ermittelt am 18.12.2026 aus dem Vergleich der
 # KiCad-Pads mit den JLCPCB-Footprints (EasyEDA-Bibliothek, Ursprung = Bestückpunkt)
-# und Antons Prüfung in der JLCPCB-Vorschau, siehe docs/bestueckung-jlcpcb.md.
+# und die Prüfung in der JLCPCB-Vorschau, siehe docs/bestueckung-jlcpcb.md.
 FT_KORREKTUR = {
     "q_rev": (180, "-1.8,0"),       # TO-252-2 (AOD4185): Anker an der Lasche
     "q_dock": (180, "-1.8,0"),      # TO-252-2 (SQD50P06-15L)

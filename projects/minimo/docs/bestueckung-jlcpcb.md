@@ -19,8 +19,8 @@ auch für die Economic-Bestückung zugelassen.
 | J3, J4 | Ladekontakte (Langloch) | kein Bauteil, nur Kupfer |
 | J5, J13, J14 | Stiftleisten 1x02, 1x05, 1x07 | bei Bedarf bestücken |
 | JP1–JP3 | Lötbrücken Hall 5 V/3,3 V | kein Bauteil |
-| J9 | Pi-Buchse 2x20 | von Hand gelötet (Anton) |
-| J10, J11, J15 | Nav-Buchse (Molex), JST-Stecker | von Hand gelötet (Anton) |
+| J9 | Pi-Buchse 2x20 | von Hand gelötet |
+| J10, J11, J15 | Nav-Buchse (Molex), JST-Stecker | von Hand gelötet |
 | F2 | Polyfuse Bourns MF-NSMF050-2, 1206 | von Hand gelötet (DigiKey MF-NSMF050-2CT-ND) |
 | BZ1 | Magnetsummer 3,6 V, 12 × 9,5 mm, RM 7,6 | kein passender 3,6-V-Typ gefunden (nur 3 V/5 V) |
 

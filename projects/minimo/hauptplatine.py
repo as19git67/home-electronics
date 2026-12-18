@@ -883,7 +883,7 @@ LCSC = {
     ("USB-C", "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12"): "C165948",
     # Steckverbinder mit Durchsteckpins (Molex, JST, Stift- und Buchsenleisten,
     # J9-J11, J15) und die Sicherung F2 (Polyfuse 0,5 A, Bourns MF-NSMF050-2,
-    # DigiKey MF-NSMF050-2CT-ND) lötet Anton selbst: keine LCSC-Nummer
+    # DigiKey MF-NSMF050-2CT-ND) werden von Hand gelötet: keine LCSC-Nummer
 }
 
 
