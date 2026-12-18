@@ -19,7 +19,6 @@ Preise ändern sich: vor der Bestellung im Warenkorb prüfen.
 | (F1) | Mini-Flachsicherung 10 A, 32 V | Littelfuse 0297010.WXNV | F991-ND | 5 |
 | J5, J13, J14 | Stiftleiste 1x40, 2,54 mm, zum Abbrechen (1x2 + 1x5 + 1x7 je Platine) | Sullins PRPC040SAAN-RC | S1011EC-40-ND | 2 |
 | BZ1 | Magnetsummer 12 mm, 3,5 V (3–5 V), fremderregt | Same Sky CEM-1203(42) | 102-1153-ND | 3 |
-| R26 | Shunt 5 mΩ 1 W, Kelvin (4 Pads) | Vishay WSK25125L000FEA | 541-WSK25125L000FEACT-ND, **nicht lieferbar** | 2 |
 
 Die Mini-Fit-Buchsen haben kein Gegenstück: Darauf kommen die Originalkabel
 des Mähers. J3/J4 (Ladekontakte) und JP1–JP3 sind nur Kupfer.
@@ -38,10 +37,8 @@ Crimpkontakte fürs Verbindungskabel stehen in
 
 ## Offene Punkte
 
-- **R26:** Die richtige Vishay-Nummer für 5 mΩ ist WSK25125L000FEA
-  (nicht WSK2512R0050FEA). Bei DigiKey 0 Stück, 53 Wochen Lieferzeit.
-  JLCPCB führt sie als C1517444 (Extended, Bestand dort prüfen); dann könnte
-  JLCPCB R26 mitbestücken.
+- **R28** (Akkushunt, früher hier als R26 geführt): bestückt JLCPCB seit
+  18.12.2026 als Yageo PA2512FKE7T0R005E, siehe bestueckung-jlcpcb.md.
 - **BZ1:** Rastermaß der Pins (Footprint RM 7,6 mm) und Polung im Datenblatt
   der CEM-1203(42) vor dem Bestellen prüfen. Höhe 9,0 mm statt 9,5 mm ist
   unkritisch.

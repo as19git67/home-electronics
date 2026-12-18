@@ -6,7 +6,9 @@ erzeugt daraus die JLCPCB-Stückliste und die Bestückdaten. Gesucht am
 14.12.2026 über lcsc.com und jlcpcb.com. Lagerbestand und Basic/Extended
 ändern sich laufend: vor der Bestellung in der JLCPCB-Vorschau prüfen.
 
-Stand Hauptplatine: 257 von 272 Teilen mit LCSC-Nummer (L1, U1, U4, L3 geändert, siehe unten).
+Stand Hauptplatine: 258 von 272 Teilen mit LCSC-Nummer (L1, U1, U4, L3 geändert;
+R28 und U8 am 18.12.2026, siehe unten). Alle Teile mit LCSC-Nummer sind
+auch für die Economic-Bestückung zugelassen.
 
 ## Ohne LCSC-Nummer (selbst besorgen und von Hand löten)
 
@@ -18,9 +20,28 @@ Stand Hauptplatine: 257 von 272 Teilen mit LCSC-Nummer (L1, U1, U4, L3 geändert
 | J5, J13, J14 | Stiftleisten 1x02, 1x05, 1x07 | bei Bedarf bestücken |
 | JP1–JP3 | Lötbrücken Hall 5 V/3,3 V | kein Bauteil |
 | BZ1 | Magnetsummer 3,6 V, 12 × 9,5 mm, RM 7,6 | kein passender 3,6-V-Typ gefunden (nur 3 V/5 V) |
-| R26 | Shunt 5 mΩ 1 W, Vishay WSK25125L000FEA (Kelvin, 4 Pads) | bei JLCPCB als C1517444 geführt (Bestand prüfen) |
 
 DigiKey-Bestellnummern für alle selbst bestückten Teile: [bestellung-digikey.md](bestellung-digikey.md).
+
+## Änderungen vom 18.12.2026 (Economic-Bestückung)
+
+- R28 (Akkushunt 5 mΩ): Yageo **PA2512FKE7T0R005E** (C728298, 3 W, 1 %,
+  50 ppm/K, Economic) statt Vishay WSK25125L000FEA (Kelvin, 4 Anschlüsse,
+  bei JLCPCB und DigiKey nicht lieferbar). Der Kelvin-Footprint bleibt: Der
+  PA2512 hat 2 Anschlüsse, jede Kappe (1,19 mm lang bei 5 mΩ) liegt auf dem
+  Kraftpad und dem Messpad derselben Seite. Footprint-Pads: x 1,84–4,13 mm
+  von der Mitte, Kappe 1,99–3,18 mm, Körper ±1,59 mm breit, Pads ±1,65 mm.
+  Die Messleitungen greifen damit an der Kappe ab (Pseudo-Kelvin), für die
+  Akkustrommessung genau genug. JLCPCB meldet im DFM eventuell 2 Pins zu
+  4 Pads; Lage und Drehung in der Vorschau prüfen (Längsachse = x).
+  Verlust bei 10 A: 0,5 W (3 W zulässig).
+- U8 (IMU): **LSM6DSVETR** (C41785564, Economic) statt LSM6DS3TR-C
+  (C967633, bei JLCPCB „Standard only“, wie alle anderen LGA-IMUs dort).
+  Gleiche Pinbelegung wie LSM6DSV (Datenblatt DS13476, Tabelle 2): SDx/SCx
+  an GND, OCS_Aux und SDO_Aux offen. Die Firmware erkennt LSM6DS3TR-C
+  (WHO_AM_I 6Ah) und LSM6DSV (70h). Zur E-Variante gibt es kein eigenes
+  Datenblatt: beim ersten Start WHO_AM_I im Log prüfen. Mit Standard-PCBA
+  passt weiter der LSM6DS3TR-C ohne Layoutänderung.
 
 ## Änderungen vom 14.12.2026 (Teile nicht lieferbar)
 

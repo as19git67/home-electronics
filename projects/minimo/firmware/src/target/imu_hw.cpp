@@ -1,5 +1,8 @@
-// IMU LSM6DS3TR-C an SPI4 (PE12 SCK, PE13 MISO, PE14 MOSI, PE11 CS).
-// Einstellung wie fw-openmower-v2: 833 Hz, ±2 g, ±2000 °/s, BDU.
+// IMU an SPI4 (PE12 SCK, PE13 MISO, PE14 MOSI, PE11 CS): LSM6DS3TR-C/LSM6DSO
+// (WHO_AM_I 6Ah/6Ch) oder LSM6DSV/LSM6DSVETR (70h), gleiche Pinbelegung.
+// Einstellung wie fw-openmower-v2: 833 Hz (LSM6DSV: 960 Hz), ±2 g, ±2000 °/s, BDU.
+// Beide Familien: CTRL3 12h, STATUS 1Eh, Gyro ab 22h, Beschleunigung ab 28h,
+// ±2 g = 0,061 mg/LSB, ±2000 °/s = 70 mdps/LSB (Datenblatt LSM6DSV, DS13476).
 // Abfrage aus der Sensor-Aufgabe (100 Hz), SPI per Register ohne DMA.
 #include <cmath>
 
@@ -12,6 +15,9 @@ namespace {
 
 constexpr uint8_t kWhoAmI = 0x0F, kCtrl1Xl = 0x10, kCtrl2G = 0x11, kCtrl3C = 0x12, kStatus = 0x1E,
                   kOutGyro = 0x22;
+// nur LSM6DSV: Messbereiche in eigenen Registern
+constexpr uint8_t kDsvCtrl6 = 0x15, kDsvCtrl8 = 0x17;
+constexpr uint8_t kIdDs3trc = 0x6A, kIdDso = 0x6C, kIdDsv = 0x70;
 constexpr float kAccScale = 0.061e-3f * 9.80665f;          // ±2 g: 0,061 mg/LSB
 constexpr float kGyroScale = 70e-3f * 3.14159265f / 180.f;  // ±2000 °/s: 70 mdps/LSB
 
@@ -62,7 +68,7 @@ void spi_init() {
 bool chip_init() {
   uint8_t id = 0;
   read(kWhoAmI, &id, 1);
-  if (id != 0x6A && id != 0x6C) return false;
+  if (id != kIdDs3trc && id != kIdDso && id != kIdDsv) return false;
   write(kCtrl3C, 0x01);  // SW_RESET
   for (int i = 0; i < 1000; ++i) {
     uint8_t c3 = 0;
@@ -70,8 +76,15 @@ bool chip_init() {
     if (!(c3 & 0x01)) break;
   }
   write(kCtrl3C, 0x44);  // BDU, IF_INC
-  write(kCtrl1Xl, 0x70);  // 833 Hz, ±2 g
-  write(kCtrl2G, 0x7C);   // 833 Hz, ±2000 °/s
+  if (id == kIdDsv) {
+    write(kDsvCtrl6, 0x04);  // FS_G ±2000 °/s
+    write(kDsvCtrl8, 0x00);  // FS_XL ±2 g
+    write(kCtrl1Xl, 0x09);   // High-Performance, 960 Hz
+    write(kCtrl2G, 0x09);    // High-Performance, 960 Hz
+  } else {
+    write(kCtrl1Xl, 0x70);  // 833 Hz, ±2 g
+    write(kCtrl2G, 0x7C);   // 833 Hz, ±2000 °/s
+  }
   return true;
 }
 

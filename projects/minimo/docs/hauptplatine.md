@@ -56,7 +56,7 @@ Ladekontakte ─ TVS ─ P-FET ─ DOCK_IN ─ 5 mΩ ─ BQ25756 ─────
   der 5-mΩ-Shunt (SRP/SRN) liegt zwischen VBAT und dem Akku. So regelt der
   Lader den echten Akkustrom, auch wenn Pi und Mikrocontroller während des
   Ladens laufen (sonst würde die Ladeabschaltung nie greifen). Beim Fahren
-  fließt der Motorstrom durch den Shunt (bei 10 A 0,5 W, 2512 mit 1 W).
+  fließt der Motorstrom durch den Shunt (bei 10 A 0,5 W, 2512 mit 3 W).
 - Ohne Firmware lauffähig (leerer Akku, Mikrocontroller aus):
   | Größe | Beschaltung | Wert |
   |---|---|---|
@@ -215,8 +215,9 @@ zu sehen; das 2 × 8-Feld entspricht dem Kabelstecker der Tastatur.
 
 ### Sensoren und Sonstiges
 
-- **IMU** LSM6DS3TR-C an SPI4 (PE12 SCK, PE13 MISO, PE14 MOSI, PE11 CS),
-  INT1 PE7, INT2 PE9. Hilfs-I2C (SDx/SCx) an GND.
+- **IMU** LSM6DSVETR (pinkompatibel zum LSM6DS3TR-C, bei JLCPCB Economic) an
+  SPI4 (PE12 SCK, PE13 MISO, PE14 MOSI, PE11 CS), INT1 PE7, INT2 PE9.
+  Hilfs-I2C (SDx/SCx) an GND. Die Firmware erkennt beide Chips.
 - **Hall-Schalter** AH1806 (omnipolar, 3,3 V): Stopptaste (Magnet fährt beim
   Drücken heran, Position wie das Original: 87,5 mm von der Seite ohne
   Lasche) und vier Säulen der Schale (Anheben/Stoß). Ausgang Low bei Magnet,

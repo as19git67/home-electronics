@@ -14540,7 +14540,7 @@
 		)
 		(uuid "9c61557d-bba5-51ae-ac8b-b6afbb50b689")
 	)
-	(text "IMU LSM6DS3TR-C (SPI4), nahe der Radachse"
+	(text "IMU LSM6DSVETR (SPI4), nahe der Radachse"
 		(exclude_from_sim no)
 		(at 10.16 401.32 0)
 		(effects
@@ -61325,7 +61325,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "5m 1W (WSK2512)"
+		(property "Value" "5m 3W (PA2512)"
 			(at 754.126 229.87 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -61360,6 +61360,17 @@
 		)
 		(property "Description" ""
 			(at 751.84 228.6 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C728298"
+			(at 751.84 228.6 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -66695,7 +66706,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "LSM6DS3TR-C"
+		(property "Value" "LSM6DSVETR"
 			(at 92.71 438.15 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -66738,7 +66749,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C967633"
+		(property "LCSC" "C41785564"
 			(at 76.2 436.88 0)
 			(hide yes)
 			(show_name no)

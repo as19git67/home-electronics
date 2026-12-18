@@ -19,7 +19,8 @@ Blöcke:
   der Mikrocontroller kann sie abschalten (Pi nach dem Herunterfahren)
 - STM32G474VET6 (LQFP-100): FOC für drei Motoren, Sicherheit, Lader, IMU
 - 3x DRV8316CT: Motorkanäle aus bausteine.py
-- IMU LSM6DS3TR-C an SPI4 (wie OpenMower v2), nahe der Radachse platzieren
+- IMU LSM6DSVETR an SPI4 (pinkompatibel zum LSM6DS3TR-C von OpenMower v2,
+  JLCPCB Economic), nahe der Radachse platzieren
 - Hall-Schalter: Stopptaste (hart auf DRVOFF) und vier Säulen (Anheben/Stoß)
 - Sprachausgabe des Pi: I2S-Verstärker MAX98357A (5 V, bis 3 W) und
   Stecker für einen wasserdichten Lautsprecher (docs/sprachausgabe.md)
@@ -229,8 +230,10 @@ def charger_mp2759(gnd, v3v3, dock_in, vbat, bat_prot, ctl):
     # Akkustrom (beide Richtungen) am 5-mΩ-Shunt VBAT -> BAT_PROT: INA181A3
     # (Verstärkung 100, Gleichtakt bis 26 V), REF = 1,65 V -> 0 A = 1,65 V,
     # 10 mV/A x 100 ... ±3,3 A Messbereich
-    # Shunt mit Kelvin-Anschluss (WSK2512, 4 Pads): Messleitungen getrennt
-    r_bat = Part("Device", "R_Shunt", tag="chg_r_bat", value="5m 1W (WSK2512)",
+    # Kelvin-Footprint (4 Pads, Maße WSK2512): Messleitungen getrennt. Bestückt
+    # wird ein 2512-Shunt mit 2 Anschlüssen (PA2512), jede Kappe deckt Kraft-
+    # und Messpad ab.
+    r_bat = Part("Device", "R_Shunt", tag="chg_r_bat", value="5m 3W (PA2512)",
                  footprint=FP_SHUNT_2512)
     sp, sn = Net("IBAT_SP"), Net("IBAT_SN")
     r_bat[1, 2, 3, 4] += vbat, sp, sn, bat_prot
@@ -366,10 +369,11 @@ def nav_connector(v5, gnd, nav_tx, nav_rx):
 # Sensoren, Summer, USB
 # ---------------------------------------------------------------------------
 def imu(v3v3, gnd, s):
-    """LSM6DS3TR-C (wie OpenMower v2), SPI 4-Draht. Pin-kompatibel zum
-    KiCad-Symbol LSM6DS3. Nahe der Radachse platzieren, Lage auf der Platine
+    """LSM6DSVETR, SPI 4-Draht. Gleiche Pinbelegung wie LSM6DS3TR-C (OpenMower
+    v2) und KiCad-Symbol LSM6DS3; der LSM6DS3TR-C ist bei JLCPCB nur
+    „Standard only“, der LSM6DSVETR auch Economic. Die Firmware erkennt beide. Nahe der Radachse platzieren, Lage auf der Platine
     in der Firmware als Achsenzuordnung hinterlegen."""
-    u = Part("Sensor_Motion", "LSM6DS3", tag="u_imu", value="LSM6DS3TR-C")
+    u = Part("Sensor_Motion", "LSM6DS3", tag="u_imu", value="LSM6DSVETR")
     u["VDD"] += v3v3
     u["VDDIO"] += v3v3
     for pin in u["GND"]:
@@ -807,7 +811,7 @@ def build():
 # LCSC-Teilenummern (JLCPCB-Bestückung), gesucht 2026-12-14 über lcsc.com/jlcpcb.com.
 # Schlüssel: (Wert, Footprint). Ohne Eintrag (bei JLCPCB nicht geführt oder
 # nicht eindeutig): Mini-Fit-Buchsen, Folienbuchse 52807-1610, Stiftleisten,
-# Summer, SRP7028A-6R8M, 3,9-uH-Drossel, Shunt 5 mOhm WSK2512 – siehe
+# Summer, SRP7028A-6R8M, 3,9-uH-Drossel – siehe
 # docs/bestueckung-jlcpcb.md.
 # ---------------------------------------------------------------------------
 _R = "Resistor_SMD:R_0603_1608Metric"
@@ -828,6 +832,10 @@ LCSC = {
     ("220k", _R): "C2907013", ("634k 1%", _R): "C2090654", ("0R (12 dB)", _R): "C21189",
     ("3.3k 1/4W", "Resistor_SMD:R_1206_3216Metric"): "C26032",
     ("20m 1% (LVK12)", FP_SHUNT_1206): "C3954451",          # LVK12R020CER (0,25 %)
+    # Akkushunt: Yageo PA2512FKE7T0R005E (2 Anschlüsse, 3 W, 50 ppm) statt des
+    # nicht lieferbaren Vishay WSK2512 (4 Anschlüsse). Jede Kappe liegt auf
+    # Kraft- und Messpad des Kelvin-Footprints, siehe docs/bestueckung-jlcpcb.md.
+    ("5m 3W (PA2512)", FP_SHUNT_2512): "C728298",
     # Kondensatoren
     ("22pF", _C): "C1653", ("100pF", _C): "C14858", ("1nF", _C): "C1588", ("10nF 50V", _C): "C57112",
     ("47nF 100V X7R", _C): "C43254", ("100nF", _C): "C14663",
@@ -847,7 +855,7 @@ LCSC = {
     ("MP2759AGQ", FP_MP2759): "C3682898",                    # MP2759AGQ-0000-Z
     ("LMR33640DDDA", "Package_SO:Texas_HSOP-8-1EP_3.9x4.9mm_P1.27mm_ThermalVias"): "C1852154",
     ("AP63200WU", "Package_TO_SOT_SMD:TSOT-23-6"): "C2071868",
-    ("LSM6DS3TR-C", "Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y"): "C967633",
+    ("LSM6DSVETR", "Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y"): "C41785564",
     ("MAX98357AETE+", "Package_DFN_QFN:TQFN-16-1EP_3x3mm_P0.5mm_EP1.23x1.23mm"): "C910544",
     ("INA181A3", "Package_TO_SOT_SMD:SOT-23-6"): "C2652255",
     ("USBLC6-2SC6", "Package_TO_SOT_SMD:SOT-23-6"): "C7519",
@@ -1011,7 +1019,7 @@ note(226, 160, "Nav-Platine (wie J9 Wetterstation)")
 # IMU, Hall-Schalter, Regen, Summer, USB (unten links)
 LAYOUT["u_imu"] = g(30, 172, 0)
 row(["c_imu_vdd", "c_imu_vddio", "c_imu_bulk"], 10, 168)
-note(4, 158, "IMU LSM6DS3TR-C (SPI4), nahe der Radachse")
+note(4, 158, "IMU LSM6DSVETR (SPI4), nahe der Radachse")
 for i, k in enumerate(("stop", "s1", "s2", "s3", "s4")):
     LAYOUT[f"u_hall_{k}"] = g(64 + 14 * i, 172, 0)
     LAYOUT[f"r_hall_{k}"] = g(60 + 14 * i, 184, 0)

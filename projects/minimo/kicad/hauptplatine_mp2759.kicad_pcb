@@ -9909,7 +9909,7 @@
 				)
 			)
 		)
-		(property "Value" "5m 1W (WSK2512)"
+		(property "Value" "5m 3W (PA2512)"
 			(at 0 2.65 0)
 			(layer "F.Fab")
 			(uuid "24e99377-c9af-4880-9531-cd2f5828a89c")
@@ -9939,6 +9939,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "ebd233ae-37d8-48f4-84b9-1c65ecde9f1e")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C728298"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "961044d2-39b6-4490-adea-95aca705a7f7")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -42447,7 +42459,7 @@
 				)
 			)
 		)
-		(property "Value" "LSM6DS3TR-C"
+		(property "Value" "LSM6DSVETR"
 			(at 0 2.2 0)
 			(layer "F.Fab")
 			(uuid "4babd4a7-82c6-4594-8fd9-dc60994f7049")
@@ -42492,7 +42504,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C967633"
+		(property "LCSC" "C41785564"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)

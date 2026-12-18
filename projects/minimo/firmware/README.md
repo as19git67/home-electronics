@@ -39,8 +39,9 @@ App, Kartierung) unverändert läuft.
   6 h. ROS kann das Laden sperren („Charging Allowed“).
   Tiefentladeschutz: nicht angedockt und 10 s unter der kritischen Spannung
   (Vorgabe 15 V) fährt der Mäher den Pi herunter und schaltet sich aus.
-- **ImuService** (Dienst 4): LSM6DS3TR-C an SPI4 (833 Hz, ±2 g, ±2000 °/s
-  wie v2), 100 Hz an ROS, Achsen über das Register `AxisRemap`.
+- **ImuService** (Dienst 4): LSM6DSVETR oder LSM6DS3TR-C an SPI4, erkannt
+  über WHO_AM_I (833 bzw. 960 Hz, ±2 g, ±2000 °/s wie v2), 100 Hz an ROS,
+  Achsen über das Register `AxisRemap`.
 - **Kipperkennung:** Neigung über 35° für 0,5 s meldet der Notaus als LIFT
   (mit Sperre), frei unter 30° ([`include/sensor_logic.hpp`](include/sensor_logic.hpp)).
 - **Watchdog** (IWDG, 1 s): wird nur nachgetriggert, solange Regeltakt und
