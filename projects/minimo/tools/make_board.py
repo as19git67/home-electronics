@@ -212,6 +212,24 @@ NEAR += [("c_5v_out1", "l_5v"), ("c_5v_out2", "l_5v"), ("c_5v_out3", "l_5v"), ("
 NEAR += [(t, "u_3v3") for t in ("r_3v3_fb2", "r_3v3_fb1", "c_3v3_ff", "c_3v3_in_hf", "c_3v3_in",
                                 "c_3v3_bst", "l_3v3")]
 NEAR += [("c_3v3_out1", "l_3v3"), ("c_3v3_out2", "l_3v3")]
+# Layout um U1 nach Datenblatt AP63200 (Abb. 25), Wunsch Anton 2026-12-18; Lage
+# relativ zum IC in Platinenkoordinaten (x nach rechts, y nach unten), Drehung wie
+# in KiCad: FF-Kondensator neben dem oberen Teilerwiderstand, BST-Kondensator
+# oben rechts, Eingangskondensatoren direkt unter VIN/GND, Ausgangskondensatoren
+# daneben
+REL_U3V3 = {
+    "r_3v3_fb1": (-3.35, 0.21, 90),
+    "r_3v3_fb2": (-1.37, -2.94, 180),
+    "c_3v3_ff": (-4.95, 0.21, 90),
+    "c_3v3_bst": (2.31, -2.97, 90),
+    "c_3v3_in": (-1.37, 2.94, 0),
+    "c_3v3_in_hf": (-1.37, 5.2, 0),
+    "c_3v3_out1": (2.3, 3.4, 90),
+    "c_3v3_out2": (3.7, 3.4, 90),
+}
+for _t, (_dx, _dy, _r) in REL_U3V3.items():
+    PLACE[_t] = (PLACE["u_3v3"][0] + _dx, PLACE["u_3v3"][1] - _dy, _r, "F")
+NEAR = [n for n in NEAR if n[0] not in REL_U3V3]
 NEAR += [(t, "mcu") for t in ("c_vdd1", "c_vdd2", "c_vdd3", "c_vdd4", "c_vdd5", "c_vdda_hf",
                               "c_vdda", "c_vdd_bulk", "c_nrst", "r_boot0", "fb_vdda",
                               "c_mcu_vbat")]
@@ -329,6 +347,41 @@ def parse_netlist(path):
             if isinstance(node, list) and S(node[0]) == "node":
                 nets[(kid(node, "ref")[1], kid(node, "pin")[1])] = name
     return comps, nets
+
+
+# Korrekturen für die JLCPCB-Bestückung, ausgewertet vom Fabrication Toolkit
+# (Felder „FT Rotation Offset“ in Grad, gegen den Uhrzeigersinn, und „FT Position
+# Offset“ „x,y“ in mm im Footprint-System, y nach oben), zusätzlich zu dessen
+# eigener Tabelle (SOT-23: 180°). Ermittelt am 18.12.2026 aus dem Vergleich der
+# KiCad-Pads mit den JLCPCB-Footprints (EasyEDA-Bibliothek, Ursprung = Bestückpunkt)
+# und Antons Prüfung in der JLCPCB-Vorschau, siehe docs/bestueckung-jlcpcb.md.
+FT_KORREKTUR = {
+    "q_rev": (180, "-1.8,0"),       # TO-252-2 (AOD4185): Anker an der Lasche
+    "q_dock": (180, "-1.8,0"),      # TO-252-2 (SQD50P06-15L)
+    "j_usb": (None, "0,1.57"),      # USB-C HRO TYPE-C-31-M-12
+    "u_usb_esd": (90, None),        # USBLC6-2SC6, SOT-23-6
+    "chg_r_sns": (90, None),        # LVK12 (4 Pads)
+    "u_hall_*": (180, None),        # AH1806-W, SC-59 (Pin 2 = GND einzeln)
+    # Elkos CP_Elec (C182280, C3342): heben die 180° der FT-Tabelle für CP_Elec auf
+    "chg_c_in_bulk": (180, None),
+    "c_5v_bulk": (180, None),
+}
+
+
+def ft_korrektur(tag):
+    k = FT_KORREKTUR.get(tag)
+    if k is None:
+        k = next((v for t, v in FT_KORREKTUR.items()
+                  if t.endswith("*") and tag.startswith(t[:-1])), None)
+    if k is None:
+        return {}
+    rot, pos = k
+    out = {}
+    if rot is not None:
+        out["FT Rotation Offset"] = str(rot)
+    if pos is not None:
+        out["FT Position Offset"] = pos
+    return out
 
 
 def load_fp(fpid):
@@ -614,6 +667,9 @@ def main():
         fp.SetValue(c["value"])
         for fname, fval in c["fields"].items():
             fp.SetField(fname, fval)          # LCSC für die JLCPCB-Stückliste
+            fp.GetField(fname).SetVisible(False)
+        for fname, fval in ft_korrektur(tag).items():
+            fp.SetField(fname, fval)          # Drehung/Versatz für JLCPCB (Fabrication Toolkit)
             fp.GetField(fname).SetVisible(False)
         fp.SetPath(pcbnew.KIID_PATH(f"/{c['tstamp'].strip('/')}"))
         board.Add(fp)

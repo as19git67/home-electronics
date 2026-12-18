@@ -31172,7 +31172,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C59205"
+		(property "LCSC" "C7420354"
 			(at 1117.6 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -32797,7 +32797,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C133664"
+		(property "LCSC" "C19077583"
 			(at 640.08 40.64 90)
 			(hide yes)
 			(show_name no)
@@ -35269,17 +35269,6 @@
 				)
 			)
 		)
-		(property "LCSC" "C131337"
-			(at 665.48 513.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(pin "1"
 			(uuid "bc2f70c4-daa8-5fb5-8ef3-8a799bd8d775")
 		)
@@ -36354,7 +36343,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C138687"
+		(property "LCSC" "C13585"
 			(at 599.44 370.84 0)
 			(hide yes)
 			(show_name no)
@@ -39498,7 +39487,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 629.92 370.84 0)
 			(hide yes)
 			(show_name no)
@@ -39530,7 +39519,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C64705"
+		(property "LCSC" "C5378"
 			(at 629.92 370.84 0)
 			(hide yes)
 			(show_name no)
@@ -39848,7 +39837,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C152458"
+		(property "LCSC" "C7502705"
 			(at 457.2 518.16 90)
 			(hide yes)
 			(show_name no)
@@ -41866,7 +41855,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2907013"
+		(property "LCSC" "C22961"
 			(at 1041.4 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -42896,7 +42885,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_0603_1608Metric"
+		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
 			(at 579.12 279.4 0)
 			(hide yes)
 			(show_name no)
@@ -42928,7 +42917,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C12624"
+		(property "LCSC" "C2297"
 			(at 579.12 279.4 0)
 			(hide yes)
 			(show_name no)
@@ -43839,7 +43828,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C138687"
+		(property "LCSC" "C13585"
 			(at 614.68 370.84 0)
 			(hide yes)
 			(show_name no)
@@ -45140,7 +45129,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C353506"
+		(property "LCSC" "C19077406"
 			(at 939.8 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -45403,17 +45392,6 @@
 		)
 		(property "Description" ""
 			(at 619.76 426.72 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C2692000"
-			(at 619.76 426.72 90)
-			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -46531,7 +46509,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "22uF 10V"
+		(property "Value" "22uF 6.3V"
 			(at 490.982 92.71 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -46574,7 +46552,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C86295"
+		(property "LCSC" "C59461"
 			(at 487.68 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -48358,7 +48336,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C138687"
+		(property "LCSC" "C13585"
 			(at 132.08 175.26 0)
 			(hide yes)
 			(show_name no)
@@ -55959,7 +55937,7 @@
 				)
 			)
 		)
-		(property "Value" "47nF 100V X7R"
+		(property "Value" "47nF 50V X7R"
 			(at 96.52 42.672 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -56001,7 +55979,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C43254"
+		(property "LCSC" "C1622"
 			(at 96.52 38.1 90)
 			(hide yes)
 			(show_name no)
@@ -56488,17 +56466,6 @@
 				)
 			)
 		)
-		(property "LCSC" "C131337"
-			(at 350.52 518.16 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(pin "1"
 			(uuid "dd7a3115-ad2f-5b3e-ada5-8c77a1a3b10f")
 		)
@@ -56906,17 +56873,6 @@
 		)
 		(property "Description" ""
 			(at 762 482.6 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C5124634"
-			(at 762 482.6 0)
-			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -59306,7 +59262,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "22uF 10V"
+		(property "Value" "22uF 6.3V"
 			(at 506.222 92.71 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -59349,7 +59305,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C86295"
+		(property "LCSC" "C59461"
 			(at 502.92 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -59861,7 +59817,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C353560"
+		(property "LCSC" "C19077410"
 			(at 431.8 40.64 0)
 			(hide yes)
 			(show_name no)
@@ -61091,7 +61047,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C152458"
+		(property "LCSC" "C7502705"
 			(at 447.04 467.36 0)
 			(hide yes)
 			(show_name no)
@@ -61336,7 +61292,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_Shunt_Vishay_WSK2512_6332Metric_T1.19mm"
+		(property "Footprint" "esp-hardware:R_Shunt_2512_Kelvin_2Pol"
 			(at 751.84 228.6 0)
 			(hide yes)
 			(show_name no)
@@ -62406,7 +62362,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C138687"
+		(property "LCSC" "C13585"
 			(at 132.08 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -62495,7 +62451,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C152458"
+		(property "LCSC" "C7502705"
 			(at 1016 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -68316,7 +68272,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C138687"
+		(property "LCSC" "C13585"
 			(at 132.08 299.72 0)
 			(hide yes)
 			(show_name no)
@@ -69364,7 +69320,7 @@
 				)
 			)
 		)
-		(property "Value" "47nF 100V X7R"
+		(property "Value" "47nF 50V X7R"
 			(at 96.52 291.592 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -69406,7 +69362,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C43254"
+		(property "LCSC" "C1622"
 			(at 96.52 287.02 90)
 			(hide yes)
 			(show_name no)
@@ -69571,7 +69527,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C92506"
+		(property "LCSC" "C8678"
 			(at 726.44 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -69846,7 +69802,7 @@
 				)
 			)
 		)
-		(property "Value" "47nF 100V X7R"
+		(property "Value" "47nF 50V X7R"
 			(at 96.52 167.132 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -69888,7 +69844,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C43254"
+		(property "LCSC" "C1622"
 			(at 96.52 162.56 90)
 			(hide yes)
 			(show_name no)
@@ -70572,17 +70528,6 @@
 		)
 		(property "Description" ""
 			(at 589.28 436.88 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C277721"
-			(at 589.28 436.88 0)
-			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -71324,7 +71269,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C353560"
+		(property "LCSC" "C19077410"
 			(at 695.96 40.64 0)
 			(hide yes)
 			(show_name no)
@@ -72266,7 +72211,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C138687"
+		(property "LCSC" "C13585"
 			(at 314.96 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -72446,7 +72391,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C152458"
+		(property "LCSC" "C7502705"
 			(at 990.6 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -73614,7 +73559,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C69324"
+		(property "LCSC" "C20615815"
 			(at 1143 116.84 0)
 			(hide yes)
 			(show_name no)

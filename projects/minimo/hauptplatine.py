@@ -73,16 +73,16 @@ FP_L_7028 = "Inductor_SMD:L_Bourns_SRP7028A_7.3x6.6mm"
 # lib/kicad/esp-hardware.pretty (siehe docs/hauptplatine.md, offene Punkte)
 FP_LADEKONTAKT = "esp-hardware:Minimo_Ladekontakt_Langloch_1.4x4mm"
 FP_MP2759 = "esp-hardware:MPS_FCQFN-19_3x3mm_P0.4mm"
-FP_SHUNT_2512 = "Resistor_SMD:R_Shunt_Vishay_WSK2512_6332Metric_T1.19mm"
+FP_SHUNT_2512 = "esp-hardware:R_Shunt_2512_Kelvin_2Pol"  # PA2512, Kelvin per Net-Tie
 FP_SHUNT_1206 = "Resistor_SMD:R_Shunt_Ohmite_LVK12"
 
 # Dateiname aus der Zeit, als es noch die Variante mit BQ25756 gab; bleibt,
 # weil die Kennungen im Schaltplan (und damit im Layout) davon abhängen
 NAME = "hauptplatine_mp2759"
 
-# Alle Passiven (in bausteine.py 0805) und die LED in 0603, damit an den
+# Alle Passiven (in bausteine.py 0805) in 0603 (Ausnahmen: C24 und die LED in 0805, wegen Basic-Teilen), damit an den
 # IC-Pins mehr Platz zum Routen bleibt
-FP_LED = "LED_SMD:LED_0603_1608Metric"
+FP_LED = "LED_SMD:LED_0805_2012Metric"
 _FP_R603, _FP_C603 = "Resistor_SMD:R_0603_1608Metric", "Capacitor_SMD:C_0603_1608Metric"
 tp.R.footprint = _FP_R603
 _cap0805 = tp.cap
@@ -283,7 +283,7 @@ def supply_5v(vbat, v5, v3v3, gnd, pwr_off, pg):
     res("r_5v_off_pd", "100k")[1, 2] += pwr_off, gnd
     cap("c_5v_in1", "10uF 50V", FP_C1210)[1, 2] += vbat, gnd
     cap("c_5v_in2", "10uF 50V", FP_C1210)[1, 2] += vbat, gnd
-    cap("c_5v_in_hf", "220nF 50V")[1, 2] += vbat, gnd
+    _cap0805("c_5v_in_hf", "220nF 50V")[1, 2] += vbat, gnd
     cap("c_5v_bst", "100nF")[1, 2] += bst, sw
     cap("c_5v_vcc", "1uF")[1, 2] += vcc, gnd
     Part("Device", "L", tag="l_5v", value="3.3uH Isat>=6A", footprint=FP_L_7028)[1, 2] += sw, v5
@@ -829,7 +829,7 @@ LCSC = {
     ("24.3k", _R): "C23348", ("33k", _R): "C4216", ("47k", _R): "C25819",
     ("64.9k", _R): "C514919", ("80.6k", _R): "C228066", ("88.7k", _R): "C23258",
     ("100k", _R): "C25803", ("165k", _R): "C227609", ("187k", _R): "C165762",
-    ("220k", _R): "C2907013", ("634k 1%", _R): "C2090654", ("0R (12 dB)", _R): "C21189",
+    ("220k", _R): "C22961", ("634k 1%", _R): "C2090654", ("0R (12 dB)", _R): "C21189",
     ("3.3k 1/4W", "Resistor_SMD:R_1206_3216Metric"): "C26032",
     ("20m 1% (LVK12)", FP_SHUNT_1206): "C3954451",          # LVK12R020CER (0,25 %)
     # Akkushunt: Yageo PA2512FKE7T0R005E (2 Anschlüsse, 3 W, 50 ppm) statt des
@@ -838,14 +838,16 @@ LCSC = {
     ("5m 3W (PA2512)", FP_SHUNT_2512): "C728298",
     # Kondensatoren
     ("22pF", _C): "C1653", ("100pF", _C): "C14858", ("1nF", _C): "C1588", ("10nF 50V", _C): "C57112",
-    ("47nF 100V X7R", _C): "C43254", ("100nF", _C): "C14663",
-    ("100nF 50V", _C): "C14663", ("220nF 50V", _C): "C64705",
+    ("47nF 50V X7R", _C): "C1622", ("100nF", _C): "C14663",
+    ("100nF 50V", _C): "C14663",
+    ("220nF 50V", "Capacitor_SMD:C_0805_2012Metric"): "C5378",  # X7R, Basic (0603: C64705 Extended)
     ("1uF", _C): "C15849", ("1uF 10V X7R", _C): "C15849", ("1uF 16V", _C): "C15849",   # Basic, 50 V X5R
     ("4.7uF", _C): "C19666", ("10uF 10V", _C): "C19702",
-    ("22uF 10V", _C): "C86295", ("22uF 10V X5R", _C): "C86295",
+    ("22uF 6.3V", _C): "C59461",                              # 3,3-V-Ausgang, Basic
+    ("22uF 10V X5R", _C): "C86295",
     ("1uF 50V", _C1206): "C1848", ("2.2uF 50V", _C1206): "C50254",
     ("10uF 50V", _C1206): "C13585", ("22uF 16V", _C1206): "C12891",
-    ("10uF 50V", "Capacitor_SMD:C_1210_3225Metric"): "C138687",
+    ("10uF 50V", "Capacitor_SMD:C_1210_3225Metric"): "C13585",  # 1206-Teil (X5R, Basic) auf 1210-Pads
     ("47uF 50V", "Capacitor_SMD:CP_Elec_6.3x7.7"): "C182280",
     ("220uF 10V", "Capacitor_SMD:CP_Elec_6.3x7.7"): "C3342",
     ("470uF 35V", "Capacitor_THT:CP_Radial_D10.0mm_P5.00mm"): "C47344180",  # 10x13 mm
@@ -860,30 +862,28 @@ LCSC = {
     ("INA181A3", "Package_TO_SOT_SMD:SOT-23-6"): "C2652255",
     ("USBLC6-2SC6", "Package_TO_SOT_SMD:SOT-23-6"): "C7519",
     ("AH1806-W", "Package_TO_SOT_SMD:SC-59"): "C126663",
-    ("BC857", _SOT23): "C59205", ("2N7002", _SOT23): "C8545", ("AO3401A", _SOT23): "C15127",
+    ("BC857", _SOT23): "C7420354", ("2N7002", _SOT23): "C8545", ("AO3401A", _SOT23): "C15127",
     ("SQD50P06-15L (-60 V)", "Package_TO_SOT_SMD:TO-252-2"): "C3281500",
     ("AOD4185 (-40 V)", "Package_TO_SOT_SMD:TO-252-2"): "C400894",
-    ("B240A (2 A, 40 V)", "Diode_SMD:D_SMA"): "C92506",
-    ("SMBJ28CA (bidirektional)", "Diode_SMD:D_SMB"): "C133664",
+    ("B240A (2 A, 40 V)", "Diode_SMD:D_SMA"): "C8678",  # SS34 (3 A, 40 V, Basic) statt B240A
+    ("SMBJ28CA (bidirektional)", "Diode_SMD:D_SMB"): "C19077583",
     ("SMBJ22A", "Diode_SMD:D_SMB"): "C224015",
-    ("BAT54 / SOD-123", _SOD123): "C152458",                 # BAT54T1G
-    ("BZT52C8V2", _SOD123): "C353506", ("BZT52C12", _SOD123): "C353560",
-    ("24V TVS bidirektional SOD-323", "Diode_SMD:D_SOD-323"): "C69324",  # PESD24VL1BA
-    ("grün", FP_LED): "C12624",
+    ("BAT54 / SOD-123", _SOD123): "C7502705",                 # BAT54W (Preferred)
+    ("BZT52C8V2", _SOD123): "C19077406", ("BZT52C12", _SOD123): "C19077410",
+    ("24V TVS bidirektional SOD-323", "Diode_SMD:D_SOD-323"): "C20615815",  # H24VND3BA (Preferred)
+    ("grün", "LED_SMD:LED_0805_2012Metric"): "C2297",   # KT-0805G (Basic)
     # Induktivitäten, Sicherungen
     ("BLM18PG221SN1 (220R, 1,4 A)", "Inductor_SMD:L_0603_1608Metric"): "C80165",
     ("47uH", "Inductor_SMD:L_Taiyo-Yuden_NR-40xx"): "C222886",  # NRS4018T470MDGJ
     ("10uH Isat>5A", FP_L_7028): "C2687402",                  # SRP7028A-100M
     ("3.3uH Isat>=6A", FP_L_7028): "C913186",                 # SRP7028A-3R3M
     ("6.8uH Isat>=2.7A", "Inductor_SMD:L_Taiyo-Yuden_NR-50xx"): "C7427137",  # ANR5040T6R8M 5x5
-    ("0.5A", "Fuse:Fuse_1206_3216Metric"): "C2692000",
     ("10A Mini-Flachsicherung", "Fuse:Fuseholder_Blade_Mini_Keystone_3568"): "C5249699",
     # Steckverbinder
     ("USB-C", "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12"): "C165948",
-    ("Nav-Platine", "Connector_Molex:Molex_Micro-Fit_3.0_43045-0412_2x02_P3.00mm_Vertical"): "C277721",
-    ("Lautsprecher 4-8 Ohm", "Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical"): "C131337",
-    ("Regensensor", "Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical"): "C131337",
-    ("Raspberry Pi 4/5 (kopfüber)", "Connector_PinSocket_2.54mm:PinSocket_2x20_P2.54mm_Vertical"): "C5124634",
+    # Steckverbinder mit Durchsteckpins (Molex, JST, Stift- und Buchsenleisten,
+    # J9-J11, J15) und die Sicherung F2 (Polyfuse 0,5 A, Bourns MF-NSMF050-2,
+    # DigiKey MF-NSMF050-2CT-ND) lötet Anton selbst: keine LCSC-Nummer
 }
 
 
