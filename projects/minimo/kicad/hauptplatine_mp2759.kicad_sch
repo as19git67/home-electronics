@@ -14540,18 +14540,6 @@
 		)
 		(uuid "9c61557d-bba5-51ae-ac8b-b6afbb50b689")
 	)
-	(text "IMU LSM6DSVETR (SPI4), nahe der Radachse"
-		(exclude_from_sim no)
-		(at 10.16 401.32 0)
-		(effects
-			(font
-				(size 2 2)
-				(bold yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "9ce8bebc-707f-52d4-b130-1dd7bda30423")
-	)
 	(text "Summer"
 		(exclude_from_sim no)
 		(at 416.56 497.84 0)
@@ -14623,6 +14611,18 @@
 			(justify left bottom)
 		)
 		(uuid "c50f8b9c-af63-589e-8d09-75cec0abeb4a")
+	)
+	(text "IMU LSM6DSVETR (SPI4), nahe der Radachse"
+		(exclude_from_sim no)
+		(at 10.16 401.32 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "c6e4a26a-8a81-5812-bd6c-8958bd3898d8")
 	)
 	(text "Motorkanal M3 Rad rechts (Stecker 2x4): DRV8316CT"
 		(exclude_from_sim no)
