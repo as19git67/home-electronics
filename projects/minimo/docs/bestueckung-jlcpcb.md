@@ -6,7 +6,9 @@ erzeugt daraus die JLCPCB-Stückliste und die Bestückdaten. Gesucht am
 14.12.2026 über lcsc.com und jlcpcb.com. Lagerbestand und Basic/Extended
 ändern sich laufend: vor der Bestellung in der JLCPCB-Vorschau prüfen.
 
-Stand Hauptplatine: 257 von 272 Teilen mit LCSC-Nummer (L1, U1, U4, L3 geändert, siehe unten).
+Stand Hauptplatine: 258 von 272 Teilen mit LCSC-Nummer (L1, U1, U4, L3 geändert;
+R28 und U8 am 18.12.2026, siehe unten). Alle Teile mit LCSC-Nummer sind
+auch für die Economic-Bestückung zugelassen.
 
 ## Ohne LCSC-Nummer (selbst besorgen und von Hand löten)
 
@@ -17,10 +19,88 @@ Stand Hauptplatine: 257 von 272 Teilen mit LCSC-Nummer (L1, U1, U4, L3 geändert
 | J3, J4 | Ladekontakte (Langloch) | kein Bauteil, nur Kupfer |
 | J5, J13, J14 | Stiftleisten 1x02, 1x05, 1x07 | bei Bedarf bestücken |
 | JP1–JP3 | Lötbrücken Hall 5 V/3,3 V | kein Bauteil |
+| J9 | Pi-Buchse 2x20 | von Hand gelötet |
+| J10, J11, J15 | Nav-Buchse (Molex), JST-Stecker | von Hand gelötet |
+| F2 | Polyfuse Bourns MF-NSMF050-2, 1206 | von Hand gelötet (DigiKey MF-NSMF050-2CT-ND) |
 | BZ1 | Magnetsummer 3,6 V, 12 × 9,5 mm, RM 7,6 | kein passender 3,6-V-Typ gefunden (nur 3 V/5 V) |
-| R26 | Shunt 5 mΩ 1 W, Vishay WSK25125L000FEA (Kelvin, 4 Pads) | bei JLCPCB als C1517444 geführt (Bestand prüfen) |
 
 DigiKey-Bestellnummern für alle selbst bestückten Teile: [bestellung-digikey.md](bestellung-digikey.md).
+
+## Änderungen vom 18.12.2026 (Economic-Bestückung)
+
+- R28 (Akkushunt 5 mΩ): Yageo **PA2512FKE7T0R005E** (C728298, 3 W, 1 %,
+  50 ppm/K, Economic) statt Vishay WSK25125L000FEA (Kelvin, 4 Anschlüsse,
+  bei JLCPCB und DigiKey nicht lieferbar). Eigener Footprint
+  `R_Shunt_2512_Kelvin_2Pol`: Kraftpads nach Yageo (Land 7,40 mm außen, Lücke
+  3,18 mm, 1,96 × 3,3 mm), daran je ein reines Kupfer-Messpad (Net-Tie, nur
+  Kupfer, ohne Maske und Paste). Das Messpad ragt 1 mm aus dem Kraftpad heraus,
+  sonst erreicht der Autorouter es nicht (Abstandszone des Kraftpads). Die
+  Kappe (1,19 mm) liegt auf Kraft- und Messpad derselben Seite (Pseudo-Kelvin),
+  für die Akkustrommessung genau genug. Verlust bei 10 A: 0,5 W (3 W zulässig).
+- U8 (IMU): **LSM6DSVETR** (C41785564, Economic) statt LSM6DS3TR-C
+  (C967633, bei JLCPCB „Standard only“, wie alle anderen LGA-IMUs dort).
+  Gleiche Pinbelegung wie LSM6DSV (Datenblatt DS13476, Tabelle 2): SDx/SCx
+  an GND, OCS_Aux und SDO_Aux offen. Die Firmware erkennt LSM6DS3TR-C
+  (WHO_AM_I 6Ah) und LSM6DSV (70h). Zur E-Variante gibt es kein eigenes
+  Datenblatt: beim ersten Start WHO_AM_I im Log prüfen. Mit Standard-PCBA
+  passt weiter der LSM6DS3TR-C ohne Layoutänderung.
+
+## Lage- und Drehungskorrekturen (Fabrication Toolkit)
+
+JLCPCB dreht und verschiebt manche Gehäuse anders als KiCad. Die Korrektur steht
+in `tools/make_board.py` (`FT_KORREKTUR`) und wird als unsichtbares Feld
+„FT Rotation Offset“ / „FT Position Offset“ am Footprint abgelegt:
+
+| Ref | Teil | Korrektur |
+| --- | --- | --- |
+| Q1, Q3 | TO-252-2 (AOD4185, SQD50P06-15L) | 180° und 1,8 mm zu den Pins (der JLCPCB-Footprint hat kein Mittelpad) |
+| J12 | USB-C HRO TYPE-C-31-M-12 | 1,57 mm Versatz |
+| U14 | USBLC6-2SC6 | 90° |
+| R18 | LVK12 (4 Pads) | 90° |
+| U9–U13 | AH1806-W (SC-59) | 180° (Pin 2 = GND einzeln) |
+| C15, C31 | Elkos CP_Elec | 180° (hebt die 180° der Toolkit-Tabelle auf) |
+
+Von Hand gelötet (keine LCSC-Nummer): alle Molex- und JST-Buchsen, J9, J10, J11,
+J15 (Pfostenleisten) und die Polyfuse F2 (Bourns MF-NSMF050-2, DigiKey
+MF-NSMF050-2CT-ND).
+
+Diodenrichtung: Pad 1 ist die Kathode. In der JLCPCB-Vorschau ist das Rechteck
+auf der Seite von Pad 1 geschlossen. Das Siebdruckrechteck der Footprints
+(SOD-123, SMA, SMB) ist ebenfalls auf der Kathodenseite geschlossen.
+
+## Extended-Gebühr gesenkt (18.12.2026)
+
+Bei Economic kostet jedes Extended-Teil rund 3 $ (je Sorte). „Preferred
+Extended“ ist gebührenfrei. Umgestellt auf Basic oder Preferred:
+
+| Teil | vorher | jetzt |
+| --- | --- | --- |
+| B240A (D9) | C92506 | SS34 C8678 (Basic, 3 A 40 V) |
+| 220 kΩ | C2907013 | C22961 (Basic) |
+| BZT52C12 / C8V2 | C353560 / C353506 | C19077410 / C19077406 (Preferred) |
+| BAT54 | C152458 | BAT54W C7502705 (Preferred, SOD-123) |
+| SMBJ28CA | C133664 | C19077583 (Preferred) |
+| BC857 | C59205 | MMBT3906 C7420354 (Preferred) |
+| 24-V-TVS SOD-323 | C69324 | H24VND3BA C20615815 (Preferred, 30 pF) |
+| 10 µF 50 V 1210 | C138687 | C13585 (1206-Teil, X5R, Basic, auf 1210-Pads) |
+| 22 µF an +3V3 | C86295 (10 V) | C59461 (6,3 V, Basic; bei 3,3 V ca. 50 % Kapazität) |
+| 220 nF C24 | C64705 (0603) | C5378 (0805, X7R 50 V, Basic) |
+| 47 nF C_FLY | C43254 (100 V) | C1622 (50 V, Basic; Datenblatt verlangt 50 V) |
+| LED D12 grün | C12624 (0603) | C2297 KT-0805G (0805, Basic) |
+| Sicherung F2 | C2692000 | Polyfuse von Hand gelötet |
+
+Übrig bleiben Teile ohne Basic-Gegenstück (ICs, E96-Widerstände, Induktivitäten,
+Elkos, Dioden mit besonderer Spannung). Das sind rund 34 Extended-Posten statt 51 (Stand vor den Handlötteilen).
+
+## Layout um U1 (AP63200)
+
+Teile um U1 nach Datenblatt Abb. 25 (`REL_U3V3` in `make_board.py`): C2 (100 pF)
+neben R2, C5 (BST) oben rechts am IC, C3 und C4 (VIN) direkt unter VIN und GND,
+C6/C7 (Ausgang) daneben. Die Courtyards der Teile berühren sich dort leicht
+(5 DRC-Hinweise, keine Abstandsfehler im Kupfer).
+
+`tools/swap_footprint.py` tauscht Footprints auf einer fertig gerouteten
+Platine (Position, Netze und Felder bleiben), z. B. für C24 auf 0805.
 
 ## Änderungen vom 14.12.2026 (Teile nicht lieferbar)
 

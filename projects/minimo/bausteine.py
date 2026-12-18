@@ -190,8 +190,8 @@ def logic_supply(vbat, v3v3, gnd, en=None):
     # C2 2 x 22 µF, C3 100 nF, C4 100 pF (AP63203 mit 1,1 MHz: 3,9 µH)
     lbuck = Part("Device", "L", tag="l_3v3", value="6.8uH Isat>=2.7A", footprint=FP_L_5050)
     lbuck[1, 2] += sw, v3v3
-    cap("c_3v3_out1", "22uF 10V")[1, 2] += v3v3, gnd
-    cap("c_3v3_out2", "22uF 10V")[1, 2] += v3v3, gnd
+    cap("c_3v3_out1", "22uF 6.3V")[1, 2] += v3v3, gnd
+    cap("c_3v3_out2", "22uF 6.3V")[1, 2] += v3v3, gnd
 
 
 def battery_sense(vbat, v3v3, gnd, sense, bat_id, bat_ntc):
@@ -230,7 +230,7 @@ def motor_channel(n, label, vbat, v3v3, gnd, pwm, hall, cs, en, nsleep, drvoff,
     u["AVDD"] += avdd
     cap(f"{p}_c_cp", "1uF 16V")[1, 2] += cp, vbat
     # C_FLY: Nennspannung mind. 2x Pinspannung (CPH bis etwa VM + 5 V) -> 100 V
-    cap(f"{p}_c_fly", "47nF 100V X7R")[1, 2] += cph, cpl
+    cap(f"{p}_c_fly", "47nF 50V X7R")[1, 2] += cph, cpl
     cap(f"{p}_c_avdd", "1uF 10V X7R")[1, 2] += avdd, gnd
     cap(f"{p}_c_vm", "10uF 50V", FP_C1210)[1, 2] += vbat, gnd
     # Datenblatt Tabelle 6-1: je VM-Pin 100 nF (drei VM-Pins) plus Elko/Bulk
