@@ -35,7 +35,7 @@ Weipu-SP13-Einbaubuchsen (B1–B4), SMA-Durchführung für die GNSS-Antenne
 | KV L / N | G1 L / N | Netzzuleitung 230 V |
 | KV PE | X1 (PE-Klemme) | Netzteil Schutzklasse II, PE nur aufgelegt (A3) |
 | G1 +V / −V | J1 Pin 1 / 2 | 0,5 mm², Micro-Fit 43645-0200 |
-| J9 Pin 1–4 | Nav J1 Pin 1–4 | 1:1, Micro-Fit 43025-0400 an beiden Enden (A6) |
+| J9 Pin 1/2/4/5 | Nav J1 Pin 1/2/3/4 | Micro-Fit 43025-0600 (J9, 2×3) / 43025-0400 (Nav, 2×2) (A6) |
 | Nav SMA | B5 | RG316 ca. 20 cm (A7) |
 | ESP32 U.FL | WLAN-Klebeantenne | Molex 146153-0100 |
 
@@ -71,7 +71,7 @@ Diese Punkte stehen auch in der Zeichnung (A1–A12):
    oben (umgekehrt geht auch).
 5. **A5 Gehäuse:** Terminal Covers des CNMB/6 an den Steckerstellen
    ausklinken; im CNMB/2 Öffnungen für SMA, J1 und USB-C bohren/feilen.
-6. **A6 Nav-Platine:** Verbindung 1:1 J9 ↔ J1 (+5 V über PTC 200 mA,
+6. **A6 Nav-Platine:** Verbindung J9 Pin 1/2/4/5 ↔ J1 Pin 1/2/3/4 (+5 V über PTC 200 mA,
    UART1 des F9P an UART2 des ESP32). J9-Ende Gold-, Nav-Ende
    Zinnkontakte. Offen ist, was der ESP mit den RTK-Daten macht
    (z. B. Weiterleitung an den Mäher).

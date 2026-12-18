@@ -85,7 +85,12 @@ Zusätzlich zu den Steckern der Wetterstation (Belegung dort). J10, J11, J13,
 J14 und J15 sitzen an der Unterkante neben J1 (J11, J15, J14 rechts vom
 Mittelsteg des Gehäuses CNMB/6), J12 oben zwischen J6 und J7.
 Die Programmierleiste J2 sitzt dafür etwa 12 mm von der Unterkante entfernt
-über J14, J3 rechts unten.
+über J14, J3 senkrecht am rechten Rand neben J14.
+
+J15 (Trafo, 24 V AC) ist bewusst einreihig 1×3 mit freiem Mittelpin: Aus
+diesem Kabel kommt als einzigem Spannung, in einer der 2×1-Buchsen (J5, J11,
+J12) würde es Schutzdioden bzw. den MOSFET zerstören. Übersicht aller
+Verwechslungsfälle: [`../wetterstation/docs/verwechslungsschutz.md`](../wetterstation/docs/verwechslungsschutz.md).
 
 | Stecker | Leiste | Pin 1 | Pin 2 | Pin 3 | Pin 4 | Pin 5 | Pin 6 | Pin 7 | Pin 8 |
 |---|---|---|---|---|---|---|---|---|---|
@@ -95,7 +100,7 @@ Die Programmierleiste J2 sitzt dafür etwa 12 mm von der Unterkante entfernt
 | J12 4–20 mA | 43045-0202 (2×1) | Schleife + (24 V) | Schleife − (Signal) | | | | |
 | J13 1-Wire | 43045-0402 (2×2) | +3,3 V | DQ | GND | GND | | |
 | J14 Ventile 24 V AC | 43045-0802 (2×4) | Ventil 1 | Ventil 2 | Ventil 3 | Ventil 4 | Rückleiter 1 | Rückleiter 2 | Rückleiter 3 | Rückleiter 4 |
-| J15 Trafo 24 V AC | 43045-0202 (2×1) | 24 V AC (über Sicherung zu den Photorelais) | Rückleiter | | | | | | |
+| J15 Trafo 24 V AC | 43650-0302 (1×3) | 24 V AC (über Sicherung zu den Photorelais) | frei | Rückleiter | | | | | |
 
 Relais und Ausgänge schalten nach GND (low-side): Die Last hängt zwischen
 +24 V und dem Ausgangspin. Gegenstücke: Micro-Fit 43025 (2-reihig) bzw. 43645

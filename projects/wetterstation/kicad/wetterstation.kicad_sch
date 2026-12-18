@@ -635,6 +635,193 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Connector_Generic:Conn_01x03"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Conn_01x03"
+				(at 0 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "connector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Connector*:*_1x??_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Conn_01x03_1_1"
+				(rectangle
+					(start -1.27 3.81)
+					(end 1.27 -3.81)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(rectangle
+					(start -1.27 2.667)
+					(end 0 2.413)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 0.127)
+					(end 0 -0.127)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -2.413)
+					(end 0 -2.667)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -5.08 2.54 0)
+					(length 3.81)
+					(name "Pin_1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name "Pin_2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -2.54 0)
+					(length 3.81)
+					(name "Pin_3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Connector_Generic:Conn_01x04"
 			(pin_names
 				(offset 1.016)
@@ -6954,17 +7141,6 @@
 		)
 		(uuid "015bd48e-ac1a-5af6-bf5c-74d90470383e")
 	)
-	(text "Kabel bis 2-3 m, verdrillte Paare SDA/GND und SCL/+3,3 V.\n2,2k Pull-ups nur hier, Bus B mit 50 kHz.\nStecker Micro-Fit 3.0: 2x2 Pin 1 VCC, 3 GND, 2 SDA/ADC1, 4 SCL/ADC2;\n2x1 Pin 1 Signal, 2 GND; J1 Pin 1 +5 V, 2 GND."
-		(exclude_from_sim no)
-		(at 284.48 243.84 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "1829a088-49a1-5c68-a914-d31224c5c561")
-	)
 	(text "Kabel vom Hutschienen-Netzteil: >= 0,75 mm², Ausgang ggf. auf 5,2-5,3 V stellen.\nTVS fängt Spitzen ab, SS34 schützt gegen Verpolung."
 		(exclude_from_sim no)
 		(at 10.16 78.74 0)
@@ -7068,6 +7244,17 @@
 		)
 		(uuid "ba205955-9497-5419-8b15-f43697bff42d")
 	)
+	(text "Kabel bis 2-3 m, verdrillte Paare SDA/GND und SCL/+3,3 V.\n2,2k Pull-ups nur hier, Bus B mit 50 kHz.\nStecker Micro-Fit 3.0: 2x2 Pin 1 VCC, 3 GND, 2 SDA, 4 SCL;\n2x1 Pin 1 Signal, 2 GND; J1 Pin 1 +5 V, 2 GND.\n5-V-Stecker J7 (1x4) und J9 (2x3) mit eigener Bauform: kein Verwechseln mit 3,3-V-Sensoren."
+		(exclude_from_sim no)
+		(at 284.48 243.84 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c03005f2-2739-51fb-9273-e4595eee8db6")
+	)
 	(text "I²C B: direkt zum Windkopf mit VEML7700 (0x10), Kabel bis 2-3 m"
 		(exclude_from_sim no)
 		(at 284.48 139.7 0)
@@ -7161,6 +7348,10 @@
 		(uuid "5c3823b0-417d-586a-af1e-462393647eee")
 	)
 	(no_connect
+		(at 259.08 284.48)
+		(uuid "03f2b90b-3a54-51b6-89f9-bc9d7c504013")
+	)
+	(no_connect
 		(at 193.04 254)
 		(uuid "12786953-5652-556f-ab03-c8a92ccd9c4c")
 	)
@@ -7187,6 +7378,10 @@
 	(no_connect
 		(at 236.22 177.8)
 		(uuid "58c5e147-18ae-5b4b-abdc-7178feefc4db")
+	)
+	(no_connect
+		(at 391.16 43.18)
+		(uuid "636d21fa-6bdf-5206-b116-09864e74f2d6")
 	)
 	(no_connect
 		(at 231.14 134.62)
@@ -7235,6 +7430,10 @@
 	(no_connect
 		(at 236.22 170.18)
 		(uuid "cca7f25e-7d7d-5b57-b5ae-51c258a423ec")
+	)
+	(no_connect
+		(at 391.16 35.56)
+		(uuid "e36df11d-d842-54bd-abd5-379416322576")
 	)
 	(no_connect
 		(at 497.84 139.7)
@@ -7846,6 +8045,16 @@
 	)
 	(wire
 		(pts
+			(xy 259.08 281.94) (xy 256.54 281.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "29253f6e-ba71-52a7-968d-c4d1f731f637")
+	)
+	(wire
+		(pts
 			(xy 144.78 312.42) (xy 142.24 312.42)
 		)
 		(stroke
@@ -8123,16 +8332,6 @@
 			(type default)
 		)
 		(uuid "3fe10192-e56d-5e73-8357-e6c25075cf73")
-	)
-	(wire
-		(pts
-			(xy 259.08 284.48) (xy 256.54 284.48)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "40254c57-5628-5d59-99a5-0a2776a6f241")
 	)
 	(wire
 		(pts
@@ -9626,6 +9825,16 @@
 	)
 	(wire
 		(pts
+			(xy 391.16 30.48) (xy 388.62 30.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ad6fa63a-9252-54bd-8a54-a5eb8bb5dd07")
+	)
+	(wire
+		(pts
 			(xy 104.14 194.31) (xy 104.14 191.77)
 		)
 		(stroke
@@ -9993,16 +10202,6 @@
 			(type default)
 		)
 		(uuid "d06fe95b-3105-5a88-bd5e-dec2d942f866")
-	)
-	(wire
-		(pts
-			(xy 391.16 35.56) (xy 388.62 35.56)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d15595db-8758-578a-aa8e-9a21275f3777")
 	)
 	(wire
 		(pts
@@ -10694,16 +10893,6 @@
 		)
 		(uuid "067ff659-6358-5e47-8c59-ddd62cefc4ac")
 	)
-	(label "VAC_IN"
-		(at 256.54 284.48 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "06a981b4-df15-50ed-baf7-1cc078edb627")
-	)
 	(label "SMT50_FEUCHTE"
 		(at 72.39 187.96 180)
 		(effects
@@ -11214,6 +11403,16 @@
 		)
 		(uuid "552c14f5-f023-58a0-9aea-bed603d8c7eb")
 	)
+	(label "IO17_GNSS_TX"
+		(at 388.62 33.02 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "555d882f-2d24-590a-8338-45eb9bd366a1")
+	)
 	(label "RAIN_REED"
 		(at 71.12 107.95 270)
 		(effects
@@ -11364,16 +11563,6 @@
 		)
 		(uuid "6a6f2a11-9ef1-56f0-9fa3-888643c22000")
 	)
-	(label "+5V_GNSS"
-		(at 388.62 33.02 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "6ab978a5-c861-5290-9fb8-e61769214769")
-	)
 	(label "VAC_IN"
 		(at 227.33 299.72 180)
 		(effects
@@ -11433,16 +11622,6 @@
 			(justify right bottom)
 		)
 		(uuid "6f971328-e721-5964-8732-e2b0402cf9bc")
-	)
-	(label "IO17_GNSS_TX"
-		(at 388.62 35.56 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "70ae8dac-f7e5-5539-ab42-60d4ffb19fb0")
 	)
 	(label "SMT50_V"
 		(at 52.07 170.18 0)
@@ -11784,6 +11963,16 @@
 		)
 		(uuid "8ee9f643-029b-5734-8d80-7a2999d303b3")
 	)
+	(label "ADC_AIN3"
+		(at 532.13 304.8 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "8fc880d9-bb50-5a74-90dd-ee68f4ea1445")
+	)
 	(label "ESP_EN"
 		(at 208.28 142.24 180)
 		(effects
@@ -11914,6 +12103,16 @@
 		)
 		(uuid "9cc9de09-c7d1-5d90-af0a-f09a034271ba")
 	)
+	(label "VAC_IN"
+		(at 256.54 281.94 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "a068877d-52ce-523f-9d00-38cdf3ec9324")
+	)
 	(label "VAC"
 		(at 69.85 304.8 180)
 		(effects
@@ -11973,16 +12172,6 @@
 			(justify left bottom)
 		)
 		(uuid "a784acd6-dde1-574e-8c7b-d0feb1cf7ba3")
-	)
-	(label "LOOP_MINUS"
-		(at 532.13 304.8 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "aa3aaee4-84e8-5f29-b974-f17fba939739")
 	)
 	(label "ADC_AIN0"
 		(at 124.46 190.5 180)
@@ -12183,6 +12372,16 @@
 			(justify right bottom)
 		)
 		(uuid "c32bcc8f-49bd-5a47-9c3d-14b69243814d")
+	)
+	(label "+5V_GNSS"
+		(at 388.62 30.48 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "c3c207a2-6aaf-5dc3-9f0a-2da537a15b8b")
 	)
 	(label "VAC"
 		(at 240.03 299.72 0)
@@ -12894,7 +13093,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector_Generic:Conn_01x02")
+		(lib_id "Connector_Generic:Conn_01x03")
 		(at 264.16 284.48 0)
 		(unit 1)
 		(body_style 1)
@@ -12905,7 +13104,7 @@
 		(dnp yes)
 		(uuid "0200c92e-ce2a-5660-8b74-b3be2fddb895")
 		(property "Reference" "J15"
-			(at 266.7 284.48 0)
+			(at 266.7 283.21 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12916,7 +13115,7 @@
 			)
 		)
 		(property "Value" "Trafo 24VAC"
-			(at 266.7 287.02 0)
+			(at 266.7 285.75 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12926,7 +13125,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_Molex:Molex_Micro-Fit_3.0_43045-0200_2x01_P3.00mm_Horizontal"
+		(property "Footprint" "Connector_Molex:Molex_Micro-Fit_3.0_43650-0300_1x03_P3.00mm_Horizontal"
 			(at 264.16 284.48 0)
 			(hide yes)
 			(show_name no)
@@ -12958,22 +13157,14 @@
 				)
 			)
 		)
-		(property "LCSC" "C587558"
-			(at 264.16 284.48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(pin "1"
 			(uuid "ce890d27-b7fd-5260-9e9b-1740d3d3f8e1")
 		)
 		(pin "2"
 			(uuid "d67a4ecf-f7d3-5b08-b662-78d3efb49d11")
+		)
+		(pin "3"
+			(uuid "43f07f3c-fec6-52f1-97ef-2b95250bb511")
 		)
 		(instances
 			(project "wetterstation"
@@ -23716,7 +23907,7 @@
 				)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "4k7"
 			(at 492.76 294.894 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23758,7 +23949,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C21190"
+		(property "LCSC" "C23162"
 			(at 492.76 297.18 90)
 			(hide yes)
 			(show_name no)
@@ -25232,7 +25423,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_Molex:Molex_Micro-Fit_3.0_43045-0400_2x02_P3.00mm_Horizontal"
+		(property "Footprint" "Connector_Molex:Molex_Micro-Fit_3.0_43650-0400_1x04_P3.00mm_Horizontal"
 			(at 20.32 182.88 0)
 			(hide yes)
 			(show_name no)
@@ -25256,17 +25447,6 @@
 		)
 		(property "Description" ""
 			(at 20.32 182.88 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C587568"
-			(at 20.32 182.88 0)
-			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -27851,7 +28031,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector_Generic:Conn_01x04")
+		(lib_id "Connector_Generic:Conn_01x06")
 		(at 396.24 35.56 0)
 		(unit 1)
 		(body_style 1)
@@ -27883,7 +28063,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_Molex:Molex_Micro-Fit_3.0_43045-0400_2x02_P3.00mm_Horizontal"
+		(property "Footprint" "Connector_Molex:Molex_Micro-Fit_3.0_43045-0600_2x03_P3.00mm_Horizontal"
 			(at 396.24 35.56 0)
 			(hide yes)
 			(show_name no)
@@ -27915,7 +28095,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C587568"
+		(property "LCSC" "C587577"
 			(at 396.24 35.56 0)
 			(hide yes)
 			(show_name no)
@@ -27937,6 +28117,12 @@
 		)
 		(pin "4"
 			(uuid "7e132e13-1a39-5cfb-b6ef-9968b0e10f7e")
+		)
+		(pin "5"
+			(uuid "416c6f22-a666-5e1d-abf9-5c9cfc1b8d25")
+		)
+		(pin "6"
+			(uuid "61ba6bd5-8657-55f1-a143-83aedf4dccd3")
 		)
 		(instances
 			(project "wetterstation"

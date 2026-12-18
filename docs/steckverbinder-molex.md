@@ -22,9 +22,11 @@ Keine Molex-Stecker haben die Badheizkörper-Platine und der Sensorkopf
 | Molex-Nr. | Typ | Wetterstation | Bewässerung | Minimo + 2× Nav | Summe |
 |---|---|---|---|---|---|
 | 43650-0202 | 1×2 liegend, Gold | J1 | J1 | – | 2 |
-| 43045-0202 | 2×1 liegend, Gold | J4, J5 | J5, J11, J12, J15 | – | 6 |
-| 43045-0402 | 2×2 liegend, Gold | J6, J7, J8, J9 | J6, J7, J13 | – | 7 |
-| 43045-0602 | 2×3 liegend, Gold | – | J10 | – | 1 |
+| 43650-0302 | 1×3 liegend, Gold | – | J15 | – | 1 |
+| 43650-0402 | 1×4 liegend, Gold | J7 | J7 | – | 2 |
+| 43045-0202 | 2×1 liegend, Gold | J4, J5 | J5, J11, J12 | – | 5 |
+| 43045-0402 | 2×2 liegend, Gold | J6, J8 | J6, J13 | – | 4 |
+| 43045-0602 | 2×3 liegend, Gold | J9 | J10 | – | 2 |
 | 43045-0802 | 2×4 liegend, Gold | – | J14 | – | 1 |
 | 43045-0412 | 2×2 stehend, Zinn | – | – | Hauptplatine J10 | 1 |
 | 43045-0400 | 2×2 liegend, Zinn | – | – | Nav J1 (2×) | 2 |
@@ -34,14 +36,24 @@ Rolle, DigiKey führt sie nicht. 43650-0202 ist dieselbe liegende 1×2-Buchse
 mit Goldkontakten (0,76 µm) im Tray und passt auf den Footprint
 `Molex_Micro-Fit_3.0_43650-0200_1x02_P3.00mm_Horizontal`.
 
+Geändert am 18.12.2026 (Verwechslungsschutz, siehe
+[projects/wetterstation/docs/verwechslungsschutz.md](../projects/wetterstation/docs/verwechslungsschutz.md)):
+J7 (SMT50) ist jetzt einreihig 1×4, J9 (GNSS) 2×3 und J15 (Trafo) einreihig
+1×3. Wer nach dem alten Stand schon bestellt hat, braucht zusätzlich
+43650-0302 (1×), 43650-0402 (2×), 43645-0300 (1×), 43645-0400 (2×) und
+43025-0600 (1×); übrig bleiben 43045-0202 (1×) und 43045-0402 (3×) sowie
+die entsprechenden Kabelgehäuse.
+
 ## 2. Kabelgehäuse (Gegenstücke)
 
 | Molex-Nr. | passt auf | Bedarf | mit Reserve |
 |---|---|---|---|
 | 43645-0200 | 43650 (1×2) | 2 | 3 |
-| 43025-0200 | 2×1 | 6 | 8 |
-| 43025-0400 | 2×2 (7 Platinenseite + 4 für die beiden Nav-Kabel) | 10 | 12 |
-| 43025-0600 | 2×3 | 1 | 2 |
+| 43645-0300 | 43650 (1×3) | 1 | 2 |
+| 43645-0400 | 43650 (1×4) | 2 | 3 |
+| 43025-0200 | 2×1 | 5 | 7 |
+| 43025-0400 | 2×2 (4 Platinenseite + 3 für die beiden Nav-Kabel) | 7 | 9 |
+| 43025-0600 | 2×3 (J10, J9-Ende des Nav-Kabels) | 2 | 3 |
 | 43025-0800 | 2×4 | 1 | 2 |
 
 ## 3. Crimpkontakte (Buchsenkontakte 43030)

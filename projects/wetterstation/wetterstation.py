@@ -114,6 +114,8 @@ def terminal(tag, n, value):
 MICROFIT = {
     # Art: (Pins, Footprint, Printbuchse; Gegenstücke in docs/steckverbinder-molex.md)
     "1x2": (2, "Connector_Molex:Molex_Micro-Fit_3.0_43650-0200_1x02_P3.00mm_Horizontal", "43650-0202"),
+    "1x3": (3, "Connector_Molex:Molex_Micro-Fit_3.0_43650-0300_1x03_P3.00mm_Horizontal", "43650-0302"),
+    "1x4": (4, "Connector_Molex:Molex_Micro-Fit_3.0_43650-0400_1x04_P3.00mm_Horizontal", "43650-0402"),
     "2x1": (2, "Connector_Molex:Molex_Micro-Fit_3.0_43045-0200_2x01_P3.00mm_Horizontal", "43045-0202"),
     "2x2": (4, "Connector_Molex:Molex_Micro-Fit_3.0_43045-0400_2x02_P3.00mm_Horizontal", "43045-0402"),
     "2x3": (6, "Connector_Molex:Molex_Micro-Fit_3.0_43045-0600_2x03_P3.00mm_Horizontal", "43045-0602"),
@@ -428,15 +430,16 @@ def adc_smt50(v5, v3v3, v3s, gnd, sda, scl):
     Ausgänge nicht – der ESP32-ADC wäre dafür zu ungenau.
       AIN0 SMT50 Feuchte, AIN1 SMT50 Temperatur,
       AIN2 Versorgung (10k/10k: 5 V -> 2,5 V), AIN3 4–20 mA (Bewässerung)
-    Stecker J7 (Micro-Fit 2x2): 1 +5 V (über PTC), 3 GND, 2 Feuchte (ADC1),
-    4 Temperatur (ADC2).
+    Stecker J7 (Micro-Fit 1x4, einreihig): 1 +5 V (über PTC), 2 Feuchte (ADC1),
+    3 GND, 4 Temperatur (ADC2). Einreihig, damit kein 2x2-Kabel mit 3,3-V-
+    Sensoren (Sensorkopf SHT45, Windkopf VEML7700) an die 5 V kommt.
     Eingänge: ESD-Klemme, 1k + 100 nF (Tiefpass, begrenzt den Strom in die
     Schutzdioden).
     """
     smt_v = Net("SMT50_V")
     ptc = Part("Device", "Polyfuse", tag="ptc_smt", value="PTC 100mA", footprint=FP_1206_FUSE)
     ptc[1, 2] += v5, smt_v
-    j = microfit("j_smt", "2x2", "SMT50")
+    j = microfit("j_smt", "1x4", "SMT50")
     moist, temp = Net("SMT50_FEUCHTE"), Net("SMT50_TEMP")
     j[1, 2, 3, 4] += smt_v, moist, gnd, temp      # braun, gelb, weiß, grün
     esd("esd_smt", moist, temp, v3v3, gnd)
@@ -505,8 +508,11 @@ def gnss_link(v5, v3v3, gnd, tx, rx):
       versorgen die aktive Antenne (zusammen ca. 150 mA)
     - Datenleitungen 3,3 V, PRTR5V0U2X gegen ESD vom Kabel
     - 10k Pull-up an RX: ohne gestecktes Modul kein Rauschen am Eingang
-    Stecker J9 (Micro-Fit 2x2): 1 +5 V, 2 TX (ESP -> F9P RXD1), 3 GND,
-    4 RX (F9P TXD1 -> ESP), UART1 des F9P wie auf der Nav-Platine.
+    Stecker J9 (Micro-Fit 2x3, nur bei der Wetterstation bestückt; J10 2x3
+    nur bei der Bewässerung): 1 +5 V, 2 TX (ESP -> F9P RXD1), 4 GND,
+    5 RX (F9P TXD1 -> ESP), 3 und 6 frei. UART1 des F9P wie auf der
+    Nav-Platine. 2x3 statt 2x2, damit kein 2x2-Kabel mit 3,3-V-Sensoren an
+    die 5 V kommt. Kabel zur Nav-Platine (2x2): J9 1/2/4/5 -> J1 1/2/3/4.
     """
     v_gnss = Net("+5V_GNSS")
     ptc = Part("Device", "Polyfuse", tag="ptc_gnss", value="PTC 200mA", footprint=FP_1206_FUSE)
@@ -514,8 +520,9 @@ def gnss_link(v5, v3v3, gnd, tx, rx):
     r = resistor("r_gnss_rx", "10k")
     r[1, 2] += v3v3, rx
     esd("esd_gnss", tx, rx, v3v3, gnd)
-    j = microfit("j_gnss", "2x2", "GNSS F9P")
-    j[1, 2, 3, 4] += v_gnss, tx, gnd, rx
+    j = microfit("j_gnss", "2x3", "GNSS F9P")
+    j[1, 2, 4, 5] += v_gnss, tx, gnd, rx
+    j[3, 6] += NC, NC  # noqa: F821
 
 
 def relay_driver(vin, gnd, inputs):
@@ -591,9 +598,13 @@ def level_4_20ma(vin, gnd, ain3):
     Bewässerung: hydrostatischer Füllstandssensor, 2-Leiter 4–20 mA,
     versorgt aus den 24 V. Schleife: +24 V -> PTC 50 mA -> J12 Pin 1 ->
     Sensor -> J12 Pin 2 -> Shunt 120 Ω (0,1 %) -> GND.
-    4 mA = 0,48 V, 20 mA = 2,4 V am ADS1115 AIN3 (über 1k + 100 nF).
-    Bei Kurzschluss im Kabel begrenzt der PTC, der Shunt (2512, 1 W) hält das
-    bis zum Auslösen aus; die TVS-Diode klemmt Spitzen vom Kabel.
+    4 mA = 0,48 V, 20 mA = 2,4 V am ADS1115 AIN3 (über 4,7k + 100 nF).
+    Bei Kurzschluss im Kabel (oder falsch gestecktem Kabel) begrenzt der PTC,
+    der Shunt (2512, 1 W) hält das bis zum Auslösen aus. Die ESD-Diode sitzt
+    hinter dem 4,7k am ADC-Eingang: Direkt an der Schleife hätte sie bei einem
+    Kurzschluss bis zum Auslösen des PTC mehrere Ampere abbekommen. Der 4,7k
+    begrenzt den Strom in die Diode bzw. den ADC-Eingang auf < 5 mA (ADS1115
+    erlaubt 10 mA); Spitzen vom Kabel nimmt der niederohmige Shunt auf.
     Der Shunt ist auch bei der Wetterstation bestückt (AIN3 liegt dann auf GND).
     Stecker J12 (Micro-Fit 2x1): 1 Schleife + (24 V), 2 Schleife − (Signal).
     """
@@ -606,8 +617,8 @@ def level_4_20ma(vin, gnd, ain3):
     shunt[1, 2] += loop_m, gnd
     tvs = Part("Device", "D_TVS", tag="tvs_420", value="PESD5V0S1BA",
                footprint="Diode_SMD:D_SOD-323")
-    tvs[1, 2] += loop_m, gnd
-    r = resistor("r_ain3", "1k")
+    tvs[1, 2] += ain3, gnd
+    r = resistor("r_ain3", "4k7")
     r[1, 2] += loop_m, ain3
     c = cap("c_ain3", "100nF")
     c[1, 2] += ain3, gnd
@@ -632,7 +643,11 @@ def ac_valves(gnd, inputs):
       ein Kurzschluss im Ventilkabel (>= 10-facher Strom) trennt in ca. 1 ms,
       weit unter den 3 A / 10 ms des CPC1019N.
     Die AC-Seite ist von der Elektronik galvanisch getrennt (1500 V eff.).
-    Stecker J15 Trafo (Micro-Fit 2x1): 1 Phase, 2 Rückleiter.
+    Stecker J15 Trafo (Micro-Fit 1x3, einreihig): 1 Phase, 2 frei, 3 Rückleiter.
+    Eigene Bauform, weil nur aus diesem Kabel Wechselspannung kommt: Ein
+    Trafokabel in einer 2x1-Buchse (Regen, Ausgang, 4–20 mA) zerstörte
+    Schutzdioden bzw. MOSFET. Mittelpin frei: mehr Abstand, und ein 1x2-
+    Stecker erreicht nie beide Kontakte.
     Stecker J14 Ventile (Micro-Fit 2x4): Ventil i an Pin i (geschaltet) und
     Pin i+4 (Rückleiter), je Ventil eine Spalte, damit jedes Ventil einzeln
     abgesteckt werden kann.
@@ -660,8 +675,9 @@ def ac_valves(gnd, inputs):
     j = microfit("j_ac", "2x4", "Ventile 24VAC")
     j[1, 2, 3, 4] += outs
     j[5, 6, 7, 8] += v_ret, v_ret, v_ret, v_ret
-    jt = microfit("j_trafo", "2x1", "Trafo 24VAC")
-    jt[1, 2] += v_in, v_ret
+    jt = microfit("j_trafo", "1x3", "Trafo 24VAC")
+    jt[1, 3] += v_in, v_ret
+    jt[2] += NC  # noqa: F821
 
 
 def state_leds(gnd, signals):
@@ -875,10 +891,11 @@ LCSC = {
     # Steckverbinder Micro-Fit 3.0 (THT, liegend)
     ("5V/24V DC", _MF + "43650-0200_1x02_P3.00mm_Horizontal"): "C17257630",  # 43650-0202
     **{(v, _MF2X1): "C587558" for v in (                       # 43045-0202
-        "Windmesser", "Regenwippe", "Ausgang 24V", "4-20mA", "Trafo 24VAC")},
+        "Windmesser", "Regenwippe", "Ausgang 24V", "4-20mA")},
     **{(v, _MF2X2): "C587568" for v in (                       # 43045-0402
-        "Sensorkopf", "SMT50", "Windkopf", "GNSS F9P", "1-Wire")},
-    ("Relais 24V", _MF + "43045-0600_2x03_P3.00mm_Horizontal"): "C587577",   # 43045-0602
+        "Sensorkopf", "Windkopf", "1-Wire")},
+    **{(v, _MF + "43045-0600_2x03_P3.00mm_Horizontal"): "C587577"   # 43045-0602
+       for v in ("Relais 24V", "GNSS F9P")},
     ("Ventile 24VAC", _MF + "43045-0800_2x04_P3.00mm_Horizontal"): "C505074",  # 43045-0802
 }
 
@@ -1105,8 +1122,9 @@ MAIN_NOTES = [
     (g(112, 96)[0], g(112, 96)[1],
      "Kabel bis 2-3 m, verdrillte Paare SDA/GND und SCL/+3,3 V.\n"
      "2,2k Pull-ups nur hier, Bus B mit 50 kHz.\n"
-     "Stecker Micro-Fit 3.0: 2x2 Pin 1 VCC, 3 GND, 2 SDA/ADC1, 4 SCL/ADC2;\n"
-     "2x1 Pin 1 Signal, 2 GND; J1 Pin 1 +5 V, 2 GND.", 1.27),
+     "Stecker Micro-Fit 3.0: 2x2 Pin 1 VCC, 3 GND, 2 SDA, 4 SCL;\n"
+     "2x1 Pin 1 Signal, 2 GND; J1 Pin 1 +5 V, 2 GND.\n"
+     "5-V-Stecker J7 (1x4) und J9 (2x3) mit eigener Bauform: kein Verwechseln mit 3,3-V-Sensoren.", 1.27),
 ]
 
 WINDKOPF_LAYOUT = {
