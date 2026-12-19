@@ -1,6 +1,6 @@
 // Ladesteuerung für den MP2759A und Akkuüberwachung. Reine Logik.
 //
-// Der MP2759A lädt selbst mit Konstantstrom/Konstantspannung (1,19 A,
+// Der MP2759A lädt selbst mit Konstantstrom/Konstantspannung (1,17 A,
 // 20,75 V). Weil er Akku- und Systemstrom zusammen misst, greift seine eigene
 // Ladeabschaltung nicht sicher; die Firmware misst den Akkustrom am
 // 5-mΩ-Shunt und schaltet über VLIM (PD10 High) ab (docs/lader-mp2759.md).

@@ -156,7 +156,7 @@ def charger_mp2759(gnd, v3v3, dock_in, vbat, bat_prot, ctl):
     Systemschiene VBAT. Das System bleibt am Akku (kein Power-Path des
     Datenblatts). Werte: 5S, 4,15 V/Zelle (20,75 V), 1,2 A, Eingang 1 A (Netzteil
     der Station 28 V / 1 A),
-    Eingangsspannung gehalten ab 23,6 V. Weil der Lader Akku- und Systemstrom
+    Eingangsspannung gehalten ab 23,9 V. Weil der Lader Akku- und Systemstrom
     zusammen misst, beendet die Firmware das Laden über den Akkustrom
     (INA181 am 5-mΩ-Shunt zwischen VBAT und BAT_PROT) und zieht dazu VLIM
     über einen N-FET nach GND (High = aus).
@@ -195,21 +195,24 @@ def charger_mp2759(gnd, v3v3, dock_in, vbat, bat_prot, ctl):
     cap("chg_c_vcc", "1uF")[1, 2] += vcc, gnd
 
     # Einstellung per Widerstand: CELL 165k = 5S, VB 64,9k = 4,15 V/Zelle (OTP
-    # Standard), ISET 80,6k -> 96k/80,6k = 1,19 A, ILIM 88,7k -> 80k/88,7k = 0,90 A.
+    # Standard), ISET 82k -> 96k/82k = 1,17 A, ILIM 91k -> 80k/91k = 0,88 A
+    # (82k Basic, 91k Preferred bei JLCPCB; CELL 165k bleibt, das Fenster für 5S
+    # ist 160-170k, ein 160k läge mit 1 % schon außerhalb).
     # Das Netzteil der Station liefert nur 28 V / 1 A (28 VA): der Eingangsstrom
     # begrenzt, am Akku kommen bei 20 V rund 1,2 A an (minus Systemlast).
     for nm, tag, val in (("CELL", "cell", "165k"), ("VB", "vb", "64.9k"),
-                         ("ISET", "iset", "80.6k"), ("ILIM", "ilim", "88.7k")):
+                         ("ISET", "iset", "82k"), ("ILIM", "ilim", "91k")):
         n = Net(f"CHG_{nm}")
         u[nm] += n
         res(f"chg_r_{tag}", val)[1, 2] += n, gnd
-    # VLIM: 1,2 V x (1 + 187k/10k) = 23,6 V (23,3-24,0 V über die Referenz),
+    # VLIM: 1,2 V x (1 + 68k/3,6k) = 23,9 V (23,5-24,3 V über die Referenz),
+    # beide Werte Basic bei JLCPCB (früher 187k/10k = 23,6 V, 187k Extended),
     # Datenblatt: über V_BATT + V_HDRM (20,75 V + 2,4 V max.); darunter wird der Ladestrom
     # zurückgenommen; der FET zieht VLIM < 0,8 V -> Laden aus
     vlim = Net("CHG_VLIM")
     u["VLIM"] += vlim
-    res("chg_r_vlim1", "187k")[1, 2] += dock_in, vlim
-    res("chg_r_vlim2", "10k")[1, 2] += vlim, gnd
+    res("chg_r_vlim1", "68k")[1, 2] += dock_in, vlim
+    res("chg_r_vlim2", "3.6k")[1, 2] += vlim, gnd
     q = Part("Transistor_FET", "Q_NMOS_GSD", tag="chg_q_off", value="2N7002",
              footprint=FP_SOT23)
     q["D"] += vlim
@@ -287,9 +290,10 @@ def supply_5v(vbat, v5, v3v3, gnd, pwr_off, pg):
     cap("c_5v_bst", "100nF")[1, 2] += bst, sw
     cap("c_5v_vcc", "1uF")[1, 2] += vcc, gnd
     Part("Device", "L", tag="l_5v", value="3.3uH Isat>=6A", footprint=FP_L_7028)[1, 2] += sw, v5
-    # FB: 1,0 V x (1 + 100k/24,3k) = 5,12 V (Reserve für Kabel und Steckverbinder)
-    res("r_5v_fb1", "100k")[1, 2] += v5, fb
-    res("r_5v_fb2", "24.3k")[1, 2] += fb, gnd
+    # FB: 1,0 V x (1 + 91k/22k) = 5,14 V (Reserve für Kabel und Steckverbinder;
+    # 91k Preferred, 22k Basic bei JLCPCB statt 100k/24,3k)
+    res("r_5v_fb1", "91k")[1, 2] += v5, fb
+    res("r_5v_fb2", "22k")[1, 2] += fb, gnd
     # Datenblatt Tabelle 9-2 (5 V, 1 MHz): 3 x 22 µF (mind. 2), mind. 16 V; wir haben 4
     for i in range(1, 5):
         cap(f"c_5v_out{i}", "22uF 16V", "Capacitor_SMD:C_1206_3216Metric")[1, 2] += v5, gnd
@@ -442,9 +446,10 @@ def speaker_amp(v5, gnd, s):
     filterlos, 3,2 W an 4 Ohm bei 5 V) aus der 5-V-Schiene des Pi, dazu
     Stecker für einen wasserdichten Lautsprecher (4-8 Ohm). Der Summer bleibt
     für Meldungen des Mikrocontrollers (Pi aus oder abgestürzt).
-    SD_MODE: Pi-GPIO16 über 634k gegen die internen 100k -> 0,45 V = Ausgabe
+    SD_MODE: Pi-GPIO16 über 680k gegen die internen 100k -> 0,42 V = Ausgabe
     (L+R)/2, GPIO Low (auch Pi aus) = Abschaltung (Datenblatt Tabelle 5/6,
-    R_LARGE = 222,2 x 3,3 V - 100 = 634k). GAIN_SLOT über 0 Ohm an GND =
+    R_LARGE = 222,2 x 3,3 V - 100 = 634k; 680k ist der nächste Preferred-Wert
+    bei JLCPCB, das Fenster für (L+R)/2 reicht von 0,16 bis 0,77 V). GAIN_SLOT über 0 Ohm an GND =
     12 dB; offen 9 dB, 100k gegen GND 15 dB."""
     u = Part("Audio", "MAX98357A", tag="u_amp", value="MAX98357AETE+",
              footprint="Package_DFN_QFN:TQFN-16-1EP_3x3mm_P0.5mm_EP1.23x1.23mm")
@@ -462,7 +467,7 @@ def speaker_amp(v5, gnd, s):
         u[k.upper()] += i2s
     sd = Net("AMP_SD_MODE")
     u["~{SD_MODE}"] += sd
-    res("r_amp_sd", "634k 1%")[1, 2] += s["amp_sd"], sd
+    res("r_amp_sd", "680k 1%")[1, 2] += s["amp_sd"], sd
     gain = Net("AMP_GAIN")
     u["GAIN_SLOT"] += gain
     res("r_amp_gain", "0R (12 dB)")[1, 2] += gain, gnd
@@ -499,15 +504,17 @@ def usb(gnd, dm, dp, vbus_sense):
     res("r_usb_cc2", "5.1k")[1, 2] += cc2, gnd
     j["SBU1"] += NC
     j["SBU2"] += NC
-    esd = Part("Power_Protection", "USBLC6-2SC6", tag="u_usb_esd", value="USBLC6-2SC6",
+    # SRV05-4 (Preferred bei JLCPCB) statt USBLC6-2SC6: gleiche Pinlage, die vier
+    # Kanäle sind einzeln herausgeführt, je zwei liegen wie beim USBLC6 parallel
+    esd = Part("Power_Protection", "SRV05-4", tag="u_usb_esd", value="SRV05-4",
                footprint="Package_TO_SOT_SMD:SOT-23-6")
-    for pin in esd["I/O1"]:
-        pin += dp
-    for pin in esd["I/O2"]:
-        pin += dm
-    esd["GND"] += gnd
-    esd["VBUS"] += vbus
-    cap("c_usb_vbus", "100nF")[1, 2] += vbus, gnd     # Datenblatt USBLC6: VBUS abblocken
+    esd["IO1"] += dp       # Pin 1
+    esd["IO4"] += dp       # Pin 6
+    esd["IO2"] += dm       # Pin 3
+    esd["IO3"] += dm       # Pin 4
+    esd["VN"] += gnd
+    esd["VP"] += vbus
+    cap("c_usb_vbus", "100nF")[1, 2] += vbus, gnd     # VBUS (VP) abblocken
     # 5 V -> 3,3 V
     res("r_usb_vbus_hi", "10k")[1, 2] += vbus, vbus_sense
     res("r_usb_vbus_lo", "20k")[1, 2] += vbus_sense, gnd
@@ -522,7 +529,7 @@ def power_switch(vbat, v3v3, gnd, en, pwr_hold, pwr_sense):
     Pin 1/3 gemeinsame Kathode der LEDs, Pin 2/4 gemeinsamer Außenring aller fünf Tasten.
     Der Innenkontakt des Power-Tasters ist nicht herausgeführt; 1 gegen 2 misst gedrückt ca.
     280 Ohm (Ruhe ca. 100k), er liegt also auf Pin 1/3. Pin 1/3 ist hier Masse, Pin 2/4 hängt
-    über 3,3k an VBAT: Ruhe ca. 0,97 VBAT, Power gedrückt ca. 0,08 VBAT; die 8,2-V-Zenerdiode
+    über 4,7k an VBAT: Ruhe ca. 0,96 VBAT, Power gedrückt ca. 0,06 VBAT; die 8,2-V-Zenerdiode
     im Basispfad schaltet erst ab etwa 9 V Differenz, also nur beim Drücken von Power (die
     übrigen Tasten belasten Pin 2 nur mit ihrem 122k-Teiler, siehe keypad()). Sobald der
     Mikrocontroller läuft, hält er EN über PWR_HOLD (Diode) und liest den Taster über einen
@@ -545,7 +552,7 @@ def power_switch(vbat, v3v3, gnd, en, pwr_hold, pwr_sense):
          footprint="Diode_SMD:D_SOD-323")[1, 2] += raw, gnd
     cap("c_pwr_f", "10nF 50V")[1, 2] += raw, gnd
     res("r_pwr_f", "100")[1, 2] += raw, btn
-    Part("Device", "R", tag="r_pwr_pu", value="3.3k 1/4W",
+    Part("Device", "R", tag="r_pwr_pu", value="4.7k 1/4W",
          footprint="Resistor_SMD:R_1206_3216Metric")[1, 2] += vbat, btn
     q = Part("Transistor_BJT", "BC857", tag="q_pwr", value="BC857", footprint=FP_SOT23)
     q["E"] += vbat
@@ -581,7 +588,7 @@ KEYPAD_LED_POWER_K = 6     # Kathode der Power-LED (eigene Leitung)
 
 def keypad(j, gnd, keys, leds):
     """Die vier übrigen Tasten verbinden beim Drücken ihren Innenkontakt mit dem Außenring
-    (Pin 2/4, über 3,3k + 100R an VBAT, also 15-21 V). Je Taste ein Teiler 100k/22k an
+    (Pin 2/4, über 4,7k + 100R an VBAT, also 15-21 V). Je Taste ein Teiler 100k/22k an
     einen 5-V-toleranten STM32-Pin: 21 V -> 3,8 V, 15 V -> 2,7 V, 13 V -> 2,3 V; sonst
     0 V über die 22k (hoch = gedrückt). Der Teiler belastet Pin 2 nur mit 122k: Pin 2 bleibt
     bei ca. 0,97 VBAT, der Ein-Schalter reagiert nicht. Die LEDs haben eine gemeinsame
@@ -633,7 +640,7 @@ def mcu(v3v3, gnd, sig):
     v3v3a.drive = POWER
     u["VDDA"] += v3v3a
     u["VREF+"] += v3v3a
-    Part("Device", "FerriteBead_Small", tag="fb_vdda", value="BLM18PG221SN1 (220R, 1,4 A)",
+    Part("Device", "FerriteBead_Small", tag="fb_vdda", value="BLM18PG121SN1 (120R, 2 A)",
          footprint="Inductor_SMD:L_0603_1608Metric")[1, 2] += v3v3, v3v3a
     cap("c_mcu_vbat", "100nF")[1, 2] += v3v3, gnd
     u["VSSA"] += gnd
@@ -821,16 +828,18 @@ _SOT23 = "Package_TO_SOT_SMD:SOT-23"
 _SOD123 = "Diode_SMD:D_SOD-123"
 LCSC = {
     # Widerstände 0603
-    ("196k", _R): "C22930", ("62k", _R): "C23221",
+    ("160k", _R): "C22813", ("51k", _R): "C23196",   # Preferred / Basic
+    ("3.6k", _R): "C22980", ("68k", _R): "C23231", ("82k", _R): "C23254",
+    ("91k", _R): "C23265", ("680k 1%", _R): "C25822",
     ("33", _R): "C23140", ("47", _R): "C23182", ("100", _R): "C22775",
     ("330", _R): "C23138", ("1k", _R): "C21190", ("4.7k", _R): "C23162",
     ("5.1k", _R): "C23186", ("10k", _R): "C25804", ("12k", _R): "C22790",
     ("13k", _R): "C22797", ("20k", _R): "C4184", ("22k", _R): "C31850",
-    ("24.3k", _R): "C23348", ("33k", _R): "C4216", ("47k", _R): "C25819",
-    ("64.9k", _R): "C514919", ("80.6k", _R): "C228066", ("88.7k", _R): "C23258",
-    ("100k", _R): "C25803", ("165k", _R): "C227609", ("187k", _R): "C165762",
-    ("220k", _R): "C22961", ("634k 1%", _R): "C2090654", ("0R (12 dB)", _R): "C21189",
-    ("3.3k 1/4W", "Resistor_SMD:R_1206_3216Metric"): "C26032",
+    ("33k", _R): "C4216", ("47k", _R): "C25819",
+    ("64.9k", _R): "C514919",
+    ("100k", _R): "C25803", ("165k", _R): "C227609",
+    ("220k", _R): "C22961", ("0R (12 dB)", _R): "C21189",
+    ("4.7k 1/4W", "Resistor_SMD:R_1206_3216Metric"): "C17936",   # Basic
     ("20m 1% (LVK12)", FP_SHUNT_1206): "C3954451",          # LVK12R020CER (0,25 %)
     # Akkushunt: Yageo PA2512FKE7T0R005E (2 Anschlüsse, 3 W, 50 ppm) statt des
     # nicht lieferbaren Vishay WSK2512 (4 Anschlüsse). Jede Kappe liegt auf
@@ -850,7 +859,6 @@ LCSC = {
     ("10uF 50V", "Capacitor_SMD:C_1210_3225Metric"): "C13585",  # 1206-Teil (X5R, Basic) auf 1210-Pads
     ("47uF 50V", "Capacitor_SMD:CP_Elec_6.3x7.7"): "C182280",
     ("220uF 10V", "Capacitor_SMD:CP_Elec_6.3x7.7"): "C3342",
-    ("470uF 35V", "Capacitor_THT:CP_Radial_D10.0mm_P5.00mm"): "C47344180",  # 10x13 mm
     # Halbleiter
     ("STM32G474VET6", "Package_QFP:LQFP-100_14x14mm_P0.5mm"): "C431632",
     ("DRV8316CTRGFR", "esp-hardware:Texas_RGF0040E_VQFN-40-1EP_5x7mm_P0.5mm_EP3.52x5.52mm"): "C6602057",
@@ -860,29 +868,29 @@ LCSC = {
     ("LSM6DSVETR", "Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y"): "C41785564",
     ("MAX98357AETE+", "Package_DFN_QFN:TQFN-16-1EP_3x3mm_P0.5mm_EP1.23x1.23mm"): "C910544",
     ("INA181A3", "Package_TO_SOT_SMD:SOT-23-6"): "C2652255",
-    ("USBLC6-2SC6", "Package_TO_SOT_SMD:SOT-23-6"): "C7519",
+    ("SRV05-4", "Package_TO_SOT_SMD:SOT-23-6"): "C7420376",   # Preferred
     ("AH1806-W", "Package_TO_SOT_SMD:SC-59"): "C126663",
     ("BC857", _SOT23): "C7420354", ("2N7002", _SOT23): "C8545", ("AO3401A", _SOT23): "C15127",
     ("SQD50P06-15L (-60 V)", "Package_TO_SOT_SMD:TO-252-2"): "C3281500",
     ("AOD4185 (-40 V)", "Package_TO_SOT_SMD:TO-252-2"): "C400894",
     ("B240A (2 A, 40 V)", "Diode_SMD:D_SMA"): "C8678",  # SS34 (3 A, 40 V, Basic) statt B240A
     ("SMBJ28CA (bidirektional)", "Diode_SMD:D_SMB"): "C19077583",
-    ("SMBJ22A", "Diode_SMD:D_SMB"): "C224015",
+    ("SMBJ22CA", "Diode_SMD:D_SMB"): "C19077577",   # Preferred, bidirektional
     ("BAT54 / SOD-123", _SOD123): "C7502705",                 # BAT54W (Preferred)
     ("BZT52C8V2", _SOD123): "C19077406", ("BZT52C12", _SOD123): "C19077410",
     ("24V TVS bidirektional SOD-323", "Diode_SMD:D_SOD-323"): "C20615815",  # H24VND3BA (Preferred)
     ("grün", "LED_SMD:LED_0805_2012Metric"): "C2297",   # KT-0805G (Basic)
     # Induktivitäten, Sicherungen
-    ("BLM18PG221SN1 (220R, 1,4 A)", "Inductor_SMD:L_0603_1608Metric"): "C80165",
+    ("BLM18PG121SN1 (120R, 2 A)", "Inductor_SMD:L_0603_1608Metric"): "C14709",   # Basic
     ("47uH", "Inductor_SMD:L_Taiyo-Yuden_NR-40xx"): "C222886",  # NRS4018T470MDGJ
     ("10uH Isat>5A", FP_L_7028): "C2687402",                  # SRP7028A-100M
     ("3.3uH Isat>=6A", FP_L_7028): "C913186",                 # SRP7028A-3R3M
     ("6.8uH Isat>=2.7A", "Inductor_SMD:L_Taiyo-Yuden_NR-50xx"): "C7427137",  # ANR5040T6R8M 5x5
-    ("10A Mini-Flachsicherung", "Fuse:Fuseholder_Blade_Mini_Keystone_3568"): "C5249699",
     # Steckverbinder
     ("USB-C", "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12"): "C165948",
     # Steckverbinder mit Durchsteckpins (Molex, JST, Stift- und Buchsenleisten,
-    # J9-J11, J15) und die Sicherung F2 (Polyfuse 0,5 A, Bourns MF-NSMF050-2,
+    # J9-J11, J15), die übrigen Durchsteckteile (Sicherungshalter F1 Keystone 3568,
+    # Elkos 470 uF C1/C11, siehe docs/bestellung-digikey.md) und die Sicherung F2 (Polyfuse 0,5 A, Bourns MF-NSMF050-2,
     # DigiKey MF-NSMF050-2CT-ND) werden von Hand gelötet: keine LCSC-Nummer
 }
 
@@ -985,7 +993,7 @@ LAYOUT["u_ibat"] = g(306, 100, 0)
 row(["c_ibat", "r_ibat_ref1", "r_ibat_ref2"], 290, 112)
 LAYOUT["r_ibat_f"] = g(322, 98, 90)
 LAYOUT["c_ibat_f"] = g(330, 104, 0)
-note(234, 28, "Lader MP2759A (Buck, 5S, 1,2 A, Eingang 1 A, Ladeschluss 20,75 V, Eingang ab 23,6 V gehalten)")
+note(234, 28, "Lader MP2759A (Buck, 5S, 1,2 A, Eingang 1 A, Ladeschluss 20,75 V, Eingang ab 23,9 V gehalten)")
 note(286, 76, "Akkustrom: INA181A3 am 5-mOhm-Shunt -> PC4")
 
 # 5 V für Pi und Nav-Platine

@@ -13,7 +13,7 @@ std::atomic<bool> g_stop{false};
 std::atomic<uint8_t> g_lifted{0};
 std::atomic<int> g_motors{-1};
 
-// Akku- und Stationsmodell: Der Lader (CC 1,19 A / CV 20,75 V) lädt, wenn
+// Akku- und Stationsmodell: Der Lader (CC 1,17 A / CV 20,75 V) lädt, wenn
 // angedockt und freigegeben; die Spannung folgt dem Strom (stark verkürzt).
 std::mutex g_bat_mtx;
 float g_vbat = 18.0f;
@@ -27,7 +27,7 @@ std::atomic<bool> g_poweroff{false};
 std::atomic<float> g_load[3]{};
 std::atomic<bool> g_locked[3]{};
 
-constexpr float kCv = 20.75f, kCc = 1.19f, kRi = 0.3f, kVoltsPerAs = 0.1f;
+constexpr float kCv = 20.75f, kCc = 1.17f, kRi = 0.3f, kVoltsPerAs = 0.1f;
 
 float ntc_volts(float c) {
   const float r = 10000.0f * std::exp(3950.0f * (1.0f / (c + 273.15f) - 1.0f / 298.15f));

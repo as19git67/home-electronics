@@ -1,4 +1,4 @@
-"""LCSC-Felder aus der Netzliste in eine fertig geroutete Platine übernehmen.
+"""LCSC-Felder und Werte aus der Netzliste in eine fertig geroutete Platine übernehmen.
 
 Ändert nur die Felder der Footprints (keine Lage, kein Routing), damit neue
 oder geänderte LCSC-Nummern im Schaltplan nicht ein neues Routing erfordern.
@@ -25,6 +25,9 @@ def main(net, pcb):
         c = comps.get(fp.GetReference())
         if not c:
             continue
+        if c.get("value") and fp.GetValue() != c["value"]:
+            fp.SetValue(c["value"])
+            changed += 1
         want = c.get("fields", {}).get("LCSC")
         have = fp.GetFieldText("LCSC") if fp.HasField("LCSC") else None
         if want and want != have:

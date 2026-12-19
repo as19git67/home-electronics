@@ -18,7 +18,7 @@ Die Datenblätter liegen nicht im Repo, nur die Links:
 
 | Stelle | vorher | jetzt | Grund (Datenblatt) |
 |---|---|---|---|
-| MP2759A VLIM | 182k/10k = 23,0 V | 187k/10k = 23,6 V | VIN_MIN muss über V_BATT + V_HDRM liegen, 20,75 V + 2,4 V (max.) = 23,15 V (S. 7, 19) |
+| MP2759A VLIM | 182k/10k = 23,0 V | 68k/3,6k = 23,9 V (bis 18.12.: 187k/10k = 23,6 V) | VIN_MIN muss über V_BATT + V_HDRM liegen, 20,75 V + 2,4 V (max.) = 23,15 V (S. 7, 19) |
 | MP2759A NTC-Ersatzteiler | 10k/10k = 50 % | 10k/13k = 57 % | 50 % liegt nur 2 % über VWARM (48 %); 57 % mittig zwischen VWARM und VCOOL (66 %) (S. 8) |
 | LMR33640 Spule | Isat > 6 A | Isat ≥ 7 A | Isat mindestens Strombegrenzung High-Side, max. 6,2 A (S. 6, 20) |
 | LMR33640 Ausgang | 3 × 22 µF 10 V | 4 × 22 µF 16 V | Tabelle 9-2: 5 V / 400 kHz 4 × 22 µF, mind. 16 V (S. 19, 21) |
@@ -38,19 +38,19 @@ Die Datenblätter liegen nicht im Repo, nur die Links:
 
 ## Geprüft und in Ordnung
 
-- **MP2759A:** CELL 165k (5S), ISET 80,6k (1,19 A), ILIM 88,7k (0,90 A), VCC 1 µF,
+- **MP2759A:** CELL 165k (5S), ISET 82k (1,17 A), ILIM 91k (0,88 A), VCC 1 µF,
   BST 100 nF, PMID 2,2 µF 50 V (kein weiterer C an PMID), IN 1 µF + 47 µF Elko,
   B240A von IN nach PMID, Spule 10 µH / Isat > 5 A wie Referenz, RSNS mit Kelvin.
   BATT: für 5S verlangt das Datenblatt TVS oder ≥ 47 µF – vorhanden sind der
   470-µF-Elko an VBAT und die TVS am Akku. Dock-TVS SMBJ28CA klemmt unter 45 V
   (abs. max.), die vom Datenblatt genannte SMAJ33A würde höher klemmen.
-- **LMR33640:** FB 100k/24,3k = 5,12 V, BOOT 100 nF, VCC 1 µF, EN-Teiler,
+- **LMR33640:** FB 91k/22k = 5,14 V, BOOT 100 nF, VCC 1 µF, EN-Teiler,
   Eingang 2 × 10 µF 50 V, 8 Vias im Thermal-Pad.
 - **DRV8316:** CP 1 µF 16 V, VM 10 µF 50 V, MODE 47k an AVDD (3x PWM),
   OCP an GND (16 A), GAIN, SLEW offen (50 V/µs), VSEL_BK offen (5,0 V), 47 µH,
   nFAULT 5,1k an AVDD, SOx 330 Ω + 22 pF (nur kapazitive Last erlaubt).
 - **AP63200 (3,3 V):** VIN 3,8–32 V (Akku bis 21 V), EN bis 35 V, Eingang 10 µF 50 V + 100 nF,
-  Ausgang 2 × 22 µF, BST 100 nF, Teiler 196k/62k = 3,33 V, 100 pF parallel zu 196k (Tabelle 1).
+  Ausgang 2 × 22 µF, BST 100 nF, Teiler 160k/51k = 3,31 V, 100 pF parallel zu 160k (Tabelle 1).
 - **STM32G474:** 5 × 100 nF an VDD, 4,7 µF Bulk (AN5093 Tabelle 9), VDDA 1 µF +
   100 nF, NRST 100 nF, BOOT0 10k nach GND.
 

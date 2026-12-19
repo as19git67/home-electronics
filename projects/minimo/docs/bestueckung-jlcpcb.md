@@ -6,7 +6,7 @@ erzeugt daraus die JLCPCB-Stückliste und die Bestückdaten. Gesucht am
 14.12.2026 über lcsc.com und jlcpcb.com. Lagerbestand und Basic/Extended
 ändern sich laufend: vor der Bestellung in der JLCPCB-Vorschau prüfen.
 
-Stand Hauptplatine: 258 von 272 Teilen mit LCSC-Nummer (L1, U1, U4, L3 geändert;
+Stand Hauptplatine: 255 von 272 Teilen mit LCSC-Nummer (F1, C1, C11 seit 19.12.2026 von Hand) (L1, U1, U4, L3 geändert;
 R28 und U8 am 18.12.2026, siehe unten). Alle Teile mit LCSC-Nummer sind
 auch für die Economic-Bestückung zugelassen.
 
@@ -22,6 +22,8 @@ auch für die Economic-Bestückung zugelassen.
 | J9 | Pi-Buchse 2x20 | von Hand gelötet |
 | J10, J11, J15 | Nav-Buchse (Molex), JST-Stecker | von Hand gelötet |
 | F2 | Polyfuse Bourns MF-NSMF050-2, 1206 | von Hand gelötet (DigiKey MF-NSMF050-2CT-ND) |
+| F1 | Sicherungshalter Keystone 3568 (THT) | von Hand gelötet, spart die Extended-Gebühr (DigiKey 36-3568-ND) |
+| C1, C11 | Elko 470 µF 35 V, 10 mm, RM 5 (THT) | von Hand gelötet, spart die Extended-Gebühr (Rubycon 35PX470MEFC10X12.5, DigiKey 1189-1280-ND) |
 | BZ1 | Magnetsummer 3,6 V, 12 × 9,5 mm, RM 7,6 | kein passender 3,6-V-Typ gefunden (nur 3 V/5 V) |
 
 DigiKey-Bestellnummern für alle selbst bestückten Teile: [bestellung-digikey.md](bestellung-digikey.md).
@@ -55,7 +57,6 @@ in `tools/make_board.py` (`FT_KORREKTUR`) und wird als unsichtbares Feld
 | --- | --- | --- |
 | Q1, Q3 | TO-252-2 (AOD4185, SQD50P06-15L) | 180° und 1,8 mm zu den Pins (der JLCPCB-Footprint hat kein Mittelpad) |
 | J12 | USB-C HRO TYPE-C-31-M-12 | 1,57 mm Versatz |
-| U14 | USBLC6-2SC6 | 90° |
 | R18 | LVK12 (4 Pads) | 90° |
 | U9–U13 | AH1806-W (SC-59) | 180° (Pin 2 = GND einzeln) |
 | C15, C31 | Elkos CP_Elec | 180° (hebt die 180° der Toolkit-Tabelle auf) |
@@ -92,6 +93,45 @@ Extended“ ist gebührenfrei. Umgestellt auf Basic oder Preferred:
 Übrig bleiben Teile ohne Basic-Gegenstück (ICs, E96-Widerstände, Induktivitäten,
 Elkos, Dioden mit besonderer Spannung). Das sind rund 34 Extended-Posten statt 51 (Stand vor den Handlötteilen).
 
+## Weitere Umstellung auf Basic/Preferred (19.12.2026)
+
+Abgleich aller LCSC-Nummern mit der JLCPCB-Teilesuche (Felder `componentLibraryType`
+und `preferredComponentFlag`). Vorher 35 gebührenpflichtige Extended-Sorten, jetzt 25 (Preferred Extended ist bei Economic gebührenfrei).
+Dazu sind Sicherungshalter F1 und die Elkos C1/C11 (Durchsteckteile) seit 19.12.2026
+Handlötteile (DigiKey), damit bleiben **23** Extended-Sorten.
+
+| Teil | vorher | jetzt | Auswirkung |
+| --- | --- | --- | --- |
+| 3,3-V-Teiler (R1/R2) | 196k C22930 / 62k | 160k C22813 (Preferred) / 51k C23196 (Basic) | 3,31 V statt 3,33 V |
+| 5-V-Teiler LMR33640 | 100k / 24,3k C23348 | 91k C23265 (Preferred) / 22k C31850 (Basic) | 5,14 V statt 5,12 V |
+| MP2759A ISET | 80,6k C228066 | 82k C23254 (Basic) | Ladestrom 1,17 A statt 1,19 A |
+| MP2759A ILIM | 88,7k C23258 | 91k C23265 (Preferred) | Eingangsstrom 0,88 A statt 0,90 A |
+| MP2759A VLIM | 187k C165762 / 10k | 68k C23231 / 3,6k C22980 (Basic) | 23,9 V statt 23,6 V (Grenze 23,15 V), Teiler zieht 0,4 mA aus der Station |
+| SD_MODE MAX98357A | 634k C2090654 | 680k C25822 (Preferred) | 0,42 V statt 0,45 V, Fenster (L+R)/2 0,16–0,77 V |
+| Pull-up Power-Taster | 3,3k 1206 C26032 | 4,7k 1206 C17936 (Basic) | Ruhe 0,96·VBAT, gedrückt 0,06·VBAT, nur noch 94 mW beim Drücken |
+| TVS am Akku | SMBJ22A C224015 | SMBJ22CA C19077577 (Preferred) | bidirektional, gleiche Spannungen; sitzt hinter dem Verpolschutz |
+| Ferrit VDDA | BLM18PG221SN1 C80165 | BLM18PG121SN1D C14709 (Basic) | 120 Ω statt 220 Ω bei 100 MHz, 2 A |
+| USB-ESD U14 | USBLC6-2SC6 C7519 | SRV05-4 C7420376 (Preferred) | gleiche Pinlage (Pin 1/6 D+, 3/4 D−, 2 GND, 5 VBUS), 1 pF |
+
+**Vor der Bestellung prüfen:** Drehung von U14 (SRV05-4) in der JLCPCB-Vorschau. Der
+USBLC6 brauchte 90° Korrektur, für den SRV05-4 ist keine eingetragen (wie beim
+INA181 im gleichen Gehäuse). Pin 1 muss am Punkt des Footprints liegen; GND (Pin 2)
+und VBUS (Pin 5) dürfen nicht vertauscht sein.
+
+### Bleiben Extended (kein gleichwertiges Basic/Preferred-Teil)
+
+| Teil | Grund |
+| --- | --- |
+| STM32G474, DRV8316CT, MP2759A, LMR33640, AP63200, LSM6DSV, MAX98357A, INA181A3 | ICs, im Pool gibt es keine Alternative mit gleicher Funktion |
+| AH1806-W (U9–U13) | kein Hall-Schalter im Basic/Preferred-Pool |
+| AOD4185, SQD50P06-15L | keine P-FETs in TO-252 im Pool (nur SOT-23 bis 5 A) |
+| CELL 165k, VB 64,9k | Fenster 160–170k bzw. 60–70k: E24-Werte (160k, 68k) lägen am Rand; VB wie beschlossen |
+| LVK12 20 mΩ, PA2512 5 mΩ | Messwiderstände, kein Basic-Shunt |
+| 22 µF 10 V 0603 (Hall-Buck der DRV8316) | Basic gibt es nur mit 6,3 V (bei 5 V zu wenig Kapazität) oder in 0805/1206 (anderer Footprint, Neuroute) |
+| Elkos 47 µF, 220 µF (SMD) | keine Elkos im Pool |
+| Drosseln 47 µH, 10 µH, 6,8 µH, 3,3 µH | keine Leistungsdrosseln im Pool |
+| USB-C | keine Steckverbinder im Pool |
+
 ## Layout um U1 (AP63200)
 
 Teile um U1 nach Datenblatt Abb. 25 (`REL_U3V3` in `make_board.py`): C2 (100 pF)
@@ -118,7 +158,8 @@ Platine (Position, Netze und Felder bleiben), z. B. für C24 auf 0805.
 - 1 µF 16 V (C31, C46, C61) und 1 µF 10 V X7R (C33, C48, C63): CL10A105KB8NNNC (C15849, 50 V X5R, Basic) statt CL10B105KO8NNNC (Extended).
 - 22 µF 16 V 1206 (C26–C29): CL31A226KAHNNNE (C12891, 25 V X5R, Basic).
 - 220 µF Elko C30: RVT1C221M0607 (C3342, 16 V statt 10 V, 6,3 × 7,7 mm), weil C59929 nicht lieferbar war.
-- 470 µF 35 V (C1, C11): JIERR ERG35V470M10X13, 10 × 13 mm. Höhe unter der
+- 470 µF 35 V (C1, C11): seit 19.12.2026 von Hand gelötet, Rubycon
+  35PX470MEFC10X12.5 (10 × 12,5 mm, max. 14 mm über Platine). Höhe unter der
   Schale prüfen.
 - Pi-Buchse J9: 2x20-Buchsenleiste 2,54 mm, BOOMELE 2.54-2*20P (C5124634, 8,5 mm hoch; C50982 war nicht lieferbar).
 - U2 MP2759A: C3682898 ist **MP2759AGQ-0000-Z**, die gewünschte OTP-Variante

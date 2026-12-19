@@ -157,8 +157,10 @@ def power_input(vbat, gnd, bat_id, bat_ntc):
     r_g = res("r_rev_gate", "10k")
     r_g[1, 2] += gate, gnd
 
-    # TVS: Sperrspannung 22 V (> 21 V Ladeschluss), Klemmung < 40 V (DRV8316 abs. max.)
-    tvs = Part("Device", "D_TVS", tag="tvs", value="SMBJ22A",
+    # TVS: Sperrspannung 22 V (> 21 V Ladeschluss), Klemmung < 40 V (DRV8316 abs. max.).
+    # Bidirektional (SMBJ22CA, Preferred bei JLCPCB): sitzt hinter dem Verpolschutz,
+    # VBAT wird nie negativ, die Kennwerte in Sperrrichtung sind gleich wie beim SMBJ22A.
+    tvs = Part("Device", "D_TVS", tag="tvs", value="SMBJ22CA",
                footprint="Diode_SMD:D_SMB")
     tvs[1, 2] += vbat, gnd
     elko = Part("Device", "C_Polarized", tag="c_bulk", value="470uF 35V",
@@ -179,9 +181,10 @@ def logic_supply(vbat, v3v3, gnd, en=None):
     u["BST"] += bst
     fb = Net("BUCK3V3_FB")
     u["FB"] += fb
-    # Datenblatt DS41326 (AP63200, 500 kHz): Vout = 0,8 V x (1 + R1/R2) = 3,33 V
-    res("r_3v3_fb1", "196k")[1, 2] += v3v3, fb
-    res("r_3v3_fb2", "62k")[1, 2] += fb, gnd
+    # Datenblatt DS41326 (AP63200, 500 kHz): Vout = 0,8 V x (1 + R1/R2) = 3,31 V
+    # (160k Preferred, 51k Basic bei JLCPCB; früher 196k/62k)
+    res("r_3v3_fb1", "160k")[1, 2] += v3v3, fb
+    res("r_3v3_fb2", "51k")[1, 2] += fb, gnd
     cap("c_3v3_ff", "100pF")[1, 2] += v3v3, fb         # C4 laut Datenblatt-Beispiel
     cap("c_3v3_in", "10uF 50V", FP_C1210)[1, 2] += vbat, gnd
     cap("c_3v3_in_hf", "100nF 50V")[1, 2] += vbat, gnd

@@ -11,16 +11,17 @@ laufenden Pi gemeldet werden muss: Not-Aus, Fehler beim Start, Pi abgestürzt.
 | U (u_amp) | MAX98357AETE+ (TQFN-16 3x3) | I2S-DAC mit Class-D-Verstärker, filterlos |
 | J (j_spk) | JST PH 2-polig stehend | Lautsprecher 4–8 Ω |
 | r_pi_12/35/40 | 33 Ω | Serienwiderstände BCLK, LRCLK, DIN am Pi |
-| r_amp_sd | 634k 1 % | Pi-GPIO16 → SD_MODE |
+| r_amp_sd | 680k 1 % | Pi-GPIO16 → SD_MODE |
 | r_amp_gain | 0 Ω | GAIN_SLOT an GND = 12 dB |
 | c_amp_vdd, c_amp_hf | 10 µF, 100 nF | Abblockung an VDD |
 
 - Versorgung aus der 5-V-Schiene des Pi (LMR33640, 4 A). Schaltet der
   Mikrocontroller die Pi-Versorgung ab, ist auch der Verstärker aus.
-- **SD_MODE:** Pi-GPIO16 High über 634k gegen den internen 100k-Pull-down
-  ergibt etwa 0,45 V, das ist der Modus „(L+R)/2“ (Mono-Mischung). GPIO16 Low,
+- **SD_MODE:** Pi-GPIO16 High über 680k gegen den internen 100k-Pull-down
+  ergibt etwa 0,42 V, das ist der Modus „(L+R)/2“ (Mono-Mischung). GPIO16 Low,
   Pi aus oder Pi im Start: Verstärker abgeschaltet, kein Rauschen, kein
-  Knacken. Rechnung laut Datenblatt: R_LARGE = 222,2 × 3,3 V − 100 = 634k.
+  Knacken. Rechnung laut Datenblatt: R_LARGE = 222,2 × 3,3 V − 100 = 634k; bestückt ist
+  der nächste Preferred-Wert bei JLCPCB, 680k (Fenster (L+R)/2: 0,16–0,77 V).
 - **Verstärkung:** 0 Ω an GND = 12 dB. Ohne Widerstand 9 dB, 100k gegen GND
   15 dB.
 - Leistung laut Datenblatt bei 5 V: 3,2 W an 4 Ω, 1,8 W an 8 Ω (10 % THD).
@@ -38,7 +39,7 @@ laufenden Pi gemeldet werden muss: Not-Aus, Fehler beim Start, Pi abgestürzt.
 | 12 | GPIO18 | PCM_CLK (BCLK), 33 Ω |
 | 35 | GPIO19 | PCM_FS (LRCLK), 33 Ω |
 | 40 | GPIO21 | PCM_DOUT (DIN), 33 Ω |
-| 36 | GPIO16 | Verstärker ein (SD_MODE über 634k) |
+| 36 | GPIO16 | Verstärker ein (SD_MODE über 680k) |
 
 Die Pins waren bisher frei. Pi 4 und Pi 5 haben I2S auf denselben Pins.
 

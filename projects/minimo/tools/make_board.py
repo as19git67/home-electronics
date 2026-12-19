@@ -237,7 +237,7 @@ NEAR += [(t, "mcu") for t in ("c_vdd1", "c_vdd2", "c_vdd3", "c_vdd4", "c_vdd5", 
 for _n in (1, 2, 3):
     NEAR += [(f"m{_n}_c_vm_hf{i}", f"m{_n}_drv", 1.0) for i in (2, 3)]
 # Nach dem Packen der Gruppen: Abblockkondensatoren an ihre IC, deren Lage erst
-# die Gruppe festlegt (INA181, USBLC6)
+# die Gruppe festlegt (INA181, SRV05-4)
 NEAR_LATE = [("c_ibat", "u_ibat"), ("r_ibat_f", "u_ibat"), ("c_ibat_f", "r_ibat_f"),
              ("c_usb_vbus", "u_usb_esd")]
 if not DRV_BLOCK:
@@ -359,7 +359,6 @@ FT_KORREKTUR = {
     "q_rev": (180, "-1.8,0"),       # TO-252-2 (AOD4185): Anker an der Lasche
     "q_dock": (180, "-1.8,0"),      # TO-252-2 (SQD50P06-15L)
     "j_usb": (None, "0,1.57"),      # USB-C HRO TYPE-C-31-M-12
-    "u_usb_esd": (90, None),        # USBLC6-2SC6, SOT-23-6
     "chg_r_sns": (90, None),        # LVK12 (4 Pads)
     "u_hall_*": (180, None),        # AH1806-W, SC-59 (Pin 2 = GND einzeln)
     # Elkos CP_Elec (C182280, C3342): heben die 180° der FT-Tabelle für CP_Elec auf
