@@ -181,9 +181,9 @@ näher am Treiber legen.
   |---|---|---|
   | Zellen | CELL 165k | 5S |
   | Ladeschluss | VB 64,9k (OTP Standard 4,15 V) | 20,75 V |
-  | Ladestrom | ISET 80,6k, RSNS 20 mΩ | 1,19 A |
-  | Eingangsstrom | ILIM 88,7k | 0,90 A (Netzteil 28 V / 1 A) |
-  | Eingangsspannung halten | VLIM 187k / 10k | 23,6 V (über 20,75 V + 2,4 V Reserve) |
+  | Ladestrom | ISET 82k, RSNS 20 mΩ | 1,17 A |
+  | Eingangsstrom | ILIM 91k | 0,88 A (Netzteil 28 V / 1 A) |
+  | Eingangsspannung halten | VLIM 68k / 3,6k | 23,9 V (über 20,75 V + 2,4 V Reserve) |
   Der Eingangsstrom begrenzt: bei 28 V × 1 A kommen am Akku (20 V) rund
   1,2 A an, abzüglich der Systemlast (Pi, STM32).
 - **System bleibt am Akku.** Der Lader speist VBAT; sein RSNS misst Akku- und
@@ -213,7 +213,7 @@ näher am Treiber legen.
 - [x] Courtyard U9/J10: erledigt, J10 ist jetzt stehend und sitzt neben U9
 - [ ] Firmware: Pinbelegung nach [pinbelegung-mp2759.md](pinbelegung-mp2759.md)
 - [ ] Station unter Last messen: Bei vollem Akku braucht der Lader 23,3–24,0 V
-      an den Kontakten (VLIM hält 23,6 V).
+      an den Kontakten (VLIM hält 23,9 V).
 - [ ] Ausgabe mit 4,15 V/Zelle hängt an der OTP-Variante (Standard 4,15 V,
       sonst 4,1 V) – beim Bestellen die Endung prüfen.
 - [x] Entscheidung BQ25756 oder MP2759A: MP2759A, BQ25756-Platine gelöscht.

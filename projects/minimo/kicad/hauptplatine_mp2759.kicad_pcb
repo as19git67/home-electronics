@@ -9930,7 +9930,7 @@
 				)
 			)
 		)
-		(property "Value" "196k"
+		(property "Value" "160k"
 			(at 0 1.43 90)
 			(layer "F.Fab")
 			(uuid "8bbcd692-368f-402b-88bd-df6650f14384")
@@ -9975,7 +9975,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C22930"
+		(property "LCSC" "C22813"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -18419,7 +18419,7 @@
 				)
 			)
 		)
-		(property "Value" "SMBJ22A"
+		(property "Value" "SMBJ22CA"
 			(at 0 3.1 0)
 			(layer "F.Fab")
 			(uuid "721f06f1-51f9-47c2-bf63-615aefb4c43e")
@@ -18456,7 +18456,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C224015"
+		(property "LCSC" "C19077577"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -25661,7 +25661,7 @@
 				)
 			)
 		)
-		(property "Value" "BLM18PG221SN1 (220R, 1,4 A)"
+		(property "Value" "BLM18PG121SN1 (120R, 2 A)"
 			(at 0 1.43 90)
 			(layer "F.Fab")
 			(uuid "cfb47722-a255-41c8-9812-38cd68188292")
@@ -25706,7 +25706,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C80165"
+		(property "LCSC" "C14709"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -28199,7 +28199,7 @@
 				)
 			)
 		)
-		(property "Value" "62k"
+		(property "Value" "51k"
 			(at 0 1.43 180)
 			(layer "F.Fab")
 			(uuid "38d87cf8-d56f-46ed-ab44-4819dc7baf81")
@@ -28244,7 +28244,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23221"
+		(property "LCSC" "C23196"
 			(at 0 0 180)
 			(layer "F.SilkS")
 			(hide yes)
@@ -31826,7 +31826,7 @@
 				)
 			)
 		)
-		(property "Value" "634k 1%"
+		(property "Value" "680k 1%"
 			(at 0 1.43 90)
 			(layer "F.Fab")
 			(uuid "3df437b8-a1d8-41c9-877f-e61c1586414d")
@@ -31871,7 +31871,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2090654"
+		(property "LCSC" "C25822"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -32934,7 +32934,7 @@
 				)
 			)
 		)
-		(property "Value" "3.3k 1/4W"
+		(property "Value" "4.7k 1/4W"
 			(at 0 1.83 0)
 			(layer "F.Fab")
 			(uuid "6c63dae5-88fd-4fcb-9375-75cb969065a2")
@@ -32979,7 +32979,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C26032"
+		(property "LCSC" "C17936"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -34206,7 +34206,7 @@
 				)
 			)
 		)
-		(property "Value" "24.3k"
+		(property "Value" "22k"
 			(at 0 1.43 270)
 			(layer "F.Fab")
 			(uuid "83f27b81-e026-4d28-9558-cb1cead958f5")
@@ -34251,7 +34251,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23348"
+		(property "LCSC" "C31850"
 			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
@@ -38615,7 +38615,7 @@
 				)
 			)
 		)
-		(property "Value" "100k"
+		(property "Value" "91k"
 			(at 0 1.43 180)
 			(layer "F.Fab")
 			(uuid "c389b512-f3fe-4af4-b1d8-bf0a4c1b1103")
@@ -38660,7 +38660,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25803"
+		(property "LCSC" "C23265"
 			(at 0 0 180)
 			(layer "F.SilkS")
 			(hide yes)
@@ -39180,7 +39180,7 @@
 				)
 			)
 		)
-		(property "Value" "187k"
+		(property "Value" "68k"
 			(at 0 1.43 90)
 			(layer "F.Fab")
 			(uuid "45b4b160-3677-4638-9d93-11fde17f9eef")
@@ -39225,7 +39225,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C165762"
+		(property "LCSC" "C23231"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -45226,7 +45226,7 @@
 				)
 			)
 		)
-		(property "Value" "80.6k"
+		(property "Value" "82k"
 			(at 0 1.43 270)
 			(layer "F.Fab")
 			(uuid "cf419af4-2c37-41c6-b23b-b0f72accdb8f")
@@ -45271,7 +45271,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C228066"
+		(property "LCSC" "C23254"
 			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
@@ -50822,7 +50822,7 @@
 				)
 			)
 		)
-		(property "Value" "USBLC6-2SC6"
+		(property "Value" "SRV05-4"
 			(at 0 2.4 0)
 			(layer "F.Fab")
 			(uuid "fccafed8-7e58-4bd9-ae0c-7ace69dfde82")
@@ -50867,23 +50867,11 @@
 				)
 			)
 		)
-		(property "LCSC" "C7519"
+		(property "LCSC" "C7420376"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "cbeecefa-5cb4-423c-97d6-1dffb3656a77")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "FT Rotation Offset" "90"
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "1cdbcef0-f9d7-4d23-ad22-142f5980aa83")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -52515,7 +52503,7 @@
 				)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "3.6k"
 			(at 0 1.43 0)
 			(layer "F.Fab")
 			(uuid "1989abcf-63ff-497b-b6d9-6420e2d83ae3")
@@ -52560,7 +52548,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25804"
+		(property "LCSC" "C22980"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -54329,7 +54317,7 @@
 				)
 			)
 		)
-		(property "Value" "88.7k"
+		(property "Value" "91k"
 			(at 0 1.43 90)
 			(layer "F.Fab")
 			(uuid "517a47c0-3819-4ebc-a13f-34e3b40e6b51")
@@ -54374,7 +54362,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23258"
+		(property "LCSC" "C23265"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)

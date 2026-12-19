@@ -111,7 +111,7 @@ gesteckt wird. Das Layout-Skript prüft die Lage geometrisch. (Bis
 | 31 | GPIO6 | `gpio-shutdown`: STM32 fordert Herunterfahren an | PD15, 1k |
 | 37 | GPIO26 | `gpio-poweroff`: Pi ist heruntergefahren | PD9, 1k |
 | 12 / 35 / 40 | GPIO18 / 19 / 21 | I2S BCLK / LRCLK / DOUT | MAX98357A, 33 Ω |
-| 36 | GPIO16 | Verstärker ein (`sdmode-pin=16`) | SD_MODE über 634k |
+| 36 | GPIO16 | Verstärker ein (`sdmode-pin=16`) | SD_MODE über 680k |
 
 Die 3,3 V des Pi (Pins 1, 17) bleiben offen. Die 1k-Serienwiderstände
 begrenzen den Strom, wenn eine Seite ohne Versorgung ist. SWD, NRST und BOOT0 (Pi treibt
@@ -134,7 +134,7 @@ am abgezogenen Kabel (13.12.2026, Pin 1 = von vorne oben gesehen links):
 | Pin | Folie | Platine |
 |---|---|---|
 | 1, 3 | gemeinsame Kathode der LEDs Kalender, OK, Home, Start; Innenkontakt Power (siehe unten) | GND |
-| 2, 4 | gemeinsamer Außenring aller Tasten (Kalender, Power, Home, Start, OK) | `PWR_RAW` (3,3k an VBAT) |
+| 2, 4 | gemeinsamer Außenring aller Tasten (Kalender, Power, Home, Start, OK) | `PWR_RAW` (4,7k an VBAT) |
 | 5 | LED Power Anode | 47 Ω → PD7 |
 | 6 | LED Power Kathode | GND |
 | 7 | Taster Start innen | 100k/22k → PD1 |
@@ -178,8 +178,8 @@ der Lasche, Steckseite 0,1 mm hinter der Kante; von der Kante aus gesehen liegt 
 
 ### Ein/Aus (Power-Taster mit Selbsthaltung)
 
-Schaltung: 3,3k (1206) von VBAT auf den Außenring (`PWR_BTN`, über 100 Ω von `PWR_RAW`):
-Ruhe ca. 0,97·VBAT (Folie ca. 100 kΩ), Power gedrückt ca. 0,08·VBAT. Der PNP (BC857, Emitter
+Schaltung: 4,7k (1206) von VBAT auf den Außenring (`PWR_BTN`, über 100 Ω von `PWR_RAW`):
+Ruhe ca. 0,96·VBAT (Folie ca. 100 kΩ), Power gedrückt ca. 0,06·VBAT. Der PNP (BC857, Emitter
 an VBAT) bekommt seinen Basisstrom über 10k und eine 8,2-V-Zenerdiode; er schaltet erst bei
 etwa 9 V Differenz zwischen VBAT und dem Außenring, also nur bei Power. Über eine BAT54 liegt
 dann EN des 3,3-V-Wandlers (AP63203) auf VBAT. Sobald der STM32 läuft, hält er EN über PD5
@@ -197,7 +197,7 @@ Masse direkt am Stecker auf `PWR_RAW`; die Entstörteile gehören unmittelbar an
 ### Folientastatur: übrige Tasten und LEDs
 
 Start, OK, Kalender und Home verbinden beim Drücken ihren Innenkontakt mit dem Außenring,
-der über 3,3k an VBAT liegt (15–21 V). Je Taste ein Teiler 100k/22k an einen
+der über 4,7k an VBAT liegt (15–21 V). Je Taste ein Teiler 100k/22k an einen
 5-V-toleranten STM32-Pin (PD1, PF0, PC14, PC15): 21 V → 3,8 V, 15 V → 2,7 V, 13 V → 2,3 V;
 ungedrückt 0 V über die 22k (hoch = gedrückt). Der Teiler belastet den Außenring nur mit
 122k, der Ein-Schalter reagiert nicht auf diese Tasten. PC14/PC15 (Backup-Domäne) dienen nur
@@ -237,7 +237,7 @@ zu sehen; das 2 × 8-Feld entspricht dem Kabelstecker der Tastatur.
   [sprachausgabe.md](sprachausgabe.md).
 - **USB-C** nur für die Entwicklung am Desktop (STM32 USB FS, Takt aus
   HSI48 mit CRS, kein Quarz). VBUS versorgt nichts, wird nur über 10k/20k
-  an PE8 erkannt. ESD USBLC6-2SC6. In der MP2759-Variante an der Schmalseite
+  an PE8 erkannt. ESD SRV05-4 (pinkompatibel zum USBLC6-2SC6). In der MP2759-Variante an der Schmalseite
   gegenüber der Lasche, damit sie im eingebauten Zustand erreichbar ist.
 - SWD-Stiftleiste, Erweiterungsleiste mit PA4 PA5 PC5 PC6 PC9,
   Status-LED an PF1.

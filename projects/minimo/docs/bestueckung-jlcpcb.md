@@ -55,7 +55,6 @@ in `tools/make_board.py` (`FT_KORREKTUR`) und wird als unsichtbares Feld
 | --- | --- | --- |
 | Q1, Q3 | TO-252-2 (AOD4185, SQD50P06-15L) | 180° und 1,8 mm zu den Pins (der JLCPCB-Footprint hat kein Mittelpad) |
 | J12 | USB-C HRO TYPE-C-31-M-12 | 1,57 mm Versatz |
-| U14 | USBLC6-2SC6 | 90° |
 | R18 | LVK12 (4 Pads) | 90° |
 | U9–U13 | AH1806-W (SC-59) | 180° (Pin 2 = GND einzeln) |
 | C15, C31 | Elkos CP_Elec | 180° (hebt die 180° der Toolkit-Tabelle auf) |
@@ -91,6 +90,43 @@ Extended“ ist gebührenfrei. Umgestellt auf Basic oder Preferred:
 
 Übrig bleiben Teile ohne Basic-Gegenstück (ICs, E96-Widerstände, Induktivitäten,
 Elkos, Dioden mit besonderer Spannung). Das sind rund 34 Extended-Posten statt 51 (Stand vor den Handlötteilen).
+
+## Weitere Umstellung auf Basic/Preferred (19.12.2026)
+
+Abgleich aller LCSC-Nummern mit der JLCPCB-Teilesuche (Felder `componentLibraryType`
+und `preferredComponentFlag`). Vorher 35 gebührenpflichtige Extended-Sorten, jetzt 25 (Preferred Extended ist bei Economic gebührenfrei).
+
+| Teil | vorher | jetzt | Auswirkung |
+| --- | --- | --- | --- |
+| 3,3-V-Teiler (R1/R2) | 196k C22930 / 62k | 160k C22813 (Preferred) / 51k C23196 (Basic) | 3,31 V statt 3,33 V |
+| 5-V-Teiler LMR33640 | 100k / 24,3k C23348 | 91k C23265 (Preferred) / 22k C31850 (Basic) | 5,14 V statt 5,12 V |
+| MP2759A ISET | 80,6k C228066 | 82k C23254 (Basic) | Ladestrom 1,17 A statt 1,19 A |
+| MP2759A ILIM | 88,7k C23258 | 91k C23265 (Preferred) | Eingangsstrom 0,88 A statt 0,90 A |
+| MP2759A VLIM | 187k C165762 / 10k | 68k C23231 / 3,6k C22980 (Basic) | 23,9 V statt 23,6 V (Grenze 23,15 V), Teiler zieht 0,4 mA aus der Station |
+| SD_MODE MAX98357A | 634k C2090654 | 680k C25822 (Preferred) | 0,42 V statt 0,45 V, Fenster (L+R)/2 0,16–0,77 V |
+| Pull-up Power-Taster | 3,3k 1206 C26032 | 4,7k 1206 C17936 (Basic) | Ruhe 0,96·VBAT, gedrückt 0,06·VBAT, nur noch 94 mW beim Drücken |
+| TVS am Akku | SMBJ22A C224015 | SMBJ22CA C19077577 (Preferred) | bidirektional, gleiche Spannungen; sitzt hinter dem Verpolschutz |
+| Ferrit VDDA | BLM18PG221SN1 C80165 | BLM18PG121SN1D C14709 (Basic) | 120 Ω statt 220 Ω bei 100 MHz, 2 A |
+| USB-ESD U14 | USBLC6-2SC6 C7519 | SRV05-4 C7420376 (Preferred) | gleiche Pinlage (Pin 1/6 D+, 3/4 D−, 2 GND, 5 VBUS), 1 pF |
+
+**Vor der Bestellung prüfen:** Drehung von U14 (SRV05-4) in der JLCPCB-Vorschau. Der
+USBLC6 brauchte 90° Korrektur, für den SRV05-4 ist keine eingetragen (wie beim
+INA181 im gleichen Gehäuse). Pin 1 muss am Punkt des Footprints liegen; GND (Pin 2)
+und VBUS (Pin 5) dürfen nicht vertauscht sein.
+
+### Bleiben Extended (kein gleichwertiges Basic/Preferred-Teil)
+
+| Teil | Grund |
+| --- | --- |
+| STM32G474, DRV8316CT, MP2759A, LMR33640, AP63200, LSM6DSV, MAX98357A, INA181A3 | ICs, im Pool gibt es keine Alternative mit gleicher Funktion |
+| AH1806-W (U9–U13) | kein Hall-Schalter im Basic/Preferred-Pool |
+| AOD4185, SQD50P06-15L | keine P-FETs in TO-252 im Pool (nur SOT-23 bis 5 A) |
+| CELL 165k, VB 64,9k | Fenster 160–170k bzw. 60–70k: E24-Werte (160k, 68k) lägen am Rand; VB wie beschlossen |
+| LVK12 20 mΩ, PA2512 5 mΩ | Messwiderstände, kein Basic-Shunt |
+| 22 µF 10 V 0603 (Hall-Buck der DRV8316) | Basic gibt es nur mit 6,3 V (bei 5 V zu wenig Kapazität) oder in 0805/1206 (anderer Footprint, Neuroute) |
+| Elkos 47 µF, 220 µF, 470 µF | keine Elkos im Pool |
+| Drosseln 47 µH, 10 µH, 6,8 µH, 3,3 µH | keine Leistungsdrosseln im Pool |
+| USB-C, Sicherungshalter 3568 | keine Steckverbinder/Halter im Pool; der THT-Halter (und der THT-Elko 470 µF) ließen sich wie die Buchsen von Hand löten |
 
 ## Layout um U1 (AP63200)
 
