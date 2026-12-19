@@ -16,6 +16,7 @@ Preise ändern sich: vor der Bestellung im Warenkorb prüfen.
 | J6 | Mini-Fit Jr. 2x5 stehend (Mähmotor) | Molex 0039281103 | WM3804-ND | 3 |
 | J2 | Folienbuchse 16-pol. 1,0 mm, liegend THT | Molex 0528071610 | WM11039-ND | 3 |
 | F1 | Sicherungshalter Mini-Flachsicherung (ATM) | Keystone 3568 | 36-3568-ND | 3 |
+| C1, C11 | Elko 470 µF 35 V, 10 × 12,5 mm, RM 5 mm, 105 °C/2000 h | Rubycon 35PX470MEFC10X12.5 | 1189-1280-ND | 5 |
 | (F1) | Mini-Flachsicherung 10 A, 32 V | Littelfuse 0297010.WXNV | F991-ND | 5 |
 | J5, J13, J14 | Stiftleiste 1x40, 2,54 mm, zum Abbrechen (1x2 + 1x5 + 1x7 je Platine) | Sullins PRPC040SAAN-RC | S1011EC-40-ND | 2 |
 | BZ1 | Magnetsummer 12 mm, 3,5 V (3–5 V), fremderregt | Same Sky CEM-1203(42) | 102-1153-ND | 3 |
@@ -42,6 +43,10 @@ Crimpkontakte fürs Verbindungskabel stehen in
 - **BZ1:** Rastermaß der Pins (Footprint RM 7,6 mm) und Polung im Datenblatt
   der CEM-1203(42) vor dem Bestellen prüfen. Höhe 9,0 mm statt 9,5 mm ist
   unkritisch.
-- **F1** (Keystone 3568) war bei JLCPCB nicht auf Lager und steht deshalb oben.
+- **F1** (Keystone 3568) und **C1, C11** (470 µF) sind Durchsteckteile und werden
+  seit 19.12.2026 von Hand gelötet, damit fällt bei JLCPCB die Extended-Gebühr weg.
+  C1/C11: Höhe max. 14 mm über der Platine (vorher JIERR 10 × 13 mm), unter der
+  Schale prüfen. Rippelstrom 630 mA bei 10 kHz; die Keramik an den Treibern
+  nimmt den hochfrequenten Anteil.
   L1 und L3 bestückt JLCPCB seit der Umstellung von U1/U4 auf lieferbare
   Teile (siehe bestueckung-jlcpcb.md).

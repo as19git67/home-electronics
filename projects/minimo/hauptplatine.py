@@ -859,7 +859,6 @@ LCSC = {
     ("10uF 50V", "Capacitor_SMD:C_1210_3225Metric"): "C13585",  # 1206-Teil (X5R, Basic) auf 1210-Pads
     ("47uF 50V", "Capacitor_SMD:CP_Elec_6.3x7.7"): "C182280",
     ("220uF 10V", "Capacitor_SMD:CP_Elec_6.3x7.7"): "C3342",
-    ("470uF 35V", "Capacitor_THT:CP_Radial_D10.0mm_P5.00mm"): "C47344180",  # 10x13 mm
     # Halbleiter
     ("STM32G474VET6", "Package_QFP:LQFP-100_14x14mm_P0.5mm"): "C431632",
     ("DRV8316CTRGFR", "esp-hardware:Texas_RGF0040E_VQFN-40-1EP_5x7mm_P0.5mm_EP3.52x5.52mm"): "C6602057",
@@ -887,11 +886,11 @@ LCSC = {
     ("10uH Isat>5A", FP_L_7028): "C2687402",                  # SRP7028A-100M
     ("3.3uH Isat>=6A", FP_L_7028): "C913186",                 # SRP7028A-3R3M
     ("6.8uH Isat>=2.7A", "Inductor_SMD:L_Taiyo-Yuden_NR-50xx"): "C7427137",  # ANR5040T6R8M 5x5
-    ("10A Mini-Flachsicherung", "Fuse:Fuseholder_Blade_Mini_Keystone_3568"): "C5249699",
     # Steckverbinder
     ("USB-C", "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12"): "C165948",
     # Steckverbinder mit Durchsteckpins (Molex, JST, Stift- und Buchsenleisten,
-    # J9-J11, J15) und die Sicherung F2 (Polyfuse 0,5 A, Bourns MF-NSMF050-2,
+    # J9-J11, J15), die übrigen Durchsteckteile (Sicherungshalter F1 Keystone 3568,
+    # Elkos 470 uF C1/C11, siehe docs/bestellung-digikey.md) und die Sicherung F2 (Polyfuse 0,5 A, Bourns MF-NSMF050-2,
     # DigiKey MF-NSMF050-2CT-ND) werden von Hand gelötet: keine LCSC-Nummer
 }
 

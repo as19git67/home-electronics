@@ -2218,18 +2218,6 @@
 				)
 			)
 		)
-		(property "LCSC" "C47344180"
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "8172a31e-a7a6-41d0-a6d4-e7d475f7fb76")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
 		(path "/7acbd67c-451b-5f9d-abab-8269b9314fdc")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -13149,18 +13137,6 @@
 			(effects
 				(font
 					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "LCSC" "C47344180"
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "da589c73-6c8b-4300-9512-9e2127d22c6b")
-			(effects
-				(font
-					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)
@@ -30071,18 +30047,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "92e30f54-5c08-4a27-a4ae-b94e47e2e758")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "LCSC" "C5249699"
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "11c2343d-7c69-43f5-8833-68a3535037a6")
 			(effects
 				(font
 					(size 1.27 1.27)
