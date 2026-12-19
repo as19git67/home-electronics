@@ -2,30 +2,31 @@
 
 Alles, was bei der JLCPCB-Bestellung nicht bestückt wird (siehe
 [bestueckung-jlcpcb.md](bestueckung-jlcpcb.md)), mit DigiKey-Bestellnummer.
-Mengen für **2 Hauptplatinen und 2 Nav-Platinen**, mit kleiner Reserve.
+Mengen für **3 Hauptplatinen und 3 Nav-Platinen**, mit kleiner Reserve
+(Spalte „je Platine“ × 3, plus Reserve).
 Nummern geprüft am 14.12.2026 auf den DigiKey-Produktseiten (die Nummern sind
 in allen DigiKey-Ländershops gleich, also auch auf digikey.de). Bestand und
 Preise ändern sich: vor der Bestellung im Warenkorb prüfen.
 
 ## Hauptplatine
 
-| Ref | Teil | Hersteller-Nr. | DigiKey-Nr. | Menge |
-| --- | --- | --- | --- | --- |
-| J1 | Mini-Fit Jr. 2x2 stehend (Akku) | Molex 0039281043 | WM3801-ND | 3 |
-| J7, J8 | Mini-Fit Jr. 2x4 stehend (Räder) | Molex 0039281083 | WM3803-ND | 5 |
-| J6 | Mini-Fit Jr. 2x5 stehend (Mähmotor) | Molex 0039281103 | WM3804-ND | 3 |
-| J2 | Folienbuchse 16-pol. 1,0 mm, liegend THT | Molex 0528071610 | WM11039-ND | 3 |
-| F1 | Sicherungshalter Mini-Flachsicherung (ATM) | Keystone 3568 | 36-3568-ND | 3 |
-| C1, C12 | Elko 470 µF 35 V, 10 × 12,5 mm, RM 5 mm, 105 °C/2000 h | Rubycon 35PX470MEFC10X12.5 | 1189-1280-ND | 5 |
-| (F1) | Mini-Flachsicherung 10 A, 32 V | Littelfuse 0297010.WXNV | F991-ND | 5 |
-| J5, J13, J14 | Stiftleiste 1x40, 2,54 mm, zum Abbrechen (1x2 + 1x5 + 1x7 je Platine) | Sullins PRPC040SAAN-RC | S1011EC-40-ND | 2 |
-| BZ1 | Magnetsummer 12 mm, 3,5 V (3–5 V), fremderregt | Same Sky CEM-1203(42) | 102-1153-ND | 3 |
-| J9 | Buchsenleiste 2x20, 2,54 mm, 8,5 mm hoch (Pi) | Sullins PPPC202LFBN-RC | S7123-ND | 3 |
-| J10 | Micro-Fit 3.0 2x2 stehend, Zinn (Nav-Kabel) | Molex 0430450412 | WM1790-ND | 3 |
-| J15 | JST PH 1x2 stehend (Lautsprecher) | JST B2B-PH-K-S(LF)(SN) | 455-1704-ND | 3 |
-| F2 | Polyfuse 0,5 A, 1206 (Nav-Versorgung) | Bourns MF-NSMF050-2 | MF-NSMF050-2CT-ND | 5 |
-| (J15) | Kabelgehäuse JST PH 1x2 (Lautsprecherkabel) | JST PHR-2 | 455-1165-ND | 3 |
-| (J15) | Crimpkontakte JST PH, 24–30 AWG | JST SPH-002T-P0.5S | 455-1127-1-ND | 10 |
+| Ref | Teil | Hersteller-Nr. | DigiKey-Nr. | je Platine | Menge |
+| --- | --- | --- | --- | --- | --- |
+| J1 | Mini-Fit Jr. 2x2 stehend (Akku) | Molex 0039281043 | WM3801-ND | 1 | 4 |
+| J7, J8 | Mini-Fit Jr. 2x4 stehend (Räder) | Molex 0039281083 | WM3803-ND | 2 | 7 |
+| J6 | Mini-Fit Jr. 2x5 stehend (Mähmotor) | Molex 0039281103 | WM3804-ND | 1 | 4 |
+| J2 | Folienbuchse 16-pol. 1,0 mm, liegend THT | Molex 0528071610 | WM11039-ND | 1 | 4 |
+| F1 | Sicherungshalter Mini-Flachsicherung (ATM) | Keystone 3568 | 36-3568-ND | 1 | 4 |
+| C1, C12 | Elko 470 µF 35 V, 10 × 12,5 mm, RM 5 mm, 105 °C/2000 h | Rubycon 35PX470MEFC10X12.5 | 1189-1280-ND | 2 | 7 |
+| (F1) | Mini-Flachsicherung 10 A, 32 V | Littelfuse 0297010.WXNV | F991-ND | 1 | 6 |
+| J5, J13, J14 | Stiftleiste 1x40, 2,54 mm, zum Abbrechen (1x2 + 1x5 + 1x7 je Platine) | Sullins PRPC040SAAN-RC | S1011EC-40-ND | 14 Pins | 2 |
+| BZ1 | Magnetsummer 12 mm, 3,5 V (3–5 V), fremderregt | Same Sky CEM-1203(42) | 102-1153-ND | 1 | 4 |
+| J9 | Buchsenleiste 2x20, 2,54 mm, 8,5 mm hoch (Pi) | Sullins PPPC202LFBN-RC | S7123-ND | 1 | 4 |
+| J10 | Micro-Fit 3.0 2x2 stehend, Zinn (Nav-Kabel) | Molex 0430450412 | WM1790-ND | 1 | 4 |
+| J15 | JST PH 1x2 stehend (Lautsprecher) | JST B2B-PH-K-S(LF)(SN) | 455-1704-ND | 1 | 4 |
+| F2 | Polyfuse 0,5 A, 1206 (Nav-Versorgung) | Bourns MF-NSMF050-2 | MF-NSMF050-2CT-ND | 1 | 5 |
+| (J15) | Kabelgehäuse JST PH 1x2 (Lautsprecherkabel) | JST PHR-2 | 455-1165-ND | 1 | 4 |
+| (J15) | Crimpkontakte JST PH, 24–30 AWG | JST SPH-002T-P0.5S | 455-1127-1-ND | 2 | 10 |
 
 J11 (Regensensor) bleibt unbestückt, der minimo hat keinen Regensensor. Wer ihn
 doch nutzt: wie J15 (455-1704-ND).
@@ -37,9 +38,9 @@ des Mähers. J3/J4 (Ladekontakte) und JP1–JP3 sind nur Kupfer.
 
 ## Nav-Platine
 
-| Ref | Teil | Hersteller-Nr. | DigiKey-Nr. | Menge |
-| --- | --- | --- | --- | --- |
-| BT1 | Pufferzelle 3 V, 5,5 mAh, aufladbar, Lötfahnen | Seiko MS621FE-FL11E | 728-1057-ND | 3 |
+| Ref | Teil | Hersteller-Nr. | DigiKey-Nr. | je Platine | Menge |
+| --- | --- | --- | --- | --- | --- |
+| BT1 | Pufferzelle 3 V, 5,5 mAh, aufladbar, Lötfahnen | Seiko MS621FE-FL11E | 728-1057-ND | 1 | 4 |
 
 U1 (ZED-F9P-04B) bestückt JLCPCB (C5120257, am 14.12.2026 783 Stück auf Lager);
 nur falls nicht: DigiKey 672-ZED-F9P-04BCT-ND. J1 der Nav-Platine
