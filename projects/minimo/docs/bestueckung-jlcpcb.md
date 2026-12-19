@@ -6,7 +6,7 @@ erzeugt daraus die JLCPCB-Stückliste und die Bestückdaten. Gesucht am
 14.12.2026 über lcsc.com und jlcpcb.com. Lagerbestand und Basic/Extended
 ändern sich laufend: vor der Bestellung in der JLCPCB-Vorschau prüfen.
 
-Stand Hauptplatine: 255 von 272 Teilen mit LCSC-Nummer (F1, C1, C11 seit 19.12.2026 von Hand) (L1, U1, U4, L3 geändert;
+Stand Hauptplatine: 255 von 272 Teilen mit LCSC-Nummer (F1, C1, C12 seit 19.12.2026 von Hand) (L1, U1, U4, L3 geändert;
 R28 und U8 am 18.12.2026, siehe unten). Alle Teile mit LCSC-Nummer sind
 auch für die Economic-Bestückung zugelassen.
 
@@ -23,7 +23,7 @@ auch für die Economic-Bestückung zugelassen.
 | J10, J11, J15 | Nav-Buchse (Molex), JST-Stecker | von Hand gelötet |
 | F2 | Polyfuse Bourns MF-NSMF050-2, 1206 | von Hand gelötet (DigiKey MF-NSMF050-2CT-ND) |
 | F1 | Sicherungshalter Keystone 3568 (THT) | von Hand gelötet, spart die Extended-Gebühr (DigiKey 36-3568-ND) |
-| C1, C11 | Elko 470 µF 35 V, 10 mm, RM 5 (THT) | von Hand gelötet, spart die Extended-Gebühr (Rubycon 35PX470MEFC10X12.5, DigiKey 1189-1280-ND) |
+| C1, C12 | Elko 470 µF 35 V, 10 mm, RM 5 (THT) | von Hand gelötet, spart die Extended-Gebühr (Rubycon 35PX470MEFC10X12.5, DigiKey 1189-1280-ND) |
 | BZ1 | Magnetsummer 3,6 V, 12 × 9,5 mm, RM 7,6 | kein passender 3,6-V-Typ gefunden (nur 3 V/5 V) |
 
 DigiKey-Bestellnummern für alle selbst bestückten Teile: [bestellung-digikey.md](bestellung-digikey.md).
@@ -97,7 +97,7 @@ Elkos, Dioden mit besonderer Spannung). Das sind rund 34 Extended-Posten statt 5
 
 Abgleich aller LCSC-Nummern mit der JLCPCB-Teilesuche (Felder `componentLibraryType`
 und `preferredComponentFlag`). Vorher 35 gebührenpflichtige Extended-Sorten, jetzt 25 (Preferred Extended ist bei Economic gebührenfrei).
-Dazu sind Sicherungshalter F1 und die Elkos C1/C11 (Durchsteckteile) seit 19.12.2026
+Dazu sind Sicherungshalter F1 und die Elkos C1/C12 (Durchsteckteile) seit 19.12.2026
 Handlötteile (DigiKey), damit bleiben **23** Extended-Sorten.
 
 | Teil | vorher | jetzt | Auswirkung |
@@ -158,7 +158,7 @@ Platine (Position, Netze und Felder bleiben), z. B. für C24 auf 0805.
 - 1 µF 16 V (C31, C46, C61) und 1 µF 10 V X7R (C33, C48, C63): CL10A105KB8NNNC (C15849, 50 V X5R, Basic) statt CL10B105KO8NNNC (Extended).
 - 22 µF 16 V 1206 (C26–C29): CL31A226KAHNNNE (C12891, 25 V X5R, Basic).
 - 220 µF Elko C30: RVT1C221M0607 (C3342, 16 V statt 10 V, 6,3 × 7,7 mm), weil C59929 nicht lieferbar war.
-- 470 µF 35 V (C1, C11): seit 19.12.2026 von Hand gelötet, Rubycon
+- 470 µF 35 V (C1, C12): seit 19.12.2026 von Hand gelötet, Rubycon
   35PX470MEFC10X12.5 (10 × 12,5 mm, max. 14 mm über Platine). Höhe unter der
   Schale prüfen.
 - Pi-Buchse J9: 2x20-Buchsenleiste 2,54 mm, BOOMELE 2.54-2*20P (C5124634, 8,5 mm hoch; C50982 war nicht lieferbar).

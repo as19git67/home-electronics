@@ -890,7 +890,7 @@ LCSC = {
     ("USB-C", "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12"): "C165948",
     # Steckverbinder mit Durchsteckpins (Molex, JST, Stift- und Buchsenleisten,
     # J9-J11, J15), die übrigen Durchsteckteile (Sicherungshalter F1 Keystone 3568,
-    # Elkos 470 uF C1/C11, siehe docs/bestellung-digikey.md) und die Sicherung F2 (Polyfuse 0,5 A, Bourns MF-NSMF050-2,
+    # Elkos 470 uF C1/C12, siehe docs/bestellung-digikey.md) und die Sicherung F2 (Polyfuse 0,5 A, Bourns MF-NSMF050-2,
     # DigiKey MF-NSMF050-2CT-ND) werden von Hand gelötet: keine LCSC-Nummer
 }
 
