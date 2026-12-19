@@ -51,9 +51,11 @@ Crimpkontakte fürs Verbindungskabel stehen in
 
 ## Offene Punkte
 
-- **J9, J15, PHR-2, SPH-002T** (ergänzt 19.12.2026): DigiKey-Nummern nicht auf
-  der Produktseite geprüft, vor dem Bestellen in der Suche bestätigen. WM1790-ND
-  (J10) und MF-NSMF050-2CT-ND (F2) sind belegt.
+- **J9, J15** (ergänzt 19.12.2026): DigiKey-Nummern nicht auf der Produktseite
+  geprüft, vor dem Bestellen in der Suche bestätigen. WM1790-ND (J10),
+  MF-NSMF050-2CT-ND (F2) und 455-1127-1-ND (SPH-002T-P0.5S, im Shop bestätigt)
+  sind belegt. Unter 455-1127-1-ND zeigt DigiKey auch SPH-002T-P0.5L und
+  SPH-004T-P0.5S an: SPH-002T-P0.5S wählen.
 
 - **R28** (Akkushunt, früher hier als R26 geführt): bestückt JLCPCB seit
   18.12.2026 als Yageo PA2512FKE7T0R005E, siehe bestueckung-jlcpcb.md.
