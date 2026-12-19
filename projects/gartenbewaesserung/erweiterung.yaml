@@ -1,0 +1,173 @@
+# Ventilerweiterung: vier weitere Ventile 24 V AC (Ventil AC 5–8) auf der
+# eigenen Platine im CNMB/2 (../wetterstation/kicad/ventilerweiterung.*,
+# Beschreibung ../wetterstation/docs/ventilerweiterung.md).
+#
+# Paket für gartenbewaesserung.yaml. Ohne Erweiterungsplatine die Zeile
+# „erweiterung:“ unter packages auskommentieren, dann gibt es diese Entities
+# nicht. Ist das Paket drin und die Platine fehlt, meldet der Binärsensor
+# „Ventilerweiterung erkannt“ aus, Ventil AC 5–8 lassen sich nicht einschalten
+# und das Log warnt. Erkannt wird nur beim Start: Nach dem Anstecken neu starten.
+#
+# Verbindung: J9 der Hauptplatine (Variante Bewaesserung) 1:1 an J1 der
+# Erweiterung, I²C auf GPIO17 (SDA) und GPIO16 (SCL), Portexpander TCA9554
+# an 0x20 (registergleich mit PCA9554). Ausgang low = Ventil an (inverted).
+#
+# Braucht aus gartenbewaesserung.yaml: relay_2 (Trafo), script trafo_off und
+# den globalen Wert erw_any_on.
+
+i2c:
+  - id: bus_erw
+    sda: GPIO17
+    scl: GPIO16
+    frequency: 100kHz
+    scan: true
+
+pca9554:
+  - id: erweiterung
+    i2c_id: bus_erw
+    address: 0x20
+
+binary_sensor:
+  - platform: template
+    name: "Ventilerweiterung erkannt"
+    entity_category: diagnostic
+    lambda: 'return !id(erweiterung).is_failed();'
+
+switch:
+  - platform: gpio
+    id: ac_valve_5
+    name: "Ventil AC 5"
+    pin:
+      pca9554: erweiterung
+      number: 0
+      inverted: true
+    restore_mode: ALWAYS_OFF
+    on_turn_on:
+      - if:
+          condition:
+            lambda: 'return id(erweiterung).is_failed();'
+          then:
+            - logger.log:
+                level: WARN
+                format: "Ventilerweiterung nicht erkannt: Ventil AC 5 bleibt zu"
+            - switch.turn_off: ac_valve_5
+          else:
+            - globals.set:
+                id: erw_any_on
+                value: "true"
+            - script.stop: trafo_off
+            - switch.turn_on: relay_2
+            - script.execute: ac_valve_5_timeout
+    on_turn_off:
+      - script.stop: ac_valve_5_timeout
+      - script.execute: erw_update
+  - platform: gpio
+    id: ac_valve_6
+    name: "Ventil AC 6"
+    pin:
+      pca9554: erweiterung
+      number: 1
+      inverted: true
+    restore_mode: ALWAYS_OFF
+    on_turn_on:
+      - if:
+          condition:
+            lambda: 'return id(erweiterung).is_failed();'
+          then:
+            - logger.log:
+                level: WARN
+                format: "Ventilerweiterung nicht erkannt: Ventil AC 6 bleibt zu"
+            - switch.turn_off: ac_valve_6
+          else:
+            - globals.set:
+                id: erw_any_on
+                value: "true"
+            - script.stop: trafo_off
+            - switch.turn_on: relay_2
+            - script.execute: ac_valve_6_timeout
+    on_turn_off:
+      - script.stop: ac_valve_6_timeout
+      - script.execute: erw_update
+  - platform: gpio
+    id: ac_valve_7
+    name: "Ventil AC 7"
+    pin:
+      pca9554: erweiterung
+      number: 2
+      inverted: true
+    restore_mode: ALWAYS_OFF
+    on_turn_on:
+      - if:
+          condition:
+            lambda: 'return id(erweiterung).is_failed();'
+          then:
+            - logger.log:
+                level: WARN
+                format: "Ventilerweiterung nicht erkannt: Ventil AC 7 bleibt zu"
+            - switch.turn_off: ac_valve_7
+          else:
+            - globals.set:
+                id: erw_any_on
+                value: "true"
+            - script.stop: trafo_off
+            - switch.turn_on: relay_2
+            - script.execute: ac_valve_7_timeout
+    on_turn_off:
+      - script.stop: ac_valve_7_timeout
+      - script.execute: erw_update
+  - platform: gpio
+    id: ac_valve_8
+    name: "Ventil AC 8"
+    pin:
+      pca9554: erweiterung
+      number: 3
+      inverted: true
+    restore_mode: ALWAYS_OFF
+    on_turn_on:
+      - if:
+          condition:
+            lambda: 'return id(erweiterung).is_failed();'
+          then:
+            - logger.log:
+                level: WARN
+                format: "Ventilerweiterung nicht erkannt: Ventil AC 8 bleibt zu"
+            - switch.turn_off: ac_valve_8
+          else:
+            - globals.set:
+                id: erw_any_on
+                value: "true"
+            - script.stop: trafo_off
+            - switch.turn_on: relay_2
+            - script.execute: ac_valve_8_timeout
+    on_turn_off:
+      - script.stop: ac_valve_8_timeout
+      - script.execute: erw_update
+
+script:
+  - id: ac_valve_5_timeout
+    mode: restart
+    then:
+      - delay: ${valve_max_minutes}min
+      - switch.turn_off: ac_valve_5
+  - id: ac_valve_6_timeout
+    mode: restart
+    then:
+      - delay: ${valve_max_minutes}min
+      - switch.turn_off: ac_valve_6
+  - id: ac_valve_7_timeout
+    mode: restart
+    then:
+      - delay: ${valve_max_minutes}min
+      - switch.turn_off: ac_valve_7
+  - id: ac_valve_8_timeout
+    mode: restart
+    then:
+      - delay: ${valve_max_minutes}min
+      - switch.turn_off: ac_valve_8
+  # Merkt, ob noch ein Ventil der Erweiterung offen ist (trafo_off fragt das ab)
+  - id: erw_update
+    then:
+      - lambda: |-
+          id(erw_any_on) = id(ac_valve_5).state || id(ac_valve_6).state ||
+                           id(ac_valve_7).state || id(ac_valve_8).state;
+      - script.execute: trafo_off

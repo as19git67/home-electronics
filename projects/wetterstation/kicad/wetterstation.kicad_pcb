@@ -2847,10 +2847,6 @@
 			(net "+3V3")
 			(uuid "38e55640-97b7-4759-b1bb-616fc800be8c")
 		)
-		(variant
-			(name "Bewaesserung")
-			(dnp yes)
-		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-143.step"
 			(offset
@@ -6036,10 +6032,6 @@
 			(roundrect_rratio 0.25)
 			(net "/IO16_GNSS_RX")
 			(uuid "39094f1f-1ca4-4967-ae25-d45c7db57486")
-		)
-		(variant
-			(name "Bewaesserung")
-			(dnp yes)
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
@@ -18129,10 +18121,6 @@
 			(net "unconnected-(J9-Pin_6-Pad6)")
 			(uuid "3d062510-ee6f-42f0-b977-5814c7152abf")
 		)
-		(variant
-			(name "Bewaesserung")
-			(dnp yes)
-		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Connector_Molex.3dshapes/Molex_Micro-Fit_3.0_43045-0600_2x03_P3.00mm_Horizontal.step"
 			(offset
@@ -19671,10 +19659,6 @@
 			(roundrect_rratio 0.2)
 			(net "/+5V_GNSS")
 			(uuid "386a5c76-9c76-44d5-ae20-edcc2df53181")
-		)
-		(variant
-			(name "Bewaesserung")
-			(dnp yes)
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Fuse.3dshapes/Fuse_1206_3216Metric.step"

@@ -44,6 +44,13 @@ Stand Hauptplatine: alle Teile außer den unten genannten, in beiden Varianten
   0437002.WR C99538, 0,5 A flink 0466.500NRHF C151133). Sie greifen, sobald
   PR #43 gemergt und der Schaltplan neu erzeugt ist.
 
+## Ventilerweiterung
+
+Gleiche Tabelle `LCSC` wie die Hauptplatine; neu dazu: TCA9554PWR C477924
+(Extended), 1k C21190, LEDs „grün AC5–AC8“ C2297. Ohne Nummer: J2
+43650-0302 (wie J15), H1/H2 (Bohrungen). Die Platine wird getrennt bestellt
+(eigene Gerber und JLCPCB-Listen im CI-Artefakt unter `ventilerweiterung/`).
+
 ## Platine aktualisieren ohne neues Routing
 
 Nach einer Änderung der Tabelle:

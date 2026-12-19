@@ -19481,10 +19481,6 @@
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
 					(reference "D9")
 					(unit 1)
-					(variant
-						(name "Bewaesserung")
-						(dnp yes)
-					)
 				)
 			)
 		)
@@ -25134,10 +25130,6 @@
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
 					(reference "R18")
 					(unit 1)
-					(variant
-						(name "Bewaesserung")
-						(dnp yes)
-					)
 				)
 			)
 		)
@@ -28129,10 +28121,6 @@
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
 					(reference "J9")
 					(unit 1)
-					(variant
-						(name "Bewaesserung")
-						(dnp yes)
-					)
 				)
 			)
 		)
@@ -30295,10 +30283,6 @@
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
 					(reference "F4")
 					(unit 1)
-					(variant
-						(name "Bewaesserung")
-						(dnp yes)
-					)
 				)
 			)
 		)

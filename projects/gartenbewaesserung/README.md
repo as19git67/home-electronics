@@ -33,7 +33,8 @@ hinterlegt (Menü „Design-Variante“ im Schaltplan- und PCB-Editor):
 | F1 / D1 (TVS) | 1 A / SMBJ5.0CA | 3 A / SMBJ28CA |
 | 5 V aus VIN | 0-Ω-Brücke R1 | Buck-Wandler LMR16006YQ5 mit Spule, Diode, Kondensatoren |
 | Relais, DC-Ausgänge, AC-Ventile, 4–20 mA, 1-Wire | unbestückt | bestückt |
-| Windmesser J4, Windkopf J8, GNSS J9 | bestückt | unbestückt |
+| Windmesser J4, Windkopf J8 | bestückt | unbestückt |
+| J9 (2×3) | GNSS-Basis (UART2) | Anschluss der Ventilerweiterung (I²C) |
 | Regenwippe J5, Sensorkopf J6, SMT50 J7, BMP390 | bestückt | bestückt (optional, z. B. Regen und Bodenfeuchte fürs Gießen) |
 
 **Unterlagen je Variante aus der CI:** Im Artefakt `wetterstation` des
@@ -67,9 +68,21 @@ LOGO!Power 24 V ── J1 ── F1 3 A ── TVS ── SS34 ── VIN (24 V)
                                                                ├── J11 Ausgang (MOSFET low-side) ──── Magnetventil 24 V DC
                                                                └── PTC 50 mA ── J12 4–20 mA ── Füllstandssensor ── Shunt 120 Ω
 Trafo 24 V AC ── J15 ── F 2 A träge ── je Ventil F 0,5 A flink ── 4 × Photorelais CPC1019N ── J14 Ventil 1–4 ── Ventile ── J14 Rückleiter ── J15
+J9 ── Kabel 2×3 ── Ventilerweiterung (CNMB/2): TCA9554 ── 4 × CPC1019N ── J3 Ventil 5–8 (Trafo parallel an J2)
 230 V ── Koppelrelais (Hutschiene, gesteuert von Relais 2 an J10) ── Trafo
                                                     +3,3 V ── PTC ── J13 1-Wire ── DS18B20
 ```
+
+## Ventilerweiterung (Ventil AC 5–8)
+
+Vier weitere AC-Ventile auf einer eigenen Platine im Hutschienengehäuse
+CNMB/2, per Kabel an J9 (I²C über GPIO17/16, Portexpander TCA9554). Schaltung,
+Platine und offene Prüfpunkte:
+[`../wetterstation/docs/ventilerweiterung.md`](../wetterstation/docs/ventilerweiterung.md).
+ESPHome: Paket [`erweiterung.yaml`](erweiterung.yaml), in
+`gartenbewaesserung.yaml` unter `packages:` eingebunden. Ohne Erweiterung die
+Zeile auskommentieren. Fehlt die Platine trotz Paket, zeigt „Ventilerweiterung
+erkannt“ aus und Ventil AC 5–8 bleiben zu (erkannt wird beim Start).
 
 ## Anschlussplan Verteilergehäuse
 

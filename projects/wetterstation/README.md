@@ -34,6 +34,7 @@ Drei Platinen:
 | Hauptplatine `kicad/wetterstation.*` | Hutschienengehäuse im Verteiler (ELS RK) | ESP32, Versorgung, Reed-Eingänge, ADC für SMT50, Luftdruck, I²C-Bus zum Windkopf, UART zur GNSS-Basis |
 | Windkopf `kicad/windkopf.*` | im Gehäuse des Windmessers | VEML7700 (3,3 V und Pull-ups von der Hauptplatine) |
 | Sensorkopf `kicad/sensorkopf.*` | im Strahlungsschutz | SHT45 mit 100 nF, vier Lötaugen fürs Kabel |
+| Ventilerweiterung `kicad/ventilerweiterung.*` | nur Bewässerung: Hutschienengehäuse CNMB/2 neben der Hauptplatine | Ventil AC 5–8 über I²C-Portexpander an J9, siehe [`docs/ventilerweiterung.md`](docs/ventilerweiterung.md) |
 
 ```
 Hutschienen-Netzteil 5 V ── J1 Hauptplatine J8 ──Kabel ≤ 3 m── Windkopf (VEML7700)
@@ -141,6 +142,7 @@ und Pin 3 (GND), rechts Pin 2 und Pin 4. Die beiden 5-V-Stecker für Sensoren
 | J7 SMT50 | 43650-0402 (1×4) | +5 V (PTC) | ADC1 Feuchte | GND | ADC2 Temperatur |
 | J8 Windkopf (I²C B) | 43045-0402 (2×2) | +3,3 V (PTC) | SDA | GND | SCL |
 | J9 GNSS-Basis (UART2) | 43045-0602 (2×3) | +5 V (PTC 200 mA) | TX (ESP → F9P RXD1) | frei | GND | RX (F9P TXD1 → ESP) | frei |
+| J9 bei der Bewässerung: Ventilerweiterung (I²C) | 43045-0602 (2×3) | +5 V (PTC 200 mA) | SDA (GPIO17) | frei | GND | SCL (GPIO16) | frei |
 
 J10–J15 gehören zur Gartenbewässerung (bei der Wetterstation unbestückt),
 Belegung im [README der Bewässerung](../gartenbewaesserung/README.md).
@@ -169,7 +171,7 @@ Einkaufsliste mit allen Teilenummern: [`docs/steckverbinder-molex.md`](../../doc
 | Windmesser (Reed) | 34 |
 | Regenwippe (Reed) | 35 |
 | Status-LED | 4 |
-| UART2 GNSS-Basis TX / RX | 17 / 16 |
+| UART2 GNSS-Basis TX / RX (Bewässerung: I²C zur Ventilerweiterung SDA / SCL) | 17 / 16 |
 | nur Bewässerung: Relais 1–4 / Ausgang / 1-Wire / Ventile AC 1–4 | 13, 18, 19, 23 / 25 / 27 / 2, 12, 32, 33 |
 | Flashen: TXD0 / RXD0 / IO0 / EN | 1 / 3 / 0 / – |
 

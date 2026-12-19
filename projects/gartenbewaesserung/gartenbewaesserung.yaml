@@ -12,7 +12,8 @@
 #
 # GPIO (aus ../wetterstation/wetterstation.py, Variante „Bewaesserung“):
 #   Relais 1–4 GPIO 13/18/19/23, Ausgang 24 V DC GPIO25, 1-Wire GPIO27,
-#   Ventile 24 V AC GPIO 2/12/32/33, I²C A 21/22, LED 4, Regen 35 (optional).
+#   Ventile 24 V AC GPIO 2/12/32/33, I²C A 21/22, LED 4, Regen 35 (optional),
+#   Ventilerweiterung an J9: I²C GPIO17 (SDA) / GPIO16 (SCL), Paket erweiterung.yaml.
 #   4–20 mA an ADS1115 AIN3, Versorgung an AIN2.
 
 substitutions:
@@ -38,6 +39,16 @@ packages:
   # luft: !include ../wetterstation/esphome/luft.yaml   # Sensorkopf SHT45 an J6, BMP390
   # boden: !include ../wetterstation/esphome/boden.yaml # SMT50 an J7
   # regen: !include ../wetterstation/esphome/regen.yaml # Regenwippe an J5
+  # Ventilerweiterung an J9 (Ventil AC 5–8). Ohne Erweiterungsplatine auskommentieren;
+  # fehlt sie trotz Paket, bleiben die Ventile 5–8 aus (Erkennung beim Start).
+  erweiterung: !include erweiterung.yaml
+
+# Offenes Ventil auf der Erweiterung (setzt erweiterung.yaml, ohne Paket immer false)
+globals:
+  - id: erw_any_on
+    type: bool
+    restore_value: false
+    initial_value: "false"
 
 # ---------------------------------------------------------------------------
 # 1-Wire (J13): DS18B20
@@ -247,5 +258,6 @@ script:
               - switch.is_off: ac_valve_2
               - switch.is_off: ac_valve_3
               - switch.is_off: ac_valve_4
+              - lambda: "return !id(erw_any_on);"
           then:
             - switch.turn_off: relay_2
