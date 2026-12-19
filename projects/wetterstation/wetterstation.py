@@ -2,7 +2,7 @@
 wetterstation – ESP32-Wetterstation mit ESPHome (SKiDL)
 =======================================================
 
-Drei Platinen, alle aus diesem Skript:
+Vier Platinen, alle aus diesem Skript:
 
 1. Hauptplatine (kicad/wetterstation.*) im Außengehäuse am Mast
    - ESP32-WROOM-32UE (U.FL für externe Antenne) direkt aufgelötet, eigener
@@ -23,6 +23,9 @@ Drei Platinen, alle aus diesem Skript:
    - Helligkeitssensor VEML7700 (3,3 V kommen über das Kabel)
 3. Sensorkopf (kicad/sensorkopf.*) im Strahlungsschutz
    - SHT45 (Temperatur/Feuchte), abgesetzt vom Gehäuse
+4. Ventilerweiterung (kicad/ventilerweiterung.*, nur Bewässerung) im eigenen
+   Hutschienengehäuse CNMB/2: vier weitere Ventile 24 V AC über einen
+   I²C-Portexpander TCA9554 an J9 (docs/ventilerweiterung.md)
 
 Die Hauptplatine ist zugleich die Platine der Gartenbewässerung
 (../gartenbewaesserung): Bestückungsvariante „Bewaesserung“ (KiCad 10,
@@ -47,6 +50,8 @@ GPIO-Belegung:
                  1-Wire                   GPIO27
                  Ventile 24 V AC 1–4      GPIO2, GPIO12, GPIO32, GPIO33
                  (GPIO32/33 sind bei der Wetterstation I²C B)
+                 Ventilerweiterung an J9: SDA GPIO17, SCL GPIO16
+                 (bei der Wetterstation UART2 zur GNSS-Basis)
 
 Aufruf:
     uv run wetterstation.py
@@ -829,6 +834,118 @@ def build_sensorkopf():
 
 
 # ---------------------------------------------------------------------------
+# Ventilerweiterung (Bewässerung)
+# ---------------------------------------------------------------------------
+def build_ventilerweiterung():
+    """
+    Vier weitere Ventile 24 V AC für die Bewässerung auf einer eigenen Platine
+    im Hutschienengehäuse Camdenboss CNMB/2 neben der Hauptplatine.
+
+    Verbindung: J1 (Micro-Fit 2x3) 1:1 an J9 der Hauptplatine. J9 ist bei der
+    Wetterstation der GNSS-Anschluss, bei der Bewässerung der
+    Erweiterungsanschluss: 1 +5 V (über PTC 200 mA auf der Hauptplatine),
+    2 SDA (GPIO17), 4 GND, 5 SCL (GPIO16), 3 und 6 frei.
+    - Eigener 3,3-V-Regler AP7361C: J9 führt nur +5 V. Der Portexpander läuft an
+      3,3 V, damit die 3,3-V-Pegel des ESP32 sicher als High gelten (bei 5 V
+      bräuchte er 3,5 V).
+    - Portexpander TCA9554 (I²C 0x20, A0–A2 an GND), ESPHome-Komponente pca9554.
+      Pull-ups 4,7k hier (auf der Hauptplatine nur 10k an SCL), ESD am Stecker.
+    - Je Kanal Photorelais CPC1019N wie auf der Hauptplatine. Die LED des
+      Photorelais (330 Ω) und die Zustands-LED (680 Ω) hängen an +3,3 V und
+      werden vom Expander nach GND geschaltet (Ausgang low = an, zusammen ca.
+      7 mA, der TCA9554 senkt bis 25 mA je Pin). Nach dem Einschalten und ohne
+      I²C sind alle Pins Eingänge mit Pull-up: Ventile aus.
+    - AC-Seite wie auf der Hauptplatine: 2 A träge gemeinsam, je Ventil 0,5 A
+      flink, TVS SMAJ40CA über dem Photorelais.
+    - 1k in Reihe zu SDA/SCL am Stecker (Schutz bei Verwechslung mit J10).
+    Stecker J2 Trafo (Micro-Fit 1x3 wie J15): 1 Phase, 2 frei, 3 Rückleiter.
+    Stecker J3 Ventile (Micro-Fit 2x4 wie J14): Ventil 5–8 an Pin 1–4,
+    Rückleiter an Pin 5–8.
+    """
+    gnd = Net("GND")
+    v5 = Net("+5V")
+    v3v3 = Net("+3V3")
+    for n in (gnd, v5, v3v3):
+        n.drive = POWER
+    sda, scl = Net("SDA"), Net("SCL")
+
+    j = microfit("j_bus", "2x3", "Erweiterung")
+    sda_j, scl_j = Net("SDA_J1"), Net("SCL_J1")
+    j[1, 2, 4, 5] += v5, sda_j, gnd, scl_j
+    # 1k in Reihe: Steckt das Kabel versehentlich in J10 (Relais, 2x3, Pin 1/4
+    # +24 V), liegt GND der Erweiterung auf +24 V und SDA/SCL an Relaisausgängen.
+    # Schaltet dann ein Relais, begrenzt der 1k den Strom durch die Schutzdioden
+    # auf gut 20 mA. Bei 100 kHz und 4,7k Pull-up unkritisch (Low-Pegel < 0,6 V).
+    for tag, a, b in (("r_sda_s", sda_j, sda), ("r_scl_s", scl_j, scl)):
+        r = resistor(tag, "1k")
+        r[1, 2] += a, b
+    j[3, 6] += NC, NC  # noqa: F821
+    c_in = cap("c_5v", "10uF", FP_C0805)
+    c_in[1, 2] += v5, gnd
+    ldo = AP7361C(tag="ldo_3v3", value="AP7361C-33E")
+    ldo["VI"] += v5
+    ldo["VO"] += v3v3
+    ldo["GND"] += gnd
+    c_out = cap("c_3v3", "22uF", FP_C0805)
+    c_out[1, 2] += v3v3, gnd
+    esd("esd_bus", sda, scl, v3v3, gnd)
+    for tag, net in (("r_sda", sda), ("r_scl", scl)):
+        r = resistor(tag, "4k7")
+        r[1, 2] += v3v3, net
+
+    exp = Part("Interface_Expansion", "TCA9554PW", tag="exp", value="TCA9554PWR")
+    exp["VDD"] += v3v3
+    exp["GND"] += gnd
+    exp["SDA"] += sda
+    exp["SCL"] += scl
+    # Pinnummern statt Namen (TSSOP-16: 1–3 A0–A2, 4–7 P0–P3, 9–12 P4–P7,
+    # 13 INT): SKiDL ordnet „P1“ sonst auch Pin 1 (A0) zu
+    exp[1, 2, 3] += gnd, gnd, gnd
+    exp[13] += NC  # noqa: F821
+    for n in (9, 10, 11, 12):
+        exp[n] += NC  # noqa: F821
+    c_exp = cap("c_exp", "100nF")
+    c_exp[1, 2] += v3v3, gnd
+
+    v_in, v_ac, v_ret = Net("VAC_IN"), Net("VAC"), Net("VAC_RET")
+    f = Part("Device", "Fuse", tag="f_ac", value="2A träge", footprint=FP_1206_FUSE)
+    f[1, 2] += v_in, v_ac
+    outs = []
+    for i in range(1, 5):
+        ctl = Net(f"P{i - 1}_VENTIL{i + 4}")
+        exp[3 + i] += ctl
+        r = resistor(f"r_ssr{i}", "330R")
+        led_a = Net(f"SSR{i}_LED")
+        r[1, 2] += v3v3, led_a
+        k = Part("Relay_SolidState", "CPC1019N", tag=f"ssr{i}", value="CPC1019N")
+        out, v_sw = Net(f"VENTIL{i + 4}"), Net(f"VAC{i}")
+        f_i = Part("Device", "Fuse", tag=f"f_ac{i}", value="0,5A flink", footprint=FP_1206_FUSE)
+        f_i[1, 2] += v_ac, v_sw
+        k[1] += led_a
+        k[2] += ctl
+        k[3] += v_sw
+        k[4] += out
+        tvs = Part("Device", "D_TVS", tag=f"tvs_ac{i}", value="SMAJ40CA",
+                   footprint="Diode_SMD:D_SMA")
+        tvs[1, 2] += v_sw, out
+        outs.append(out)
+        rl = resistor(f"r_zled{i}", "680R")
+        led = Part("Device", "LED", tag=f"zled{i}", value=f"grün AC{i + 4}",
+                   footprint="LED_SMD:LED_0805_2012Metric")
+        v3v3 & rl & led["A K"] & ctl
+    j_ac = microfit("j_ac", "2x4", "Ventile 24VAC")
+    j_ac[1, 2, 3, 4] += outs
+    j_ac[5, 6, 7, 8] += v_ret, v_ret, v_ret, v_ret
+    jt = microfit("j_trafo", "1x3", "Trafo 24VAC")
+    jt[1, 3] += v_in, v_ret
+    jt[2] += NC  # noqa: F821
+    for i in (1, 2):
+        Part("Mechanical", "MountingHole", tag=f"hole{i}", value="Befestigung",
+             footprint="MountingHole:MountingHole_3.7mm")
+    assign_lcsc()
+
+
+# ---------------------------------------------------------------------------
 # LCSC-Teilenummern (JLCPCB-Bestückung), gesucht 2026-12-14 über lcsc.com.
 # Schlüssel: (Wert, Footprint). Ohne Eintrag: Stiftleisten, Befestigungslöcher,
 # Shunt 120 Ohm 0,1 % (2512, bei LCSC nicht lieferbar), SHT45-AD1F (bei LCSC
@@ -863,6 +980,7 @@ LCSC = {
     ("AP7361C-33E", "Package_TO_SOT_SMD:SOT-223-3_TabPin2"): "C500795",
     ("LMR16006YQ5", "Package_TO_SOT_SMD:SOT-23-6"): "C962072",   # LMR16006YQ5DDCRQ1
     ("ADS1115", "Package_SO:TSSOP-10_3x3mm_P0.5mm"): "C37593",
+    ("TCA9554PWR", "Package_SO:TSSOP-16_4.4x5mm_P0.65mm"): "C477924",
     ("BMP390", "esp-hardware:Bosch_BMP390_LGA-10_2x2mm"): "C5124834",
     ("74LVC2G17", "Package_TO_SOT_SMD:SOT-363_SC-70-6"): "C80500",  # 74LVC2G17GW,125
     ("74AHCT1G125", _SOT23_5): "C12494",                      # 74AHCT1G125GV,125
@@ -877,7 +995,7 @@ LCSC = {
     ("SMBJ5.0CA", "Diode_SMD:D_SMB"): "C83323",
     ("grün", "LED_SMD:LED_0603_1608Metric"): "C12624",
     **{(f"grün {n}", "LED_SMD:LED_0805_2012Metric"): "C2297"   # KT-0805G
-       for n in ("DC", "AC1", "AC2", "AC3", "AC4", "Trafo")},
+       for n in ("DC", "AC1", "AC2", "AC3", "AC4", "AC5", "AC6", "AC7", "AC8", "Trafo")},
     ("VEML7700-TT", "esp-hardware:Vishay_VEML7700-TT"): "C1850416",
     # Induktivitäten, Sicherungen
     ("BLM18PG221SN1", "Inductor_SMD:L_0603_1608Metric"): "C80165",
@@ -895,7 +1013,7 @@ LCSC = {
     **{(v, _MF2X2): "C587568" for v in (                       # 43045-0402
         "Sensorkopf", "Windkopf", "1-Wire")},
     **{(v, _MF + "43045-0600_2x03_P3.00mm_Horizontal"): "C587577"   # 43045-0602
-       for v in ("Relais 24V", "GNSS F9P")},
+       for v in ("Relais 24V", "GNSS F9P", "Erweiterung")},
     ("Ventile 24VAC", _MF + "43045-0800_2x04_P3.00mm_Horizontal"): "C505074",  # 43045-0802
 }
 
@@ -1077,13 +1195,14 @@ IRRIGATION_ONLY = [
     "f_ac", "j_trafo", "j_ac", *[f"{p}{i}" for i in range(1, 5) for p in ("r_ssr", "ssr", "tvs_ac", "f_ac")],
     *[f"{p}{i}" for i in range(1, 7) for p in ("r_zled", "zled")],
 ]
-# Bei der Bewässerung weggelassen: Brücke statt Buck, Windmesser, Windkopf, GNSS.
+# Bei der Bewässerung weggelassen: Brücke statt Buck, Windmesser, Windkopf.
+# J9 (GNSS) bleibt bestückt: bei der Bewässerung Anschluss der Ventilerweiterung
+# (I²C auf GPIO17 = SDA, GPIO16 = SCL, +5 V über PTC), siehe build_ventilerweiterung.
 # Regenwippe, SMT50, BMP390 und Sensorkopf können bleiben (sinnvoll fürs Gießen).
 WEATHER_ONLY = [
     "r_bypass",
     "j_wind",
     "j_wk", "ptc_wk", "esd_wk", "r_sda_b", "r_scl_b",
-    "j_gnss", "ptc_gnss", "esd_gnss", "r_gnss_rx",
 ]
 VARIANT_DNP = IRRIGATION_ONLY
 VARIANTS = {
@@ -1155,6 +1274,44 @@ SENSORKOPF_NOTES = [
      "Pull-ups (4,7 kΩ) auf der Hauptplatine. Kabel bis ca. 2 m.", 1.27),
 ]
 
+ERWEITERUNG_LAYOUT = {
+    # Bus und Versorgung (links)
+    "j_bus":     g(8, 20, 0, True, "A"),
+    "c_5v":      g(22, 24, 0),
+    "ldo_3v3":   g(32, 20, 0, "A"),
+    "c_3v3":     g(42, 24, 0),
+    "esd_bus":   g(22, 42, 0, "A"),
+    "r_sda_s":   g(16, 30, 0),
+    "r_scl_s":   g(12, 30, 0),
+    "r_sda":     g(38, 36, 0),
+    "r_scl":     g(42, 36, 0),
+    "exp":       g(60, 52, 0, "A"),
+    "c_exp":     g(56, 36, 0),
+    # Kanäle 5–8 (Mitte), je Zeile Photorelais, Sicherung, TVS, Zustands-LED
+    **{k: v for i in range(1, 5) for k, v in (
+        (f"r_ssr{i}", g(84, 16 + 18 * (i - 1), 90, "A")),
+        (f"ssr{i}", g(96, 18 + 18 * (i - 1), 0, "A")),
+        (f"f_ac{i}", g(110, 12 + 18 * (i - 1), 90, "A")),
+        (f"tvs_ac{i}", g(118, 18 + 18 * (i - 1), 0)),
+        (f"r_zled{i}", g(130, 16 + 18 * (i - 1), 90, "A")),
+        (f"zled{i}", g(136, 22 + 18 * (i - 1), 90)),
+    )},
+    # AC-Anschlüsse (rechts)
+    "j_trafo":   g(160, 14, 0, False, "R"),
+    "f_ac":      g(150, 10, 90, "A"),
+    "j_ac":      g(160, 44, 0, False, "R"),
+    "hole1":     g(150, 80, 0, "R"),
+    "hole2":     g(156, 80, 0, "R"),
+}
+ERWEITERUNG_NOTES = [
+    (g(4, 8)[0], g(4, 8)[1], "Ventilerweiterung: 4 Ventile 24 V AC über I²C (Bewässerung)", 2),
+    (g(4, 70)[0], g(4, 70)[1],
+     "J1 1:1 an J9 der Hauptplatine (Micro-Fit 2x3): 1 +5 V, 2 SDA (GPIO17), 4 GND, 5 SCL (GPIO16), 3/6 frei.\n"
+     "Eigener 3,3-V-Regler: J9 führt nur +5 V. TCA9554 an 0x20 (ESPHome pca9554),\n"
+     "Ausgang low = Ventil an; ohne I²C oder nach dem Einschalten alle Ventile aus.\n"
+     "J2 Trafo 1x3 (1 Phase, 3 Rückleiter), J3 Ventile 2x4 (Ventil 5-8 an 1-4, Rückleiter 5-8).", 1.27),
+]
+
 BOARDS = [
     # (Projektname, Aufbau, Layout, Hinweise, Titel, Papier)
     ("wetterstation", build_main, MAIN_LAYOUT, MAIN_NOTES,
@@ -1162,6 +1319,8 @@ BOARDS = [
     ("windkopf", build_windkopf, WINDKOPF_LAYOUT, WINDKOPF_NOTES, "Wetterstation – Windkopf", "A4"),
     ("sensorkopf", build_sensorkopf, SENSORKOPF_LAYOUT, SENSORKOPF_NOTES,
      "Wetterstation – Sensorkopf", "A4"),
+    ("ventilerweiterung", build_ventilerweiterung, ERWEITERUNG_LAYOUT, ERWEITERUNG_NOTES,
+     "Gartenbewässerung – Ventilerweiterung (4 × 24 V AC)", "A3"),
 ]
 
 
