@@ -51,11 +51,14 @@ Crimpkontakte fürs Verbindungskabel stehen in
 
 ## Offene Punkte
 
-- **J9, J15** (ergänzt 19.12.2026): DigiKey-Nummern nicht auf der Produktseite
-  geprüft, vor dem Bestellen in der Suche bestätigen. WM1790-ND (J10),
-  MF-NSMF050-2CT-ND (F2) und 455-1127-1-ND (SPH-002T-P0.5S, im Shop bestätigt)
-  sind belegt. Unter 455-1127-1-ND zeigt DigiKey auch SPH-002T-P0.5L und
-  SPH-004T-P0.5S an: SPH-002T-P0.5S wählen.
+- Ergänzt am 19.12.2026 und auf den DigiKey-Produktseiten belegt: S7123-ND (J9,
+  Buchse 8,51 mm), WM1790-ND (J10), 455-1704-ND (J15), MF-NSMF050-2CT-ND (F2),
+  455-1127-1-ND (SPH-002T-P0.5S; DigiKey zeigt darunter auch SPH-002T-P0.5L und
+  SPH-004T-P0.5S an, P0.5S wählen).
+- **BT1:** 728-1057-ND ist laut DigiKey die MS621FE-FL11E (Lötfahnen, Tray).
+  Die Suche nach der Bestellnummer kann auf andere Teile springen; sicherer ist
+  die Suche nach `MS621FE-FL11E`. Nicht verwechseln mit 728-1134-ND (MS621FE
+  ohne Fahnen, passt nicht auf den Footprint).
 
 - **R28** (Akkushunt, früher hier als R26 geführt): bestückt JLCPCB seit
   18.12.2026 als Yageo PA2512FKE7T0R005E, siehe bestueckung-jlcpcb.md.
