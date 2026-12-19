@@ -14,6 +14,9 @@ Annahmen für die Stückzahlen:
 - zwei Nav-Platinen (ZED-F9P): eine im Mäher an J10 der Minimo-Hauptplatine,
   eine als RTK-Basis an J9 der Wetterstation.
 
+Für 2 Wetterstationen, 2 Bewässerungen mit Ventilerweiterung und 3 Nav-Platinen
+siehe [durchsteckteile-digikey.md](durchsteckteile-digikey.md) (mit DigiKey-Nummern).
+
 Keine Molex-Stecker haben die Badheizkörper-Platine und der Sensorkopf
 (Lötaugen im Raster 2,54 mm).
 
