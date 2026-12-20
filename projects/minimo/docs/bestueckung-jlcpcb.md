@@ -138,21 +138,22 @@ Layout um U1 nach Datenblatt DS41326 Abb. 25 „Recommended Layout“ als fester
 Baustein (`BUCK` in `tools/drv_block.py`, gesetzt von `make_board.py`):
 
 - C4 (100 nF) und C3 (10 µF) direkt unter VIN/GND, VIN als Kupferfläche auf F.Cu
-  bis zu beiden Kondensatoren, 5 Vias zur VBAT-Lage (In2).
+  bis zu beiden Kondensatoren, 6 Vias zur VBAT-Lage (In2).
 - GND-Fläche auf F.Cu zwischen den Pinreihen unter dem IC, am GND-Pin und an den
   GND-Seiten von C3, C4, C6, C7; 8 Vias zur GND-Lage (In1) und zu einer
   GND-Fläche auf B.Cu unter dem ganzen Wandler (ca. 15 × 13 mm, Wärmeabfuhr).
 - SW als kompakte Fläche von Pin 5 zur Spule L1 und zu C5 (BST), BST-Leitung kurz.
 - VOUT-Fläche von L1 zu C6/C7; Teiler R2/R3 und C2 (100 pF) direkt am FB-Pin.
 
-Der Autorouter verbindet nur noch EN und +3V3 nach außen. Die früheren
+Der Autorouter verbindet nur noch EN und +3V3 nach außen; die VOUT-Leitung zum
+Teiler (R2/C2) ist fest gelegt. Die früheren
 5 Courtyard-Hinweise um U1 sind weg.
 
 U4 (LMR33640DDDA, 5,1 V / 4 A) nach TI SNVSAX3 Abb. 10-2 „Example Layout for
 HSOIC (DDA) Package“ (`BUCK5` in `tools/drv_block.py`):
 
 - C24 (CHF, 220 nF) direkt an VIN/GND, daneben C22/C23 (CIN); VIN-Fläche mit
-  5 Vias zur VBAT-Lage.
+  6 Vias zur VBAT-Lage.
 - L3 über dem IC, SW als kurze Fläche von Pin 8 zu L3 und C25 (CBOOT).
 - VOUT-Fläche von L3 zu den vier COUT (C27–C30); deren GND-Seite liegt in der
   GND-Fläche („GND heatsink“) zwischen COUT und CIN mit einer Via-Reihe.
@@ -160,6 +161,13 @@ HSOIC (DDA) Package“ (`BUCK5` in `tools/drv_block.py`):
   zwischen den Pads von L3, zusammen 19 zusätzliche GND-Vias; C26 (CVCC) an Pin 6
   mit eigenen GND-Vias; R37/R36 (RFBB/RFBT) direkt unter FB.
 - GND-Fläche auf B.Cu unter dem ganzen Wandler (ca. 21 × 17 mm).
+
+Damit Freerouting die Flächen nicht mit fremden Bahnen zerschneidet, liegen über
+den GND-, SW- und VIN-Flächen oben und über der GND-Fläche unten Sperrflächen
+für Leitungen (Vias erlaubt). Unter U4 ist die Sperrfläche auf B.Cu auf den Kern
+(IC und Kondensatoren, ca. 13 × 12 mm) begrenzt, sonst blieben beim Routen
+Verbindungen offen; außerhalb davon darf eine fremde Bahn die GND-Fläche anschneiden.
+`tools/layout_check.py` misst alle Vorgaben als erfüllt.
 
 Das AP63200-Datenblatt empfiehlt 2 oz (70 µm) Kupfer außen, weil der Wandler bis 2 A
 liefern kann. Hier zieht die 3,3-V-Schiene unter 100 mA (STM32, IMU, Sensoren);
