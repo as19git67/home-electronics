@@ -95,12 +95,14 @@ liegen bewusst 0,3 mm vom Rand.
 
 Vor der Bestellung im PCB-Editor:
 1. DRC laufen lassen (Prüfen → Designregelprüfung). Übrig bleiben nur
-   Hinweise zum Bestückungsdruck, zwei Courtyard-Überschneidungen
+   Hinweise zum Bestückungsdruck (Beschriftung im Footprint der Klemme J2),
+   zwei Courtyard-Überschneidungen
    Netzteil ↔ obere Befestigungslöcher (gewollt: Schraubenköpfe 0,8 mm neben
    dem Modul) und eine Wärmefalle an C13 mit nur einem Steg (unkritisch, das
    Pad hat zusätzlich eine eigene GND-Leitung).
 2. Leitungsführung ansehen und glätten (Autorouter-Spuren sind eckig).
-3. Bestückungsdruck aufräumen (Referenzen verschieben/verkleinern).
+3. Bestückungsdruck: Referenzen setzt `tools/place_refs.py` (läuft am Ende
+   von `tools/route_main_board.sh`) überlappungsfrei neben die Bauteile.
 4. Gerber/Bohrdaten und Bestückdaten erzeugen (z. B. Plugin „Fabrication
    Toolkit“ für JLCPCB).
 

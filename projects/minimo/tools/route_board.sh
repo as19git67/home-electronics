@@ -88,4 +88,6 @@ for b in 1 2 3 4; do
   $KPY tools/rest_cleanup.py thermal $R out/drc.rpt
 done
 cp $R $B.kicad_pcb
+# Bauteilreferenzen im Bestückungsdruck überlappungsfrei neben die Bauteile setzen
+$KPY ../../tools/place_refs.py $B.kicad_pcb $B.kicad_pcb
 rm -f $B.net out/board.dsn out/board.ses out/routed.kicad_pcb out/routed.kicad_pro out/finished.kicad_pcb

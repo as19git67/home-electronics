@@ -28,5 +28,7 @@ import finish_board
 sys.argv = ['finish_board', '$K/erw_routed.kicad_pcb', '$B.kicad_pcb']
 finish_board.main()
 "
+# Bauteilreferenzen im Bestückungsdruck überlappungsfrei neben die Bauteile setzen
+  python3 ../../tools/place_refs.py $B.kicad_pcb $B.kicad_pcb
   rm -f $K/erw.dsn $K/erw.ses $K/erw_routed.kicad_pcb $K/erw_routed.kicad_pro $B.net
 fi

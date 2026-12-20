@@ -20,7 +20,7 @@ in seiner `ci.conf` selbst ein.
 | `lib/kicad/esp-hardware.pretty/` | gemeinsame Footprints (Bibliothek `esp-hardware`; der Name ist historisch und gilt für alle Projekte) |
 | `lib/kicad/esp-hardware.kicad_sym` | gemeinsame selbst gezeichnete Symbole (von den Projektskripten erzeugt/ergänzt) |
 | `lib/vendor/` | Herstellerdaten, aus denen Footprints konvertiert wurden |
-| `tools/` | gemeinsame Werkzeuge: Schaltplan-Generator `kicad_schematic.py`, Bauteilvorlagen `esp_parts.py` (ESP32-Modul, 3,3-V-Regler), Freerouting-Import, Footprint-Konverter, JLCPCB-Export, CI-Skript |
+| `tools/` | gemeinsame Werkzeuge: Schaltplan-Generator `kicad_schematic.py`, Bauteilvorlagen `esp_parts.py` (ESP32-Modul, 3,3-V-Regler), Freerouting-Import, Footprint-Konverter, JLCPCB-Export, Referenzen im Bestückungsdruck setzen (`place_refs.py`), CI-Skript |
 | `docs/` | projektübergreifende Doku, z. B. [Molex-Einkaufsliste](docs/steckverbinder-molex.md) |
 | `datasheets/` | Gehäusezeichnungen u. Ä.; Datenblätter von Bauteilen nur als Link (Urheberrecht) |
 | `pyproject.toml`, `uv.lock` | eine Python-Umgebung für alle Projekte |
