@@ -216,6 +216,10 @@ BUCK_TRACKS = [
     (("c_3v3_ff", "2"), 0.25, [(-3.0, -2.425), (-4.6, -2.375)]),
     (("c_3v3_ff", "1"), 0.3, [(-4.6, -0.825), (-3.0, -0.775)]),                 # +3V3 am Teiler
     ((U, "6"), 0.3, [(1.4, -0.95), (1.7, -1.35), (1.7, -2.525)]),               # BST
+    # VOUT-Abgriff für den Teiler: über dem Baustein vorbei in die VOUT-Fläche
+    # (sonst blieb diese Verbindung beim Routen gelegentlich offen)
+    (("c_3v3_ff", "1"), 0.3, [(-4.6, -0.825), (-5.4, -1.6), (-5.4, -5.2), (5.3, -5.2),
+                              (5.3, -4.3)]),
 ]
 BUCK_VIAS = [
     # GND: über dem IC, am GND-Pin, zwischen Eingangs- und Ausgangskondensatoren
