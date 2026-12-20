@@ -19,6 +19,7 @@ import sys
 import pcbnew
 
 BAD = ("copper_edge_clearance", "clearance", "shorting_items", "tracks_crossing", "hole_clearance",
+       "items_not_allowed",
        "hole_to_hole", "track_dangling", "via_dangling")
 
 
