@@ -318,7 +318,7 @@ BUCK5_ZONES = [
     ((U, "1"), "B", _rect(-13.5, -10.5, 7.8, 7.0)),         # GND unten
 ]
 BUCK5 = {"parts": BUCK5_PARTS, "tracks": BUCK5_TRACKS, "vias": BUCK5_VIAS, "zones": BUCK5_ZONES,
-         "sperre": [(U, "1"), (U, "8")], "ep": False, "fit_pads": ("1", "4", "5", "8")}
+         "sperre": [(U, "1"), (U, "8")], "sperre_b": _rect(-5.9, -5.4, 7.4, 6.8), "ep": False, "fit_pads": ("1", "4", "5", "8")}
 
 BUCK = {"parts": BUCK_PARTS, "tracks": BUCK_TRACKS, "vias": BUCK_VIAS, "zones": BUCK_ZONES,
         "sperre": [(U, "4"), (U, "5")], "ep": False, "fit_pads": ("1", "3", "4", "6")}
@@ -438,7 +438,17 @@ def apply(board, drv, parts, spec=DRV, lock=True):
             k.SetLayer(z.GetLayer())
             k.SetZoneName(f"Sperre {name} {drv.GetReference()} {lay}")
             k.SetLocked(lock)
-            k.Outline().Append(poly)
+            if lay == "B" and "sperre_b" in spec:
+                # nur der Kern: die große Sperrfläche verengte die Wege der
+                # übrigen Netze (offene Verbindungen beim Routen)
+                kp = pcbnew.SHAPE_POLY_SET()
+                kp.NewOutline()
+                for x, y in spec["sperre_b"]:
+                    q = T(x, y)
+                    kp.Append(q.x, q.y)
+                k.Outline().Append(kp)
+            else:
+                k.Outline().Append(poly)
             board.Add(k)
     if not spec["ep"]:
         return items
