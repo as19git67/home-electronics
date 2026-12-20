@@ -19,6 +19,8 @@ java -jar "${FREEROUTING:?Pfad zu freerouting-2.x.jar}" -de out/nav.dsn -do out/
   --usage_and_diagnostic_data.disable_analytics=true
 $KPY ../../tools/import_ses.py $B.kicad_pcb out/nav.ses out/nav_routed.kicad_pcb
 $KPY tools/finish_nav_board.py out/nav_routed.kicad_pcb $B.kicad_pcb
+# Bauteilreferenzen im Bestückungsdruck überlappungsfrei neben die Bauteile setzen
+$KPY ../../tools/place_refs.py $B.kicad_pcb $B.kicad_pcb
 kicad-cli pcb drc --severity-all --format report -o out/nav_drc.rpt $B.kicad_pcb || true
 echo "offen: $(grep -c '^\[unconnected_items\]' out/nav_drc.rpt)"
 rm -f out/nav.dsn out/nav.ses out/nav_routed.kicad_pcb out/nav_routed.kicad_pro

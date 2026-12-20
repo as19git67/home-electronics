@@ -99,7 +99,8 @@
 		(descr "Littelfuse 443 Slo-Blo SMD-Sicherung 250 VAC, Koerper 10,08 x 3,05 mm. Pad-Layout aus dem Datenblatt (Gesamtlaenge 12,6 mm, Innenabstand 6,1 mm, Pad 3,25 x 3,43 mm) - vor der Bestellung mit dem aktuellen Datenblatt abgleichen.")
 		(tags "fuse SMD 250VAC Littelfuse 443 nano")
 		(property "Reference" "F1"
-			(at 0 -2.6 0)
+			(at -7.429762 0 0)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "9a392a94-0b4a-4550-a597-05e9463be4cd")
 			(effects
@@ -246,7 +247,8 @@
 		(descr "SOT, 5 Pin (https://www.jedec.org/sites/default/files/docs/Mo-178c.PDF variant AA), generated with kicad-footprint-generator ipc_gullwing_generator.py")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "U3"
-			(at 0 -2.4 0)
+			(at 0 -3.04825 0)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "e494070d-e0c7-4a71-b882-d108165051c7")
 			(effects
@@ -536,7 +538,8 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "capacitor")
 		(property "Reference" "C4"
-			(at 0 -1.43 0)
+			(at 0 4.41825 0)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "c1694562-2a60-499a-bd1c-7bbabd530b2f")
 			(effects
@@ -752,7 +755,8 @@
 		(descr "Inductor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf), generated with kicad-footprint-generator")
 		(tags "inductor")
 		(property "Reference" "FB1"
-			(at 0 -1.43 0)
+			(at 0 5.099762 90)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "17b284b8-9a0f-48c3-a493-b476ace1385f")
 			(effects
@@ -968,7 +972,8 @@
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "resistor")
 		(property "Reference" "R2"
-			(at 0 -1.43 0)
+			(at 0 1.73075 0)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "29d6637a-c22f-4d11-a399-ca1e04428ba2")
 			(effects
@@ -1184,7 +1189,8 @@
 		(descr "Through hole straight pin header, 1x06, 2.54mm pitch, single row")
 		(tags "Through hole pin header THT 1x06 2.54mm single row")
 		(property "Reference" "J3"
-			(at 0 -2.33 90)
+			(at 2.53825 6.35 0)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "2e25370a-aebf-4624-a9db-d260780b62eb")
 			(effects
@@ -1486,7 +1492,8 @@
 		(descr "https://www.recom-power.com/pdf/Powerline-AC-DC/RAC05-K.pdf")
 		(tags "recom power ac dc")
 		(property "Reference" "U1"
-			(at 0 -19.5 270)
+			(at -9.895 -19.975 0)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "a0e5d921-4f83-4433-91bc-c759620dcadf")
 			(effects
@@ -1787,7 +1794,8 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "capacitor")
 		(property "Reference" "C8"
-			(at 0 -1.43 0)
+			(at 0 1.71825 0)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "e2f6ef52-0d67-4611-86db-e75e24147ebb")
 			(effects
@@ -2003,7 +2011,8 @@
 		(descr "Mounting Hole 3.2mm, no annular, M3")
 		(tags "mounting hole 3.2mm no annular m3")
 		(property "Reference" "H3"
-			(at 0 -4.2 0)
+			(at -2.825 0 0)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "d48d71af-bd00-4fbf-8477-11fcccb72cac")
 			(effects
@@ -2107,7 +2116,8 @@
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "resistor")
 		(property "Reference" "R9"
-			(at 0 -1.43 0)
+			(at 2.42619 0 0)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "0fc7d84d-1056-48c6-9178-79e1d2fcc129")
 			(effects
@@ -2323,7 +2333,8 @@
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing), generated with kicad-footprint-generator")
 		(tags "capacitor")
 		(property "Reference" "C6"
-			(at 0 -1.68 0)
+			(at 6.55119 0 0)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "6719668c-1d5d-458a-9c3b-cdc065929d47")
 			(effects
@@ -2539,13 +2550,14 @@
 		(descr "Aufnahme fuer die senkrecht stehende Tasterplatine (1,6 mm): 4 durchkontaktierte Langloecher 2,4 x 1,9 mm im Raster 3,5 mm. Zungen von unten und in der Kehle oben verloeten. +Y = Seite mit dem EITS. Der EITS sitzt 15-24 mm ueber der Platine.")
 		(tags "Tochterplatine Zunge Schlitz senkrecht")
 		(property "Reference" "J2"
-			(at 0 -3 0)
+			(at 1 9.182143 90)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "e9e57ba2-bbbb-4434-8215-42ab79d87009")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
+					(size 1 1)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -2821,7 +2833,8 @@
 		(descr "LED, diameter 5.0mm, 2 pins, http://cdn-reichelt.de/documents/datenblatt/A500/LL-504BC2E-009.pdf")
 		(tags "LED diameter 5.0mm 2 pins")
 		(property "Reference" "D2"
-			(at 1.27 -3.96 0)
+			(at 1.485 -4.19825 0)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "d824ce52-846d-4b15-879e-e976f5ed88c9")
 			(effects
@@ -3044,7 +3057,8 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "capacitor")
 		(property "Reference" "C12"
-			(at 0 -1.43 0)
+			(at 0 -1.71825 0)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "35b4b80c-ccda-43f4-ab82-f110e7877948")
 			(effects
@@ -3260,7 +3274,8 @@
 		(descr "Mounting Hole 3.2mm, no annular, M3")
 		(tags "mounting hole 3.2mm no annular m3")
 		(property "Reference" "H1"
-			(at 0 -4.2 0)
+			(at 0 -2.54825 0)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "c45e98cb-1610-4003-8176-0df7b9b4e14b")
 			(effects
@@ -3364,7 +3379,8 @@
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing), generated with kicad-footprint-generator")
 		(tags "capacitor")
 		(property "Reference" "C11"
-			(at 0 -1.68 0)
+			(at -2.39825 0 90)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "5777c29d-14f8-48fa-9af2-914b14f3eadc")
 			(effects
@@ -3580,7 +3596,8 @@
 		(descr "SOT, 3 Pin (https://www.jedec.org/system/files/docs/to-236h.pdf variant AB), generated with kicad-footprint-generator ipc_gullwing_generator.py")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "Q1"
-			(at 0 -2.4 0)
+			(at 0 2.76825 0)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "e2081afe-d136-46f3-8b27-ed7a7bb9f79b")
 			(effects
@@ -3850,7 +3867,8 @@
 		(descr "ESP32-WROOM-32D/E (gleiches Pad-Layout). Sperrflaeche nur ueber dem Antennenteil und 4 mm darueber hinaus (statt 15 mm nach Espressif) - fuer kleine Gehaeuse; WLAN-Reichweite etwas geringer. Abgeleitet aus KiCad RF_Module:ESP32-WROOM-32D, Thermal-Vias 0,3 statt 0,2 mm Bohrung.")
 		(tags "2.4 GHz Wi-Fi and Bluetooth module ESP32-D0WD Espressif ESP32-WROOM-32E")
 		(property "Reference" "U5"
-			(at -10.61 8.43 270)
+			(at -0.0925 -17.06825 0)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "d0e523cc-c40b-4dac-8bd3-7ef9fd4de954")
 			(effects
@@ -4934,7 +4952,8 @@
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "resistor")
 		(property "Reference" "R10"
-			(at 0 -1.43 0)
+			(at 2.902381 0 0)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "022948be-3ed0-4f90-a57c-26e0b9fe6e4b")
 			(effects
@@ -5150,7 +5169,8 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "capacitor")
 		(property "Reference" "C13"
-			(at 0 -1.43 0)
+			(at 0 1.71825 0)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "67a02312-4536-4c8d-ab2e-347d4a3a356c")
 			(effects
@@ -5366,7 +5386,8 @@
 		(descr "Resistor SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "resistor")
 		(property "Reference" "R1"
-			(at 0 -1.82 0)
+			(at 0 2.11825 0)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "d125af52-ab39-43fa-ae4d-1481fb7febee")
 			(effects
@@ -5582,7 +5603,8 @@
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "resistor")
 		(property "Reference" "R5"
-			(at 0 -1.43 0)
+			(at -2.426191 0 0)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "00cbe2e5-ff53-4c66-a290-e4b101a8a41d")
 			(effects
@@ -5798,7 +5820,8 @@
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing), generated with kicad-footprint-generator")
 		(tags "capacitor")
 		(property "Reference" "C10"
-			(at 0 -1.68 0)
+			(at 3.127381 0 0)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "ae1fe17f-ca49-47fc-8361-9e71b7df6139")
 			(effects
@@ -6014,7 +6037,8 @@
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "resistor")
 		(property "Reference" "R3"
-			(at 0 -1.43 0)
+			(at 0 1.73075 0)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "07a019f5-8275-4ec6-962c-c778f93a566a")
 			(effects
@@ -6230,7 +6254,8 @@
 		(descr "Mounting Hole 3.2mm, no annular, M3")
 		(tags "mounting hole 3.2mm no annular m3")
 		(property "Reference" "H2"
-			(at 0 -4.2 0)
+			(at 0 -2.54825 0)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "87100393-37cb-4028-a941-bff66641cd11")
 			(effects
@@ -6334,7 +6359,8 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "capacitor")
 		(property "Reference" "C3"
-			(at 0 -1.43 0)
+			(at -2.426191 0 0)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "7ced102d-a54c-4371-8447-298e847344fc")
 			(effects
@@ -6550,7 +6576,8 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "capacitor")
 		(property "Reference" "C5"
-			(at 0 -1.43 0)
+			(at 0.25 -1.71825 0)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "0eed6474-de5f-43d6-a100-7eec9bdc21a3")
 			(effects
@@ -6766,7 +6793,8 @@
 		(descr "THT pad as test Point, diameter 2.0mm, hole diameter 1.0mm")
 		(tags "test point THT pad")
 		(property "Reference" "AE1"
-			(at 0 -1.998 0)
+			(at 0.25 2.40825 0)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "dce0e6fa-14fe-4722-9e79-7ecda96b259b")
 			(effects
@@ -6873,7 +6901,8 @@
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "resistor")
 		(property "Reference" "R4"
-			(at 0 -1.43 0)
+			(at -2.426191 0 0)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "eb660634-b711-421b-83fe-2185d4d3b532")
 			(effects
@@ -7089,7 +7118,8 @@
 		(descr "EnOcean TCM 300/310, STM 300 (22 x 19 mm, Pads unter dem Modul, Raster 1,8 mm); konvertiert aus STM300_TCM300_Eagle_Footprint.lbr")
 		(tags "EnOcean TCM310 TCM300 STM300 868MHz")
 		(property "Reference" "U4"
-			(at 0 11.675 270)
+			(at 0.475 -11.02325 90)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "0e46f208-0114-447a-938d-78712759de97")
 			(effects
@@ -7608,12 +7638,13 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "capacitor")
 		(property "Reference" "C9"
-			(at 0 -1.43 0)
+			(at 0 1.60125 0)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "cdf5a075-bff3-4493-b157-67d1cae1a6b5")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.8 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -7824,7 +7855,8 @@
 		(descr "Capacitor SMD 1210 (3225 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "capacitor")
 		(property "Reference" "C1"
-			(at 0 -2.3 0)
+			(at 0 -2.56825 0)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "68003384-7baa-451c-88e4-3dc29487950f")
 			(effects
@@ -8040,7 +8072,8 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "capacitor")
 		(property "Reference" "C7"
-			(at 0 -1.43 0)
+			(at 0 1.71825 0)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "8de9f493-be54-4b4f-99c6-b0b36dd9b9f2")
 			(effects
@@ -8256,7 +8289,8 @@
 		(descr "Through hole straight pin header, 1x04, 2.54mm pitch, single row")
 		(tags "Through hole pin header THT 1x04 2.54mm single row")
 		(property "Reference" "J4"
-			(at 0 -2.33 90)
+			(at 0 10.292143 0)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "68aaafd6-d12a-4b2f-8068-a8ac8d74ea16")
 			(effects
@@ -8536,7 +8570,8 @@
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "resistor")
 		(property "Reference" "R6"
-			(at 0 -1.43 0)
+			(at 2.42619 0.25 0)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "727c089a-4fcd-4821-81f8-489b11fa1759")
 			(effects
@@ -8752,7 +8787,8 @@
 		(descr "LED, diameter 5.0mm, 2 pins, http://cdn-reichelt.de/documents/datenblatt/A500/LL-504BC2E-009.pdf")
 		(tags "LED diameter 5.0mm 2 pins")
 		(property "Reference" "D1"
-			(at 1.27 -3.96 0)
+			(at 1.485 -4.19825 0)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "7776b9ea-83ab-4593-b143-f9398881d960")
 			(effects
@@ -8975,12 +9011,13 @@
 		(descr "Netzanschluss ueber zwei Litzen (Silikonlitze 0,5 mm2) von den hohlen Eurostecker-Stiften im BOPLA SE 420 EU. Je Litze ein Zugentlastungsloch (2,2 mm, ohne Kupfer) und ein Loetauge (1,3 mm). Litze von unten durch das Zugentlastungsloch nach oben, oben 4 mm hinueber, durch das Loetauge nach unten, unten verloeten. Ursprung = Mitte zwischen den Litzen.")
 		(tags "Eurostecker Netz 230V BOPLA SE420 Litze Zugentlastung")
 		(property "Reference" "J1"
-			(at 0 -1 0)
-			(layer "F.Fab")
+			(at 0 4.18125 0)
+			(unlocked yes)
+			(layer "F.SilkS")
 			(uuid "5f51ac07-7d4a-45ae-a519-cee38bfff197")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.8 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -9171,7 +9208,8 @@
 		(descr "Sensirion, SHT40, SHT41, SHT45, DFN, 4 Pin (https://sensirion.com/media/documents/33FD6951/624C4357/Datasheet_SHT4x.pdf)")
 		(tags "DFN NoLead")
 		(property "Reference" "U2"
-			(at 0 -1.7 90)
+			(at 1.89825 -0.01 0)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "953df2cc-5241-4f8d-80f6-7d8d900926d4")
 			(effects
@@ -9460,12 +9498,13 @@
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "resistor")
 		(property "Reference" "R7"
-			(at 0 -1.43 0)
+			(at 0.75 4.31375 0)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "db2d11ba-a2f4-4783-aff5-a109af0eb5fe")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.8 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -9676,7 +9715,8 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "capacitor")
 		(property "Reference" "C2"
-			(at 0 -1.43 0)
+			(at 2.42619 0 0)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "6f79360b-d24c-4269-b9e3-27642e2e32b1")
 			(effects
@@ -9892,7 +9932,8 @@
 		(descr "Mounting Hole 3.2mm, no annular, M3")
 		(tags "mounting hole 3.2mm no annular m3")
 		(property "Reference" "H4"
-			(at 0 -4.2 0)
+			(at 0 -2.54825 0)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "43713a3f-b833-4831-bf4b-7664840cfae9")
 			(effects
@@ -9996,7 +10037,8 @@
 		(descr "module CMS SOT223 4 pins")
 		(tags "CMS SOT")
 		(property "Reference" "U6"
-			(at 0 -4.5 0)
+			(at 5.09825 -0.115 90)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "715cc1c1-75ab-4c37-8d11-77403adefbb3")
 			(effects
@@ -10275,7 +10317,8 @@
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "resistor")
 		(property "Reference" "R8"
-			(at 0 -1.43 0)
+			(at -1 1.73075 0)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "2faa6ede-e488-473d-959b-dcb41323cafa")
 			(effects

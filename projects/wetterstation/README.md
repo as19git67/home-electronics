@@ -100,14 +100,15 @@ Nacharbeiten** in KiCad.
   angebunden). Überschreibt das Board.
 - Stand (mit den Teilen der Gartenbewässerung): alle Verbindungen geroutet
   (Freerouting, 300 Durchgänge, Optimierung bis unter 1 % Verbesserung;
-  dauert je nach Lauf 15 bis 50 Minuten), DRC ohne Fehler (nur Hinweise zum
-  Bestückungsdruck und zu Wärmefallen mit einem Steg).
+  dauert je nach Lauf 15 bis 50 Minuten), DRC ohne Fehler (nur Hinweise zu
+  Wärmefallen mit einem Steg und Siebdruck am Platinenrand). Die Referenzen im
+  Bestückungsdruck setzt `../../tools/place_refs.py` am Ende des Routings
+  überlappungsfrei neben die Bauteile.
 - Bestückungsvarianten: Die Footprints tragen DNP und Variante
   „Bewaesserung“ aus der Netzliste, z. B.
   `kicad-cli pcb export pos --exclude-dnp --variant Bewaesserung`.
 
-Vor der Bestellung im PCB-Editor: Leitungen glätten, Bestückungsdruck
-aufräumen, Lage der Stecker und Dome am echten Gehäuse nachmessen
+Vor der Bestellung im PCB-Editor: Leitungen glätten, Lage der Stecker und Dome am echten Gehäuse nachmessen
 (Prüfliste in [docs/gehaeuse-cnmb6.md](docs/gehaeuse-cnmb6.md)).
 
 ## Platine (Sensorkopf)
