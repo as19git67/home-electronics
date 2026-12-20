@@ -132,12 +132,40 @@ und VBUS (Pin 5) dürfen nicht vertauscht sein.
 | Drosseln 47 µH, 10 µH, 6,8 µH, 3,3 µH | keine Leistungsdrosseln im Pool |
 | USB-C | keine Steckverbinder im Pool |
 
-## Layout um U1 (AP63200)
+## Layout um U1 (AP63200) und U4 (LMR33640)
 
-Teile um U1 nach Datenblatt Abb. 25 (`REL_U3V3` in `make_board.py`): C2 (100 pF)
-neben R2, C5 (BST) oben rechts am IC, C3 und C4 (VIN) direkt unter VIN und GND,
-C6/C7 (Ausgang) daneben. Die Courtyards der Teile berühren sich dort leicht
-(5 DRC-Hinweise, keine Abstandsfehler im Kupfer).
+Layout um U1 nach Datenblatt DS41326 Abb. 25 „Recommended Layout“ als fester
+Baustein (`BUCK` in `tools/drv_block.py`, gesetzt von `make_board.py`):
+
+- C4 (100 nF) und C3 (10 µF) direkt unter VIN/GND, VIN als Kupferfläche auf F.Cu
+  bis zu beiden Kondensatoren, 5 Vias zur VBAT-Lage (In2).
+- GND-Fläche auf F.Cu zwischen den Pinreihen unter dem IC, am GND-Pin und an den
+  GND-Seiten von C3, C4, C6, C7; 8 Vias zur GND-Lage (In1) und zu einer
+  GND-Fläche auf B.Cu unter dem ganzen Wandler (ca. 15 × 13 mm, Wärmeabfuhr).
+- SW als kompakte Fläche von Pin 5 zur Spule L1 und zu C5 (BST), BST-Leitung kurz.
+- VOUT-Fläche von L1 zu C6/C7; Teiler R2/R3 und C2 (100 pF) direkt am FB-Pin.
+
+Der Autorouter verbindet nur noch EN und +3V3 nach außen. Die früheren
+5 Courtyard-Hinweise um U1 sind weg.
+
+U4 (LMR33640DDDA, 5,1 V / 4 A) nach TI SNVSAX3 Abb. 10-2 „Example Layout for
+HSOIC (DDA) Package“ (`BUCK5` in `tools/drv_block.py`):
+
+- C24 (CHF, 220 nF) direkt an VIN/GND, daneben C22/C23 (CIN); VIN-Fläche mit
+  5 Vias zur VBAT-Lage.
+- L3 über dem IC, SW als kurze Fläche von Pin 8 zu L3 und C25 (CBOOT).
+- VOUT-Fläche von L3 zu den vier COUT (C27–C30); deren GND-Seite liegt in der
+  GND-Fläche („GND heatsink“) zwischen COUT und CIN mit einer Via-Reihe.
+- GND-Fläche um das Thermal-Pad (8 Vias im Footprint), unter dem IC weiter und
+  zwischen den Pads von L3, zusammen 19 zusätzliche GND-Vias; C26 (CVCC) an Pin 6
+  mit eigenen GND-Vias; R37/R36 (RFBB/RFBT) direkt unter FB.
+- GND-Fläche auf B.Cu unter dem ganzen Wandler (ca. 21 × 17 mm).
+
+Das AP63200-Datenblatt empfiehlt 2 oz (70 µm) Kupfer außen, weil der Wandler bis 2 A
+liefern kann. Hier zieht die 3,3-V-Schiene unter 100 mA (STM32, IMU, Sensoren);
+35 µm reichen dafür. Bei U4 (bis 4 A für Pi und Nav-Platine) helfen die Flächen
+und Vias deutlich mehr als bisher; 70 µm wäre dort zusätzliche Reserve. 70 µm bleibt als offener Punkt wegen der Motorströme
+(siehe `datenblatt-abgleich-hauptplatine.md`).
 
 `tools/swap_footprint.py` tauscht Footprints auf einer fertig gerouteten
 Platine (Position, Netze und Felder bleiben), z. B. für C24 auf 0805.
