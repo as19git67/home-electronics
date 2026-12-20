@@ -217,3 +217,9 @@ näher am Treiber legen.
 - [ ] Ausgabe mit 4,15 V/Zelle hängt an der OTP-Variante (Standard 4,15 V,
       sonst 4,1 V) – beim Bestellen die Endung prüfen.
 - [x] Entscheidung BQ25756 oder MP2759A: MP2759A, BQ25756-Platine gelöscht.
+
+Stoppsensor (19.12.2026): U9 sitzt wieder genau an der am Original gemessenen
+Stelle (`kontur.STOP_SENSOR`, ohne die früheren Versätze 1,0 mm nach innen und
+0,3 mm nach rechts; die stammten noch aus der Zeit der liegenden Nav-Buchse).
+J10 (stehend) bleibt, wo sie ist: zwischen den Courtyards von U9 und J10 liegen
+0,9 mm.

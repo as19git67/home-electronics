@@ -65,8 +65,14 @@ def main():
         holes = [v.GetPosition() for v in board.GetTracks() if v.GetClass() == "PCB_VIA"]
         holes += [p_.GetPosition() for fp in board.GetFootprints() for p_ in fp.Pads()
                   if p_.GetDrillSizeX() > 0]
+        # Kupferflächen dieses Netzes auf den Außenlagen (feste Wandler-Bausteine):
+        # Pads darin hängen schon über die Fläche an deren Vias
+        own_zones = [z for z in board.Zones() if not z.GetIsRuleArea() and z.GetNetname() == net
+                     and z.GetLayer() in (pcbnew.F_Cu, pcbnew.B_Cu)]
         for pad in pads:
             pos = pad.GetPosition()
+            if any(z.GetLayer() == pad.GetLayer() and z.Outline().Contains(pos) for z in own_zones):
+                continue
             # schon über ein Via/Leitung angebunden?
             near = [v for v in vias if tomm(math.hypot(v.GetPosition().x - pos.x,
                                                        v.GetPosition().y - pos.y)) < 1.2]

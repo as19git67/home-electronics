@@ -14,7 +14,7 @@ if D and B != "--rip":
     os.makedirs(D, exist_ok=True)
 ENV = dict(os.environ, REST_RES=os.environ.get("REST_RES", "0.025"), REST_WIN=os.environ.get("REST_WIN", "5"),
            REST_VIA_D=os.environ.get("REST_VIA_D", "0.5"), REST_EXP_MAX="3000000")
-BAD = r"^\[(clearance|shorting_items|copper_edge_clearance|hole_to_hole|solder_mask_bridge|hole_clearance)\]"
+BAD = r"^\[(clearance|shorting_items|copper_edge_clearance|hole_to_hole|solder_mask_bridge|hole_clearance|items_not_allowed)\]"
 
 def drc(board, rpt):
     subprocess.run(["kicad-cli", "pcb", "drc", "--format", "report", "--severity-all", "-o", rpt, board],

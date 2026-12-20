@@ -68,7 +68,7 @@ Die Datenblätter liegen nicht im Repo, nur die Links:
 - **INA181 REF** hängt an einem 10k/10k-Teiler; der Nullpunkt wird in der
   Firmware abgeglichen.
 
-## Layoutvorgaben der Hersteller (Stand 15.12.2026)
+## Layoutvorgaben der Hersteller (Stand 20.12.2026)
 
 `tools/layout_check.py kicad/hauptplatine_mp2759.kicad_pcb` misst sie an der fertigen
 Platine (Pad-zu-Pad). Quellen: TI LMR33640 Kap. 11.1, Diodes DS41326 S. 15 (AP63200),
@@ -76,13 +76,15 @@ MPS MP2759A „PCB Layout Guidelines“.
 
 | Vorgabe | Umsetzung | Messung |
 | --- | --- | --- |
-| LMR33640: Eingangs-C so nah wie möglich an VIN/GND | 220 nF und 10 µF direkt an VIN | 2,3 mm / 4,3 mm |
-| LMR33640: CBOOT nah, kurze breite Bahnen zu BOOT und SW | `NEAR` an BST-Pad | 2,3 mm |
-| LMR33640: FB-Teiler nah am Pin, VOUT-Zweig weg vom SW-Knoten | `NEAR` an FB-Pad | 2,8 / 4,1 mm |
-| LMR33640: SW kurz und breit, kleine Fläche | Netzklasse 1,5 mm, nur Oberseite (`tools/dsn_layer_rules.py`) | 9,2 mm; ohne Via bis auf die Boot-Kondensator-Anbindung (2 Vias, 0,25 mm) |
-| AP63200: VIN-Kondensatoren nah am Pin | `NEAR` | 2,1 mm / 3,9 mm |
-| AP63200: Rückkopplungsteile nah an FB | FB-Teile vor allen anderen platziert | 2,1 / 2,2 / 3,4 mm (vorher 3,8 / 5,7 / 8,6) |
-| AP63200: SW nur Oberseite | wie oben | 6,2 mm, ohne Via |
+| LMR33640: Eingangs-C so nah wie möglich an VIN/GND | fester Baustein (Abb. 10-2), CHF direkt an Pin 2, VIN-Fläche | 2,2 mm (C24) / 4,9 mm (C22) |
+| LMR33640: CBOOT nah, kurze breite Bahnen zu BOOT und SW | fester Baustein, 0,4-mm-Bahn zu BOOT, SW-Fläche | 1,9 mm |
+| LMR33640: FB-Teiler nah am Pin, VOUT-Zweig weg vom SW-Knoten | fester Baustein, RFBB/RFBT unter FB (SW liegt oben) | 1,6 / 2,3 mm |
+| LMR33640: SW kurz und breit, kleine Fläche | SW-Fläche Pin 8 → L3/CBOOT | ohne Via |
+| LMR33640: GND-Heatsink, viele GND-Vias, Thermal-Pad | GND-Flächen F.Cu + 19 Vias + GND-Fläche B.Cu | siehe `bestueckung-jlcpcb.md` |
+| AP63200: VIN-Kondensatoren nah am Pin | fester Baustein (Abb. 25), VIN-Fläche | 1,7 mm (C4) / 4,5 mm (C3) |
+| AP63200: Rückkopplungsteile nah an FB | fester Baustein, R3 über, R2/C2 links neben FB | 1,7 / 2,4 / 3,7 mm |
+| AP63200: SW nur Oberseite | SW-Fläche Pin 5 → L1/C5 | ohne Via |
+| AP63200: GND-Vias an C_IN/C_OUT, GND unter dem IC auf der Unterseite | GND-Fläche F.Cu + 8 Vias + GND-Fläche B.Cu | siehe `bestueckung-jlcpcb.md` |
 | MP2759A: PMID-Kondensator nah an PMID/PGND, Bahn der Spulen-Eingangsseite klein | `NEAR` (frühere Durchläufe) | nicht neu geprüft |
 | GND-Lage | In1 durchgehend | nicht geprüft |
 

@@ -80,7 +80,8 @@ FIXED_PADS = {
 PLACE = {
     "j_dock_p": (kontur.SLOTS[1][0], kontur.SLOTS[1][1], 0, "F"),
     "j_dock_n": (kontur.SLOTS[0][0], kontur.SLOTS[0][1], 0, "F"),
-    "u_hall_stop": (kontur.STOP_SENSOR[0], kontur.STOP_SENSOR[1] - 1.0, 0, "F"),
+    # Hall-Sensor der Stopptaste genau an der am Original gemessenen Stelle
+    "u_hall_stop": (kontur.STOP_SENSOR[0], kontur.STOP_SENSOR[1], 0, "F"),
     # Säulen der Schale: Lage vorläufig neben den Ø5,8-Bohrungen und an den
     # hinteren Ecken (Sensorpositionen des Originals noch nicht vermessen)
     "u_hall_s1": (7.0, 46.0, 0, "F"),
@@ -181,10 +182,8 @@ PLACE["u_chg"] = (55.0, 82.0, 0, "F")
 PLACE["u_5v"] = (97.0, 15.0, 0, "F")
 PLACE["u_3v3"] = (44.0, 15.0, 0, "F")
 PLACE["mcu"] = (72.0, 42.0, 0, "F")          # gerade statt 45° (Ausgänge, Abblockung)
-# Stoppsensor 0,3 mm nach rechts: sonst zu dicht an der Nav-Buchse
-PLACE["u_hall_stop"] = (PLACE["u_hall_stop"][0] + 0.3, *PLACE["u_hall_stop"][1:])
 # Nav-Buchse stehend (Kabel von oben): rechts neben den Stoppsensor
-PLACE["j_nav"] = (121.5, 94.8, 180, "F")
+PLACE["j_nav"] = (121.5, 94.8, 180, "F")   # 0,9 mm Courtyard-Abstand zum Stoppsensor an Originalposition
 if DRV_BLOCK:
     # Bausteine M2/M3 aus der Sperrzone der Pi-Bohrungen
     PLACE["m3_drv"] = (178.0, 65.0, 0, "F")
@@ -207,29 +206,11 @@ NEAR += [(t, "u_5v") for t in (
 NEAR += [("c_5v_out1", "l_5v"), ("c_5v_out2", "l_5v"), ("c_5v_out3", "l_5v"), ("c_5v_out4", "l_5v"),
          ("c_5v_bulk", "l_5v"), ("r_5v_fb1", "r_5v_fb2"), ("r_5v_en_hi", "r_5v_en_lo"),
          ("q_5v_off", "r_5v_en_lo"), ("r_5v_off_pd", "q_5v_off")]
-# AP63200: Teiler und Kondensator an FB zuerst, direkt an den Pin (Datenblatt:
-# "Place the feedback components as close to FB as possible")
+# AP63200 (U1): Beschaltung, Kupferflächen und Vias als fester Baustein nach
+# Datenblatt Abb. 25 (tools/drv_block.py, BUCK); ohne Bausteine wie früher
 NEAR += [(t, "u_3v3") for t in ("r_3v3_fb2", "r_3v3_fb1", "c_3v3_ff", "c_3v3_in_hf", "c_3v3_in",
                                 "c_3v3_bst", "l_3v3")]
 NEAR += [("c_3v3_out1", "l_3v3"), ("c_3v3_out2", "l_3v3")]
-# Layout um U1 nach Datenblatt AP63200 (Abb. 25), Wunsch 2026-12-18; Lage
-# relativ zum IC in Platinenkoordinaten (x nach rechts, y nach unten), Drehung wie
-# in KiCad: FF-Kondensator neben dem oberen Teilerwiderstand, BST-Kondensator
-# oben rechts, Eingangskondensatoren direkt unter VIN/GND, Ausgangskondensatoren
-# daneben
-REL_U3V3 = {
-    "r_3v3_fb1": (-3.35, 0.21, 90),
-    "r_3v3_fb2": (-1.37, -2.94, 180),
-    "c_3v3_ff": (-4.95, 0.21, 90),
-    "c_3v3_bst": (2.31, -2.97, 90),
-    "c_3v3_in": (-1.37, 2.94, 0),
-    "c_3v3_in_hf": (-1.37, 5.2, 0),
-    "c_3v3_out1": (2.3, 3.4, 90),
-    "c_3v3_out2": (3.7, 3.4, 90),
-}
-for _t, (_dx, _dy, _r) in REL_U3V3.items():
-    PLACE[_t] = (PLACE["u_3v3"][0] + _dx, PLACE["u_3v3"][1] - _dy, _r, "F")
-NEAR = [n for n in NEAR if n[0] not in REL_U3V3]
 NEAR += [(t, "mcu") for t in ("c_vdd1", "c_vdd2", "c_vdd3", "c_vdd4", "c_vdd5", "c_vdda_hf",
                               "c_vdda", "c_vdd_bulk", "c_nrst", "r_boot0", "fb_vdda",
                               "c_mcu_vbat")]
@@ -249,6 +230,10 @@ if DRV_BLOCK:
     _block_tags = {f"m{_n}_{t}" for _n in (1, 2, 3) for t in (
         "c_vm_hf", "c_vm", "c_cp", "c_fly", "c_avdd", "l_bk", "c_bk", "c_vref")}
     _block_tags |= {f"chg_{t}" for t in ("c_in", "d_pmid", "c_pmid", "c_bst", "l", "r_sns")}
+    _block_tags |= {"c_5v_in_hf", "c_5v_in1", "c_5v_in2", "l_5v", "c_5v_bst", "c_5v_vcc",
+                    "r_5v_fb1", "r_5v_fb2"} | {f"c_5v_out{i}" for i in range(1, 5)}
+    _block_tags |= {"r_3v3_fb1", "r_3v3_fb2", "c_3v3_ff", "c_3v3_in", "c_3v3_in_hf",
+                    "c_3v3_bst", "c_3v3_out1", "c_3v3_out2", "l_3v3"}
     NEAR = [n for n in NEAR if n[0] not in _block_tags]
     _near_tags |= _block_tags
 _MP_GROUPS = [
@@ -695,6 +680,8 @@ def main():
         blocks.append(("u_chg", "chg_", drv_block.CHG))
         blocks.append(("u_imu", "imu_", drv_block.IMU))
         blocks.append(("j_usb", "usb_", drv_block.USB))
+        blocks.append(("u_3v3", "", drv_block.BUCK))
+        blocks.append(("u_5v", "", drv_block.BUCK5))
         for anchor, prefix, spec in blocks:
             parts = {k: by_tag[prefix + k] for k in spec["parts"]}
             items = drv_block.apply(board, by_tag[anchor], parts, spec)

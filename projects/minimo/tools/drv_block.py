@@ -185,6 +185,148 @@ CHG = {"parts": CHG_PARTS, "tracks": CHG_TRACKS, "vias": CHG_VIAS, "ep": False,
        "fit_pads": ("1", "5", "10", "15")}
 
 
+# ---------------------------------------------------------------------------
+# 3,3-V-Wandler AP63200WU (TSOT-23-6, gleiche Pins wie AP63203) nach
+# Datenblatt DS41326, Abb. 25 „Recommended Layout“: Pins 1 FB, 2 EN, 3 VIN
+# links von oben nach unten, 4 GND, 5 SW, 6 BST rechts von unten nach oben.
+# - VIN-Kondensatoren direkt unter VIN/GND (100 nF zuerst, dann 10 µF),
+#   VIN als Kupferfläche bis zu beiden Kondensatoren, Vias zur VBAT-Lage
+# - GND-Fläche unter dem IC (zwischen den Pinreihen bis über das Gehäuse),
+#   an GND-Pin, Eingangs- und Ausgangskondensatoren, viele Vias zur GND-Lage
+#   und zur GND-Fläche auf B.Cu („bottom layer under the device as GND“)
+# - SW als kompakte Fläche von Pin 5 zur Spule und zum Boot-Kondensator
+# - VOUT-Fläche von der Spule zu den Ausgangskondensatoren
+# - Teiler und FF-Kondensator links/oben direkt am FB-Pin, BST kurz
+# Leistung ist hier gering (< 100 mA), die Flächen folgen trotzdem der Vorgabe.
+# ---------------------------------------------------------------------------
+BUCK_PARTS = {
+    "c_3v3_in_hf": ((-1.675, 2.55), (-0.125, 2.55)),   # 0603: 1 VBAT, 2 GND
+    "c_3v3_in": ((-3.075, 5.0), (-0.125, 5.0)),        # 1210: 1 VBAT, 2 GND
+    "c_3v3_out1": ((3.175, 2.6), (1.625, 2.6)),        # 0603: 1 +3V3, 2 GND
+    "c_3v3_out2": ((3.175, 4.2), (1.625, 4.2)),
+    "l_3v3": ((3.6, -1.2), (7.2, -1.2)),               # NR-50xx: 1 SW, 2 +3V3
+    "c_3v3_bst": ((1.7, -2.525), (1.7, -4.075)),       # 0603: 1 BST, 2 SW
+    "r_3v3_fb2": ((-1.475, -2.6), (0.175, -2.6)),      # 0603: 1 FB, 2 GND
+    "r_3v3_fb1": ((-3.0, -0.775), (-3.0, -2.425)),     # 0603: 1 +3V3, 2 FB
+    "c_3v3_ff": ((-4.6, -0.825), (-4.6, -2.375)),      # 0603: 1 +3V3, 2 FB
+}
+BUCK_TRACKS = [
+    ((U, "1"), 0.25, [(-1.475, -0.95), (-1.475, -2.6)]),                        # FB
+    (("r_3v3_fb2", "1"), 0.25, [(-1.475, -2.6), (-2.2, -2.6), (-2.4, -2.425), (-3.0, -2.425)]),
+    (("c_3v3_ff", "2"), 0.25, [(-3.0, -2.425), (-4.6, -2.375)]),
+    (("c_3v3_ff", "1"), 0.3, [(-4.6, -0.825), (-3.0, -0.775)]),                 # +3V3 am Teiler
+    ((U, "6"), 0.3, [(1.4, -0.95), (1.7, -1.35), (1.7, -2.525)]),               # BST
+    # VOUT-Abgriff für den Teiler: über dem Baustein vorbei in die VOUT-Fläche
+    # (sonst blieb diese Verbindung beim Routen gelegentlich offen)
+    (("c_3v3_ff", "1"), 0.3, [(-4.6, -0.825), (-5.4, -1.6), (-5.4, -5.2), (5.3, -5.2),
+                              (5.3, -4.3)]),
+]
+BUCK_VIAS = [
+    # GND: über dem IC, am GND-Pin, zwischen Eingangs- und Ausgangskondensatoren
+    ((U, "4"), 0.0, -1.75, 0.6, 0.3),
+    ((U, "4"), 1.55, 1.65, 0.6, 0.3),
+    ((U, "4"), 0.75, 2.65, 0.6, 0.3),
+    ((U, "4"), 0.75, 3.75, 0.6, 0.3),
+    ((U, "4"), 0.75, 4.85, 0.6, 0.3),
+    ((U, "4"), 0.75, 5.95, 0.6, 0.3),
+    ((U, "4"), 1.65, 5.55, 0.6, 0.3),
+    ((U, "4"), 1.65, 6.55, 0.6, 0.3),
+    # VIN zur VBAT-Lage
+    ((U, "3"), -2.8, 1.2, 0.6, 0.3),
+    ((U, "3"), -3.9, 1.2, 0.6, 0.3),
+    ((U, "3"), -1.6, 4.2, 0.6, 0.3),
+    ((U, "3"), -1.6, 5.9, 0.6, 0.3),
+    ((U, "3"), -4.05, 3.3, 0.6, 0.3),
+    ((U, "3"), -1.4, 1.6, 0.6, 0.3),         # direkt am VIN-Pin
+]
+# Flächen: (Netz-Pad, Lage, Punkte); auf F.Cu ohne Wärmefallen (voll angebunden)
+BUCK_ZONES = [
+    ((U, "3"), "F", [(-4.6, 0.55), (-0.45, 0.55), (-0.45, 1.5), (-0.95, 1.5),
+                     (-0.95, 6.85), (-4.6, 6.85)]),                                  # VIN
+    ((U, "4"), "F", [(-0.3, -3.35), (0.85, -3.35), (0.85, -1.55), (0.3, -1.55),
+                     (0.3, 0.6), (2.2, 0.6), (2.2, 7.0), (-0.7, 7.0),
+                     (-0.7, 1.45), (-0.3, 1.45)]),                                    # GND
+    ((U, "5"), "F", [(0.4, -0.35), (2.3, -0.35), (2.3, -3.45), (1.15, -3.45),
+                     (1.15, -4.6), (4.6, -4.6), (4.6, 1.0), (2.3, 1.0), (2.3, 0.35),
+                     (0.4, 0.35)]),                                                   # SW
+    (("l_3v3", "2"), "F", [(4.95, -4.6), (8.6, -4.6), (8.6, 5.3), (2.45, 5.3),
+                           (2.45, 1.45), (4.95, 1.45)]),                              # VOUT
+    ((U, "4"), "B", [(-6.0, -5.4), (9.4, -5.4), (9.4, 7.3), (-6.0, 7.3)]),           # GND unten
+]
+
+
+def _rect(x0, y0, x1, y1):
+    return [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+
+
+# ---------------------------------------------------------------------------
+# 5-V-Wandler LMR33640DDDA (U4, HSOIC-8 DDA mit Thermal-Pad) nach TI SNVSAX3,
+# Abb. 10-2 „Example Layout for HSOIC (DDA) Package“: Pins 1 GND, 2 VIN,
+# 3 EN, 4 PG links von oben nach unten, 5 FB, 6 VCC, 7 BOOT, 8 SW rechts von
+# unten nach oben, 9 Thermal-Pad (GND, Vias im Footprint).
+# - CHF (220 nF) direkt an VIN/GND, daneben die zwei CIN (10 µF), VIN-Fläche
+#   mit Vias zur VBAT-Lage
+# - Spule über dem IC: SW-Fläche kurz von Pin 8 zur Spule, CBOOT daneben
+# - VOUT-Fläche von der Spule zu den vier COUT, deren GND-Seite zur
+#   GND-Fläche zwischen COUT und CIN („GND heatsink“) mit Via-Reihe
+# - GND-Fläche um das Thermal-Pad, unter dem IC weiter nach unten und
+#   zwischen den Spulenpads; CVCC an Pin 6 mit eigenen GND-Vias
+# - Rückkopplung RFBB/RFBT direkt unter FB, VOUT-Abgriff legt der Router
+# - GND-Fläche auf B.Cu unter dem ganzen Wandler
+# ---------------------------------------------------------------------------
+BUCK5_PARTS = {
+    "c_5v_in_hf": ((-4.85, -0.5), (-4.85, -2.4)),       # 0805: 1 VBAT, 2 GND
+    "c_5v_in1": ((-7.55, 0.2), (-7.55, -2.75)),         # 1210: 1 VBAT, 2 GND
+    "c_5v_in2": ((-10.9, 0.2), (-10.9, -2.75)),
+    "l_5v": ((4.225, -6.5), (-1.225, -6.5)),            # SRP7028A: 1 SW, 2 +5V
+    "c_5v_out1": ((-4.3, -7.675), (-4.3, -4.725)),      # 1206: 1 +5V, 2 GND
+    "c_5v_out2": ((-6.8, -7.675), (-6.8, -4.725)),
+    "c_5v_out3": ((-9.3, -7.675), (-9.3, -4.725)),
+    "c_5v_out4": ((-11.8, -7.675), (-11.8, -4.725)),
+    "c_5v_bst": ((4.6, -0.3), (4.6, -1.85)),            # 0603: 1 BOOT, 2 SW
+    "c_5v_vcc": ((4.575, 1.3), (6.125, 1.3)),           # 0603: 1 VCC, 2 GND
+    "r_5v_fb2": ((2.7, 3.5), (2.7, 5.15)),              # 0603: 1 FB, 2 GND (RFBB)
+    "r_5v_fb1": ((4.3, 5.15), (4.3, 3.5)),              # 0603: 1 +5V, 2 FB (RFBT)
+}
+BUCK5_TRACKS = [
+    ((U, "7"), 0.4, [(3.2, -0.635), (4.0, -0.635), (4.6, -0.3)]),             # BOOT
+    ((U, "6"), 0.4, [(3.2, 0.635), (3.9, 0.635), (4.575, 1.3)]),              # VCC
+    ((U, "5"), 0.25, [(2.7, 1.905), (2.7, 3.5)]),                              # FB
+    ((U, "5"), 0.25, [(2.7, 3.5), (4.3, 3.5)]),
+]
+BUCK5_VIAS = (
+    # GND: Reihe zwischen COUT und CIN, am GND-Pin, unter dem IC, zwischen den
+    # Spulenpads, an CVCC
+    [((U, "1"), x, -3.75, 0.6, 0.3) for x in (-12.2, -10.9, -9.6, -8.3, -7.0, -5.7, -4.4)]
+    + [((U, "1"), x, y, 0.6, 0.3) for x, y in (
+        (-3.6, -2.9), (-1.0, 3.3), (0.3, 3.3), (-1.0, 4.6), (-1.0, 5.9), (0.5, 5.9), (1.9, 6.1),
+        (1.15, -5.2), (1.15, -6.5), (1.15, -7.8), (7.0, 0.9), (7.0, 1.9))]
+    # VIN zur VBAT-Lage
+    + [((U, "2"), x, 1.3, 0.6, 0.3) for x in (-12.2, -10.9, -9.6, -8.3, -7.0)]
+    # auch am Pin/CHF, damit beide Teile der VIN-Fläche sicher an der VBAT-Lage hängen
+    + [((U, "2"), -3.8, -0.45, 0.6, 0.3)]
+)
+BUCK5_ZONES = [
+    ((U, "1"), "F", _rect(-12.9, -6.35, -3.25, -1.35)),     # GND zwischen COUT und CIN
+    ((U, "1"), "F", _rect(-3.25, -4.25, -1.6, -1.35)),      # GND am Pin 1
+    ((U, "1"), "F", _rect(-1.6, -4.25, 1.6, 6.6)),          # GND um/unter dem Thermal-Pad
+    ((U, "1"), "F", _rect(-1.6, 4.45, 3.3, 6.6)),           # GND an RFBB
+    ((U, "1"), "F", _rect(0.75, -8.6, 1.6, -4.25)),         # GND zwischen den Spulenpads
+    ((U, "1"), "F", _rect(5.6, 0.5, 7.4, 2.3)),             # GND an CVCC
+    ((U, "2"), "F", _rect(-12.9, -1.05, -6.2, 1.7)),        # VIN an CIN
+    ((U, "2"), "F", _rect(-6.2, -1.05, -1.85, 0.05)),       # VIN an CHF und Pin 2
+    ((U, "8"), "F", _rect(1.95, -8.5, 5.95, -1.25)),        # SW
+    (("l_5v", "2"), "F", _rect(-12.9, -8.7, 0.55, -6.65)),  # VOUT an COUT
+    (("l_5v", "2"), "F", _rect(-2.95, -8.7, 0.55, -4.55)),  # VOUT an der Spule
+    ((U, "1"), "B", _rect(-13.5, -10.5, 7.8, 7.0)),         # GND unten
+]
+BUCK5 = {"parts": BUCK5_PARTS, "tracks": BUCK5_TRACKS, "vias": BUCK5_VIAS, "zones": BUCK5_ZONES,
+         "sperre": [(U, "1"), (U, "8"), (U, "2")], "sperre_b": _rect(-5.9, -5.4, 7.4, 6.8), "ep": False, "fit_pads": ("1", "4", "5", "8")}
+
+BUCK = {"parts": BUCK_PARTS, "tracks": BUCK_TRACKS, "vias": BUCK_VIAS, "zones": BUCK_ZONES,
+        "sperre": [(U, "4"), (U, "5"), (U, "3")], "ep": False, "fit_pads": ("1", "3", "4", "6")}
+
+
 def _fit(fp, numbers=("1", "13", "21", "33")):
     """Abbildung Baustein -> Platine (nm) aus den Pads des Footprints."""
     pads = [p for p in fp.Pads() if p.GetNumber() in numbers]
@@ -254,6 +396,64 @@ def apply(board, drv, parts, spec=DRV, lock=True):
         v.SetLocked(lock)
         board.Add(v)
         items.append(v)
+    # Flächen: Teilstücke gleichen Netzes und gleicher Lage zu einer Fläche
+    # vereinigen (überlappende Flächen gleichen Netzes meldet die DRC sonst)
+    merged = {}
+    sperre = {net(r).GetNetname() for r in spec.get("sperre", [])}
+    for ref, lay, pts in spec.get("zones", []):
+        key = (net(ref).GetNetname(), lay)
+        if key not in merged:
+            merged[key] = (net(ref), pcbnew.SHAPE_POLY_SET())
+        poly = pcbnew.SHAPE_POLY_SET()
+        poly.NewOutline()
+        for x, y in pts:
+            q = T(x, y)
+            poly.Append(q.x, q.y)
+        merged[key][1].BooleanAdd(poly)
+    for prio, ((name, lay), (nt, poly)) in enumerate(merged.items(), 1):
+        poly.Simplify()
+        z = pcbnew.ZONE(board)
+        z.SetLayer(pcbnew.B_Cu if lay == "B" else pcbnew.F_Cu)
+        z.SetNet(nt)
+        z.SetZoneName(f"{name} {drv.GetReference()} {lay}")
+        z.SetAssignedPriority(prio)
+        z.SetLocalClearance(mm(0.2))
+        z.SetMinThickness(mm(0.2))
+        z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL)
+        z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
+        z.SetLocked(lock)
+        z.Outline().Append(poly)
+        board.Add(z)
+        if lay != "B":       # B.Cu-Fläche sperrt keine Bauteilplätze oben
+            items.append(z)
+        # Sperrfläche für fremde Leitungen (Vias bleiben erlaubt): Freerouting
+        # routet sonst quer über die Flächen und zerschneidet sie. Gilt für die
+        # GND-Fläche unten und für GND/SW/VIN oben; VOUT bleibt frei, weil der
+        # Router dort die Netze nach außen führt. VIN ist auch gesperrt: eine
+        # fremde Bahn trennte sonst den Teil am Pin von den Vias ab.
+        if lay == "B" or name in sperre:
+            k = pcbnew.ZONE(board)
+            k.SetIsRuleArea(True)
+            k.SetDoNotAllowTracks(True)
+            k.SetDoNotAllowVias(False)
+            k.SetDoNotAllowPads(False)
+            k.SetDoNotAllowFootprints(False)
+            k.SetDoNotAllowZoneFills(False)
+            k.SetLayer(z.GetLayer())
+            k.SetZoneName(f"Sperre {name} {drv.GetReference()} {lay}")
+            k.SetLocked(lock)
+            if lay == "B" and "sperre_b" in spec:
+                # nur der Kern: die große Sperrfläche verengte die Wege der
+                # übrigen Netze (offene Verbindungen beim Routen)
+                kp = pcbnew.SHAPE_POLY_SET()
+                kp.NewOutline()
+                for x, y in spec["sperre_b"]:
+                    q = T(x, y)
+                    kp.Append(q.x, q.y)
+                k.Outline().Append(kp)
+            else:
+                k.Outline().Append(poly)
+            board.Add(k)
     if not spec["ep"]:
         return items
     # GND-Stege ins Thermal-Pad
