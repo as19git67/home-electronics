@@ -470,10 +470,10 @@ LCSC = {
     ("10uF", _C0805): "C15850",          # Basic, 25 V X5R
     ("22uF", _C0805): "C45783",          # Basic, 25 V X5R
     ("22uF X5R", _C0805): "C45783",
-    ("47uF 16V X5R", _C1210): "C2961286",  # Extended, Walsin 1210X476K160NT
+    ("47uF 16V X5R", _C1210): "C5439216",  # Extended, Walsin 1210X476K160NT (C2961286 ohne Lager)
     ("GZ1608D601TF", "Inductor_SMD:L_0603_1608Metric"): "C1002",  # Basic, 600 Ω @ 100 MHz
     ("AO3400A", "Package_TO_SOT_SMD:SOT-23"): "C20917",           # Basic
-    ("AP2112K-3.3", "Package_TO_SOT_SMD:SOT-23-5"): "C51118",     # Extended
+    ("AP2112K-3.3", "Package_TO_SOT_SMD:SOT-23-5"): "C23380830",  # Extended, AP2112K-3.3TRG1 (C51118 ohne Lager)
     ("AP7361C-33E", "Package_TO_SOT_SMD:SOT-223-3_TabPin2"): "C500795",  # Extended
     ("T1A 250VAC", "esp-hardware:Fuse_Littelfuse_443"): "C95352",      # Extended, 0443001.DR
 }
