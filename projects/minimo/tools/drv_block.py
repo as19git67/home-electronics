@@ -302,6 +302,8 @@ BUCK5_VIAS = (
         (1.15, -5.2), (1.15, -6.5), (1.15, -7.8), (7.0, 0.9), (7.0, 1.9))]
     # VIN zur VBAT-Lage
     + [((U, "2"), x, 1.3, 0.6, 0.3) for x in (-12.2, -10.9, -9.6, -8.3, -7.0)]
+    # auch am Pin/CHF, damit beide Teile der VIN-Fläche sicher an der VBAT-Lage hängen
+    + [((U, "2"), -3.8, -0.45, 0.6, 0.3)]
 )
 BUCK5_ZONES = [
     ((U, "1"), "F", _rect(-12.9, -6.35, -3.25, -1.35)),     # GND zwischen COUT und CIN
