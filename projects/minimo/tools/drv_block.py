@@ -237,6 +237,7 @@ BUCK_VIAS = [
     ((U, "3"), -1.6, 4.2, 0.6, 0.3),
     ((U, "3"), -1.6, 5.9, 0.6, 0.3),
     ((U, "3"), -4.05, 3.3, 0.6, 0.3),
+    ((U, "3"), -1.4, 1.6, 0.6, 0.3),         # direkt am VIN-Pin
 ]
 # Flächen: (Netz-Pad, Lage, Punkte); auf F.Cu ohne Wärmefallen (voll angebunden)
 BUCK_ZONES = [
@@ -320,10 +321,10 @@ BUCK5_ZONES = [
     ((U, "1"), "B", _rect(-13.5, -10.5, 7.8, 7.0)),         # GND unten
 ]
 BUCK5 = {"parts": BUCK5_PARTS, "tracks": BUCK5_TRACKS, "vias": BUCK5_VIAS, "zones": BUCK5_ZONES,
-         "sperre": [(U, "1"), (U, "8")], "sperre_b": _rect(-5.9, -5.4, 7.4, 6.8), "ep": False, "fit_pads": ("1", "4", "5", "8")}
+         "sperre": [(U, "1"), (U, "8"), (U, "2")], "sperre_b": _rect(-5.9, -5.4, 7.4, 6.8), "ep": False, "fit_pads": ("1", "4", "5", "8")}
 
 BUCK = {"parts": BUCK_PARTS, "tracks": BUCK_TRACKS, "vias": BUCK_VIAS, "zones": BUCK_ZONES,
-        "sperre": [(U, "4"), (U, "5")], "ep": False, "fit_pads": ("1", "3", "4", "6")}
+        "sperre": [(U, "4"), (U, "5"), (U, "3")], "ep": False, "fit_pads": ("1", "3", "4", "6")}
 
 
 def _fit(fp, numbers=("1", "13", "21", "33")):
@@ -427,8 +428,9 @@ def apply(board, drv, parts, spec=DRV, lock=True):
             items.append(z)
         # Sperrfläche für fremde Leitungen (Vias bleiben erlaubt): Freerouting
         # routet sonst quer über die Flächen und zerschneidet sie. Gilt für die
-        # GND-Fläche unten und für GND/SW oben; VIN/VOUT bleiben frei, weil der
-        # Router dort die Netze nach außen führt.
+        # GND-Fläche unten und für GND/SW/VIN oben; VOUT bleibt frei, weil der
+        # Router dort die Netze nach außen führt. VIN ist auch gesperrt: eine
+        # fremde Bahn trennte sonst den Teil am Pin von den Vias ab.
         if lay == "B" or name in sperre:
             k = pcbnew.ZONE(board)
             k.SetIsRuleArea(True)
