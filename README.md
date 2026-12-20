@@ -76,7 +76,9 @@ mit `tools/ci_build.sh`:
 2. Je Platine exportieren: Schaltplan-PDF (`<board>-schaltplan.pdf`), ERC- und DRC-Bericht, Gerber und
    Bohrdaten (`<board>-gerber.zip`), Platinen-PDFs (`<board>-platine-uebersicht.pdf`
    mit allen Lagen übereinander, `<board>-platine-lagen.pdf` mit einer Seite je
-   Lage: Kupfer, Bestückungsdruck, Fab), Vorschaubilder oben/unten,
+   Lage: Kupfer, Bestückungsdruck, Fab; beide im Maßstab 1:1 auf A4 mit
+   100-mm-Messlineal, `tools/pdf_messlineal.py`; mit 100 % bzw. „Tatsächliche
+   Größe“ drucken, nicht „An Seite anpassen“), Vorschaubilder oben/unten,
    Stückliste und Bestückdaten im JLCPCB-Format (`tools/export_jlcpcb.py`).
    Hat der Schaltplan Bestückungsvarianten (KiCad 10, Design Variants), kommt je
    Variante ein Ordner `<board>/varianten/<variante>/` dazu: Schaltplan-PDF mit
