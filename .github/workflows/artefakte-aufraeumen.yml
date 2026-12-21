@@ -1,0 +1,53 @@
+# Alte CI-Artefakte löschen, damit der Artefakt-Speicher (500 MB im
+# kostenlosen Kontingent) nicht voll läuft. Je Artefaktname und Branch bleibt
+# nur das neueste erhalten; ältere Stände lassen sich jederzeit aus dem
+# Git-Stand neu erzeugen. Läuft nach jedem KiCad-/Firmware-Lauf, täglich und
+# bei Bedarf von Hand (Actions -> Artefakte aufräumen -> Run workflow).
+name: Artefakte aufräumen
+
+on:
+  workflow_run:
+    workflows: [KiCad, Firmware]
+    types: [completed]
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+concurrency:
+  group: artefakte-aufraeumen
+  cancel-in-progress: false
+
+jobs:
+  aufraeumen:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Überholte Artefakte löschen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -eu
+          seite=1
+          : > alle.tsv
+          while :; do
+            n=$(gh api "repos/$REPO/actions/artifacts?per_page=100&page=$seite" \
+                  --jq '.artifacts | length')
+            gh api "repos/$REPO/actions/artifacts?per_page=100&page=$seite" \
+              --jq '.artifacts[] | select(.expired == false)
+                    | [.id, .name, (.workflow_run.head_branch // "-"), .created_at, .size_in_bytes] | @tsv' >> alle.tsv
+            [ "$n" -lt 100 ] && break
+            seite=$((seite + 1))
+          done
+          # Neueste zuerst; erstes Vorkommen je (Name, Branch) bleibt
+          sort -t "$(printf '\t')" -k4,4r alle.tsv \
+            | awk -F '\t' 'seen[$2 FS $3]++ { print $1 "\t" $5 }' > weg.tsv
+          echo "Artefakte gesamt: $(wc -l < alle.tsv), zu löschen: $(wc -l < weg.tsv)"
+          frei=0
+          while IFS="$(printf '\t')" read -r id groesse; do
+            gh api -X DELETE "repos/$REPO/actions/artifacts/$id" --silent
+            frei=$((frei + groesse))
+          done < weg.tsv
+          echo "Freigegeben: $((frei / 1000000)) MB"

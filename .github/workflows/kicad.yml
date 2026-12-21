@@ -63,9 +63,11 @@ jobs:
           sh tools/ci_build.sh "projects/${{ matrix.projekt }}" "out/${{ matrix.projekt }}"
       - name: Ergebnisse hochladen
         if: always()
+        # Voller Artefakt-Speicher soll den Build nicht rot machen
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.projekt }}
           path: out/${{ matrix.projekt }}/
           if-no-files-found: warn
-          retention-days: 30
+          retention-days: 3

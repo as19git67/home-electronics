@@ -69,6 +69,8 @@ jobs:
           cmake -S . -B build -DCMAKE_TOOLCHAIN_FILE=cmake/arm-none-eabi.cmake -DCMAKE_BUILD_TYPE=MinSizeRel
           cmake --build build -j
       - name: Ergebnisse hochladen
+        # Voller Artefakt-Speicher soll den Build nicht rot machen
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: minimo-firmware
@@ -76,4 +78,4 @@ jobs:
             projects/minimo/firmware/build/minimo-firmware.elf
             projects/minimo/firmware/build/minimo-firmware.bin
             projects/minimo/firmware/build/minimo-firmware.map
-          retention-days: 30
+          retention-days: 3
