@@ -148,8 +148,11 @@ ebenfalls, startet dann aber kalt. Die kleine Zelle überbrückt nur einige Tage
   durch den Gummipfropfen im Boden). Sie ragt 1 mm über die Kante (das Original
   2 mm; weiter geht nicht, die Schirmbeine brauchen Randabstand).
 - Zwei Bohrungen **M3** (H1, H2): im Mäher frei (die Führung hält die Platine),
-  an der RTK-Basis für Abstandsbolzen. Das Gehäuse an der Wetterstation ist
-  offen (CNMB/2 ist zu schmal, Kandidat CNMB/3).
+  an der RTK-Basis für Abstandsbolzen. Gehäuse an der Wetterstation:
+  **CNMB/3** (entschieden). Laut Datenblatt ([Camdenboss CNMB-Serie](https://static.rapidonline.com/pdf/cnmb_series_v1.pdf))
+  ist die größte Platine dort 86,5 × 50 mm; unsere 74 × 38,5 mm passt hinein.
+  Die Lage der Domen im CNMB/3 ist noch nicht gemessen, die Bohrungen H1/H2
+  sind darauf nicht abgestimmt.
 - Die Platine passt nicht mehr ins CNMB/2 und nicht mehr gestapelt über den
   Pi (beides bis Dezember 2026, PR #50 und #70).
 - Massefeld unter dem F9P: alle 48 inneren GND-Pads sind über die Fläche
@@ -194,7 +197,7 @@ passen nicht (RTK-Fix mit L1/L2 deutlich schneller und stabiler).
       Spule und USB-B ca. 11 mm hoch; J1 mit gestecktem Kabel ist höher)
 - [ ] Erster Test: Mäher stoppt beim Anheben und bei seitlichem Druck auf die
       Haube (DRV5033 schaltet etwas empfindlicher als der HAL1503)
-- [ ] Gehäuse für die RTK-Basis an der Wetterstation (CNMB/3 oder ähnlich)
+- [ ] CNMB/3 für die RTK-Basis: Domabstand am Gehäuse messen, H1/H2 anpassen, Höhe mit Antennenbuchse und J1 prüfen
 - [ ] Antennentyp bestätigen (aktiv, L1/L2, 3,3 V; Kandidaten siehe „Antenne im Mäher“)
 - [ ] LCSC-Nummern für ZED-F9P, MS621FE, PESD0402-140, LQG15HS47NJ02,
       BAT54WS, LEDs ergänzen (bisher nur sichere Basisteile)
