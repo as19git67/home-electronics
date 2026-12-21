@@ -50,7 +50,7 @@ nicht mehr nötig). Über ihr sitzt ein Magnet in der Haube. Das Original hat
 dort einen Hall-Schalter TDK HAL1503 (Aufdruck „1503“, unipolar, Open Drain,
 typ. 5,5 mT ein / 3,7 mT aus): Wird die Haube angehoben **oder seitlich
 verschoben** (Stoß), wird das Feld schwächer und der Schalter fällt ab
-(Anton, 21.12.2026). Damit ersetzt dieser eine Sensor die vier vorläufig
+(gemessen 21.12.2026). Damit ersetzt dieser eine Sensor die vier vorläufig
 geplanten Säulen-Sensoren der Hauptplatine.
 
 - **DRV5033FAQDBZR** (TI, omnipolar, Open Drain, typ. 3,5 mT ein / 2 mT aus,
@@ -132,7 +132,7 @@ ebenfalls, startet dann aber kalt. Die kleine Zelle überbrückt nur einige Tage
 
 ## Layout
 
-- **74 × 38,5 mm mit Nase**, Umriss wie die Service-Platine im Mäher (Anton
+- **74 × 38,5 mm mit Nase**, Umriss wie die Service-Platine im Mäher (am Original
   gemessen): Sie steckt dort in einer Führung, beide Längsseiten **3,5 mm** tief
   in der Nut (ca. 1 mm Spiel). In diesen Streifen sitzen keine Bauteile, Bahnen
   und Vias sind dort gesperrt, nur die Masseflächen laufen durch.

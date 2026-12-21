@@ -36,7 +36,7 @@ PROJECT = "navplatine"
 FP_SYS = Path(os.environ.get("KICAD_FOOTPRINT_DIR", "/usr/share/kicad/footprints"))
 OX, OY = 100.0, 100.0          # Platinenmitte auf dem Blatt
 
-BOARD_W, BOARD_H, CORNER_R = 74.0, 38.5, 1.0   # Originalplatine (Anton gemessen)
+BOARD_W, BOARD_H, CORNER_R = 74.0, 38.5, 1.0   # Originalplatine (gemessen)
 GUIDE = 3.5                    # Nut der Führung an beiden Längsseiten
 PART_Y = BOARD_H / 2 - GUIDE - 0.25   # Bauteile nur innerhalb |y| <= PART_Y
 # Nase (Schlitz) in der linken Schmalseite: 8 mm tief, Mitte 6,2 mm von der

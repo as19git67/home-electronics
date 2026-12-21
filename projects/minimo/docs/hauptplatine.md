@@ -227,8 +227,8 @@ zu sehen; das 2 × 8-Feld entspricht dem Kabelstecker der Tastatur.
 - **Haube (Anheben und Stoß):** Der Magnet in der Haube steht über der
   Service-Platine hinten im Mäher; an ihrer Stelle sitzt jetzt die
   Nav-Platine mit einem Hall-Schalter (siehe [navplatine.md](navplatine.md)).
-  Anheben und seitliches Verschieben lösen beim Original aus (Anton,
-  21.12.2026). Die Leitung kommt über J10 Pin 3: 1 kΩ Pull-up auf 3,3 V,
+  Anheben und seitliches Verschieben lösen beim Original aus (gemessen
+  am Original 21.12.2026). Die Leitung kommt über J10 Pin 3: 1 kΩ Pull-up auf 3,3 V,
   1 nF, PE3 liest sie, eine Schottky-Diode (BAT54) legt sie auf DRVOFF.
   Magnet da → Low, Diode sperrt. Haube angehoben/verschoben, Kabel ab oder
   Nav-Platine fehlt → High → DRVOFF ca. 2,8 V (10k nach GND) → alle
