@@ -76,4 +76,4 @@ jobs:
             projects/minimo/firmware/build/minimo-firmware.elf
             projects/minimo/firmware/build/minimo-firmware.bin
             projects/minimo/firmware/build/minimo-firmware.map
-          retention-days: 30
+          retention-days: 3
