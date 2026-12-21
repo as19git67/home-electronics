@@ -8,12 +8,16 @@ Läuft mit dem Python von KiCad (Modul pcbnew), getestet mit KiCad 10:
     python3 tools/make_nav_board.py kicad/navplatine.net [--force]
 
 Koordinaten: mm, Ursprung = Platinenmitte, +y nach unten (KiCad).
-Platine 86,5 x 33 mm = unterste Ebene (Boden) des Hutschienengehäuses
-Camdenboss CNMB/2, mit zwei Blechschrauben Nr. 6 auf die Schraubdome im Boden.
-Links (Schmalseite) die SMA-Buchse, daneben der F9P (RF_IN links oben),
-rechts (andere Schmalseite) der liegende Host-Stecker und die USB-C-Buchse,
-beide mit der Öffnung zur Kante. Dazwischen Versorgung, Pufferzelle, LEDs
-und die Lötpunkte. Kleinteile werden in feste Bereiche gepackt.
+Platine 74 x 38,5 mm mit Nase, Umriss wie die Service-Platine im Mäher
+(„Loop Sensor Board“ mit USB-Buchse), die in einer Führung steckt: beide
+Längsseiten 3,5 mm tief in der Nut, dort keine Bauteile. Ansicht Bauteilseite:
+links die Schmalseite mit der Nase (unten) und dem Hall-Schalter (oben, an der
+Stelle des Originalsensors, unter dem Magneten der Haube), rechts die
+Schmalseite mit der USB-C-Buchse an der Stelle der alten USB-Buchse
+(Gummipfropfen im Boden). Dazwischen F9P mit U.FL-Antennenbuchse, stehender
+Host-Stecker, Versorgung, Pufferzelle, LEDs und die Lötpunkte. Kleinteile
+werden in feste Bereiche gepackt. An der RTK-Basis hält dieselbe Platine
+mit zwei M3-Bohrungen.
 """
 import json
 import math
@@ -32,66 +36,73 @@ PROJECT = "navplatine"
 FP_SYS = Path(os.environ.get("KICAD_FOOTPRINT_DIR", "/usr/share/kicad/footprints"))
 OX, OY = 100.0, 100.0          # Platinenmitte auf dem Blatt
 
-BOARD_W, BOARD_H, CORNER_R = 86.5, 33.0, 1.0   # CNMB/2, Platine A (Boden)
-# Schraubdome im Gehäuseboden, diagonal: laut Camdenboss-Zeichnung CNMB-2-2
-# (Ansicht BASE) 50 mm längs und 21 mm quer auseinander, mittig, Ø 3 im Dom
-HOLE_X, HOLE_Y = 25.0, 10.5
-# Im Mäher gestapelt über dem Raspberry Pi: zwei M2,5-Bohrungen im Abstand der
-# Pi-Bohrungen (58 mm), 3,5 mm vom unteren Rand wie am Pi. Um 3 mm nach rechts
-# versetzt, damit rechts genug Abstand zur Gehäusebohrung H2 bleibt.
-PI_HOLE_X0, PI_HOLE_DX, PI_HOLE_Y = -26.0, 58.0, BOARD_H / 2 - 3.5
+BOARD_W, BOARD_H, CORNER_R = 74.0, 38.5, 1.0   # Originalplatine (Anton gemessen)
+GUIDE = 3.5                    # Nut der Führung an beiden Längsseiten
+PART_Y = BOARD_H / 2 - GUIDE - 0.25   # Bauteile nur innerhalb |y| <= PART_Y
+# Nase (Schlitz) in der linken Schmalseite: 8 mm tief, Mitte 6,2 mm von der
+# unteren Längsseite, 3,2 mm breit (Breite aus dem Foto geschätzt)
+NOTCH_Y, NOTCH_W, NOTCH_D = BOARD_H / 2 - 6.2, 3.2, 8.0
+# Hall-Schalter: Mitte 4,5 mm von der Schmalseite mit der Nase, 5,5 mm von der
+# Längsseite gegenüber der Nase (wie der HAL1503 des Originals)
+HALL_X, HALL_Y = -BOARD_W / 2 + 4.5, -BOARD_H / 2 + 5.5
+# USB-C: Mitte 13,5 mm von der Längsseite mit der Nase; das Original ragt
+# 2 mm über die Kante, die USB-C-Buchse 1 mm (Schirmbeine brauchen Randabstand)
+USB_Y = BOARD_H / 2 - 13.5
+USB_OVER = 1.0
 
-U_X, U_Y = -12.0, 1.5          # ZED-F9P (17 x 22 mm), RF_IN = Pad 2 links oben
+U_X, U_Y = -13.0, 0.0          # ZED-F9P (17 x 22 mm), RF_IN = Pad 2 links oben
 RF_Y = U_Y - 6.05              # Höhe von RF_IN
-SMA_X = -BOARD_W / 2 + 2.54    # Footprint-Ursprung: 2,54 mm innerhalb der Kante
-BIAS_X = -30.0                 # Bias-T und ESD zwischen SMA und F9P
-J1_X = BOARD_W / 2 - 8.97      # Gehäusefront des liegenden Micro-Fit bündig mit der Kante
-LED_Y = 10.4
+UFL_X = -29.5                  # U.FL-Buchse links vom F9P, auf Höhe RF_IN
+BIAS_X = -25.6                 # Bias-T und ESD zwischen U.FL und F9P
+J1_X, J1_Y = 0.0, -12.2        # stehender Micro-Fit 2x3 (Pin 1), oben Mitte
+LED_Y = 9.4
 
 # Feste Positionen: tag -> (x, y, Drehung)
 PLACE = {
     "gnss":      (U_X, U_Y, 0),
-    "sma":       (SMA_X, RF_Y, 180),
-    # HF-Pfad auf einer Linie: SMA -> RF_IN (ohne Koppel-C); Bias-T und ESD daneben
+    "sma":       (UFL_X, RF_Y, 180),     # wird auf Pad 1 = RF_Y ausgerichtet
+    # HF-Pfad auf einer Linie: U.FL -> RF_IN (ohne Koppel-C); Bias-T und ESD daneben
     "esd_ant":   (BIAS_X, RF_Y - 1.6, 90),
     "l_bias":    (BIAS_X, RF_Y + 1.6, 90),
     "c_bias":    (BIAS_X, RF_Y + 4.9, 90),
     "r_bias":    (BIAS_X, RF_Y + 8.2, 90),
-    # Host-Stecker liegend an der rechten Schmalseite (Kabel durch die Gehäusewand)
-    "j_host":    (J1_X, -12.3, 270),
+    # Host-Stecker stehend (Kabel von der Bauteilseite)
+    "j_host":    (J1_X, J1_Y, 0),
     # USB-C an der rechten Schmalseite (Öffnung nach rechts)
-    "usb":       (BOARD_W / 2 - 3.7, 0.4, 90),
+    "usb":       (BOARD_W / 2 - 3.7 + USB_OVER, USB_Y, 90),
+    # Hall-Schalter an der Originalstelle
+    "u_hall":    (HALL_X, HALL_Y, 0),
     # Abblockung direkt an VCC (Pads 33/34)
     "c_vcc_hf":  (U_X + 11.6, U_Y + 0.4, 90),
     "c_vcc":     (U_X + 11.8, U_Y + 3.8, 90),
-    # Pufferzelle oben in der Mitte
-    "bt":        (1.0, -14.5, 90),
-    # Anzeigen (eine Reihe rechts neben dem F9P) und Lötpunkte am unteren Rand
+    # Pufferzelle oben rechts
+    "bt":        (30.0, -8.3, 0),
+    # Anzeigen (eine Reihe rechts unter dem F9P) und Lötpunkte am unteren Rand
     "r_led_pwr": (0.5, LED_Y, 0),
     "led_pwr":   (3.7, LED_Y, 0),
     "r_led_rtk": (6.9, LED_Y, 180),
     "led_rtk":   (10.1, LED_Y, 180),
     "r_led_tp":  (13.3, LED_Y, 0),
     "led_tp":    (16.5, LED_Y, 0),
-    "j_test":    (-1.0, 13.9, 90),
-    "hole1":     (-HOLE_X, -HOLE_Y, 0),
-    "hole2":     (HOLE_X, HOLE_Y, 0),
-    "hole3":     (PI_HOLE_X0, PI_HOLE_Y, 0),
-    "hole4":     (PI_HOLE_X0 + PI_HOLE_DX, PI_HOLE_Y, 0),
+    "j_test":    (-3.0, 13.2, 90),
+    "hole1":     (-33.0, 4.5, 0),
+    "hole2":     (35.0, -15.5, 0),
 }
 
 # Kleinteile werden in diese Bereiche gepackt (x0, y0, x1, y1), der Reihe nach
 GROUPS = [
     # Serienwiderstände über dem F9P (TXD/RXD oben rechts am Modul)
-    (["r_rxd1", "r_txd1"], [(-20.6, -14.8, -5.2, -10.1)]),
+    (["r_rxd1", "r_txd1"], [(-21.0, -PART_Y, -6.0, -11.6)]),
+    # Hall-Schalter: Abblockung, Serienwiderstand, Filter
+    (["c_hall", "r_hall", "c_haube"], [(-30.2, -PART_Y, -22.0, -9.0)]),
     # ESD-Schutz und Eingangsdiode direkt am Host-Stecker
-    (["esd_host", "c_in", "d_in"], [(17.5, -14.8, 29.6, -5.4)]),
+    (["esd_host", "c_in", "d_in"], [(10.6, -PART_Y, 21.0, -9.8), (10.6, -9.2, 20.8, -6.4)]),
     # USB: Schutz, CC, V_USB-Regler vor der Buchse
     (["esd_usb", "c_usb_in", "ldo_usb", "c_usb_out", "r_vusb", "r_cc1", "r_cc2"],
-     [(21.0, -4.6, 33.9, 6.4), (15.0, -4.6, 33.9, 6.4)]),
+     [(19.6, -4.0, 28.4, 12.0)]),
     # Versorgung und Pufferzelle
     (["ldo", "c_ldo_in", "c_ldo_out", "d_usb", "d_bckp", "r_bckp", "c_bckp"],
-     [(5.2, -14.8, 17.0, -5.4), (1.4, -5.0, 14.6, 8.6), (-20.6, -14.8, -5.2, -10.1)]),
+     [(10.6, -5.9, 20.8, -1.0), (0.4, -0.5, 19.4, 7.6)]),
 ]
 
 # Jedes GND-Pad (außer am F9P, die hängen am Massefeld darunter) bekommt vor dem Routing einen
@@ -159,19 +170,36 @@ def load_fp(fpid):
 
 
 def outline_points(inset=0.0):
-    w, h, r = BOARD_W / 2 - inset, BOARD_H / 2 - inset, max(CORNER_R - inset, 0.1)
+    """Umriss im Uhrzeigersinn (Bildschirm), Bögen als Polygon (15°)."""
+    d = inset
+    w, h, r = BOARD_W / 2 - d, BOARD_H / 2 - d, max(CORNER_R - d, 0.1)
     pts = []
-    for cx, cy, a0 in ((w - r, -h + r, -90), (w - r, h - r, 0), (-w + r, h - r, 90), (-w + r, -h + r, 180)):
-        for k in range(7):
-            a = math.radians(a0 + k * 15)
-            pts.append((cx + r * math.cos(a), cy + r * math.sin(a)))
+
+    def arc(cx, cy, rad, a0, a1):
+        n = max(int(abs(a1 - a0) / 15), 1)
+        for k in range(n + 1):
+            a = math.radians(a0 + (a1 - a0) * k / n)
+            pts.append((cx + rad * math.cos(a), cy + rad * math.sin(a)))
+
+    arc(-w + r, -h + r, r, 180, 270)
+    arc(w - r, -h + r, r, 270, 360)
+    arc(w - r, h - r, r, 0, 90)
+    arc(-w + r, h - r, r, 90, 180)
+    # Nase: von unten kommend in den Schlitz und wieder heraus
+    nr = NOTCH_W / 2 + d
+    ncx = -BOARD_W / 2 + NOTCH_D - NOTCH_W / 2
+    pts.append((-w, NOTCH_Y + nr))
+    pts.append((ncx, NOTCH_Y + nr))
+    arc(ncx, NOTCH_Y, nr, 90, -90)
+    pts.append((-w, NOTCH_Y - nr))
     return pts
 
 
 def add_outline(board):
-    w, h, r = BOARD_W / 2, BOARD_H / 2, CORNER_R
-    for a, b in (((-w + r, -h), (w - r, -h)), ((w, -h + r), (w, h - r)),
-                 ((w - r, h), (-w + r, h)), ((-w, h - r), (-w, -h + r))):
+    pts = outline_points()
+    for a, b in zip(pts, pts[1:] + pts[:1]):
+        if math.hypot(a[0] - b[0], a[1] - b[1]) < 1e-4:
+            continue
         seg = pcbnew.PCB_SHAPE(board)
         seg.SetShape(pcbnew.SHAPE_T_SEGMENT)
         seg.SetStart(pt(*a))
@@ -179,16 +207,6 @@ def add_outline(board):
         seg.SetLayer(pcbnew.Edge_Cuts)
         seg.SetWidth(mm(0.1))
         board.Add(seg)
-    for cx, cy, sx, sy in ((w - r, -h + r, w - r, -h), (w - r, h - r, w, h - r),
-                           (-w + r, h - r, -w + r, h), (-w + r, -h + r, -w, -h + r)):
-        arc = pcbnew.PCB_SHAPE(board)
-        arc.SetShape(pcbnew.SHAPE_T_ARC)
-        arc.SetCenter(pt(cx, cy))
-        arc.SetStart(pt(sx, sy))
-        arc.SetArcAngleAndEnd(pcbnew.EDA_ANGLE(90, pcbnew.DEGREES_T))
-        arc.SetLayer(pcbnew.Edge_Cuts)
-        arc.SetWidth(mm(0.1))
-        board.Add(arc)
 
 
 def add_zone(board, net, layer, pts, prio=0):
@@ -419,6 +437,9 @@ def main():
             x, y, rot = PLACE[tag]
             fp.SetPosition(pt(x, y))
             fp.SetOrientationDegrees(rot)
+            if tag == "sma":    # Signalpad der U.FL-Buchse genau auf Höhe RF_IN
+                _, py = pad_xy(fp, "1")
+                fp.SetPosition(pt(x, y + (RF_Y - py)))
         # Bestückungsdruck klein halten
         ref_t = fp.Reference()
         ref_t.SetTextSize(pcbnew.VECTOR2I(mm(0.8), mm(0.8)))
@@ -441,6 +462,26 @@ def main():
     # Vias unten verbindet die 48 inneren GND-Pads mit In1
     add_zone(board, gnd, pcbnew.F_Cu, [(U_X + x, U_Y + y) for x, y in
                                        ((-7.0, -9.45), (7.0, -9.45), (7.0, 9.45), (-7.0, 9.45))], prio=1)
+
+    # In den Nuten der Führung (beide Längsseiten) keine Bahnen und Vias,
+    # nur die Masseflächen
+    for sy in (-1, 1):
+        ga = pcbnew.ZONE(board)
+        ga.SetIsRuleArea(True)
+        ga.SetLayerSet(pcbnew.LSET.AllCuMask())
+        ga.SetDoNotAllowTracks(True)
+        ga.SetDoNotAllowVias(True)
+        ga.SetDoNotAllowPads(False)
+        ga.SetDoNotAllowZoneFills(False)
+        ga.SetDoNotAllowFootprints(False)
+        ga.SetZoneName("Nut der Führung")
+        ol = ga.Outline()
+        ol.NewOutline()
+        y0, y1 = sy * (BOARD_H / 2 - GUIDE), sy * (BOARD_H / 2 + 1.0)
+        for x, y in ((-BOARD_W / 2 - 1, y0), (BOARD_W / 2 + 1, y0),
+                     (BOARD_W / 2 + 1, y1), (-BOARD_W / 2 - 1, y1)):
+            ol.Append(mm(OX + x), mm(OY + y))
+        board.Add(ga)
 
     # Unter dem F9P auf der Oberseite keine Leiterbahnen (nur Massefeld)
     ka = pcbnew.ZONE(board)
@@ -481,12 +522,16 @@ def main():
         for k in range(-3, 3):
             add_via(board, gnd, U_X + 1.05 + 2.1 * i, U_Y + 1.05 + 2.1 * k)
     # Via-Zaun entlang der HF-Leitung (beidseits, 1 mm Abstand zur Mitte)
-    # (u-blox: HF-Leitung beidseits mit Masse-Vias einfassen, RF_IN umgeben)
-    for x, d in ((SMA_X + 3.5, 1.4), (-35.6, 1.0), (-34.3, 1.0), (-33.0, 1.0), (-31.7, 1.0),
-                 (-28.4, 1.0), (-27.2, 1.0), (-26.0, 1.0), (-24.8, 1.0),
-                 (-23.6, 1.0), (-22.4, 1.0), (-21.2, 1.0)):
-        for dy in (-d, d):
-            add_via(board, gnd, x, RF_Y + dy)
+    # (u-blox: HF-Leitung beidseits mit Masse-Vias einfassen, RF_IN umgeben),
+    # ausgespart an U.FL, Bias-T/ESD und RF_IN
+    x0 = pad_xy(by_tag["sma"], "1")[0] + 2.4
+    x1 = U_X - 7.5 - 1.6
+    x = x0
+    while x <= x1:
+        if abs(x - BIAS_X) > 1.3:
+            for dy in (-1.0, 1.0):
+                add_via(board, gnd, x, RF_Y + dy)
+        x += 1.2
 
     # HF-Leitung vorab als gerade 50-Ohm-Bahn SMA -> RF_IN, mit kurzen Stichen zu
     # ESD-Diode und Bias-Drossel (gesperrt, Freerouting lässt sie liegen)
@@ -505,7 +550,7 @@ def main():
     txt.SetText("minimo Nav (ZED-F9P)")
     txt.SetLayer(pcbnew.B_SilkS)
     txt.SetMirrored(True)
-    txt.SetPosition(pt(4.0, 0.0))
+    txt.SetPosition(pt(8.0, 0.0))
     txt.SetTextSize(pcbnew.VECTOR2I(mm(1.5), mm(1.5)))
     board.Add(txt)
 

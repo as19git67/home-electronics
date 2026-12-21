@@ -3,21 +3,30 @@ minimo – Nav-Platine (SKiDL)
 ============================
 
 RTK-GNSS-Empfänger u-blox ZED-F9P auf einer kleinen eigenen Platine. Sie hängt
-mit einem 4-adrigen Kabel (Molex Micro-Fit 3.0 2x2) an J10 der Hauptplatine
-und dient unverändert auch als RTK-Basis an J9 der Wetterstation.
+mit einem Kabel (Molex Micro-Fit 3.0 2x3) an J10 der Hauptplatine und dient
+unverändert auch als RTK-Basis an J9 der Wetterstation (Kabel 1:1).
+Im Mäher ersetzt sie die Service-Platine mit der USB-Buchse („Loop Sensor
+Board“, 38,5 x 74 mm, steckt in einer Führung) und übernimmt deren
+Hall-Schalter für den Magneten in der Haube (Anheben und Stoß).
 Konzept und Annahmen: docs/navplatine.md.
 
 Blöcke:
-- Stecker J1 (Micro-Fit 3.0 2x2, liegend 43045-0400, Öffnung zur Platinenkante;
-  gleiche Belegung und gleicher Kabelstecker wie J10 der Hauptplatine):
-  1 +5 V, 2 TX Host -> F9P (UART1 RXD), 3 GND, 4 RX Host <- F9P (UART1 TXD).
+- Stecker J1 (Micro-Fit 3.0 2x3, stehend 43045-0612; gleiche Belegung wie
+  J10 der Hauptplatine und J9 der Wetterstation, Kabel 1:1):
+  1 +5 V, 2 TX Host -> F9P (UART1 RXD), 3 Haube (Hall, Open Drain),
+  4 GND, 5 RX Host <- F9P (UART1 TXD), 6 frei.
   ESD-Schutz (USBLC6-2SC6) direkt am Stecker, Serienwiderstände in beiden
   Datenleitungen.
+- Hall-Schalter Haube: DRV5033FA (omnipolar, Open Drain) an der Stelle des
+  Originalsensors (TDK HAL1503, unipolar 5,5/3,7 mT). Ausgang Low, solange
+  der Magnet der Haube darüber steht; Haube angehoben oder verschoben ->
+  Ausgang offen -> der Pull-up auf der Hauptplatine schaltet die Endstufen
+  ab (ausfallsicher, auch bei abgezogenem Kabel).
 - Versorgung: +5 V vom Stecker oder vom USB-C (Konfiguration am PC mit
   u-center) über zwei Schottky-Dioden, 3,3-V-LDO AP2112K (600 mA) für den F9P
   und die aktive Antenne. V_USB des F9P aus eigenem LDO (XC6206) nur bei
   gestecktem USB, sonst über 100k auf GND (u-blox: V_USB ohne USB an GND).
-- Antenne: SMA-Buchse zur Platinenkante, Bias-T aus VCC_RF (10 Ohm
+- Antenne: U.FL-Buchse (Kabel zur Antenne bzw. zur SMA-Durchführung), Bias-T aus VCC_RF (10 Ohm
   Strombegrenzung, 120 nH, 100 nF), 47 pF Koppelkondensator vor RF_IN,
   ESD-Diode mit 0,25 pF an der Buchse. Für aktive Antennen 3,3 V (z. B.
   u-blox ANN-MB). Kein Antennen-Überwachung (ANT_DETECT/ANT_OFF/ANT_SHORT_N offen).
@@ -79,8 +88,9 @@ LCSC = {
     ("BAT54WS", FP_SOD323): "C438012",
     ("PESD0402-140", "Diode_SMD:D_0402_1005Metric"): "C10662",
     ("47nH LQG15HS47NJ02", "Inductor_SMD:L_0402_1005Metric"): "C97998",
-    ("SMA (Antenne)", "Connector_Coaxial:SMA_Amphenol_132289_EdgeMount"): "C3172723",
-    ("Host (J10/J9)", "Connector_Molex:Molex_Micro-Fit_3.0_43045-0400_2x02_P3.00mm_Horizontal"): "C122413",
+    ("U.FL (Antenne)", "Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical"): "C88374",
+    ("DRV5033FAQDBZR", "Package_TO_SOT_SMD:SOT-23"): "C2869057",
+    ("1nF", FP_C): "C1588",
 }
 
 
@@ -129,12 +139,15 @@ def build():
     # --- Stecker zur Hauptplatine / Wetterstation (wie J10 bzw. J9) -------
     host_tx, host_rx = Net("HOST_TX"), Net("HOST_RX")    # Sicht des Hosts
     rxd1, txd1 = Net("F9P_RXD1"), Net("F9P_TXD1")
-    j = part("Connector_Generic", "Conn_02x02_Odd_Even", "j_host", "Host (J10/J9)",
-             "Connector_Molex:Molex_Micro-Fit_3.0_43045-0400_2x02_P3.00mm_Horizontal")
+    j = part("Connector_Generic", "Conn_02x03_Odd_Even", "j_host", "Host (J10/J9)",
+             "Connector_Molex:Molex_Micro-Fit_3.0_43045-0612_2x03_P3.00mm_Vertical")
+    haube = Net("HAUBE")
     j[1] += v5_in
     j[2] += host_tx
-    j[3] += gnd
-    j[4] += host_rx
+    j[3] += haube
+    j[4] += gnd
+    j[5] += host_rx
+    j[6] += NC
     esd = part("Power_Protection", "USBLC6-2SC6", "esd_host", "USBLC6-2SC6",
                "Package_TO_SOT_SMD:SOT-23-6")
     esd["I/O1", 1] += host_tx
@@ -209,8 +222,8 @@ def build():
     # wie u-blox-Referenz (Integration Manual R16, Bild 45 / Tabelle 42): kein
     # Koppelkondensator, die Drossel speist direkt am Knoten RF_IN/Antenne ein
     ant, vcc_rf, bias = Net("ANT"), Net("VCC_RF"), Net("ANT_BIAS")
-    sma = part("Connector", "Conn_Coaxial", "sma", "SMA (Antenne)",
-               "Connector_Coaxial:SMA_Amphenol_132289_EdgeMount")
+    sma = part("Connector", "Conn_Coaxial", "sma", "U.FL (Antenne)",
+               "Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical")
     sma[1] += ant
     sma[2] += gnd
     tvs = part("Device", "D_TVS", "esd_ant", "PESD0402-140", "Diode_SMD:D_0402_1005Metric")
@@ -222,6 +235,18 @@ def build():
     cap("c_bias", "100nF", bias, gnd)
     gnss["RF_IN"] += ant
     gnss["VCC_RF"] += vcc_rf
+
+    # --- Hall-Schalter für den Magneten der Haube ---------------------------
+    # Open Drain, Pull-up (3,3 V) auf der Hauptplatine; 100 Ohm + 1 nF gegen
+    # Störungen auf dem Kabel. Versorgung aus 3,3 V (2,5-38 V zulässig).
+    hall, hall_out = part("Sensor_Magnetic", "DRV5033FAxDBZ", "u_hall", "DRV5033FAQDBZR",
+                          "Package_TO_SOT_SMD:SOT-23"), Net("HALL_OUT")
+    hall["VCC"] += v3v3
+    hall["GND"] += gnd
+    hall["OUT"] += hall_out
+    cap("c_hall", "100nF", v3v3, gnd)
+    res("r_hall", "100", hall_out, haube)
+    cap("c_haube", "1nF", haube, gnd)
 
     # --- Pufferzelle -------------------------------------------------------
     v_bckp, bck_d = Net("V_BCKP"), Net("BCKP_D")
@@ -268,16 +293,11 @@ def build():
         if pin.name == "Reserved":
             pin += NC
 
-    # Zwei Bohrungen für die Schraubdome im Boden des Hutschienengehäuses
-    # Camdenboss CNMB/2 (Blechschraube Nr. 6 x 1/4", Ø 3,5 mm)
+    # Zwei Bohrungen M3 an den Stellen der Originalplatine. Im Mäher hält die
+    # Führung die Platine (Bohrungen frei), an der RTK-Basis Abstandsbolzen.
     for i in range(1, 3):
-        Part("Mechanical", "MountingHole", tag=f"hole{i}", value="No.6",
-             footprint="MountingHole:MountingHole_3.7mm")
-    # Zwei Bohrungen M2,5 im Raster der Raspberry-Pi-Bohrungen (58 mm): im Mäher
-    # sitzt die Platine mit Abstandsbolzen gestapelt über dem Pi (kopfüber)
-    for i in range(3, 5):
-        Part("Mechanical", "MountingHole", tag=f"hole{i}", value="M2.5",
-             footprint="MountingHole:MountingHole_2.7mm_M2.5")
+        Part("Mechanical", "MountingHole", tag=f"hole{i}", value="M3",
+             footprint="MountingHole:MountingHole_3.2mm_M3")
 
 
 # ---------------------------------------------------------------------------
@@ -329,8 +349,10 @@ LAYOUT = {
     "j_test":     g(132, 88, 0),
     "hole1":      g(150, 14, 0, "R"),
     "hole2":      g(150, 20, 0, "R"),
-    "hole3":      g(150, 26, 0, "R"),
-    "hole4":      g(150, 32, 0, "R"),
+    "u_hall":     g(132, 100, 0),
+    "c_hall":     g(124, 104, 0),
+    "r_hall":     g(142, 96, 90),
+    "c_haube":    g(150, 102, 0),
 }
 
 
@@ -340,12 +362,13 @@ def _note(x, y, text, size=2):
 
 NOTES = [
     _note(4, 6, "Versorgung: +5 V vom Host oder vom USB-C, 3,3 V (AP2112K) für F9P und aktive Antenne"),
-    _note(4, 30, "Kabel zur Hauptplatine J10 / Wetterstation J9 (Micro-Fit 3.0 2x2)"),
+    _note(4, 30, "Kabel zur Hauptplatine J10 / Wetterstation J9 (Micro-Fit 3.0 2x3, 1:1)"),
     _note(4, 64, "USB-C: Konfiguration mit u-center (V_USB nur bei gestecktem USB)"),
-    _note(96, 34, "Antenne SMA, Bias-T aus VCC_RF (3,3 V, 10 Ohm Strombegrenzung)"),
+    _note(96, 34, "Antenne U.FL, Bias-T aus VCC_RF (3,3 V, 10 Ohm Strombegrenzung)"),
     _note(96, 10, "Pufferzelle MS621FE (aufladbar)"),
     _note(100, 64, "RTK: an = RTK fixed; TIMEPULSE: blinkt mit Fix"),
     _note(120, 80, "Lötpunkte (nicht bestückt)"),
+    _note(118, 90, "Hall-Schalter Haube (Low = Magnet da)"),
     _note(4, 104, "UART1 des F9P an den Host (UBX, NMEA, RTCM3 ein/aus). UART2 nur auf Lötpunkten.\n"
                   "D_SEL offen = UART/I2C. RESET/SAFEBOOT nur für Wiederherstellung.", 1.27),
 ]
