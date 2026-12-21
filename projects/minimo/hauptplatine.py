@@ -21,7 +21,8 @@ Blöcke:
 - 3x DRV8316CT: Motorkanäle aus bausteine.py
 - IMU LSM6DSVETR an SPI4 (pinkompatibel zum LSM6DS3TR-C von OpenMower v2,
   JLCPCB Economic), nahe der Radachse platzieren
-- Hall-Schalter: Stopptaste (hart auf DRVOFF) und vier Säulen (Anheben/Stoß)
+- Hall-Schalter: Stopptaste (hart auf DRVOFF); Haube (Anheben/Stoß) über die
+  Nav-Platine an J10 Pin 3, ebenfalls hart auf DRVOFF
 - Sprachausgabe des Pi: I2S-Verstärker MAX98357A (5 V, bis 3 W) und
   Stecker für einen wasserdichten Lautsprecher (docs/sprachausgabe.md)
 - Regensensor-Eingang, Summer, USB-C (Entwicklung am Desktop), SWD
@@ -40,7 +41,7 @@ Pinbelegung STM32G474VET6 (LQFP-100), Motorpins vor dem Tausch:
     IMU: SPI4 SCK PE12, MISO PE13, MOSI PE14, CS PE11, INT1 PE7, INT2 PE9
     Pi: USART1 TX PE0 / RX PE1, 5V-Abschaltung PD14, 5V-PG PE15,
         Shutdown-Anforderung PD15, Pi läuft PD9
-    Hall: Stopp PE2, Säulen PE3..PE6; Regen PE10 (ADC3_IN14); Summer PD12 (TIM4_CH1)
+    Hall: Stopp PE2, Haube PE3 (J10 Pin 3), PE4..PE6 frei; Regen PE10 (ADC3_IN14); Summer PD12 (TIM4_CH1)
     USB PA11/PA12, VBUS-Erkennung PE8; SWD PA13/PA14; BOOT0 PB8; LED PF1
     Ein/Aus: Selbsthaltung PD5, Taster PD6
     Folientastatur: Tasten Start PD1, OK PF0, Kalender PC14, Home PC15 (hoch = gedrückt);
@@ -352,11 +353,13 @@ def raspberry_pi(v5, gnd, s):
         j[pi_pad(n)] += used.get(n, NC)
 
 
-def nav_connector(v5, gnd, nav_tx, nav_rx):
-    """Kabel zur Nav-Platine, Belegung wie J9 der Wetterstation."""
+def nav_connector(v5, gnd, nav_tx, nav_rx, haube):
+    """Kabel zur Nav-Platine (Micro-Fit 2x3, Belegung wie J9 der Wetterstation):
+    1 +5 V, 2 TX, 3 Haube (Hall-Schalter der Nav-Platine, Open Drain), 4 GND,
+    5 RX, 6 frei."""
     # stehend, damit das Kabel im eingebauten Zustand von oben steckbar ist
-    fp = "Connector_Molex:Molex_Micro-Fit_3.0_43045-0412_2x02_P3.00mm_Vertical"
-    j = Part("Connector_Generic", "Conn_02x02_Odd_Even", tag="j_nav", value="Nav-Platine",
+    fp = "Connector_Molex:Molex_Micro-Fit_3.0_43045-0612_2x03_P3.00mm_Vertical"
+    j = Part("Connector_Generic", "Conn_02x03_Odd_Even", tag="j_nav", value="Nav-Platine",
              footprint=fp)
     v5_nav = Net("+5V_NAV")
     v5_nav.drive = POWER
@@ -364,8 +367,10 @@ def nav_connector(v5, gnd, nav_tx, nav_rx):
          footprint="Fuse:Fuse_1206_3216Metric")[1, 2] += v5, v5_nav
     j[1] += v5_nav
     j[2] += nav_tx
-    j[3] += gnd
-    j[4] += nav_rx
+    j[3] += haube
+    j[4] += gnd
+    j[5] += nav_rx
+    j[6] += NC
     cap("c_nav", "10uF 10V")[1, 2] += v5_nav, gnd
 
 
@@ -397,16 +402,44 @@ def imu(v3v3, gnd, s):
     cap("c_imu_bulk", "1uF")[1, 2] += v3v3, gnd
 
 
-def hall_switches(v3v3, gnd, outs):
+def hall_switches(v3v3, gnd, outs, entfallen=()):
     """AH1806 (omnipolar, 3,3 V, wenige µA). Ausgang Low, solange ein Magnet
-    in der Nähe ist. Positionen wie die Sensoren der Originalplatine."""
-    for key, net in outs.items():
+    in der Nähe ist. Positionen wie die Sensoren der Originalplatine.
+    `entfallen`: Sensoren, die es nicht mehr gibt. Ihre Teile werden angelegt
+    und gleich wieder entfernt, damit die Referenzen aller übrigen Teile
+    gleich bleiben (Stücklisten, Bestückungsdoku)."""
+    weg = []
+    for key in list(outs) + list(entfallen):
+        net = outs.get(key) or Net(f"HALL_{key.upper()}")
         u = Part("Sensor_Magnetic", "AH1806-W", tag=f"u_hall_{key}", value="AH1806-W")
         u["VDD"] += v3v3
         u["GND"] += gnd
         u["OUTPUT"] += net
-        res(f"r_hall_{key}", "100k")[1, 2] += v3v3, net
-        cap(f"c_hall_{key}", "100nF")[1, 2] += v3v3, gnd
+        r = res(f"r_hall_{key}", "100k")
+        r[1, 2] += v3v3, net
+        c = cap(f"c_hall_{key}", "100nF")
+        c[1, 2] += v3v3, gnd
+        if key in entfallen:
+            weg += [u, r, c]
+    for part in weg:
+        for pin in part.pins:
+            pin.disconnect()
+        builtins.default_circuit.rmv_parts(part)
+
+
+def haube_to_drvoff(v3v3, gnd, haube, drvoff):
+    """Haube hart auf DRVOFF: Der Hall-Schalter der Nav-Platine zieht HAUBE
+    auf Low, solange der Magnet der Haube über ihm steht. Haube angehoben oder
+    verschoben, Kabel ab oder Nav-Platine fehlt: 1k zieht HAUBE hoch, über
+    die Schottky-Diode wird DRVOFF High (ca. 2,8 V mit 10k nach GND) -> alle
+    Endstufen aus, ohne Firmware. Für Tests ohne Nav-Platine J10 Pin 3 und 4
+    brücken."""
+    res("r_haube_pu", "1k")[1, 2] += v3v3, haube
+    cap("c_haube", "1nF")[1, 2] += haube, gnd
+    d = Part("Device", "D_Schottky", tag="d_haube", value="BAT54 / SOD-123",
+             footprint="Diode_SMD:D_SOD-123")
+    d["A"] += haube
+    d["K"] += drvoff
 
 
 def stop_to_drvoff(v3v3, hall_stop, drvoff):
@@ -724,11 +757,14 @@ def build():
         "amp_sd": "AMP_EN",
     }.items()}
     raspberry_pi(v5, gnd, s)
-    nav_connector(v5, gnd, s["nav_tx"], s["nav_rx"])
+    haube = Net("HAUBE")
+    nav_connector(v5, gnd, s["nav_tx"], s["nav_rx"], haube)
     imu(v3v3, gnd, s)
 
-    halls = {k: Net(f"HALL_{k.upper()}") for k in ("stop", "s1", "s2", "s3", "s4")}
-    hall_switches(v3v3, gnd, halls)
+    # Die vier Säulen-Sensoren entfallen: Anheben und Stoß meldet der
+    # Hall-Schalter der Nav-Platine unter dem Magneten der Haube (J10 Pin 3)
+    halls = {"stop": Net("HALL_STOP")}
+    hall_switches(v3v3, gnd, halls, entfallen=("s1", "s2", "s3", "s4"))
     stop_to_drvoff(v3v3, halls["stop"], drvoff)
 
     rain, buzzer = Net("RAIN"), Net("BUZZER")
@@ -800,8 +836,7 @@ def build():
         "PD7": leds["power"], "PD8": leds["start"], "PD11": leds["ok"],
         "PF9": leds["kalender"], "PF10": leds["home"],
         # Sensoren, Summer
-        "PE2": halls["stop"], "PE3": halls["s1"], "PE4": halls["s2"],
-        "PE5": halls["s3"], "PE6": halls["s4"], "PE10": rain, "PD12": buzzer,
+        "PE2": halls["stop"], "PE3": haube, "PE10": rain, "PD12": buzzer,
         # USB, Debug, LED
         "PA11": usb_dm, "PA12": usb_dp, "PE8": vbus_sense,
         "PA13": s["swdio"], "PA14": s["swclk"], "PF1": led,
@@ -812,6 +847,7 @@ def build():
     # zuletzt angelegt, damit die Referenzen der übrigen Teile bleiben
     speaker_amp(v5, gnd, s)
     keypad(j_pwr, gnd, keys, leds)
+    haube_to_drvoff(v3v3, gnd, haube, drvoff)
 
 
 # ---------------------------------------------------------------------------
@@ -1028,11 +1064,14 @@ note(226, 160, "Nav-Platine (wie J9 Wetterstation)")
 LAYOUT["u_imu"] = g(30, 172, 0)
 row(["c_imu_vdd", "c_imu_vddio", "c_imu_bulk"], 10, 168)
 note(4, 158, "IMU LSM6DSVETR (SPI4), nahe der Radachse")
-for i, k in enumerate(("stop", "s1", "s2", "s3", "s4")):
-    LAYOUT[f"u_hall_{k}"] = g(64 + 14 * i, 172, 0)
-    LAYOUT[f"r_hall_{k}"] = g(60 + 14 * i, 184, 0)
-    LAYOUT[f"c_hall_{k}"] = g(66 + 14 * i, 184, 0)
-note(58, 158, "Hall-Schalter: Stopptaste, vier Säulen (Anheben/Stoß)")
+LAYOUT["u_hall_stop"] = g(64, 172, 0)
+LAYOUT["r_hall_stop"] = g(60, 184, 0)
+LAYOUT["c_hall_stop"] = g(66, 184, 0)
+note(58, 158, "Hall-Schalter Stopptaste")
+# Haube: Hall-Schalter auf der Nav-Platine (J10 Pin 3), hart auf DRVOFF
+LAYOUT.update({"r_haube_pu": g(84, 180, 0), "c_haube": g(90, 186, 0),
+               "d_haube": g(98, 176, 0)})
+note(80, 166, "Haube (J10 Pin 3): Low = Magnet da,\nHigh = angehoben/Stoß -> DRVOFF", 1.27)
 LAYOUT.update({"j_rain": g(138, 204, 0, "L"), "r_rain_pu": g(146, 204, 0),
                "c_rain": g(152, 204, 0)})
 note(132, 196, "Regensensor")
