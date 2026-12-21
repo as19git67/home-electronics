@@ -36,6 +36,10 @@ BOARD_W, BOARD_H, CORNER_R = 86.5, 33.0, 1.0   # CNMB/2, Platine A (Boden)
 # Schraubdome im Gehäuseboden, diagonal: laut Camdenboss-Zeichnung CNMB-2-2
 # (Ansicht BASE) 50 mm längs und 21 mm quer auseinander, mittig, Ø 3 im Dom
 HOLE_X, HOLE_Y = 25.0, 10.5
+# Im Mäher gestapelt über dem Raspberry Pi: zwei M2,5-Bohrungen im Abstand der
+# Pi-Bohrungen (58 mm), 3,5 mm vom unteren Rand wie am Pi. Um 3 mm nach rechts
+# versetzt, damit rechts genug Abstand zur Gehäusebohrung H2 bleibt.
+PI_HOLE_X0, PI_HOLE_DX, PI_HOLE_Y = -26.0, 58.0, BOARD_H / 2 - 3.5
 
 U_X, U_Y = -12.0, 1.5          # ZED-F9P (17 x 22 mm), RF_IN = Pad 2 links oben
 RF_Y = U_Y - 6.05              # Höhe von RF_IN
@@ -72,6 +76,8 @@ PLACE = {
     "j_test":    (-1.0, 13.9, 90),
     "hole1":     (-HOLE_X, -HOLE_Y, 0),
     "hole2":     (HOLE_X, HOLE_Y, 0),
+    "hole3":     (PI_HOLE_X0, PI_HOLE_Y, 0),
+    "hole4":     (PI_HOLE_X0 + PI_HOLE_DX, PI_HOLE_Y, 0),
 }
 
 # Kleinteile werden in diese Bereiche gepackt (x0, y0, x1, y1), der Reihe nach

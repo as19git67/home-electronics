@@ -119,6 +119,17 @@ ebenfalls, startet dann aber kalt. Die kleine Zelle überbrückt nur einige Tage
   von der Platinenmitte (links oben und rechts unten, Bestückungsseite von oben).
   Befestigung mit Blechschrauben Nr. 6 × 1/4" (Ø 3,5 mm, Camdenboss CNMB/S); die
   Dome haben ein Ø-3-mm-Kernloch. Rundum 4 mm um die Bohrung ist frei.
+- Zwei weitere Bohrungen **Ø 2,7 mm (M2,5)** für den Einbau im Mäher, gestapelt
+  über dem Raspberry Pi (H3, H4): **58 mm** auseinander wie die Pi-Bohrungen, auf
+  einer Linie 3,5 mm vom unteren Rand, bei (−26 / +13) und (+32 / +13) mm von der
+  Platinenmitte (um 3 mm nach rechts versetzt, damit zu H2 genug Abstand bleibt).
+  Die Platine sitzt dort mit der flachen Unterseite nach unten (alle Bauteile
+  oben) auf Abstandsbolzen M2,5, die statt der Pi-Schrauben in die beiden
+  Pi-Bolzen einer Längsseite geschraubt werden (Pi kopfüber, siehe
+  [hauptplatine.md](hauptplatine.md)). Bolzenhöhe mindestens 8 mm, damit die
+  Lötstifte von J1/J2 und die Unterseite des Pi (microSD) frei bleiben. Die
+  Platine reicht dann über die Schmalseite des Pi ohne USB-Buchsen hinaus.
+  Die Bohrungen stören im Hutschienengehäuse nicht.
 - Kanten: links (Schmalseite) die SMA-Buchse, rechts der liegende Host-Stecker
   J1 (oben) und die USB-C-Buchse (Mitte), beide bündig mit der Kante. Die
   Schmalseiten liegen unter den Klemmenbereichen des Gehäuses; die Löcher in den
@@ -148,11 +159,25 @@ ebenfalls, startet dann aber kalt. Die kleine Zelle überbrückt nur einige Tage
   Freerouting fragt beim Start nur die neueste Version bei GitHub ab).
 - `kicad/navplatine.kicad_dru`: Die SMA-Buchse (Kantenmontage) darf bis an die Kante reichen, sonst gilt 0,3 mm.
 
+## Antenne im Mäher
+
+Die Antenne sitzt innen unter dem Kunststoffdeckel (eine Antenne außen bleibt an
+Büschen hängen): eine flache L1/L2-Patch-Antenne, Oberseite nach oben, auf einem
+Blech als Massefläche (ca. 10 cm), am Chassis befestigt (der Deckel ist beweglich,
+er ist der Stoßfänger), möglichst über der Hinterradachse und weit weg vom Pi 4.
+Kandidaten: u-blox ANN-MB-00 (82 × 60 × 22,5 mm, 5 m Kabel) oder Taoglas
+AGPSF.36G.07.0100C (35 × 35 × 11 mm, U.FL, braucht ein Übergangskabel auf SMA).
+Den Versatz der Antenne zur Achsmitte in OpenMower eintragen. Reine L1-Antennen
+passen nicht (RTK-Fix mit L1/L2 deutlich schneller und stabiler).
+
 ## Offene Punkte
 
 - [ ] Wandausschnitte im CNMB/2 für SMA, J1 und USB-C am Muster anzeichnen
       (Lage aus dem Layout; Höhe der Platine laut Zeichnung 10,5 mm über dem Boden)
-- [ ] Antennentyp bestätigen (aktiv, 3,3 V, SMA)
+- [ ] Antennentyp bestätigen (aktiv, L1/L2, 3,3 V; Kandidaten siehe „Antenne im Mäher“)
+- [ ] Mäher: freie Höhe unter dem geschlossenen Deckel über dem Pi messen (Stapel
+      Hauptplatine + Pi kopfüber + Bolzen + Nav-Platine grob 35–40 mm) und Platz
+      für die Patch-Antenne (ca. 25 mm bei der ANN-MB)
 - [ ] LCSC-Nummern für ZED-F9P, SMA-Buchse, MS621FE, PESD0402-140, LQG15HS47NJ02,
       BAT54WS, LEDs ergänzen (bisher nur sichere Basisteile)
 - [ ] Wetterstation: F9P an J9 auf UART1 konfigurieren (nicht UART2)
