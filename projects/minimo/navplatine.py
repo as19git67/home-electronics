@@ -273,6 +273,11 @@ def build():
     for i in range(1, 3):
         Part("Mechanical", "MountingHole", tag=f"hole{i}", value="No.6",
              footprint="MountingHole:MountingHole_3.7mm")
+    # Zwei Bohrungen M2,5 im Raster der Raspberry-Pi-Bohrungen (58 mm): im Mäher
+    # sitzt die Platine mit Abstandsbolzen gestapelt über dem Pi (kopfüber)
+    for i in range(3, 5):
+        Part("Mechanical", "MountingHole", tag=f"hole{i}", value="M2.5",
+             footprint="MountingHole:MountingHole_2.7mm_M2.5")
 
 
 # ---------------------------------------------------------------------------
@@ -324,6 +329,8 @@ LAYOUT = {
     "j_test":     g(132, 88, 0),
     "hole1":      g(150, 14, 0, "R"),
     "hole2":      g(150, 20, 0, "R"),
+    "hole3":      g(150, 26, 0, "R"),
+    "hole4":      g(150, 32, 0, "R"),
 }
 
 
