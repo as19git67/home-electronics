@@ -17,18 +17,19 @@ Datenblätter (nur Links, nicht im Repo):
 
 ## Stecker J1 zum Host
 
-Molex Micro-Fit 3.0 2×2, **liegend** (43045-0400, Zinn, LCSC C122413), Öffnung
-zur rechten Schmalseite, damit das Kabel durch die Gehäusewand kommt. Belegung
-und Kabelstecker (43025-0400) 1:1 wie an J10 der Hauptplatine. J9 der
-Wetterstation ist seit dem 18.12.2026 2×3 (Verwechslungsschutz): Kabel
-J9 Pin 1/2/4/5 → J1 Pin 1/2/3/4, am J9-Ende Gehäuse 43025-0600.
+Molex Micro-Fit 3.0 2×3, **stehend** (43045-0612, Zinn, LCSC C234188, DigiKey
+WM1791-ND): Im Mäher steckt die Platine in einer Führung, das Kabel kommt von
+der Bauteilseite. Belegung wie J10 der Hauptplatine und J9 der Wetterstation,
+das Kabel ist an beiden Enden gleich (Gehäuse 43025-0600, 1:1).
 
 | Pin | Signal | auf der Nav-Platine |
 |---|---|---|
 | 1 | +5 V | über Schottky B5819W auf den LDO |
 | 2 | TX Host → F9P | 1 kΩ → **UART1 RXD** (Pad 43) |
-| 3 | GND | |
-| 4 | RX Host ← F9P | 100 Ω ← **UART1 TXD** (Pad 42) |
+| 3 | Haube | Hall-Schalter (Open Drain) über 100 Ω, 1 nF |
+| 4 | GND | |
+| 5 | RX Host ← F9P | 100 Ω ← **UART1 TXD** (Pad 42) |
+| 6 | frei | |
 
 ESD-Schutz USBLC6-2SC6 direkt am Stecker (beide Datenleitungen und +5 V).
 
@@ -40,6 +41,31 @@ und schickt RTCM auf derselben Leitung; an der Wetterstation gibt UART1 die
 RTCM-Daten aus. UART2 liegt nur auf Lötpunkten. Standard nach dem Einschalten:
 38400 Baud (in u-center umstellen, z. B. 115200 oder 460800, und im Flash
 speichern).
+
+## Hall-Schalter der Haube
+
+Im Mäher sitzt die Nav-Platine an der Stelle der Service-Platine mit der
+USB-Buchse („Loop Sensor Board“, Empfänger für den Begrenzungsdraht, mit RTK
+nicht mehr nötig). Über ihr sitzt ein Magnet in der Haube. Das Original hat
+dort einen Hall-Schalter TDK HAL1503 (Aufdruck „1503“, unipolar, Open Drain,
+typ. 5,5 mT ein / 3,7 mT aus): Wird die Haube angehoben **oder seitlich
+verschoben** (Stoß), wird das Feld schwächer und der Schalter fällt ab
+(Anton, 21.12.2026). Damit ersetzt dieser eine Sensor die vier vorläufig
+geplanten Säulen-Sensoren der Hauptplatine.
+
+- **DRV5033FAQDBZR** (TI, omnipolar, Open Drain, typ. 3,5 mT ein / 2 mT aus,
+  2,7 mA, LCSC C2869057): Der HAL1503 ist bei JLCPCB nicht lieferbar.
+  Omnipolar, damit die Polung des Magneten egal ist. Er schaltet etwas
+  empfindlicher als das Original, also bei einer etwas größeren Bewegung ab.
+  Wer genau das Originalverhalten will, lötet den HAL1503 von der alten Platine
+  um (gleiches Gehäuse SOT-23; Pinbelegung vorher im Datenblatt prüfen).
+- Lage wie das Original: Mitte 4,5 mm von der Schmalseite mit der Nase und
+  5,5 mm von der Längsseite gegenüber der Nase, auf der Bauteilseite.
+- Ausgang Low, solange der Magnet darüber steht. Auf der Hauptplatine zieht 1 kΩ
+  die Leitung hoch und eine Schottky-Diode legt sie auf DRVOFF: Haube angehoben,
+  verschoben, Kabel ab oder Nav-Platine fehlt → alle Endstufen aus, ohne
+  Firmware. Die Firmware liest die Leitung an PE3 und meldet LIFT.
+- An der Wetterstation ist Pin 3 von J9 frei, der Schalter stört dort nicht.
 
 ## Versorgung
 
@@ -62,11 +88,12 @@ versorgt läuft die ganze Platine samt Antenne.
 
 ## Antenne
 
-- **SMA-Buchse** (Amphenol 132289, Kantenmontage) an der linken Schmalseite,
-  auf einer Linie mit RF_IN (Pad 2). SMA passt ohne Adapter an übliche L1/L2-Antennen
-  (z. B. u-blox ANN-MB). Annahme: Antennenkabel mit SMA-Stecker vom Gehäusedeckel
-  bzw. Dach. U.FL wäre kleiner, ist aber mechanisch empfindlich und hält im
-  vibrierenden Mäher schlechter.
+- **U.FL-Buchse** (Hirose U.FL-R-SMT-1, LCSC C88374) links neben dem F9P, auf
+  einer Linie mit RF_IN (Pad 2). Eine SMA-Kantenbuchse ragt über die Kante und
+  passt nicht in die Führung im Mäher. Das Antennenkabel steckt direkt (z. B.
+  Taoglas AGPSF.36G) oder über ein kurzes U.FL-auf-SMA-Kabel (ANN-MB, an der
+  Wetterstation zur SMA-Durchführung). Das U.FL-Kabel mit einem Tropfen Kleber
+  oder einer Schelle gegen Vibration sichern.
 - **Bias-T** aus VCC_RF (= 3,3 V) wie in der u-blox-Referenz (Integration Manual
   R16, Bild 45 / Tabelle 42): 10 Ω Strombegrenzung, Drossel **47 nH Murata
   LQG15HS47NJ02** direkt am Knoten RF_IN/Antenne, 100 nF; die Antenne bekommt
@@ -81,9 +108,7 @@ versorgt läuft die ganze Platine samt Antenne.
   4 Lagen, 0,21 mm Prepreg, er ≈ 4,4; Annahme Aufbau JLC04161H-7628), Abstand zur
   Massefläche 0,3 mm, Masse-Vias beidseits (je 12, an RF_IN direkt neben den GND-Pads 1 und 3).
   Die HF-Bahn legt `make_nav_board.py` vorab als gerade, gesperrte Bahn von der
-  Buchse zu RF_IN, mit kurzen Stichen zu ESD-Diode und Drossel. **Bei der Bestellung Lagenaufbau JLC04161H-7628 wählen**, sonst stimmt die Impedanz nicht. Die Strecke Buchse–RF_IN ist ca.
-  20 mm lang (der linke Schraubdom liegt dazwischen, der F9P sitzt daneben);
-  bei 50 Ω ist der Verlust darauf vernachlässigbar (unter 0,1 dB).
+  Buchse zu RF_IN, mit kurzen Stichen zu ESD-Diode und Drossel, und setzt den Via-Zaun. **Bei der Bestellung Lagenaufbau JLC04161H-7628 wählen**, sonst stimmt die Impedanz nicht. Die Strecke Buchse–RF_IN ist ca. 6 mm lang.
 
 ## Pufferzelle
 
@@ -107,34 +132,26 @@ ebenfalls, startet dann aber kalt. Die kleine Zelle überbrückt nur einige Tage
 
 ## Layout
 
-- **86,5 × 33 mm**, 4 Lagen (F.Cu Signale + GND, In1 durchgehend GND als
-  HF-Bezug ohne Leiterbahnen, In2 Signale + GND, B.Cu Signale + GND), 1,6 mm.
-- Gehäuse: Hutschienengehäuse **Camdenboss CNMB/2** (2 TE, 36 mm breit). Die
-  Platine ist dort die liegende Platine A auf dem Boden (86,5 × 33 mm laut
-  Katalog). Maßzeichnung „CNMB-2-2“ (nur Link, nicht im Repo):
-  [Farnell 2341019.pdf](https://www.farnell.com/cad/2341019.pdf).
-- Zwei Bohrungen **Ø 3,7 mm** (nicht durchkontaktiert) diagonal auf den beiden
-  Schraubdomen im Gehäuseboden: laut Zeichnung (Ansicht BASE) mittig, **50 mm
-  längs und 21 mm quer** auseinander, also bei (−25 / −10,5) und (+25 / +10,5) mm
-  von der Platinenmitte (links oben und rechts unten, Bestückungsseite von oben).
-  Befestigung mit Blechschrauben Nr. 6 × 1/4" (Ø 3,5 mm, Camdenboss CNMB/S); die
-  Dome haben ein Ø-3-mm-Kernloch. Rundum 4 mm um die Bohrung ist frei.
-- Zwei weitere Bohrungen **Ø 2,7 mm (M2,5)** für den Einbau im Mäher, gestapelt
-  über dem Raspberry Pi (H3, H4): **58 mm** auseinander wie die Pi-Bohrungen, auf
-  einer Linie 3,5 mm vom unteren Rand, bei (−26 / +13) und (+32 / +13) mm von der
-  Platinenmitte (um 3 mm nach rechts versetzt, damit zu H2 genug Abstand bleibt).
-  Die Platine sitzt dort mit der flachen Unterseite nach unten (alle Bauteile
-  oben) auf Abstandsbolzen M2,5, die statt der Pi-Schrauben in die beiden
-  Pi-Bolzen einer Längsseite geschraubt werden (Pi kopfüber, siehe
-  [hauptplatine.md](hauptplatine.md)). Bolzenhöhe mindestens 8 mm, damit die
-  Lötstifte von J1/J2 und die Unterseite des Pi (microSD) frei bleiben. Die
-  Platine reicht dann über die Schmalseite des Pi ohne USB-Buchsen hinaus.
-  Die Bohrungen stören im Hutschienengehäuse nicht.
-- Kanten: links (Schmalseite) die SMA-Buchse, rechts der liegende Host-Stecker
-  J1 (oben) und die USB-C-Buchse (Mitte), beide bündig mit der Kante. Die
-  Schmalseiten liegen unter den Klemmenbereichen des Gehäuses; die Löcher in den
-  Gehäusewänden für SMA, Stecker und USB-C werden von Hand gebohrt bzw. gefeilt.
-  Zwischen Platinenkante und Gehäuse-Außenmaß (90 mm) sind je ca. 1,75 mm.
+- **74 × 38,5 mm mit Nase**, Umriss wie die Service-Platine im Mäher (Anton
+  gemessen): Sie steckt dort in einer Führung, beide Längsseiten **3,5 mm** tief
+  in der Nut (ca. 1 mm Spiel). In diesen Streifen sitzen keine Bauteile, Bahnen
+  und Vias sind dort gesperrt, nur die Masseflächen laufen durch.
+- Nase: Schlitz in der Schmalseite, 8 mm tief, Mitte 6,2 mm von der
+  Längsseite, 3,2 mm breit (Breite aus dem Foto geschätzt, am Original prüfen).
+- 4 Lagen (F.Cu Signale + GND, In1 durchgehend GND als HF-Bezug ohne
+  Leiterbahnen, In2 Signale + GND, B.Cu Signale + GND), 1,6 mm. Alle Bauteile
+  auf der Bauteilseite.
+- Bauteilseite, Nase links unten: links oben der Hall-Schalter, links die
+  U.FL-Buchse, dann der F9P; oben Mitte J1 (stehend), rechts oben die
+  Pufferzelle; rechts an der Schmalseite die **USB-C-Buchse** an der Stelle der
+  alten USB-Buchse (Mitte 13,5 mm von der Längsseite mit der Nase, erreichbar
+  durch den Gummipfropfen im Boden). Sie ragt 1 mm über die Kante (das Original
+  2 mm; weiter geht nicht, die Schirmbeine brauchen Randabstand).
+- Zwei Bohrungen **M3** (H1, H2): im Mäher frei (die Führung hält die Platine),
+  an der RTK-Basis für Abstandsbolzen. Das Gehäuse an der Wetterstation ist
+  offen (CNMB/2 ist zu schmal, Kandidat CNMB/3).
+- Die Platine passt nicht mehr ins CNMB/2 und nicht mehr gestapelt über den
+  Pi (beides bis Dezember 2026, PR #50 und #70).
 - Massefeld unter dem F9P: alle 48 inneren GND-Pads sind über die Fläche
   verbunden, 24 Vias dazwischen zu den inneren Lagen.
 - Jedes GND-Pad außerhalb des F9P bekommt vor dem Routing per Skript einen
@@ -157,7 +174,6 @@ ebenfalls, startet dann aber kalt. Die kleine Zelle überbrückt nur einige Tage
   `FREEROUTING=~/freerouting-2.1.0.jar KPY=<python mit pcbnew> sh tools/route_nav.sh`
   (Freerouting 2.1 ohne GUI und mit abgeschalteter Nutzungsstatistik, Dauer 1–7 min;
   Freerouting fragt beim Start nur die neueste Version bei GitHub ab).
-- `kicad/navplatine.kicad_dru`: Die SMA-Buchse (Kantenmontage) darf bis an die Kante reichen, sonst gilt 0,3 mm.
 
 ## Antenne im Mäher
 
@@ -166,18 +182,20 @@ Büschen hängen): eine flache L1/L2-Patch-Antenne, Oberseite nach oben, auf ein
 Blech als Massefläche (ca. 10 cm), am Chassis befestigt (der Deckel ist beweglich,
 er ist der Stoßfänger), möglichst über der Hinterradachse und weit weg vom Pi 4.
 Kandidaten: u-blox ANN-MB-00 (82 × 60 × 22,5 mm, 5 m Kabel) oder Taoglas
-AGPSF.36G.07.0100C (35 × 35 × 11 mm, U.FL, braucht ein Übergangskabel auf SMA).
+AGPSF.36G.07.0100C (35 × 35 × 11 mm, U.FL, passt direkt an die U.FL-Buchse).
+Die ANN-MB hat SMA und braucht ein Übergangskabel SMA-Buchse auf U.FL.
 Den Versatz der Antenne zur Achsmitte in OpenMower eintragen. Reine L1-Antennen
 passen nicht (RTK-Fix mit L1/L2 deutlich schneller und stabiler).
 
 ## Offene Punkte
 
-- [ ] Wandausschnitte im CNMB/2 für SMA, J1 und USB-C am Muster anzeichnen
-      (Lage aus dem Layout; Höhe der Platine laut Zeichnung 10,5 mm über dem Boden)
+- [ ] Umriss am Original prüfen (1:1-Ausdruck): Breite der Nase, Lage der
+      USB-Buchse, freie Höhe über der Bauteilseite in der Führung (Original:
+      Spule und USB-B ca. 11 mm hoch; J1 mit gestecktem Kabel ist höher)
+- [ ] Erster Test: Mäher stoppt beim Anheben und bei seitlichem Druck auf die
+      Haube (DRV5033 schaltet etwas empfindlicher als der HAL1503)
+- [ ] Gehäuse für die RTK-Basis an der Wetterstation (CNMB/3 oder ähnlich)
 - [ ] Antennentyp bestätigen (aktiv, L1/L2, 3,3 V; Kandidaten siehe „Antenne im Mäher“)
-- [ ] Mäher: freie Höhe unter dem geschlossenen Deckel über dem Pi messen (Stapel
-      Hauptplatine + Pi kopfüber + Bolzen + Nav-Platine grob 35–40 mm) und Platz
-      für die Patch-Antenne (ca. 25 mm bei der ANN-MB)
-- [ ] LCSC-Nummern für ZED-F9P, SMA-Buchse, MS621FE, PESD0402-140, LQG15HS47NJ02,
+- [ ] LCSC-Nummern für ZED-F9P, MS621FE, PESD0402-140, LQG15HS47NJ02,
       BAT54WS, LEDs ergänzen (bisher nur sichere Basisteile)
 - [ ] Wetterstation: F9P an J9 auf UART1 konfigurieren (nicht UART2)

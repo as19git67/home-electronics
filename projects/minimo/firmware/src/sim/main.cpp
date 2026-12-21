@@ -1,7 +1,7 @@
 // Simulation der Firmware auf dem PC: dieselben Dienste mit dem Linux-Port
 // des xbot_framework. Sensoren kommen zeilenweise über stdin:
 //   stop 0|1      Stopptaste
-//   lift <n>      Zahl der angehobenen Säulen
+//   lift <n>      Zahl der Hall-Schalter mit Anheben (Haube: 0/1)
 //   dock 0|1      auf der Ladestation
 //   bat <V>       Akkuspannung setzen
 //   temp <°C>     Akkutemperatur

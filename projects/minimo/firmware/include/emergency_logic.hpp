@@ -40,7 +40,7 @@ constexpr uint32_t kLiftDelayUs = 100'000;
 
 struct Sensors {
   bool stop;            // Stopptaste (Hall PE2) oder DRVOFF von außen (Not-Aus-Stecker)
-  uint8_t lifted;       // Zahl der Säulen-Sensoren, die Anheben melden
+  uint8_t lifted;       // Zahl der Hall-Schalter, die Anheben/Stoß melden (Haube)
   bool tilted = false;  // IMU: zu stark gekippt (bereits entprellt)
 };
 

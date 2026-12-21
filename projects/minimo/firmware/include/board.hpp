@@ -97,7 +97,9 @@ constexpr Pin kLedHome{'F', 10};
 
 // Sensoren, Summer
 constexpr Pin kHallStop{'E', 2};  // Low = Magnet (Stopptaste)
-constexpr Pin kHallLift[4]{{'E', 3}, {'E', 4}, {'E', 5}, {'E', 6}};
+// Haube: Hall-Schalter der Nav-Platine (J10 Pin 3), High = Magnet weg
+// (Haube angehoben oder verschoben, Kabel ab). PE4..PE6 frei.
+constexpr Pin kHallLift[1]{{'E', 3}};
 constexpr Pin kRain{'E', 10};    // ADC3_IN14
 constexpr Pin kBuzzer{'D', 12};  // TIM4_CH1
 

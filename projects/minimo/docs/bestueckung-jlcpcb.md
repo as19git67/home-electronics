@@ -20,7 +20,7 @@ auch für die Economic-Bestückung zugelassen.
 | J5, J13, J14 | Stiftleisten 1x02, 1x05, 1x07 | bei Bedarf bestücken |
 | JP1–JP3 | Lötbrücken Hall 5 V/3,3 V | kein Bauteil |
 | J9 | Pi-Buchse 2x20 | von Hand gelötet |
-| J10, J11, J15 | Nav-Buchse (Molex), JST-Stecker | von Hand gelötet |
+| J10, J11, J15 | Nav-Buchse (Molex 43045-0612, 2×3), JST-Stecker | von Hand gelötet |
 | F2 | Polyfuse Bourns MF-NSMF050-2, 1206 | von Hand gelötet (DigiKey MF-NSMF050-2CT-ND) |
 | F1 | Sicherungshalter Keystone 3568 (THT) | von Hand gelötet, spart die Extended-Gebühr (DigiKey 36-3568-ND) |
 | C1, C12 | Elko 470 µF 35 V, 10 mm, RM 5 (THT) | von Hand gelötet, spart die Extended-Gebühr (Rubycon 35PX470MEFC10X12.5, DigiKey 1189-1280-ND) |
@@ -58,7 +58,7 @@ in `tools/make_board.py` (`FT_KORREKTUR`) und wird als unsichtbares Feld
 | Q1, Q3 | TO-252-2 (AOD4185, SQD50P06-15L) | 180° und 1,8 mm zu den Pins (der JLCPCB-Footprint hat kein Mittelpad) |
 | J12 | USB-C HRO TYPE-C-31-M-12 | 1,57 mm Versatz |
 | R18 | LVK12 (4 Pads) | 90° |
-| U9–U13 | AH1806-W (SC-59) | 180° (Pin 2 = GND einzeln) |
+| U9 | AH1806-W (SC-59) | 180° (Pin 2 = GND einzeln) |
 | C15, C31 | Elkos CP_Elec | 180° (hebt die 180° der Toolkit-Tabelle auf) |
 
 Von Hand gelötet (keine LCSC-Nummer): alle Molex- und JST-Buchsen, J9, J10, J11,
@@ -123,7 +123,7 @@ und VBUS (Pin 5) dürfen nicht vertauscht sein.
 | Teil | Grund |
 | --- | --- |
 | STM32G474, DRV8316CT, MP2759A, LMR33640, AP63200, LSM6DSV, MAX98357A, INA181A3 | ICs, im Pool gibt es keine Alternative mit gleicher Funktion |
-| AH1806-W (U9–U13) | kein Hall-Schalter im Basic/Preferred-Pool |
+| AH1806-W (U9) | kein Hall-Schalter im Basic/Preferred-Pool |
 | AOD4185, SQD50P06-15L | keine P-FETs in TO-252 im Pool (nur SOT-23 bis 5 A) |
 | CELL 165k, VB 64,9k | Fenster 160–170k bzw. 60–70k: E24-Werte (160k, 68k) lägen am Rand; VB wie beschlossen |
 | LVK12 20 mΩ, PA2512 5 mΩ | Messwiderstände, kein Basic-Shunt |
@@ -220,9 +220,9 @@ Tabelle `LCSC` in `navplatine.py`, ergänzt am 14.12.2026: alle Teile außer
 | --- | --- | --- |
 | BT1 | Pufferzelle Seiko MS621FE (mit Lötfahnen) | bei LCSC nicht gefunden |
 | J4 | Lötpunkte UART2 | nur Pads |
-| H1, H2 | Bohrungen Ø 3,7 mm (Gehäusedome CNMB/2) | kein Bauteil |
+| H1, H2 | Bohrungen M3 | kein Bauteil |
 
 U1 ZED-F9P steht mit C5120257 (ZED-F9P-04B) in der Stückliste. Wer ein eigenes Modul
 einlötet, wählt U1 in der JLCPCB-Vorschau ab.
 
-Die übrigen 30 Teile haben eine Nummer, darunter die SMA-Kantenbuchse Amphenol 132289 (C3172723) und die Drossel LQG15HS47NJ02D (C97998).
+Die übrigen Teile haben eine Nummer, darunter die U.FL-Buchse Hirose U.FL-R-SMT-1 (C88374), der Hall-Schalter DRV5033FAQDBZR (C2869057, Extended), J1 Molex 43045-0612 (C234188) und die Drossel LQG15HS47NJ02D (C97998).

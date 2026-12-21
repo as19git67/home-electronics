@@ -5,9 +5,9 @@
 #include "hal_target.hpp"
 
 namespace {
-// ANNAHME (offen, siehe docs/hauptplatine.md): In Ruhe sitzt der Magnet der
-// Schale vor dem Säulen-Hall (Ausgang Low); beim Anheben entfernt er sich
-// (Ausgang High). Ist es umgekehrt, hier auf false setzen.
+// Haube: In Ruhe steht der Magnet der Haube über dem Hall-Schalter der
+// Nav-Platine (Ausgang Low). Anheben oder seitliches Verschieben (Stoß) und
+// ein abgezogenes Kabel ergeben High (wie beim Original, HAL1503 unipolar).
 constexpr bool kLiftedWhenHigh = true;
 
 bool g_drvoff_commanded = true;

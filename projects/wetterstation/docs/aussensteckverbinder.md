@@ -194,28 +194,31 @@ Alles 1:1, wie bisher zwischen J6 und Sensorkopf.
 ### 5 GNSS-Antenne und Nav-Platine
 
 Die Nav-Platine (ZED-F9P, [`../../minimo/docs/navplatine.md`](../../minimo/docs/navplatine.md))
-sitzt in ihrem eigenen Hutschienengehäuse (CNMB/2) mit im Verteiler neben
-der Hauptplatine.
+sitzt mit im Verteiler neben der Hauptplatine. Seit 21.12.2026 hat sie den
+Umriss der Service-Platine des Mähers (74 × 38,5 mm, zwei M3-Bohrungen) und
+passt nicht mehr ins CNMB/2; das Gehäuse ist offen (z. B. CNMB/3 oder auf
+Abstandsbolzen).
 
-- **Antenne:** Einfachste Lösung ist das fertige Kabel RF Solutions
-  CBA-SMAMR-SMAF2IP (SMA-Einbaubuchse IP67, 200 mm RG316, SMA-Winkelstecker
-  auf die SMA-Kantenbuchse der Nav-Platine). Alternativ SMA-Durchführung
-  132170-12-EE und ein kurzes SMA-Kabel Stecker/Stecker. Außen das Antennenkabel
-  mit SMA-Stecker (z. B. u-blox ANN-MB-00) direkt auf die Durchführung. Die
+- **Antenne:** Die Nav-Platine hat eine U.FL-Buchse. Innen ein Kabel U.FL auf
+  SMA-Einbaubuchse (IP67) in der Gehäusewand, oder ein kurzes U.FL-auf-SMA-Kabel
+  an die SMA-Durchführung 132170-12-EE. Außen das Antennenkabel mit
+  SMA-Stecker (z. B. u-blox ANN-MB-00) direkt auf die Durchführung. Die
   3,3-V-Fernspeisung der aktiven Antenne geht durch die Durchführung. Die
   Steckverbindung außen mit Selbstverschweißband umwickeln.
 - **Nav-Platine ↔ Hauptplatine** (innen, nicht wasserdicht nötig):
-  4-adriges Kabel von J9 der Hauptplatine (2×3, Gehäuse 43025-0600) zu J1
-  der Nav-Platine (2×2, Gehäuse 43025-0400), Crimpkontakte 43030. J9 ist
-  2×3, damit dort kein 2×2-Kabel eines 3,3-V-Sensors an die 5 V kommt.
+  Kabel 1:1 von J9 der Hauptplatine zu J1 der Nav-Platine, beide 2×3
+  (Gehäuse 43025-0600 an beiden Enden), Crimpkontakte 43030. J9 ist 2×3,
+  damit dort kein 2×2-Kabel eines 3,3-V-Sensors an die 5 V kommt. Pin 3
+  (Hall-Schalter der Haube, nur im Mäher genutzt) bleibt an J9 frei.
 
-| Signal | J9 Hauptplatine (2×3) | J1 Nav-Platine (2×2) |
+| Signal | J9 Hauptplatine | J1 Nav-Platine |
 |---|---|---|
 | +5 V (PTC 200 mA) | 1 | 1 |
 | TX ESP32 → RXD UART1 | 2 | 2 |
-| GND | 4 | 3 |
-| RX ESP32 ← TXD UART1 | 5 | 4 |
-| frei | 3, 6 | – |
+| frei (Nav: Hall-Schalter Haube) | 3 | 3 |
+| GND | 4 | 4 |
+| RX ESP32 ← TXD UART1 | 5 | 5 |
+| frei | 6 | 6 |
 
 ### WLAN-Antenne (ESP32-WROOM-32UE)
 

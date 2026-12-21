@@ -91,6 +91,7 @@ LCSC = {
     ("U.FL (Antenne)", "Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical"): "C88374",
     ("DRV5033FAQDBZR", "Package_TO_SOT_SMD:SOT-23"): "C2869057",
     ("1nF", FP_C): "C1588",
+    ("Host (J10/J9)", "Connector_Molex:Molex_Micro-Fit_3.0_43045-0612_2x03_P3.00mm_Vertical"): "C234188",
 }
 
 

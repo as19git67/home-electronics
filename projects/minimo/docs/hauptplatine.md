@@ -218,15 +218,23 @@ zu sehen; das 2 × 8-Feld entspricht dem Kabelstecker der Tastatur.
 - **IMU** LSM6DSVETR (pinkompatibel zum LSM6DS3TR-C, bei JLCPCB Economic) an
   SPI4 (PE12 SCK, PE13 MISO, PE14 MOSI, PE11 CS), INT1 PE7, INT2 PE9.
   Hilfs-I2C (SDx/SCx) an GND. Die Firmware erkennt beide Chips.
-- **Hall-Schalter** AH1806 (omnipolar, 3,3 V): Stopptaste (Magnet fährt beim
+- **Hall-Schalter** AH1806 (omnipolar, 3,3 V) der Stopptaste (Magnet fährt beim
   Drücken heran, Position wie das Original: 87,5 mm von der Seite ohne
-  Lasche) und vier Säulen der Schale (Anheben/Stoß). Ausgang Low bei Magnet,
-  100k Pull-up, an PE2…PE6 (EXTI).
+  Lasche). Ausgang Low bei Magnet, 100k Pull-up, an PE2 (EXTI).
 - **Stopptaste hart verdrahtet:** Hall-Ausgang Low → P-FET AO3401A leitet
-  → DRVOFF High → alle drei Endstufen aus, ohne Firmware. Die vier
-  Säulen-Sensoren gehen nur an den Mikrocontroller, weil ihre Polarität
-  (Magnet nah oder fern beim Anheben) noch nicht bekannt ist. Der Stecker
+  → DRVOFF High → alle drei Endstufen aus, ohne Firmware. Der Stecker
   für einen externen Not-Aus bleibt.
+- **Haube (Anheben und Stoß):** Der Magnet in der Haube steht über der
+  Service-Platine hinten im Mäher; an ihrer Stelle sitzt jetzt die
+  Nav-Platine mit einem Hall-Schalter (siehe [navplatine.md](navplatine.md)).
+  Anheben und seitliches Verschieben lösen beim Original aus (Anton,
+  21.12.2026). Die Leitung kommt über J10 Pin 3: 1 kΩ Pull-up auf 3,3 V,
+  1 nF, PE3 liest sie, eine Schottky-Diode (BAT54) legt sie auf DRVOFF.
+  Magnet da → Low, Diode sperrt. Haube angehoben/verschoben, Kabel ab oder
+  Nav-Platine fehlt → High → DRVOFF ca. 2,8 V (10k nach GND) → alle
+  Endstufen aus, ohne Firmware. **Ohne Nav-Platine (Tests auf dem Tisch)
+  J10 Pin 3 und Pin 4 (GND) brücken.** Die vier vorher geplanten
+  Säulen-Sensoren (U10–U13) entfallen, ihre Referenznummern bleiben frei.
 - **Regensensor** (OpenMower pausiert bei Regen): JST PH 2-polig, 100k
   Pull-up, ADC an PE10.
 - **Summer** (Magnetsummer 3,6 V) über 2N7002 an PD12 (TIM4_CH1).
@@ -280,7 +288,7 @@ Motorpins: siehe [pinbelegung-mp2759.md](pinbelegung-mp2759.md) (getauscht für 
 | Pi UART (USART1) TX / RX | **PE0 / PE1** |
 | 5 V aus / 5 V PG | PD14 / PE15 |
 | Pi herunterfahren / Pi ist unten | PD15 / PD9 |
-| Hall Stopp / Säulen 1–4 | PE2 / PE3–PE6 |
+| Hall Stopp / Haube (J10 Pin 3) | PE2 / PE3 (PE4–PE6 frei) |
 | Regen / Summer | PE10 / PD12 |
 | USB DM / DP / VBUS | PA11 / PA12 / PE8 |
 | SWD, BOOT0, NRST, LED | PA13/PA14, PB8, PG10, PF1 |
@@ -307,9 +315,7 @@ mussten dem I2C des Laders weichen).
   Blick auf die Bauteilseite, Lasche links), das heißt links in
   Einfahrrichtung. Wegen der bidirektionalen TVS und des P-FET ist ein
   vertauschter Anschluss unkritisch.
-- **Hall-Schalter der Säulen:** vorläufig neben den Ø5,8-Bohrungen und an
-  den hinteren Ecken, die echten Positionen des Originals sind nicht
-  vermessen. Stopp-Sensor am vermessenen Ort (87,5 mm von der Seite ohne
+- **Stopp-Sensor** am vermessenen Ort (87,5 mm von der Seite ohne
   Lasche, 3,5 mm vom Rand).
 - **IMU:** 150 mm / 51 mm, mittig zwischen den Radmotor-Buchsen und damit
   nahe der Radachse.
@@ -357,8 +363,8 @@ Hand geprüft und nachgezogen.
       BQ25756-Footprint ist mit der BQ-Platine entfernt).
 - [ ] Ladestation unter Last messen (Spannungseinbruch, Strombegrenzung):
       ILIM 2 A und ACUV 15 V gegebenenfalls anpassen
-- [ ] Polarität der Säulen-Sensoren (Magnet nah/fern beim Anheben) klären;
-      dann entscheiden, ob Anheben ebenfalls hart auf DRVOFF geht
+- [x] Anheben/Stoß: ein Hall-Schalter unter dem Magneten der Haube auf der
+      Nav-Platine, hart auf DRVOFF (21.12.2026), statt vier Säulen-Sensoren
 - [ ] Typ des 6-poligen Stopp-Sensors auf der Originalplatine ablesen
       (Hall-Schalter als Ersatz vorgesehen)
 - [ ] Lage der IMU nahe der Radachse in `kontur.py` eintragen (im Layout bei 150 / 51 mm)

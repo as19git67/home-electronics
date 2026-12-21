@@ -1306,6 +1306,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C234188"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "9618e47a-74d0-4a86-912c-41e48eddc6c1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/267d1486-cd22-5401-85c6-c7a8571fea13")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
