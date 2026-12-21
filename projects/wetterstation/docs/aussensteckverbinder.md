@@ -36,7 +36,7 @@ einen 6-poligen Stecker (zwei Pins frei), die Regenwippe einen 2-poligen.
 | 2 | Bodenfeuchte SMT50 | SP1312/S6-C (6-polig) | SP1310/P6 | J7 |
 | 3 | Regenwippe (Reed) | SP1312/S2-C (2-polig) | SP1310/P2 | J5 |
 | 4 | Sensorkopf SHT45 (I²C) | SP1312/S4-C (4-polig) | SP1310/P4 | J6 |
-| 5 | GNSS-Antenne | Delock 88419 (SMA-Einbaubuchse, 20-cm-Kabel mit U.FL/MHF-Stecker) | | Nav-Platine |
+| 5 | GNSS-Antenne | Delock 88418 (SMA-Einbaubuchse, 50-cm-Kabel mit U.FL/MHF-Stecker; 88419 = 20 cm) | | Nav-Platine |
 
 Bezug: Conrad, Voelkner und TME führen Weipu SP13 (Einzelteile ca. 3,50–5,50 €,
 z. B. [TME](https://www.tme.eu/dk/en/katalog/p,weipu_669/),
@@ -127,7 +127,7 @@ kann.
 | LAPP SKINDICHT VENT 51730200 (schwarz) bzw. 51730202 (lichtgrau) | Druckausgleichselement M12×1,5 mit Membran, IP66/67/69 | [Bürklin 32P2409](https://buerklin.com/en/p/lapp/accessories-for-enclosures/51730200/32P2409) |
 | Amphenol RF 132170-12-EE | SMA-Durchführung Buchse/Buchse, Schott, IP68 | [Digi-Key](https://www.digikey.fr/en/products/detail/amphenol-rf/132170-12-EE/16710728) |
 | Kabel SMA-Stecker auf U.FL (MHF), ca. 20 cm | innen von der Durchführung zur U.FL-Buchse der Nav-Platine | beliebiger Hersteller |
-| Delock 88419 | statt der beiden Zeilen darüber: Antennenkabel SMA-Einbaubuchse (normal, nicht RP-SMA) auf U.FL/MHF-Stecker, 20 cm, Kabel 1,13 mm, Gewinde 10 mm; ob spritzwassergeschützt, ist nicht angegeben (Dichtung/Klebeband am Gehäuse) | [Alternate](https://www.alternate.de/DeLOCK/Antennenkabel-SMA-Buchse-zum-Einbau-MHF-U-FL-LP-068-komp-Stecker/html/product/1515203) |
+| Delock 88418 | statt der beiden Zeilen darüber: Antennenkabel SMA-Einbaubuchse (normal, nicht RP-SMA) auf U.FL/MHF-Stecker, 50 cm (88419: 20 cm), Kabel 1,13 mm, Gewinde 10 mm; ob spritzwassergeschützt, ist nicht angegeben (Dichtung/Klebeband am Gehäuse) | [Alternate](https://www.alternate.de/DeLOCK/Antennenkabel-SMA-Buchse-zum-Einbau-MHF-U-FL-LP-068-komp-Stecker/html/product/1515203) |
 | Molex 146153-0100 | WLAN-Klebeantenne 2,4/5 GHz mit U.FL, 100 mm Kabel (siehe unten) | [Molex](https://www.molex.com/en-us/products/part-detail/1461530100) |
 
 ## Pinbelegung M12/M8 und Micro-Fit innen
