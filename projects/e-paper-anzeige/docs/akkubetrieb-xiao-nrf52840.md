@@ -22,6 +22,8 @@ paar Tage geladen werden muss?
 - **Der schnelle Schwarz-Weiß-Modus** braucht etwa ein Sechstel der Energie.
   Damit reicht schon ein 1000-mAh-LiPo bei 15 oder 30 min rechnerisch über ein
   Jahr. Das lohnt nur, wenn eigene Firmware das Bild scharf bekommt.
+  Womöglich brach der frühere Treiber den Refresh zu früh ab (Vermutung),
+  dann braucht ein sauberer Durchlauf länger als 4 s.
 - **Ein reines Schwarz-Weiß-Panel (7,5" V2)** kommt mit ähnlich wenig Energie
   aus und kann Teil-Refresh. Damit ginge sogar eine Uhr im Minutentakt.
 - **Haken: ESPHome kann das auf dem nRF52 nicht.** ESPHome läuft zwar auf dem
