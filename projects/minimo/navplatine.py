@@ -297,8 +297,8 @@ def build():
     # Zwei Bohrungen M3 an den Stellen der Originalplatine. Im Mäher hält die
     # Führung die Platine (Bohrungen frei), an der RTK-Basis Abstandsbolzen.
     for i in range(1, 3):
-        Part("Mechanical", "MountingHole", tag=f"hole{i}", value="M3",
-             footprint="MountingHole:MountingHole_3.2mm_M3")
+        Part("Mechanical", "MountingHole", tag=f"hole{i}", value="3,7",
+             footprint="MountingHole:MountingHole_3.7mm")
 
 
 # ---------------------------------------------------------------------------

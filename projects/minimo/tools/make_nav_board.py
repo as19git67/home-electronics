@@ -85,8 +85,8 @@ PLACE = {
     "r_led_tp":  (13.3, LED_Y, 0),
     "led_tp":    (16.5, LED_Y, 0),
     "j_test":    (-3.0, 13.2, 90),
-    "hole1":     (-33.0, 4.5, 0),
-    "hole2":     (35.0, -15.5, 0),
+    "hole1":     (-25.0, 16.2, 0),     # Domabstand CNMB/3: 50 x 32,4 mm (diagonal)
+    "hole2":     (25.0, -16.2, 0),
 }
 
 # Kleinteile werden in diese Bereiche gepackt (x0, y0, x1, y1), der Reihe nach

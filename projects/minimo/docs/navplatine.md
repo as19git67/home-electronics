@@ -147,12 +147,14 @@ ebenfalls, startet dann aber kalt. Die kleine Zelle überbrückt nur einige Tage
   alten USB-Buchse (Mitte 13,5 mm von der Längsseite mit der Nase, erreichbar
   durch den Gummipfropfen im Boden). Sie ragt 1 mm über die Kante (das Original
   2 mm; weiter geht nicht, die Schirmbeine brauchen Randabstand).
-- Zwei Bohrungen **M3** (H1, H2): im Mäher frei (die Führung hält die Platine),
-  an der RTK-Basis für Abstandsbolzen. Gehäuse an der Wetterstation:
-  **CNMB/3** (entschieden). Laut Datenblatt ([Camdenboss CNMB-Serie](https://static.rapidonline.com/pdf/cnmb_series_v1.pdf))
-  ist die größte Platine dort 86,5 × 50 mm; unsere 74 × 38,5 mm passt hinein.
-  Die Lage der Domen im CNMB/3 ist noch nicht gemessen, die Bohrungen H1/H2
-  sind darauf nicht abgestimmt.
+- Zwei Bohrungen **Ø3,7** (H1, H2) im Domraster des **CNMB/3**: 50 mm in
+  Längsrichtung, 32,4 mm quer, diagonal (Zeichnung CNMB-3-KIT, Domen Ø3 für
+  selbstschneidende Schrauben, Pfeilerhöhe 5 mm). Sie liegen auf ±16,2 mm im
+  Randstreifen der Führung (dort keine Bauteile) und stören im Mäher nicht, die
+  Führung hält die Platine. Die Platine (74 × 38,5 mm) liegt im erlaubten
+  Bereich 86,5 × 50 mm des CNMB/3 ([Datenblatt](https://static.rapidonline.com/pdf/cnmb_series_v1.pdf)).
+  Welche Diagonale die Domen im Gehäuse haben, ist aus der Unteransicht gelesen
+  (oben rechts / unten links); bitte beim ersten Einbau prüfen.
 - Die Platine passt nicht mehr ins CNMB/2 und nicht mehr gestapelt über den
   Pi (beides bis Dezember 2026, PR #50 und #70).
 - Massefeld unter dem F9P: alle 48 inneren GND-Pads sind über die Fläche
@@ -197,7 +199,7 @@ passen nicht (RTK-Fix mit L1/L2 deutlich schneller und stabiler).
       Spule und USB-B ca. 11 mm hoch; J1 mit gestecktem Kabel ist höher)
 - [ ] Erster Test: Mäher stoppt beim Anheben und bei seitlichem Druck auf die
       Haube (DRV5033 schaltet etwas empfindlicher als der HAL1503)
-- [ ] CNMB/3 für die RTK-Basis: Domabstand am Gehäuse messen, H1/H2 anpassen, Höhe mit Antennenbuchse und J1 prüfen
+- [ ] CNMB/3 für die RTK-Basis: Domlage am Gehäuse prüfen (Diagonale), Höhe mit U.FL-Buchse und J1 gesteckt prüfen
 - [ ] Antennentyp bestätigen (aktiv, L1/L2, 3,3 V; Kandidaten siehe „Antenne im Mäher“)
 - [ ] LCSC-Nummern für ZED-F9P, MS621FE, PESD0402-140, LQG15HS47NJ02,
       BAT54WS, LEDs ergänzen (bisher nur sichere Basisteile)

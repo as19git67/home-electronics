@@ -12150,7 +12150,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "M3"
+		(property "Value" "3,7"
 			(at 382.27 52.07 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12161,7 +12161,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+		(property "Footprint" "MountingHole:MountingHole_3.7mm"
 			(at 381 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -14325,7 +14325,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "M3"
+		(property "Value" "3,7"
 			(at 382.27 36.83 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14336,7 +14336,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+		(property "Footprint" "MountingHole:MountingHole_3.7mm"
 			(at 381 35.56 0)
 			(hide yes)
 			(show_name no)
