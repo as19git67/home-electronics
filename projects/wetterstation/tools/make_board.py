@@ -74,6 +74,9 @@ PLACE = {
     "esp":    (32.6, 8.0, 270),       # WROOM-32UE, U.FL-Buchse nach rechts
     "j_prog": (23.0, 24.5, 90),       # Programmierleiste waagerecht über J14 (FT232 1:1)
     "j_boot": (46.3, 32.0, 0),        # 5V / frei / GND / IO0, senkrecht am rechten Rand
+    # Bewässerung: Buck 24 V -> 5 V links, Beschaltung als fester Baustein nach
+    # Datenblatt Abb. 15 (buck_block.py); bei 180° zeigt VOUT zum 3,3-V-Regler
+    "buck":   (-39.2, 6.3, 180),
     # Zustands-LEDs (Bewässerung) in einer Reihe, Raster 4,5 mm, für Lichtleiter
     # durch den Deckel: DC, AC1–AC4, Trafo (links nach rechts); Bohrschablone
     # in docs/bohrschablone-leds.md. Widerstände je LED direkt darunter.
@@ -114,9 +117,6 @@ GROUPS = [
     (["f_in", "tvs_in", "d_rev", "c_vin", "r_bypass", "ldo_3v3", "c_5v_bulk", "c_5v_hf",
       "c_ldo_in", "c_ldo_out"],
      [(-33.0, 9.0, -6.0, 26.0)]),
-    # Bewässerung: Buck 24 V -> 5 V links
-    (["buck", "c_buck_in", "r_buck_shdn", "c_buck_cb", "l_buck", "d_buck", "c_buck_out"],
-     [(-47.0, -9.0, -35.0, 19.0)]),
     # Relaistreiber und 1-Wire in der Mitte
     (["uln", "r_ow", "ptc_ow", "esd_ow"], [(-33.0, -9.0, -8.0, 7.0)]),
     # Ausgang 24 V (über J11, links vom Programmieranschluss)
@@ -204,6 +204,8 @@ def parse_netlist(path):
             "dnp": any(isinstance(x, list) and S(x[0]) == "property" and kid(x, "name")[1] == "dnp"
                        for x in c),
             "variants": variants(c),
+            "hand": any(isinstance(x, list) and S(x[0]) == "property" and kid(x, "name")[1] == "exclude_from_bom"
+                        for x in c),
         }
     for n in kid(data, "nets")[1:]:
         name = kid(n, "name")[1]
@@ -211,6 +213,13 @@ def parse_netlist(path):
             if isinstance(node, list) and S(node[0]) == "node":
                 nets[(kid(node, "ref")[1], kid(node, "pin")[1])] = name
     return comps, nets
+
+
+def set_hand(fp, hand):
+    """Handlötteile (Durchsteckteile, Löcher) aus Stückliste und Positionsdateien
+    nehmen; sonst beides wie im Schaltplan freigeben (sonst DRC-Warnung)."""
+    flags = pcbnew.FP_EXCLUDE_FROM_BOM | pcbnew.FP_EXCLUDE_FROM_POS_FILES
+    fp.SetAttributes(fp.GetAttributes() | flags if hand else fp.GetAttributes() & ~flags)
 
 
 def load_fp(fpid):
@@ -371,8 +380,7 @@ def main():
         for fname, fval in c["fields"].items():
             fp.SetField(fname, fval)          # z. B. LCSC für die JLCPCB-Stückliste
             fp.GetField(fname).SetVisible(False)
-        # Befestigungslöcher: Stücklisten-Attribut wie im Schaltplan (sonst DRC-Warnung)
-        fp.SetAttributes(fp.GetAttributes() & ~pcbnew.FP_EXCLUDE_FROM_BOM)
+        set_hand(fp, c["hand"])
         fp.SetPath(pcbnew.KIID_PATH(f"/{c['tstamp'].strip('/')}"))
         # Bestückungsvarianten (KiCad 10): Standard = Wetterstation
         fp.SetDNP(c["dnp"])
@@ -397,7 +405,12 @@ def main():
         fp.SetPosition(pt(x, y))
         fp.SetOrientationDegrees(rot)
 
-    placed = set(PLACE)
+    import buck_block
+    from layout_block import apply
+    parts = {t: by_tag[t] for t in buck_block.PARTS}
+    apply(board, by_tag["buck"], parts, buck_block.SPEC)
+
+    placed = set(PLACE) | set(parts)
     for tags, regions in GROUPS:
         fps = [by_tag[t] for t in tags]
         placed |= set(tags)

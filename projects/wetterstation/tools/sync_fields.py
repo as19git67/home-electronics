@@ -8,6 +8,7 @@ make_board.py setzt die Felder beim Neuaufbau ohnehin.
     python3 tools/sync_fields.py /tmp/w.net kicad/wetterstation.kicad_pcb
 """
 
+import re
 import sys
 from pathlib import Path
 
@@ -15,25 +16,42 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import pcbnew  # noqa: E402
 
-from make_board import parse_netlist  # noqa: E402
+from make_board import parse_netlist, set_hand  # noqa: E402
+
+
+def remove_field(pcb, name, refs):
+    """Feld bei den Footprints mit diesen Referenzen direkt aus der Datei löschen."""
+    text = Path(pcb).read_text()
+    blocks = re.split(r"(?m)^(?=\t\(footprint )", text)
+    count = 0
+    for i, block in enumerate(blocks):
+        ref = re.search(r'\(property "Reference" "([^"]*)"', block)
+        if ref and ref.group(1) in refs:
+            blocks[i], n = re.subn(rf'(?ms)^\t\t\(property "{name}" .*?^\t\t\)\n', "", block)
+            count += n
+    Path(pcb).write_text("".join(blocks))
+    return count
 
 
 def main(net, pcb):
     comps, _ = parse_netlist(net)
     board = pcbnew.LoadBoard(pcb)
     changed = 0
+    drop = set()
     for fp in board.GetFootprints():
         c = comps.get(fp.GetReference())
         if not c:
             continue
+        before = fp.GetAttributes()
+        set_hand(fp, c["hand"])
+        changed += before != fp.GetAttributes()
         want = c.get("fields", {}).get("LCSC")
         have = fp.GetFieldText("LCSC") if fp.HasField("LCSC") else None
-        if want and want != have:
+        if not want and have is not None:
+            drop.add(fp.GetReference())   # pcbnew 10 kann Felder nicht entfernen
+        elif want and want != have:
             fp.SetField("LCSC", want)
             fp.GetField("LCSC").SetVisible(False)
-            changed += 1
-        elif not want and have is not None:
-            fp.RemoveField("LCSC")
             changed += 1
         for vname, diff in sorted(c.get("variants", {}).items()):
             if "LCSC" not in diff:
@@ -42,6 +60,7 @@ def main(net, pcb):
                 fp.AddVariant(vname).SetFieldValue("LCSC", diff["LCSC"])
                 changed += 1
     board.Save(pcb)
+    changed += remove_field(pcb, "LCSC", drop)
     print(f"{changed} Felder geändert")
 
 

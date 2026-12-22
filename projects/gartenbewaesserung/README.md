@@ -45,7 +45,8 @@ Ordner (`Wetterstation`, `Bewaesserung`) mit
   durchgestrichen und ausgegraut sind (Schriftfeld: „Bestückungsvariante: …“),
 - Stückliste (`…-stueckliste.csv`, nur bestückte Bauteile, nach Wert und
   Footprint gruppiert),
-- JLCPCB-Stückliste und Bestückdaten (`…-bom-jlcpcb.csv`, `…-cpl-jlcpcb.csv`). LCSC-Nummern und
+- `fabrication-toolkit/` mit Gerber, `bom.csv` und `positions.csv` (mit Drehkorrekturen)
+  für die Bestellung bei JLCPCB. LCSC-Nummern und
   handbestückte Teile: [`../wetterstation/docs/bestueckung-jlcpcb.md`](../wetterstation/docs/bestueckung-jlcpcb.md).
 
 Die Platine selbst ist für beide Varianten dieselbe (Gerber im selben
@@ -172,9 +173,9 @@ das ist im geschlossenen Verteiler im Sommer zu knapp. Die Lastleitungen
 (J1, VIN, Ausgänge) sind 0,8 mm breit.
 
 **Füllstand 4–20 mA.** Zweileiter-Sensor, versorgt aus den 24 V über PTC
-50 mA. Der Strom fließt durch einen 120-Ω-Shunt (0,1 %, Bauform 2512) nach
+50 mA. Der Strom fließt durch einen 120-Ω-Shunt (0,1 %, Bauform 1206) nach
 GND: 4 mA = 0,48 V, 20 mA = 2,4 V, gemessen vom ADS1115 (AIN3, ±4,096 V,
-über 1 kΩ / 100 nF). PESD5V0S1BA klemmt Spitzen vom Kabel. Bei Kurzschluss
+über 1 kΩ / 100 nF). H5VHD3BC klemmt Spitzen vom Kabel. Bei Kurzschluss
 im Kabel begrenzt der PTC. Typische Sensoren brauchen 10–12 V an den
 Klemmen, bei 24 V bleibt genug Reserve für lange Kabel. Ein Strom unter
 3,6 mA bedeutet Kabelbruch (in ESPHome als „nicht verfügbar“ gemeldet).

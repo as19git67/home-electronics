@@ -83,7 +83,8 @@ mit `tools/ci_build.sh`:
    Hat der Schaltplan Bestückungsvarianten (KiCad 10, Design Variants), kommt je
    Variante ein Ordner `<board>/varianten/<variante>/` dazu: Schaltplan-PDF mit
    durchgestrichenen, nicht bestückten Bauteilen, Stückliste
-   (`…-stueckliste.csv`) und JLCPCB-Stückliste/Bestückdaten. Der Standard-Stand
+   (`…-stueckliste.csv`) und die JLCPCB-Fertigungsdaten der Variante aus dem
+   Fabrication Toolkit (`fabrication-toolkit/`, siehe Schritt 4). Der Standard-Stand
    heißt dort wie `STANDARD_VARIANT` in `ci.conf` (sonst „Standard“).
 3. Je Platine Schaltplan und Board mit dem KiCad aus dem Container öffnen und
    im aktuellen Format speichern (`<board>/kicad-aktuell/`). Ändert sich dabei
@@ -94,11 +95,15 @@ mit `tools/ci_build.sh`:
    eingestellt). Ergebnis wie im Plugin unter `<board>/fabrication-toolkit/`:
    Gerber-zip, `bom.csv`, `positions.csv` (mit den Drehkorrekturen des Plugins),
    `designators.csv`, `netlist.ipc`. Version fest in `.github/workflows/kicad.yml`
-   (`FT_VERSION`).
+   (`FT_VERSION`). Das Plugin kennt keine Bestückungsvarianten; für jede
+   Variante läuft es deshalb auf einer Kopie der Platine, in der
+   `tools/apply_variant.py` die Variante als Standard setzt. Ergebnis:
+   `<board>/varianten/<variante>/fabrication-toolkit/`.
 5. Eingecheckte Stückliste (`BOM_CHECK`) mit der erzeugten vergleichen
    (nur Warnung, `bom-abweichungen.diff`).
 
-Für die Bestellung bei JLCPCB die Dateien aus `fabrication-toolkit/` nehmen;
+Für die Bestellung bei JLCPCB die Dateien aus `fabrication-toolkit/` nehmen
+(bei Varianten aus `varianten/<variante>/fabrication-toolkit/`);
 `<board>-bom-jlcpcb.csv`/`-cpl-jlcpcb.csv` sind eine einfache Gegenprobe ohne
 Drehkorrekturen.
 

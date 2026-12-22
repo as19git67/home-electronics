@@ -17,7 +17,9 @@
 # Bestückungsvarianten (KiCad 10, Design Variants) werden aus dem Schaltplan
 # gelesen. Dann entsteht je Variante (Standard-Stand eingeschlossen) ein Ordner
 # <platine>/varianten/<variante>/ mit Schaltplan-PDF (nicht bestückte Bauteile
-# durchgestrichen), Stückliste und JLCPCB-Stückliste/Bestückdaten.
+# durchgestrichen), Stückliste und JLCPCB-Fertigungsdaten: mit FT_DIR aus dem
+# Fabrication Toolkit (Unterordner fabrication-toolkit/, mit Drehkorrekturen),
+# sonst aus export_jlcpcb.py mit den rohen KiCad-Drehungen.
 #
 # Umgebung: FT_DIR = Checkout des Plugins „Fabrication Toolkit“ (in der CI
 # gesetzt). Dann läuft es für jede Platine über seine Kommandozeile, mit den
@@ -88,6 +90,7 @@ fi
 
 for b in $BOARDS; do
   d="$OUT/$b"
+  varianten=""
   mkdir -p "$d/gerber"
   echo "== $NAME: Exporte für $b"
   # Mit der KiCad-Version im Container öffnen und im aktuellen Format speichern
@@ -186,15 +189,34 @@ if o.get("EXTRA_LAYERS"):
 print(" ".join(args))
 PY
 )
-    echo "== $NAME: Fabrication Toolkit für $b ($ft_args)"
-    # shellcheck disable=SC2086
-    (cd "$FT_DIR" && python3 -m plugins.cli -p "$tmp/$b.kicad_pcb" $ft_args -nI -nB 2>&1 | grep -v "^[0-9:]*: Debug:" || true)
-    if [ -d "$tmp/production" ]; then
-      mkdir -p "$d/fabrication-toolkit"
-      cp -r "$tmp/production/." "$d/fabrication-toolkit/"
-    else
-      echo "::warning::$NAME: Fabrication Toolkit hat für $b nichts erzeugt."
-    fi
+    # Das Plugin kennt keine Bestückungsvarianten: je Variante auf einer Kopie
+    # laufen lassen, in der die Variante als Standard gesetzt ist
+    for v in "" $varianten; do
+      echo "== $NAME: Fabrication Toolkit für $b ${v:-(Standard)} ($ft_args)"
+      ziel="$d/fabrication-toolkit"
+      if [ -n "$v" ]; then
+        python3 "$REPO/tools/apply_variant.py" "kicad/$b.kicad_pcb" "$tmp/$b.kicad_pcb" "$v"
+        ziel="$d/varianten/$v/fabrication-toolkit"
+      fi
+      rm -rf "$tmp/production"
+      # shellcheck disable=SC2086
+      (cd "$FT_DIR" && python3 -m plugins.cli -p "$tmp/$b.kicad_pcb" $ft_args -nI -nB 2>&1 | grep -v "^[0-9:]*: Debug:" || true)
+      if [ -d "$tmp/production" ]; then
+        mkdir -p "$ziel"
+        cp -r "$tmp/production/." "$ziel/"
+        if [ -z "$v" ] && [ -n "$varianten" ]; then
+          mkdir -p "$d/varianten/$STANDARD_VARIANT/fabrication-toolkit"
+          cp -r "$tmp/production/." "$d/varianten/$STANDARD_VARIANT/fabrication-toolkit/"
+        fi
+        # Mit Toolkit-Ausgabe die Bestückdaten ohne Drehkorrekturen weglassen,
+        # damit sie nicht versehentlich bei JLCPCB landen
+        if [ -n "$varianten" ]; then
+          rm -f "$d/varianten/${v:-$STANDARD_VARIANT}/$b-${v:-$STANDARD_VARIANT}-"*-jlcpcb.csv
+        fi
+      else
+        echo "::warning::$NAME: Fabrication Toolkit hat für $b ${v:-(Standard)} nichts erzeugt."
+      fi
+    done
     rm -rf "$tmp"
   fi
   {

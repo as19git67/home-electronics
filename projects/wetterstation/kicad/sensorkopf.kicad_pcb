@@ -152,7 +152,7 @@
 			)
 		)
 		(path "/cf01edb4-16bc-5044-bb3c-7112bb83a10e")
-		(attr through_hole)
+		(attr through_hole exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -1.38 -1.38)

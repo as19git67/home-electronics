@@ -11,14 +11,14 @@ ein Kabel in der falschen Buchse gleicher Bauform steckt.
 |---|---|---|
 | Trafo 24 V AC (J15, 2×1) | J5 Regen | 34 V Spitze ohne Vorwiderstand an PRTR5V0U2X und Reed-Eingang, Sicherung F7 umgangen: Schutzdiode und 3,3-V-Zweig gefährdet |
 | Trafo 24 V AC (J15, 2×1) | J11 Ausgang | Freilaufdiode B360 schließt den Trafo jede Halbwelle kurz: B360/MOSFET gefährdet |
-| Trafo 24 V AC (J15, 2×1) | J12 4–20 mA | PTC löst aus, vorher Stromstoß durch PESD5V0S1BA |
+| Trafo 24 V AC (J15, 2×1) | J12 4–20 mA | PTC löst aus, vorher Stromstoß durch H5VHD3BC |
 | Windkopf (VEML7700, 2×2) | J7 SMT50, J9 GNSS (5 V) | VEML7700 max. 4 V laut Datenblatt: zerstört |
 | Sensorkopf (SHT45, 2×2) | J7 SMT50, J9 GNSS (5 V) | SHT45 nur bis 3,6 V spezifiziert: wahrscheinlich beschädigt |
 | alle übrigen | – | harmlos: Pin 1 ist bei allen 2×2 Versorgung, Pin 3 GND, Signale hochohmig bzw. über PTC begrenzt; schlimmstenfalls hängt ein I²C-Bus |
 
 Nebenbefund: Auch ein normaler Kurzschluss im 4–20-mA-Kabel trieb bis zum
 Auslösen des PTC (Kaltwiderstand ca. 3,6 Ω) mehrere Ampere durch die
-PESD5V0S1BA direkt an der Schleife (Abschätzung, nicht gemessen).
+H5VHD3BC direkt an der Schleife (Abschätzung, nicht gemessen).
 
 ## Änderungen
 
@@ -27,7 +27,7 @@ PESD5V0S1BA direkt an der Schleife (Abschätzung, nicht gemessen).
 | J7 SMT50 (5 V) | 2×2 43045-0402 | 1×4 einreihig 43650-0402, Belegung 1 +5 V, 2 Feuchte, 3 GND, 4 Temperatur | kein 2×2-Kabel eines 3,3-V-Sensors passt |
 | J9 GNSS (5 V, nur Wetterstation) | 2×2 43045-0402 | 2×3 43045-0602, Pin 1 +5 V, 2 TX, 4 GND, 5 RX, 3/6 frei | wie J7; J10 (2×3) ist nur bei der Bewässerung bestückt |
 | J15 Trafo 24 V AC (nur Bewässerung) | 2×1 43045-0202 | 1×3 einreihig 43650-0302, Pin 1 Phase, 2 frei, 3 Rückleiter | einzige Bauform mit Wechselspannung; ein 1×2-Stecker (J1) erreicht nie beide Kontakte |
-| 4–20-mA-Eingang | PESD5V0S1BA an der Schleife, 1k zum ADC | PESD5V0S1BA am ADC-Eingang hinter 4,7k | Kurzschluss/Fehlstecken belastet nur noch Shunt und PTC; Strom in den ADS1115 < 5 mA |
+| 4–20-mA-Eingang | H5VHD3BC an der Schleife, 1k zum ADC | H5VHD3BC am ADC-Eingang hinter 4,7k | Kurzschluss/Fehlstecken belastet nur noch Shunt und PTC; Strom in den ADS1115 < 5 mA |
 
 Das Kabel zur Nav-Platine (2×2) wird damit ein Adapterkabel:
 J9 Pin 1/2/4/5 → Nav J1 Pin 1/2/3/4.

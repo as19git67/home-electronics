@@ -648,20 +648,8 @@
 				)
 			)
 		)
-		(property "LCSC" "C505074"
-			(at 0 0 270)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "e953d05c-61ea-40a1-a2c5-d0884e036c68")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
 		(path "/f3c93043-bc74-5c68-909e-e051e22c6c83")
-		(attr through_hole)
+		(attr through_hole exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -3.685 1.1)
@@ -1058,7 +1046,7 @@
 			)
 		)
 		(path "/6b0a133b-677e-5bed-a7d4-fa792a7291c2")
-		(attr through_hole)
+		(attr through_hole exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -3.435 1.09)
@@ -2901,7 +2889,7 @@
 			)
 		)
 		(path "/81a06cb3-fb63-5471-91e7-01d7ed0d99a9")
-		(attr exclude_from_pos_files)
+		(attr exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -3858,7 +3846,7 @@
 			)
 		)
 		(path "/b8b58a5a-99b7-58dd-8392-eb9f0b1cfe73")
-		(attr exclude_from_pos_files)
+		(attr exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -4174,20 +4162,8 @@
 				)
 			)
 		)
-		(property "LCSC" "C587577"
-			(at 0 0 90)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "e88145d7-85d3-4c7e-8787-dd68704ca657")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
 		(path "/e5c3a25d-ae1a-5429-9980-0222617dbe2c")
-		(attr through_hole)
+		(attr through_hole exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start 8.685 -9.03)

@@ -31,7 +31,7 @@ Die Datenblätter liegen nicht im Repo, nur die Links:
 |---|---|---|---|
 | ESP32 3V3, Bulk-C | 10 µF | 22 µF (+ 100 nF) | Peripherieschaltung im Moduldatenblatt: 22 µF + 0,1 µF (S. 39) |
 | Leiterbreite +3V3 | 0,25 mm | 0,5 mm (Netzklasse Versorgung) | Espressif Design Guidelines: Versorgungsleitungen des Moduls mind. 20 mil |
-| Versorgung BMP390, ADS1115, 74LVC2G17 | direkt an +3V3 | eigenes Netz +3V3_S über Ferritperle BLM18PG221SN1 + 1 µF | Pads mit 0,5/0,65 mm Raster vertragen keine 0,5-mm-Leitung; ruhigere Versorgung für Barometer und ADC |
+| Versorgung BMP390, ADS1115, 74LVC2G17 | direkt an +3V3 | eigenes Netz +3V3_S über Ferritperle (heute GZ1608D601TF, 600 Ω) + 1 µF | Pads mit 0,5/0,65 mm Raster vertragen keine 0,5-mm-Leitung; ruhigere Versorgung für Barometer und ADC |
 | LMR16006 SHDN | direkt an VIN | 100 kΩ an VIN | „SHDN pin may be tied to VIN via 100 kΩ resistor“ (S. 9) |
 | LMR16006 Spule | 22 µH / 1,5 A | 6,8 µH, Isat ≥ 1,6 A | Startwert laut Datenblatt (S. 11); 1,5 A lag unter der typischen Strombegrenzung von 1,7 A (S. 5) |
 | LMR16006 Kommentare/Doku | 4–60 V, 0,7 MHz | 4–40 V (Spitzen 65 V), 2,1 MHz, MPN LMR16006YQ5DDCRQ1 | Feste 5-V-Variante gibt es nur als Y-Q1 (S. 1, Bestellanhang) |
@@ -53,6 +53,13 @@ Die Datenblätter liegen nicht im Repo, nur die Links:
 - **LMR16006YQ5:** Pins SOT-23-6 1 CB, 2 GND, 3 FB, 4 SHDN, 5 VIN, 6 SW (S. 3);
   Cin 2,2 µF 50 V, CBOOT 100 nF, Diode B360 (60 V ≥ 1,25 × 40 V), FB direkt am
   Ausgang (Festspannung).
+  **Layout** nach Abschnitt 11.1 und Abb. 15 (`tools/buck_block.py`): Cin direkt
+  an VIN, Diode an SW, Spule und Cout direkt daneben, alles über Kupferflächen
+  verbunden. Diode, Cin und Cout teilen sich eine kompakte GND-Fläche, die nur
+  über sechs Vias am GND-Pad von Cout an der GND-Fläche der Platine hängt
+  (Punkt 5). Der GND-Pin hat eigene Vias, die FB-Leitung läuft auf der von der
+  Spule abgewandten Seite zum Ausgang. Unter dem Wandler liegt auf der Unterseite
+  durchgehend GND.
 - **ADS1115:** Pinbelegung VSSOP-10 (S. 3), Adresse 0x48 mit ADDR an GND
   (S. 20), ALERT/RDY offen erlaubt (S. 29), 100 nF an VDD. Eingänge bleiben
   zwischen GND und VDD (SMT50 0–3 V, 5 V/2, 4–20 mA max. 2,4 V). Filter 1 kΩ

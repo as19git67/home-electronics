@@ -13098,7 +13098,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp yes)
@@ -13613,7 +13613,7 @@
 				)
 			)
 		)
-		(property "Value" "BMP390"
+		(property "Value" "BMP388"
 			(at 335.28 77.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13655,7 +13655,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C5124834"
+		(property "LCSC" "C779278"
 			(at 335.28 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -13711,7 +13711,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp yes)
@@ -13762,17 +13762,6 @@
 		)
 		(property "Description" ""
 			(at 563.88 127 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C587577"
-			(at 563.88 127 0)
-			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14803,7 +14792,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp yes)
@@ -14854,17 +14843,6 @@
 		)
 		(property "Description" ""
 			(at 563.88 345.44 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C587568"
-			(at 563.88 345.44 0)
-			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15453,17 +15431,6 @@
 				)
 			)
 		)
-		(property "LCSC" "C12624"
-			(at 264.16 233.68 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(pin "1"
 			(uuid "a7ba0731-73b9-5012-8a07-09fc16f33497")
 		)
@@ -15745,7 +15712,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -15796,17 +15763,6 @@
 		)
 		(property "Description" ""
 			(at 396.24 182.88 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C587568"
-			(at 396.24 182.88 0)
-			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16089,7 +16045,7 @@
 				)
 			)
 		)
-		(property "Value" "BLM18PG221SN1"
+		(property "Value" "GZ1608D601TF"
 			(at 213.36 42.6212 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16131,7 +16087,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C80165"
+		(property "LCSC" "C1002"
 			(at 213.36 45.72 90)
 			(hide yes)
 			(show_name no)
@@ -19518,7 +19474,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_2512_6332Metric"
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
 			(at 523.24 304.8 0)
 			(hide yes)
 			(show_name no)
@@ -19542,6 +19498,17 @@
 		)
 		(property "Description" ""
 			(at 523.24 304.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C870389"
+			(at 523.24 304.8 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19628,7 +19595,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C19290"
+		(property "LCSC" "C17888"
 			(at 472.44 27.94 90)
 			(hide yes)
 			(show_name no)
@@ -19987,7 +19954,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp yes)
@@ -20038,17 +20005,6 @@
 		)
 		(property "Description" ""
 			(at 563.88 203.2 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C587558"
-			(at 563.88 203.2 0)
-			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20514,7 +20470,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -22947,7 +22903,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -23410,7 +23366,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C138687"
+		(property "LCSC" "C13585"
 			(at 436.88 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -23977,7 +23933,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp yes)
@@ -24028,17 +23984,6 @@
 		)
 		(property "Description" ""
 			(at 264.16 330.2 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C505074"
-			(at 264.16 330.2 0)
-			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -25390,7 +25335,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -25716,7 +25661,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -25773,17 +25718,6 @@
 				)
 			)
 		)
-		(property "LCSC" "C17257630"
-			(at 20.32 45.72 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(pin "1"
 			(uuid "5ee6b261-d36e-582d-b12a-7bb1f8a5c5a8")
 		)
@@ -25820,7 +25754,7 @@
 				)
 			)
 		)
-		(property "Value" "PESD5V0S1BA"
+		(property "Value" "H5VHD3BC"
 			(at 538.48 308.61 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25862,7 +25796,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C19224"
+		(property "LCSC" "C20615804"
 			(at 538.48 304.8 0)
 			(hide yes)
 			(show_name no)
@@ -25975,7 +25909,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -26594,7 +26528,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -27123,7 +27057,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp yes)
@@ -27174,17 +27108,6 @@
 		)
 		(property "Description" ""
 			(at 563.88 284.48 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C587558"
-			(at 563.88 284.48 0)
-			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -27570,7 +27493,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -27621,17 +27544,6 @@
 		)
 		(property "Description" ""
 			(at 396.24 81.28 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C587568"
-			(at 396.24 81.28 0)
-			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -28028,7 +27940,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -28079,17 +27991,6 @@
 		)
 		(property "Description" ""
 			(at 396.24 35.56 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C587577"
-			(at 396.24 35.56 0)
-			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -28500,7 +28401,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -28549,17 +28450,6 @@
 		)
 		(property "Description" ""
 			(at 20.32 104.14 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C587558"
-			(at 20.32 104.14 0)
-			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -29593,7 +29483,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -29986,7 +29876,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C83323"
+		(property "LCSC" "C19077559"
 			(at 63.5 58.42 90)
 			(hide yes)
 			(show_name no)
@@ -30012,7 +29902,7 @@
 						(name "Bewaesserung")
 						(field
 							(name "LCSC")
-							(value "C133664")
+							(value "C19077583")
 						)
 						(field
 							(name "Value")
@@ -31460,7 +31350,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -31568,7 +31458,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "47uF 16V X5R"
+		(property "Value" "47uF 10V X5R"
 			(at 109.982 54.61 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31611,7 +31501,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2961286"
+		(property "LCSC" "C96123"
 			(at 106.68 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -32229,7 +32119,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -32278,17 +32168,6 @@
 		)
 		(property "Description" ""
 			(at 20.32 119.38 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C587558"
-			(at 20.32 119.38 0)
-			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

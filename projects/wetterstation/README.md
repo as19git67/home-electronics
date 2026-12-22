@@ -62,8 +62,10 @@ ERC/DRC-Berichte, Gerber, Bilder und JLCPCB-Listen der Hauptplatine liegen
 als Artefakt am Workflow-Lauf. Für die Hauptplatine gibt es dazu je
 Bestückungsvariante (`wetterstation/varianten/Wetterstation/` und
 `…/Bewaesserung/`) ein eigenes Schaltplan-PDF, in dem die nicht bestückten
-Bauteile durchgestrichen sind, eine Stückliste und JLCPCB-Listen. Die Dateien
-aus `fabrication-toolkit/` gelten nur für den Standard-Stand (Wetterstation).
+Bauteile durchgestrichen sind, eine Stückliste und unter `fabrication-toolkit/`
+die JLCPCB-Fertigungsdaten der Variante (Gerber, `bom.csv`, `positions.csv` mit
+Drehkorrekturen). Der Ordner `wetterstation/fabrication-toolkit/` daneben
+entspricht der Variante Wetterstation.
 
 ## Platine (Hauptplatine)
 
@@ -92,6 +94,10 @@ Nacharbeiten** in KiCad.
   0,25 mm; BMP390, ADS1115 und 74LVC2G17 hängen an +3V3_S hinter einer
   Ferritperle, weil ihre feinen Pads keine 0,5-mm-Leitung vertragen). Läuft mit dem Python von KiCad 10
   (Modul `pcbnew`) und überschreibt ein Board nur mit `--force`.
+- `tools/buck_block.py` – Abwärtswandler U1 (LMR16006Y-Q1) mit Beschaltung als
+  fester Baustein nach dem Datenblatt (Abschnitt 11, Abb. 15): Cin, Diode, Spule
+  und Cout direkt am IC, Kupferflächen für VIN, SW, VOUT und GND. Einzelheiten in
+  [docs/datenblatt-abgleich.md](docs/datenblatt-abgleich.md).
 - `tools/make_bohrschablone.py` – Bohrschablone 1:1 für die Lichtleiter der
   Zustands-LEDs (`docs/bohrschablone-leds.svg`, Maße in `docs/bohrschablone-leds.md`).
 - `tools/route_board.sh` – alles neu erzeugen und mit Freerouting 1.9
@@ -262,7 +268,7 @@ kleinen **Sensorkopf** in einem belüfteten Strahlungsschutz
   Hauptplatine), Belegung J6 bzw. Sensorkopf: 1 +3,3 V, 2 SDA, 3 GND, 4 SCL.
 - Sensorkopf mit Schutzlack überziehen, **nur den Sensor aussparen**.
 
-Luftdruck misst der **BMP390** auf der Hauptplatine (I²C 0x76, relativ
+Luftdruck misst der **BMP388** (pingleich zum BMP390, der nicht lieferbar ist) auf der Hauptplatine (I²C 0x76, relativ
 ±0,03 hPa): Druck hängt nicht von der Gehäusewärme ab, der Sensor misst also
 auch im Verteiler richtig, wenn dieser ein Druckausgleichselement hat
 (siehe [`docs/aussensteckverbinder.md`](docs/aussensteckverbinder.md)). Eigener Footprint
@@ -323,7 +329,7 @@ Hunderte Meter, damit ist die RTK-Lösung schnell und stabil.
 ## Bauteile
 
 LCSC-Nummern stehen im Code (`LCSC = {...}`) für alle Teile außer
-Stiftleisten, Shunt R22 (120 Ω 0,1 %) und SHT45; Liste und Hinweise in
+Durchsteckteile und SHT45; Liste und Hinweise in
 [`docs/bestueckung-jlcpcb.md`](docs/bestueckung-jlcpcb.md).
 Bedrahtet bzw. von Hand: Micro-Fit-Leisten (Hauptplatine), Schraubklemmen
 (Windkopf), Stiftleisten. ADS1115-Eingang AIN3 und GPIO27 sind frei.

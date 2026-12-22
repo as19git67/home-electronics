@@ -10,7 +10,8 @@ import sys
 import pcbnew
 
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
-from make_board import OX, OY, ZONE_INSET, outline_points  # noqa: E402
+from make_board import OX, OY, PLACE, ZONE_INSET, outline_points  # noqa: E402
+import buck_block  # noqa: E402
 
 
 _removed = []   # entfernte Objekte festhalten – sonst stürzt pcbnew beim Aufräumen ab
@@ -41,8 +42,8 @@ def stitch_islands(board):
     import math
     mm = pcbnew.FromMM
     gnd = board.FindNet("GND")
-    zF = [z for z in board.Zones() if not z.GetIsRuleArea() and z.GetLayer() == pcbnew.F_Cu][0]
-    zB = [z for z in board.Zones() if not z.GetIsRuleArea() and z.GetLayer() == pcbnew.B_Cu][0]
+    zF = next(z for z in board.Zones() if z.GetZoneName() == "GND F.Cu")
+    zB = next(z for z in board.Zones() if z.GetZoneName() == "GND B.Cu")
     fF, fB = zF.GetFilledPolysList(pcbnew.F_Cu), zB.GetFilledPolysList(pcbnew.B_Cu)
 
     def has_via(o, layer):
@@ -89,11 +90,45 @@ def stitch_islands(board):
     return added
 
 
+def prepare_buck(board):
+    """Hilfsleitungen des Wandler-Bausteins (buck_block.HILFE) entfernen, VIN- und
+    VOUT-Fläche verlängern und die Aussparung für die GND-Fläche der Oberseite
+    liefern (None ohne Baustein)."""
+    helper = [z for z in board.Zones() if z.GetZoneName().startswith("Sperre U1") and z.GetIsRuleArea()]
+    if not helper:
+        return None
+    # gesperrte Leitungen in den Sperrflächen sind genau die Hilfsleitungen
+    # (Router-Leitungen kommen dort nicht hin); eine reicht über den Rand hinaus
+    for t in [t for t in board.GetTracks() if t.GetClass() == "PCB_TRACK" and t.IsLocked()]:
+        if any(z.GetLayer() == t.GetLayer() and (z.Outline().Contains(t.GetStart()) or z.Outline().Contains(t.GetEnd()))
+               for z in helper):
+            board.Remove(t)
+            _removed.append(t)
+    x0, y0, _ = PLACE["buck"]          # Drehung 180°
+
+    def poly(pts):
+        ps = pcbnew.SHAPE_POLY_SET()
+        ps.NewOutline()
+        for x, y in pts:
+            ps.Append(pcbnew.FromMM(OX + x0 - x), pcbnew.FromMM(OY + y0 - y))
+        return ps
+
+    fps = {f.GetReference(): f for f in board.GetFootprints()}
+    for (teil, pin), pts in buck_block.RAND:
+        # (U, 5) = VIN; VOUT am Cout ist dasselbe Netz wie FB (Pin 3)
+        num = pin if teil == buck_block.U else "3"
+        name = next(p for p in fps["U1"].Pads() if p.GetNumber() == num).GetNetname()
+        z = next(z for z in board.Zones() if z.GetZoneName() == f"{name} U1 F")
+        z.Outline().BooleanAdd(poly(pts))
+    return poly(buck_block.NOTCH)
+
+
 def main():
     src, out = sys.argv[1:3]
     board = pcbnew.LoadBoard(src)
     print("offene Leitungsenden entfernt:", remove_dangling(board))
     gnd = board.FindNet("GND")
+    notch = prepare_buck(board)
     for layer, prio in ((pcbnew.B_Cu, 0), (pcbnew.F_Cu, 0)):
         z = pcbnew.ZONE(board)
         z.SetLayer(layer)
@@ -112,6 +147,8 @@ def main():
         ol.NewOutline()
         for x, y in outline_points(ZONE_INSET):
             ol.Append(pcbnew.FromMM(OX + x), pcbnew.FromMM(OY + y))
+        if notch and layer == pcbnew.F_Cu:
+            ol.BooleanSubtract(notch)
         board.Add(z)
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
     n = stitch_islands(board)
