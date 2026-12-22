@@ -126,6 +126,21 @@ font:
     id: font_mdi_klein
     size: 24
     glyphs:
+      - "\U000F0599"  # weather-sunny
+      - "\U000F0594"  # weather-night
+      - "\U000F0595"  # weather-partly-cloudy
+      - "\U000F0590"  # weather-cloudy
+      - "\U000F0591"  # weather-fog
+      - "\U000F0592"  # weather-hail
+      - "\U000F0597"  # weather-rainy
+      - "\U000F0596"  # weather-pouring
+      - "\U000F0598"  # weather-snowy
+      - "\U000F067F"  # weather-snowy-rainy
+      - "\U000F0593"  # weather-lightning
+      - "\U000F067E"  # weather-lightning-rainy
+      - "\U000F059D"  # weather-windy
+      - "\U000F059E"  # weather-windy-variant
+      - "\U000F0F2F"  # weather-cloudy-alert (Fallback)
       - "\U000F054A"  # umbrella
       - "\U000F081C"  # door-open
       - "\U000F081B"  # door-closed
@@ -409,8 +424,9 @@ display:
         it.print(std::max(216, 46 + width(id(font_temperatur), t) + 16), 110, id(font_mdi_wetter), INK,
                  TextAlign::CENTER_LEFT, now_w.glyph);
         text(L, 164, id(font_text), "min " + deg(id(temp_min)) + " / max " + deg(id(temp_max)), INK);
-        if (now_w.wet) icon(267, 157, "\U000F054A", INK);
-        text(now_w.wet ? 284 : 256, 164, id(font_text), now_w.label, INK);
+        // Bei Nässe der Regenschirm, sonst das Symbol der Wetterlage
+        icon(267, 157, now_w.wet ? "\U000F054A" : now_w.glyph, INK);
+        text(284, 164, id(font_text), now_w.label, INK);
       }
 
       // ===== Regenvorhersage =====
