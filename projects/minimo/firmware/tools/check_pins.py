@@ -33,8 +33,7 @@ SIGNALS = {
     "kKeyStart": 'keys["start"]', "kKeyOk": 'keys["ok"]', "kKeyCalendar": 'keys["kalender"]',
     "kKeyHome": 'keys["home"]', "kLedPower": 'leds["power"]', "kLedStart": 'leds["start"]',
     "kLedOk": 'leds["ok"]', "kLedCalendar": 'leds["kalender"]', "kLedHome": 'leds["home"]',
-    "kHallStop": 'halls["stop"]', "kHallLift[0]": 'halls["s1"]', "kHallLift[1]": 'halls["s2"]',
-    "kHallLift[2]": 'halls["s3"]', "kHallLift[3]": 'halls["s4"]',
+    "kHallStop": 'halls["stop"]', "kHallLift[0]": "haube",
     "kRain": "rain", "kBuzzer": "buzzer",
     "kUsbDm": "usb_dm", "kUsbDp": "usb_dp", "kUsbVbus": "vbus_sense", "kLed": "led",
 }
@@ -50,7 +49,7 @@ def firmware():
     src = BOARD.read_text()
     single = {m[0]: f"P{m[1]}{m[2]}"
               for m in re.findall(r"constexpr Pin (\w+)\{'([A-G])',\s*(\d+)\}", src)}
-    lift = re.search(r"constexpr Pin kHallLift\[4\]\{(.*?)\};", src).group(1)
+    lift = re.search(r"constexpr Pin kHallLift\[\d+\]\{(.*?)\};", src).group(1)
     for i, p in enumerate(pins(lift)):
         single[f"kHallLift[{i}]"] = p
     motors = {}

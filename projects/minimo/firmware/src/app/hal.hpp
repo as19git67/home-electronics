@@ -10,7 +10,7 @@ namespace hal {
 struct EmergencyInputs {
   bool stop_pressed;     // Hall der Stopptaste meldet Magnet
   bool drvoff_external;  // DRVOFF ist hoch, ohne dass die Firmware es verlangt (Not-Aus-Stecker)
-  uint8_t lifted;        // Zahl der Säulen-Sensoren, die Anheben melden
+  uint8_t lifted;        // Zahl der Hall-Schalter, die Anheben/Stoß melden (Haube)
 };
 
 EmergencyInputs read_emergency_inputs();

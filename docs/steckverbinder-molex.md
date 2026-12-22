@@ -31,8 +31,7 @@ Keine Molex-Stecker haben die Badheizkörper-Platine und der Sensorkopf
 | 43045-0402 | 2×2 liegend, Gold | J6, J8 | J6, J13 | – | 4 |
 | 43045-0602 | 2×3 liegend, Gold | J9 | J10 | – | 2 |
 | 43045-0802 | 2×4 liegend, Gold | – | J14 | – | 1 |
-| 43045-0412 | 2×2 stehend, Zinn | – | – | Hauptplatine J10 | 1 |
-| 43045-0400 | 2×2 liegend, Zinn | – | – | Nav J1 (2×) | 2 |
+| 43045-0612 | 2×3 stehend, Zinn | – | – | Hauptplatine J10, Nav J1 (2×) | 3 |
 
 J1 der Wetterstation: Früher stand hier 43650-0272. Die gibt es nur auf
 Rolle, DigiKey führt sie nicht. 43650-0202 ist dieselbe liegende 1×2-Buchse
@@ -42,7 +41,8 @@ mit Goldkontakten (0,76 µm) im Tray und passt auf den Footprint
 Geändert am 18.12.2026 (Verwechslungsschutz, siehe
 [projects/wetterstation/docs/verwechslungsschutz.md](../projects/wetterstation/docs/verwechslungsschutz.md)):
 J7 (SMT50) ist jetzt einreihig 1×4, J9 (GNSS) 2×3 und J15 (Trafo) einreihig
-1×3. Wer nach dem alten Stand schon bestellt hat, braucht zusätzlich
+1×3. Am 21.12.2026 wurden Nav J1 und Minimo J10 ebenfalls 2×3 (43045-0612,
+Pin 3 = Hall-Schalter der Haube); das Nav-Kabel ist jetzt an beiden Enden 2×3. Wer nach dem alten Stand schon bestellt hat, braucht zusätzlich
 43650-0302 (1×), 43650-0402 (2×), 43645-0300 (1×), 43645-0400 (2×) und
 43025-0600 (1×); übrig bleiben 43045-0202 (1×) und 43045-0402 (3×) sowie
 die entsprechenden Kabelgehäuse.
@@ -55,8 +55,8 @@ die entsprechenden Kabelgehäuse.
 | 43645-0300 | 43650 (1×3) | 1 | 2 |
 | 43645-0400 | 43650 (1×4) | 2 | 3 |
 | 43025-0200 | 2×1 | 5 | 7 |
-| 43025-0400 | 2×2 (4 Platinenseite + 3 für die beiden Nav-Kabel) | 7 | 9 |
-| 43025-0600 | 2×3 (J10, J9-Ende des Nav-Kabels) | 2 | 3 |
+| 43025-0400 | 2×2 (Platinenseite) | 4 | 6 |
+| 43025-0600 | 2×3 (Bewässerung J10, Nav-Kabel Mäher beide Enden, Nav-Kabel Wetterstation beide Enden) | 5 | 7 |
 | 43025-0800 | 2×4 | 1 | 2 |
 
 ## 3. Crimpkontakte (Buchsenkontakte 43030)
@@ -64,7 +64,7 @@ die entsprechenden Kabelgehäuse.
 | Molex-Nr. | Oberfläche | Draht | für | Bedarf | bestellen |
 |---|---|---|---|---|---|
 | 43030-0008 | Gold, Beutel | 20–24 AWG | alle liegenden Buchsen (43045-xx02, 43650-0202) | 58 | 100 |
-| 43030-0007 | Zinn, Beutel | 20–24 AWG | Zinn-Buchsen 43045-0412/-0400 (Nav-Kabel) | 12 | 25 |
+| 43030-0007 | Zinn, Beutel | 20–24 AWG | Zinn-Buchsen 43045-0612 (Nav-Kabel: Mäher 2 × 5, Wetterstation Nav-Ende 4) | 14 | 25 |
 
 - Kontaktoberflächen nicht mischen: Gold auf Gold, Zinn auf Zinn. Das
   Nav-Kabel der Wetterstation bekommt am J9-Ende Gold-, am Nav-Ende

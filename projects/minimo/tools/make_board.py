@@ -82,12 +82,8 @@ PLACE = {
     "j_dock_n": (kontur.SLOTS[0][0], kontur.SLOTS[0][1], 0, "F"),
     # Hall-Sensor der Stopptaste genau an der am Original gemessenen Stelle
     "u_hall_stop": (kontur.STOP_SENSOR[0], kontur.STOP_SENSOR[1], 0, "F"),
-    # Säulen der Schale: Lage vorläufig neben den Ø5,8-Bohrungen und an den
-    # hinteren Ecken (Sensorpositionen des Originals noch nicht vermessen)
-    "u_hall_s1": (7.0, 46.0, 0, "F"),
-    "u_hall_s2": (37.0, 70.0, 0, "F"),
-    "u_hall_s3": (105.0, 4.0, 0, "F"),
-    "u_hall_s4": (100.0, 98.0, 0, "F"),
+    # Die Säulen-Sensoren entfallen: Anheben und Stoß meldet der Hall-Schalter
+    # der Nav-Platine unter dem Magneten der Haube (J10 Pin 3)
     "j_usb": (70.0, 3.6, 0, "F"),          # Buchse an der unteren Kante
     "j_nav": (112.0, 95.4, 180, "F"),      # Micro-Fit rechtwinklig, Steckseite zur oberen Kante
     "mcu": (72.0, 42.0, 45, "F"),
@@ -163,10 +159,8 @@ GROUPS = [
     (ch(2), [(162.0, 23.0, 197.0, 45.0)]),
     (["bz", "q_bz", "d_bz", "r_bz_pd"], [(88.0, 66.0, 112.0, 92.0)]),
     (["r_hall_stop", "c_hall_stop"], [(100.0, 88.0, 125.0, 101.0)]),
-    (["r_hall_s1", "c_hall_s1"], [(2.0, 44.0, 9.0, 60.0)]),
-    (["r_hall_s2", "c_hall_s2"], [(41.0, 61.0, 56.0, 67.0)]),
-    (["r_hall_s3", "c_hall_s3"], [(108.0, 1.0, 125.0, 8.0)]),
-    (["r_hall_s4", "c_hall_s4"], [(88.0, 92.0, 98.0, 101.0)]),
+    # Haube (J10 Pin 3): Pull-up, Filter, Diode auf DRVOFF
+    (["r_haube_pu", "c_haube", "d_haube"], [(88.0, 92.0, 99.5, 101.0)]),
 ]
 
 PACK_GAP = 1.2   # Abstand beim Packen der Gruppen (mm)
@@ -182,8 +176,8 @@ PLACE["u_chg"] = (55.0, 82.0, 0, "F")
 PLACE["u_5v"] = (97.0, 15.0, 0, "F")
 PLACE["u_3v3"] = (44.0, 15.0, 0, "F")
 PLACE["mcu"] = (72.0, 42.0, 0, "F")          # gerade statt 45° (Ausgänge, Abblockung)
-# Nav-Buchse stehend (Kabel von oben): rechts neben den Stoppsensor
-PLACE["j_nav"] = (121.5, 94.8, 180, "F")   # 0,9 mm Courtyard-Abstand zum Stoppsensor an Originalposition
+# Nav-Buchse stehend (Kabel von oben, 2x3): rechts neben den Stoppsensor
+PLACE["j_nav"] = (124.5, 94.8, 180, "F")   # 2x3: 0,9 mm Courtyard-Abstand zum Stoppsensor an Originalposition
 if DRV_BLOCK:
     # Bausteine M2/M3 aus der Sperrzone der Pi-Bohrungen
     PLACE["m3_drv"] = (178.0, 65.0, 0, "F")

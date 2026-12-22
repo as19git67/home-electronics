@@ -224,8 +224,6 @@ den Parameter `bind_ip` auf `10.66.0.1` setzen, damit die Dienstsuche
 `ping 10.66.0.2`.
 
 **Annahmen (offen, am Gerät prüfen):**
-- Die Säulen-Sensoren melden Anheben mit High (Magnet entfernt sich), siehe
-  `kLiftedWhenHigh` in [`src/target/hal_target.cpp`](src/target/hal_target.cpp).
 - Akku-NTC 10 kΩ, B = 3950; Akkustrom positiv beim Laden
   ([`include/analog.hpp`](include/analog.hpp)).
 - IMU oben auf der Platine, Sensorachsen = Fahrzeugachsen, bis ROS

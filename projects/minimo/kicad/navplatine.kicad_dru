@@ -1,7 +1,1 @@
 (version 1)
-# SMA-Buchse zum Kantenmontieren (J3): ihre Pads reichen bis an die
-# Platinenkante, dafür keine Prüfung des Kantenabstands (sonst 0,3 mm).
-(rule "SMA an der Kante"
-  (constraint edge_clearance (min 0mm))
-  (severity ignore)
-  (condition "A.memberOfFootprint('J3') || B.memberOfFootprint('J3')"))

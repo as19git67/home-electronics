@@ -75,7 +75,7 @@ Diese Punkte stehen auch in der Zeichnung (A1–A12):
    UART1 des F9P an UART2 des ESP32). J9-Ende Gold-, Nav-Ende
    Zinnkontakte. Offen ist, was der ESP mit den RTK-Daten macht
    (z. B. Weiterleitung an den Mäher).
-7. **A7 SMA-Kabel:** CBA-SMAMR-SMAF2IP (200 mm) oder Delock 12110 (30 cm);
+7. **A7 Antennenkabel:** Delock 88418 (SMA-Einbaubuchse auf U.FL, 50 cm);
    Länge bis zur Unterseite vor dem Kauf prüfen, sonst Nav-Platine drehen.
 8. **A8 Einbaubuchsen:** Litzen 0,25 mm² an die Lötkelche,
    Schrumpfschlauch, Micro-Fit 43025-0200/-0400 mit Kontakten 43030-0008.
