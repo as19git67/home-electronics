@@ -353,7 +353,7 @@ def status_led(gpio, gnd):
     """Grüne LED an GPIO4 (high = an), ca. 1 mA – reicht im Gehäuse zur Kontrolle."""
     r = resistor("r_led", "1k")
     led = Part("Device", "LED", tag="led", value="grün",
-               footprint="LED_SMD:LED_0603_1608Metric")
+               footprint="LED_SMD:LED_0805_2012Metric")
     gpio & r & led["A K"] & gnd
     r[2].net.name = "LED_A"
 

@@ -103,13 +103,13 @@ Nacharbeiten** in KiCad.
 - `tools/route_board.sh` – alles neu erzeugen und mit Freerouting 1.9
   routen (lokal, ohne Cloud-Dienst), Übernahme mit `../../tools/import_ses.py`, danach
   `tools/finish_board.py` (GND-Flächen auf beiden Lagen, Inseln mit Vias
-  angebunden). Überschreibt das Board.
-- Stand (mit den Teilen der Gartenbewässerung): alle Verbindungen geroutet
-  (Freerouting, 300 Durchgänge, Optimierung bis unter 1 % Verbesserung;
-  dauert je nach Lauf 15 bis 50 Minuten), DRC ohne Fehler (nur Hinweise zu
-  Wärmefallen mit einem Steg und Siebdruck am Platinenrand). Die Referenzen im
-  Bestückungsdruck setzt `../../tools/place_refs.py` am Ende des Routings
-  überlappungsfrei neben die Bauteile.
+  angebunden); was Freerouting offen lässt, verbindet der Rasterrouter aus
+  `../minimo/tools` (`tools/rest_prep.py` trägt ihm die Sperrflächen um U1 ein).
+  Überschreibt das Board.
+- Stand: alle Verbindungen geroutet (rund 30 Minuten), DRC ohne Fehler (nur
+  Hinweise zum Siebdruck am Platinenrand). Die Referenzen im Bestückungsdruck
+  setzt `../../tools/place_refs.py` am Ende des Routings überlappungsfrei neben
+  die Bauteile.
 - Bestückungsvarianten: Die Footprints tragen DNP und Variante
   „Bewaesserung“ aus der Netzliste, z. B.
   `kicad-cli pcb export pos --exclude-dnp --variant Bewaesserung`.
