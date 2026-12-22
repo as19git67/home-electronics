@@ -43,7 +43,8 @@ ganzen Zeichensatz stürzte das Gerät beim Start ab.
 
 ## Hinweise
 
-- `update_interval: 30s` zeichnet die Uhr laufend neu. Das Dreifarb-Panel
-  braucht für einen Refresh etwa 26 s, es refresht also fast ununterbrochen.
-  Am Netz ist das egal, für Akkubetrieb nicht (siehe Bewertung).
+- `update_interval: 30s` zeichnet die Uhr laufend neu. Das Modell
+  `7.50in-bv3` steuert das Dreifarb-Panel nur in Schwarz-Weiß an, ein Refresh
+  dauert gemessen 3–4 s. Am Netz ist das egal, für Akkubetrieb zu oft (siehe
+  Bewertung).
 - Die Positionen im Lambda sind Startwerte für 480 × 800 (hochkant).
