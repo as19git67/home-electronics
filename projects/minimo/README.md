@@ -4,6 +4,15 @@ Umbau eines Gardena SILENO minimo 250 auf [OpenMower](https://github.com/Clemens
 Navigation mit RTK-GNSS statt Begrenzungsdraht, eigene Elektronik statt der
 Originalplatine. Mechanik, Motoren und Akku bleiben.
 
+> **Hinweis:** Privates Bastelprojekt, weder von Gardena noch von OpenMower
+> freigegeben oder unterstützt. „Gardena“ und „SILENO“ sind Marken ihrer
+> Inhaber und werden nur zur Beschreibung des umgebauten Geräts genannt. Das
+> Repository enthält keine Original-Firmware und keine Unterlagen des
+> Herstellers, nur eigene Messungen und eigene Entwürfe. Ein Umbau lässt
+> die Garantie erlöschen und kann die Sicherheit des Geräts verändern (5S-Li-Ion-Akku,
+> Motoren, Messer). Nachbau und Betrieb auf eigene Gefahr; die Unterlagen
+> werden ohne Gewähr bereitgestellt.
+
 Stand: Reverse Engineering der Originalhardware weitgehend abgeschlossen.
 Hauptplatine (alles, was der Mäher mit OpenMower braucht, Lader MP2759A) und
 Nav-Platine liegen als Code vor und sind vollautomatisch geroutet
