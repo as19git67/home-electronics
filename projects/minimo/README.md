@@ -8,8 +8,8 @@ Originalplatine. Mechanik, Motoren und Akku bleiben.
 > freigegeben oder unterstützt. „Gardena“ und „SILENO“ sind Marken ihrer
 > Inhaber und werden nur zur Beschreibung des umgebauten Geräts genannt. Das
 > Repository enthält keine Original-Firmware und keine Unterlagen des
-> Herstellers, nur eigene Messungen und eigene Entwürfe. Ein Umbau erlischt
-> die Garantie und kann die Sicherheit des Geräts verändern (5S-Li-Ion-Akku,
+> Herstellers, nur eigene Messungen und eigene Entwürfe. Ein Umbau lässt
+> die Garantie erlöschen und kann die Sicherheit des Geräts verändern (5S-Li-Ion-Akku,
 > Motoren, Messer). Nachbau und Betrieb auf eigene Gefahr; die Unterlagen
 > werden ohne Gewähr bereitgestellt.
 
