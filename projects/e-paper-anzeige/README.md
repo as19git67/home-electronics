@@ -10,8 +10,8 @@ Regen, zeigt das Diagramm die nächsten 60 Minuten, sonst die nächsten
 - Waveshare ESP32 E-Paper-Treiberboard (ESP32, Folienstecker 24-polig)
 - Waveshare 7,5" E-Paper 800 × 480, Dreifarb (ESPHome-Modell `7.50in-bv3`),
   hochkant (Rotation 90°). Aufdruck `075RW-Z08`, Controller UC8179. Angesteuert
-  mit `epaper_spi`, Modell `waveshare-7.5in-bv2-bwr`, gezeichnet wird nur
-  Schwarz und Weiß
+  mit `epaper_spi`, Modell `waveshare-7.5in-bv2-bwr`, Schwarz und Weiß, das große
+  Wettersymbol in Rot
 - Versorgung über USB
 
 ## Dateien
