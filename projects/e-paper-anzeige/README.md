@@ -1,14 +1,16 @@
 # e-paper-anzeige
 
-E-Paper-Anzeige für Home Assistant: Uhrzeit, Wetter-Icon und ein
-Niederschlagsdiagramm, das bei Regen automatisch vom 10-Stunden-Überblick
-auf die 2-Stunden-Radaransicht umschaltet.
+E-Paper-Anzeige für Home Assistant: Wetter mit Regenvorhersage, Hausstatus
+(Tür, Fenster, Lichter, Alarm), zwei Personen und das Auto. Meldet das Radar
+Regen, zeigt das Diagramm die nächsten 60 Minuten, sonst die nächsten
+10 Stunden.
 
 ## Hardware (jetzt)
 
 - Waveshare ESP32 E-Paper-Treiberboard (ESP32, Folienstecker 24-polig)
 - Waveshare 7,5" E-Paper 800 × 480, Dreifarb (ESPHome-Modell `7.50in-bv3`),
-  hochkant (Rotation 90°), weiß auf schwarz
+  hochkant (Rotation 90°). Aufdruck `075RW-Z08`, Controller UC8179. Das Modell
+  `7.50in-bv3` steuert nur Schwarz und Weiß an
 - Versorgung über USB
 
 ## Dateien
@@ -16,6 +18,7 @@ auf die 2-Stunden-Radaransicht umschaltet.
 | Datei | Inhalt |
 |---|---|
 | [`paper-1.yaml`](paper-1.yaml) | ESPHome-Konfiguration des Geräts `paper-1` |
+| [`docs/entities.md`](docs/entities.md) | Liste der nötigen Entity-IDs und Template-Sensoren (Temperatur min/max, Lichter) |
 | [`docs/home-assistant-regen-diagramm.md`](docs/home-assistant-regen-diagramm.md) | Template-Sensor `sensor.regen_diagramm` für Home Assistant |
 | [`mock/layout-mock.svg`](mock/layout-mock.svg) | Layout-Entwurf 480 × 800 (Wetter und Regenradar 60 min, Hausstatus, Personen und Auto); Namen und Werte sind Platzhalter |
 | [`docs/akkubetrieb-xiao-nrf52840.md`](docs/akkubetrieb-xiao-nrf52840.md) | Bewertung: Umbau auf XIAO nRF52840 mit flachem LiPo, Laufzeiten |
@@ -32,18 +35,25 @@ auf die 2-Stunden-Radaransicht umschaltet.
    ap_password: "..."
    ```
 
-2. In Home Assistant den Template-Sensor aus
-   `docs/home-assistant-regen-diagramm.md` anlegen und die Quell-Entities
-   eintragen. `weather.home` in `paper-1.yaml` ggf. anpassen.
+   Dazu kommen die Entity-IDs aus [`docs/entities.md`](docs/entities.md).
+
+2. In Home Assistant die Template-Sensoren aus
+   `docs/home-assistant-regen-diagramm.md` und `docs/entities.md` anlegen und
+   die Quell-Entities eintragen. `weather.home` in `paper-1.yaml` ggf. anpassen.
 3. `esphome run paper-1.yaml`
 
 Die Schriften (Roboto, Material Design Icons) lädt ESPHome beim Bauen aus dem
-Netz. Vom MDI-Zeichensatz sind nur die elf Wetter-Glyphen eingebunden; mit dem
+Netz. Vom MDI-Zeichensatz sind nur die genutzten Glyphen eingebunden; mit dem
 ganzen Zeichensatz stürzte das Gerät beim Start ab.
 
 ## Hinweise
 
-- `update_interval: 30s` zeichnet die Uhr laufend neu. Das Dreifarb-Panel
-  braucht für einen Refresh etwa 26 s, es refresht also fast ununterbrochen.
-  Am Netz ist das egal, für Akkubetrieb nicht (siehe Bewertung).
-- Die Positionen im Lambda sind Startwerte für 480 × 800 (hochkant).
+- Gezeichnet wird nur, wenn sich ein angezeigter Wert ändert, frühestens alle
+  180 s (`refresh_abstand`). Jeder Refresh lässt das Panel sichtbar flackern,
+  deshalb gibt es in diesem Layout keine Uhr. Die Taste „Neu zeichnen“ in Home
+  Assistant erzwingt einen Refresh.
+- Erscheint das Bild weiß auf schwarz, `invertiert` auf `"true"` stellen (oder
+  umgekehrt).
+- Die Komponente `waveshare_epaper` entfällt mit ESPHome 2027.5. Der Nachfolger
+  `epaper_spi` hat für dieses Panel das Modell `waveshare-7.5in-bv2-bwr` (mit
+  Rot). An diesem Gerät ist es noch nicht ausprobiert.
