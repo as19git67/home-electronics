@@ -22,7 +22,7 @@ Preise ändern sich: vor der Bestellung im Warenkorb prüfen.
 | J5, J13, J14 | Stiftleiste 1x40, 2,54 mm, zum Abbrechen (1x2 + 1x5 + 1x7 je Platine) | Sullins PRPC040SAAN-RC | S1011EC-40-ND | 14 Pins | 2 |
 | BZ1 | Magnetsummer 12 mm, 3,5 V (3–5 V), fremderregt | Same Sky CEM-1203(42) | 102-1153-ND | 1 | 4 |
 | J9 | Buchsenleiste 2x20, 2,54 mm, 8,5 mm hoch (Pi) | Sullins PPPC202LFBN-RC | S7123-ND | 1 | 4 |
-| J10 | Micro-Fit 3.0 2x2 stehend, Zinn (Nav-Kabel) | Molex 0430450412 | WM1790-ND | 1 | 4 |
+| J10 | Micro-Fit 3.0 2x3 stehend, Zinn (Nav-Kabel) | Molex 0430450612 | WM1791-ND | 1 | 4 |
 | J15 | JST PH 1x2 stehend (Lautsprecher) | JST B2B-PH-K-S(LF)(SN) | 455-1704-ND | 1 | 4 |
 | F2 | Polyfuse 0,5 A, 1206 (Nav-Versorgung) | Bourns MF-NSMF050-2 | MF-NSMF050-2CT-ND | 1 | 5 |
 | (J15) | Kabelgehäuse JST PH 1x2 (Lautsprecherkabel) | JST PHR-2 | 455-1165-ND | 1 | 4 |
@@ -30,7 +30,7 @@ Preise ändern sich: vor der Bestellung im Warenkorb prüfen.
 
 J11 (Regensensor) bleibt unbestückt, der minimo hat keinen Regensensor. Wer ihn
 doch nutzt: wie J15 (455-1704-ND).
-Das Kabel J10 → Nav-Platine (Gehäuse 43025-0400, Zinnkontakte 43030-0007)
+Das Kabel J10 → Nav-Platine (an beiden Enden Gehäuse 43025-0600, Zinnkontakte 43030-0007, 1:1)
 steht in [docs/steckverbinder-molex.md](../../../docs/steckverbinder-molex.md).
 
 Die Mini-Fit-Buchsen haben kein Gegenstück: Darauf kommen die Originalkabel
@@ -44,7 +44,7 @@ des Mähers. J3/J4 (Ladekontakte) und JP1–JP3 sind nur Kupfer.
 
 U1 (ZED-F9P-04B) bestückt JLCPCB (C5120257, am 14.12.2026 783 Stück auf Lager);
 nur falls nicht: DigiKey 672-ZED-F9P-04BCT-ND. J1 der Nav-Platine
-(43045-0400, C122413) bestückt ebenfalls JLCPCB; J10 der Hauptplatine wird
+(43045-0612 stehend, C234188) bestückt ebenfalls JLCPCB; J10 der Hauptplatine wird
 seit 18.12.2026 von Hand gelötet (Tabelle oben). Gehäuse und
 Crimpkontakte fürs Verbindungskabel stehen in
 [docs/steckverbinder-molex.md](../../../docs/steckverbinder-molex.md).
@@ -52,7 +52,7 @@ Crimpkontakte fürs Verbindungskabel stehen in
 ## Offene Punkte
 
 - Ergänzt am 19.12.2026 und auf den DigiKey-Produktseiten belegt: S7123-ND (J9,
-  Buchse 8,51 mm), WM1790-ND (J10), 455-1704-ND (J15), MF-NSMF050-2CT-ND (F2),
+  Buchse 8,51 mm), WM1791-ND (J10, seit 21.12.2026 2x3; vorher WM1790-ND 2x2), 455-1704-ND (J15), MF-NSMF050-2CT-ND (F2),
   455-1127-1-ND (SPH-002T-P0.5S; DigiKey zeigt darunter auch SPH-002T-P0.5L und
   SPH-004T-P0.5S an, P0.5S wählen).
 - **BT1:** 728-1057-ND ist laut DigiKey die MS621FE-FL11E (Lötfahnen, Tray),

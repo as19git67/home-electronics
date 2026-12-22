@@ -28,9 +28,11 @@ $KPY tools/fanout_planes.py --vorab $B.kicad_pcb $B.kicad_pcb
 $KPY -c "import pcbnew; b=pcbnew.LoadBoard('$B.kicad_pcb'); pcbnew.ExportSpecctraDSN(b, 'out/board.dsn')"
 # Schaltknoten der Wandler nur auf der Bauteilseite, ohne Via (Datenblätter: SW kurz und breit)
 python3 tools/dsn_layer_rules.py out/board.dsn /BUCK5V_SW /BUCK3V3_SW /CHG_SW
-# 60 Durchgänge (mit 25 blieb nach dem Umbau von J10 eine Leitung offen, mit 40 und
-# 45 nach dem Lautsprecherverstärker je 1-2)
-PASSES=60
+# 66 Durchgänge (mit 25 blieb nach dem Umbau von J10 eine Leitung offen, mit 40 und
+# 45 nach dem Lautsprecherverstärker je 1-2; nach dem Umbau auf die Haube J10 2x3 und
+# ohne Säulen-Sensoren blieben mit 55, 60, 65, 70, 72, 75, 78, 80, 85 je 1-7 offen,
+# mit 66 keine)
+PASSES=66
 java -jar "${FREEROUTING:?Pfad zu freerouting-1.9.0.jar}" -de out/board.dsn -do out/board.ses -mp ${FR_PASSES:-$PASSES}   # dauert rund eine Stunde
 $KPY ../../tools/import_ses.py $B.kicad_pcb out/board.ses out/routed.kicad_pcb
 $KPY tools/finish_board.py out/routed.kicad_pcb out/finished.kicad_pcb

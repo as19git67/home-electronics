@@ -8,8 +8,9 @@ Template-Sensor in Home Assistant:
 - **Attribut `interval_min`:** 5 oder 60
 - **Attribut `start_epoch`:** Unix-Zeit des ersten Balkens
 
-Sobald das Radar Regen meldet (Summe > 0), springt das Diagramm auf die
-2-Stunden-Feinansicht (24 × 5 min), sonst zeigt es die nächsten 10 Stunden.
+Sobald das Radar Regen meldet (Summe > 0), liefert der Sensor 2 Stunden im
+5-Minuten-Raster. Die Anzeige zeichnet davon die ersten 60 Minuten und nutzt den
+Rest für den Text „Regen in … Min“. Sonst zeigt sie die nächsten 10 Stunden.
 
 Die beiden Quell-Entities sind hier Platzhalter. Trage deine eigenen ein:
 
@@ -67,5 +68,4 @@ ausgewertet werden. Wer das vermeiden will, legt `use_radar` als eigenen
 `binary_sensor` an und verweist darauf.
 
 **Einheiten prüfen:** Der stündliche Sensor liefert mm/h. Liefert das Radar
-mm/5 min, muss die y-Skala (`vmax` im Lambda) für den Radarmodus angepasst
-werden.
+mm/5 min, die Werte im Template mit 12 multiplizieren.

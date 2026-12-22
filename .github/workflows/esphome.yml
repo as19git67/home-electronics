@@ -66,6 +66,10 @@ jobs:
             echo "api_key: \"$(head -c 32 /dev/urandom | base64)\""
             echo 'ota_password: "ci-platzhalter"'
             echo 'ap_password: "ci-platzhalter"'
+            # Entity-IDs der E-Paper-Anzeige (docs/entities.md)
+            for e in schloss_1 schloss_2 person_1 person_2 person_3 person_4 auto_ort auto_soc auto_kabel auto_laedt; do
+              echo "paper_1__entity_$e: sensor.ci_$e"
+            done
           } > "$d/secrets.yaml"
       - name: Konfiguration prüfen
         run: esphome config "${{ matrix.config }}" > /dev/null

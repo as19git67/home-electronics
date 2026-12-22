@@ -1,15 +1,27 @@
-# E-Paper-Anzeige "paper-1": Uhrzeit, Wetter-Icon und Niederschlagsdiagramm
-# auf einem Waveshare 7,5" E-Paper (800 x 480) am Waveshare ESP32 E-Paper-
-# Treiberboard.
+# E-Paper-Anzeige "paper-1": Wetter mit Regenvorhersage, Hausstatus, Personen
+# und Auto auf einem Waveshare 7,5" E-Paper (800 x 480, hochkant) am Waveshare
+# ESP32 E-Paper-Treiberboard. Layout nach mock/layout-mock.svg,
+# im Hausstatus mit offenen Türen/Fenstern und Türschlössern.
 #
-# Zugangsdaten stehen in secrets.yaml neben dieser Datei (nicht im Repo):
-#   wifi_ssid, wifi_password, api_key, ota_password, ap_password
+# In secrets.yaml neben dieser Datei (nicht im Repo) stehen Zugangsdaten und die
+# Entity-IDs des Hauses. Vorlage und Erklärung: docs/entities.md
 #
 # Die Schriften werden beim Bauen geladen (Roboto von Google Fonts, Material
 # Design Icons von GitHub); im Repo liegt keine Fontdatei.
 #
-# In Home Assistant muss der Template-Sensor sensor.regen_diagramm existieren
-# (siehe docs/home-assistant-regen-diagramm.md).
+# In Home Assistant müssen die Template-Sensoren aus
+# docs/home-assistant-regen-diagramm.md und docs/entities.md existieren.
+
+substitutions:
+  # Beschriftung der beiden Türschlösser
+  name_schloss_1: "Kellertüre"
+  name_schloss_2: "Carport Türe"
+  # "true" = weiße Schrift auf schwarzem Grund
+  invertiert: "false"
+  # Mindestabstand zwischen zwei Refreshs in Sekunden: bei Änderungen im
+  # Hausstatus, bei Personen und Auto bzw. bei Wetter und Regen
+  abstand_haus: "30"
+  abstand_wetter: "180"
 
 esphome:
   name: paper-1
@@ -17,6 +29,8 @@ esphome:
 
 esp32:
   board: esp32dev
+  cpu_frequency: 240MHZ
+  watchdog_timeout: 30s
   framework:
     type: esp-idf
     advanced:
@@ -47,50 +61,100 @@ button:
     name: "Paper-1 - Shutdown"
   - platform: restart
     name: "Paper-1 - Restart"
+  - platform: template
+    name: "Paper-1 - Neu zeichnen"
+    on_press:
+      - component.update: epaper
 
 # --- Schriften ---
+# GF_Latin_Core enthält Umlaute und ß für Namen aus Home Assistant.
 font:
-  - file: "gfonts://Roboto"
-    id: font_title
-    size: 54
-  - file: "gfonts://Roboto"
-    id: font_large_bold
-    size: 96
-  - file: "gfonts://Roboto"
-    id: font_small
+  - file: "gfonts://Roboto@400"
+    id: font_klein
+    size: 13
+    glyphsets: [GF_Latin_Core]
+  - file: "gfonts://Roboto@700"
+    id: font_titel
+    size: 15
+    glyphsets: [GF_Latin_Core]
+  - file: "gfonts://Roboto@400"
+    id: font_chip
+    size: 16
+    glyphsets: [GF_Latin_Core]
+  - file: "gfonts://Roboto@400"
+    id: font_text
+    size: 19
+    glyphsets: [GF_Latin_Core]
+  - file: "gfonts://Roboto@400"
+    id: font_zeile
+    size: 20
+    glyphsets: [GF_Latin_Core]
+  - file: "gfonts://Roboto@700"
+    id: font_zeile_fett
+    size: 20
+    glyphsets: [GF_Latin_Core]
+  - file: "gfonts://Roboto@700"
+    id: font_regen
     size: 22
-  # Material Design Icons: bewusst nur die genutzten Wetter-Glyphen. Der ganze
+    glyphsets: [GF_Latin_Core]
+  - file: "gfonts://Roboto@700"
+    id: font_temperatur
+    size: 66
+    glyphs: "-0123456789°C"
+  # Material Design Icons: bewusst nur die genutzten Glyphen. Der ganze
   # Zeichensatz in 96 px ließ das Gerät beim Start abstürzen.
-  - file:
+  - file: &mdi
       type: web
       url: "https://github.com/Templarian/MaterialDesign-Webfont/raw/master/fonts/materialdesignicons-webfont.ttf"
-    id: font_mdi_large
-    size: 96
+    id: font_mdi_wetter
+    size: 64
     glyphs:
       - "\U000F0599"  # weather-sunny
       - "\U000F0594"  # weather-night
       - "\U000F0595"  # weather-partly-cloudy
       - "\U000F0590"  # weather-cloudy
       - "\U000F0591"  # weather-fog
+      - "\U000F0592"  # weather-hail
       - "\U000F0597"  # weather-rainy
       - "\U000F0596"  # weather-pouring
       - "\U000F0598"  # weather-snowy
+      - "\U000F067F"  # weather-snowy-rainy
       - "\U000F0593"  # weather-lightning
       - "\U000F067E"  # weather-lightning-rainy
+      - "\U000F059D"  # weather-windy
+      - "\U000F059E"  # weather-windy-variant
       - "\U000F0F2F"  # weather-cloudy-alert (Fallback)
-
-# --- Farben (weiß auf schwarz) ---
-color:
-  - id: color_bg
-    red: 0%
-    green: 0%
-    blue: 0%
-    white: 0%
-  - id: color_text
-    red: 0%
-    green: 0%
-    blue: 0%
-    white: 100%
+  - file: *mdi
+    id: font_mdi_klein
+    size: 24
+    glyphs:
+      - "\U000F0599"  # weather-sunny
+      - "\U000F0594"  # weather-night
+      - "\U000F0595"  # weather-partly-cloudy
+      - "\U000F0590"  # weather-cloudy
+      - "\U000F0591"  # weather-fog
+      - "\U000F0592"  # weather-hail
+      - "\U000F0597"  # weather-rainy
+      - "\U000F0596"  # weather-pouring
+      - "\U000F0598"  # weather-snowy
+      - "\U000F067F"  # weather-snowy-rainy
+      - "\U000F0593"  # weather-lightning
+      - "\U000F067E"  # weather-lightning-rainy
+      - "\U000F059D"  # weather-windy
+      - "\U000F059E"  # weather-windy-variant
+      - "\U000F0F2F"  # weather-cloudy-alert (Fallback)
+      - "\U000F054A"  # umbrella
+      - "\U000F081C"  # door-open
+      - "\U000F081B"  # door-closed
+      - "\U000F06DA"  # garage-open
+      - "\U000F11DC"  # window-open-variant
+      - "\U000F033E"  # lock
+      - "\U000F0FC6"  # lock-open-variant
+      - "\U000F02DC"  # home
+      - "\U000F07D9"  # map-marker-outline
+      - "\U000F010B"  # car
+      - "\U000F06A5"  # power-plug
+      - "\U000F06A6"  # power-plug-off
 
 # --- Zeit ---
 time:
@@ -100,24 +164,173 @@ time:
 
 # --- Werte aus Home Assistant ---
 text_sensor:
+  # Wetter
   - platform: homeassistant
-    entity_id: weather.home          # ggf. anpassen
     id: weather_state
+    entity_id: weather.home          # ggf. anpassen
+    internal: true
   - platform: homeassistant
-    entity_id: sensor.regen_diagramm
     id: rain_csv
+    entity_id: sensor.regen_diagramm
+    internal: true
+  # Hausstatus
+  - platform: homeassistant
+    id: open_list
+    entity_id: sensor.paper_offen
+    internal: true
+  - platform: homeassistant
+    id: lock1_state
+    entity_id: !secret paper_1__entity_schloss_1
+    internal: true
+  - platform: homeassistant
+    id: lock2_state
+    entity_id: !secret paper_1__entity_schloss_2
+    internal: true
+  # Personen (Name kommt aus Home Assistant) und Auto
+  - platform: homeassistant
+    id: person1_state
+    entity_id: !secret paper_1__entity_person_1
+    internal: true
+  - platform: homeassistant
+    id: person1_name
+    entity_id: !secret paper_1__entity_person_1
+    attribute: friendly_name
+    internal: true
+  - platform: homeassistant
+    id: person2_state
+    entity_id: !secret paper_1__entity_person_2
+    internal: true
+  - platform: homeassistant
+    id: person2_name
+    entity_id: !secret paper_1__entity_person_2
+    attribute: friendly_name
+    internal: true
+  - platform: homeassistant
+    id: person3_state
+    entity_id: !secret paper_1__entity_person_3
+    internal: true
+  - platform: homeassistant
+    id: person3_name
+    entity_id: !secret paper_1__entity_person_3
+    attribute: friendly_name
+    internal: true
+  - platform: homeassistant
+    id: person4_state
+    entity_id: !secret paper_1__entity_person_4
+    internal: true
+  - platform: homeassistant
+    id: person4_name
+    entity_id: !secret paper_1__entity_person_4
+    attribute: friendly_name
+    internal: true
+  - platform: homeassistant
+    id: car_state
+    entity_id: !secret paper_1__entity_auto_ort
+    internal: true
+  - platform: homeassistant
+    id: cable_state
+    entity_id: !secret paper_1__entity_auto_kabel
+    internal: true
+  - platform: homeassistant
+    id: charging_state
+    entity_id: !secret paper_1__entity_auto_laedt
+    internal: true
 
 sensor:
   - platform: homeassistant
-    entity_id: sensor.regen_diagramm
-    attribute: interval_min
-    id: rain_interval
+    id: temp_now
+    entity_id: weather.home          # ggf. anpassen
+    attribute: temperature
     internal: true
   - platform: homeassistant
+    id: temp_min
+    entity_id: sensor.wetter_temp_min
+    internal: true
+  - platform: homeassistant
+    id: temp_max
+    entity_id: sensor.weather_today_max_temp
+    internal: true
+  - platform: homeassistant
+    id: rain_interval
+    entity_id: sensor.regen_diagramm
+    attribute: interval_min
+    internal: true
+  - platform: homeassistant
+    id: rain_start_epoch
     entity_id: sensor.regen_diagramm
     attribute: start_epoch
-    id: rain_start_epoch
     internal: true
+  - platform: homeassistant
+    id: car_soc
+    entity_id: !secret paper_1__entity_auto_soc
+    internal: true
+
+# --- Neu zeichnen nur bei geändertem Inhalt ---
+# Jeder Refresh lässt das Panel flackern. Deshalb wird alle 10 s verglichen und
+# erst gezeichnet, wenn sich ein Wert geändert hat und zwei Vergleiche lang
+# stabil ist. Hausstatus, Personen und Auto dürfen nach abstand_haus neu
+# zeichnen, Wetter und Regen erst nach abstand_wetter. Nach 12 h wird immer neu
+# gezeichnet.
+globals:
+  - id: drawn_house
+    type: std::string
+  - id: seen_house
+    type: std::string
+  - id: drawn_weather
+    type: std::string
+  - id: seen_weather
+    type: std::string
+  - id: last_draw_ms
+    type: uint32_t
+    initial_value: "0"
+  # letzter Zeitpunkt mit Verbindung zu Home Assistant (Unix-Zeit)
+  - id: last_data_epoch
+    type: uint32_t
+    initial_value: "0"
+
+interval:
+  - interval: 10s
+    then:
+      - lambda: |-
+          auto num = [](sensor::Sensor *s) {
+            return (s->has_state() && !std::isnan(s->state) ? std::to_string((int) lroundf(s->state)) : "-") + "|";
+          };
+          std::string house, weather;
+          for (auto *t : {id(open_list), id(lock1_state), id(lock2_state), id(person1_state), id(person1_name),
+                          id(person2_state), id(person2_name), id(person3_state), id(person3_name),
+                          id(person4_state), id(person4_name), id(car_state), id(cable_state), id(charging_state)})
+            house += t->state + "|";
+          house += num(id(car_soc));
+          for (auto *t : {id(weather_state), id(rain_csv)}) weather += t->state + "|";
+          for (auto *s : {id(temp_now), id(temp_min), id(temp_max), id(rain_interval)}) weather += num(s);
+          // Regenbalken rücken im Raster des Sensors nach links (5 min oder 1 h)
+          auto now = id(my_time).now();
+          if (now.is_valid())
+            weather += std::to_string(now.timestamp / (id(rain_interval).state == 5 ? 300 : 3600));
+
+          // zählt nicht zum Inhalt, sonst würde ständig neu gezeichnet
+          if (now.is_valid() && api::global_api_server->is_connected()) id(last_data_epoch) = now.timestamp;
+
+          const bool house_new = house == id(seen_house) && house != id(drawn_house);
+          const bool weather_new = weather == id(seen_weather) && weather != id(drawn_weather);
+          id(seen_house) = house;
+          id(seen_weather) = weather;
+
+          const uint32_t age = millis() - id(last_draw_ms);
+          bool draw;
+          if (id(last_draw_ms) == 0) {
+            // auf Home Assistant warten, höchstens 60 s
+            draw = (house_new || weather_new) && (id(weather_state).has_state() || millis() >= 60000);
+          } else {
+            draw = (house_new && age >= ${abstand_haus} * 1000UL) ||
+                   (weather_new && age >= ${abstand_wetter} * 1000UL) || age > 12 * 3600 * 1000UL;
+          }
+          if (draw) {
+            id(drawn_house) = house;
+            id(drawn_weather) = weather;
+            id(last_draw_ms) = millis();
+            id(epaper).update();
+          }
 
 # --- SPI / Display (Pins des Waveshare ESP32 E-Paper-Treiberboards) ---
 spi:
@@ -125,105 +338,300 @@ spi:
   mosi_pin: GPIO14
 
 display:
-  - platform: waveshare_epaper
+  - platform: epaper_spi
+    id: epaper
+    # Panel 075RW-Z08 (800 x 480, Dreifarb, UC8179). Volle Wellenform aus dem
+    # Panel: scharfes Bild, ein Refresh dauert rund 15 bis 20 s. Schwarz, Weiss und
+    # Rot als Signalfarbe (Kaelte, Unwetter, offen, Akku).
+    model: waveshare-7.5in-bv2-bwr
     rotation: 90
-    update_interval: 30s
+    update_interval: never
     cs_pin: GPIO15
     dc_pin: GPIO27
     busy_pin:
       number: GPIO25
       inverted: true
     reset_pin: GPIO26
-    model: 7.50in-bv3
     lambda: |-
-      // ===== Kopfzeile =====
-      it.print(240, 20, id(font_title), color_text, TextAlign::TOP_CENTER, "WETTER");
+      // epaper_spi: COLOR_ON ist weiss, COLOR_OFF ist schwarz
+      const Color INK = ${invertiert} ? COLOR_ON : COLOR_OFF;
+      const Color PAPER = ${invertiert} ? COLOR_OFF : COLOR_ON;
+      // Das Passepartout verdeckt 56 px oben und unten sowie 40 px links (mit
+      // testbild.yaml abgelesen). Sichtbar: x 40..479, y 56..743.
+      const Color RED = Color(255, 0, 0);  // dritte Farbe des Panels
+      const int L = 48, R = 472;  // linker und rechter Rand
+      it.fill(PAPER);
 
-      // ===== Wetter-Icon =====
-      {
-        std::string cond = id(weather_state).state;
-        const char* glyph = "\U000F0F2F";                 // Fallback
-        if      (cond == "sunny")          glyph = "\U000F0599";
-        else if (cond == "clear-night")    glyph = "\U000F0594";
-        else if (cond == "partlycloudy")   glyph = "\U000F0595";
-        else if (cond == "cloudy")         glyph = "\U000F0590";
-        else if (cond == "fog")            glyph = "\U000F0591";
-        else if (cond == "rainy")          glyph = "\U000F0597";
-        else if (cond == "pouring")        glyph = "\U000F0596";
-        else if (cond == "snowy")          glyph = "\U000F0598";
-        else if (cond == "lightning")      glyph = "\U000F0593";
-        else if (cond == "lightning-rainy")glyph = "\U000F067E";
-        it.print(150, 110, id(font_mdi_large), color_text, TextAlign::TOP_CENTER, glyph);
-      }
-
-      // ===== Uhrzeit =====
-      {
-        auto now = id(my_time).now();
-        if (now.is_valid()) {
-          it.strftime(330, 110, id(font_large_bold), color_text, TextAlign::TOP_CENTER, "%H:%M", now);
-        } else {
-          it.print(330, 110, id(font_large_bold), color_text, TextAlign::TOP_CENTER, "--:--");
+      // ===== Hilfsfunktionen =====
+      auto known = [](const std::string &s) { return !s.empty() && s != "unknown" && s != "unavailable"; };
+      auto has_num = [](sensor::Sensor *s) { return s->has_state() && !std::isnan(s->state); };
+      auto text = [&](int x, int y, font::Font *f, const std::string &s, Color c, TextAlign a = TextAlign::BASELINE_LEFT) {
+        it.print(x, y, f, c, a, s.c_str());
+      };
+      auto width = [&](font::Font *f, const std::string &s) {
+        int x1, y1, w, h;
+        it.get_text_bounds(0, 0, s.c_str(), f, TextAlign::TOP_LEFT, &x1, &y1, &w, &h);
+        return w;
+      };
+      // Text auf max_w Pixel kürzen, ohne ein UTF-8-Zeichen zu zerteilen
+      auto fit = [&](font::Font *f, std::string s, int max_w) {
+        if (width(f, s) <= max_w) return s;
+        while (!s.empty() && width(f, s + "...") > max_w) {
+          while (s.size() > 1 && (s.back() & 0xC0) == 0x80) s.pop_back();
+          s.pop_back();
         }
+        return s + "...";
+      };
+      auto icon = [&](int cx, int cy, const char *glyph, Color c) {
+        it.print(cx, cy, id(font_mdi_klein), c, TextAlign::CENTER, glyph);
+      };
+      auto fill_round = [&](int x, int y, int w, int h, int r, Color c) {
+        it.filled_rectangle(x + r, y, w - 2 * r, h, c);
+        it.filled_rectangle(x, y + r, w, h - 2 * r, c);
+        for (int cx : {x + r, x + w - 1 - r})
+          for (int cy : {y + r, y + h - 1 - r}) it.filled_circle(cx, cy, r, c);
+      };
+      auto frame_round = [&](int x, int y, int w, int h, int r, Color c) {
+        fill_round(x, y, w, h, r, c);
+        fill_round(x + 2, y + 2, w - 4, h - 4, r - 2, PAPER);
+      };
+      auto heading = [&](int y, bool up, const char *s) {
+        if (up) it.filled_triangle(L, y, L + 12, y, L + 6, y - 10, INK);
+        else    it.filled_triangle(L, y - 10, L + 12, y - 10, L + 6, y, INK);
+        text(L + 20, y, id(font_titel), s, INK);
+      };
+      auto place = [&](const std::string &s) -> std::string {
+        if (!known(s)) return "–";
+        if (s == "home") return "Zuhause";
+        if (s == "not_home") return "Unterwegs";
+        return s;  // Name einer Zone
+      };
+
+      // ===== Wetter =====
+      heading(72, true, "WETTER & REGEN");
+      // Stand der Daten: bleibt stehen, wenn Home Assistant nicht verbunden ist
+      text(R, 72, id(font_klein),
+           id(last_data_epoch) > 0
+               ? "Stand " + std::string(ESPTime::from_epoch_local(id(last_data_epoch)).strftime("%d.%m. %H:%M").c_str())
+               : std::string("Stand –"),
+           INK, TextAlign::BASELINE_RIGHT);
+      {
+        struct Weather { const char *state, *glyph, *label; bool wet, danger; };
+        static const Weather WEATHER[] = {
+          {"sunny",           "\U000F0599", "Sonnig",         false, false},
+          {"clear-night",     "\U000F0594", "Klare Nacht",    false, false},
+          {"partlycloudy",    "\U000F0595", "Teils bewölkt",  false, false},
+          {"cloudy",          "\U000F0590", "Bewölkt",        false, false},
+          {"fog",             "\U000F0591", "Nebel",          false, false},
+          {"hail",            "\U000F0592", "Hagel",          true, true},
+          {"rainy",           "\U000F0597", "Regen",          true, false},
+          {"pouring",         "\U000F0596", "Starkregen",     true, true},
+          {"snowy",           "\U000F0598", "Schnee",         false, false},
+          {"snowy-rainy",     "\U000F067F", "Schneeregen",    true, true},
+          {"lightning",       "\U000F0593", "Gewitter",       false, true},
+          {"lightning-rainy", "\U000F067E", "Gewitterregen",  true, true},
+          {"windy",           "\U000F059D", "Windig",         false, false},
+          {"windy-variant",   "\U000F059E", "Windig, wolkig", false, false},
+          {"exceptional",     "\U000F0F2F", "Unwetter",       false, true},
+        };
+        Weather now_w = {"", "\U000F0F2F", "–", false, false};  // Fallback
+        for (const auto &w : WEATHER)
+          if (id(weather_state).state == w.state) now_w = w;
+
+        auto deg = [&](sensor::Sensor *s) {
+          return has_num(s) ? std::to_string((int) lroundf(s->state)) + "°" : std::string("–");
+        };
+        std::string t = has_num(id(temp_now)) ? deg(id(temp_now)) + "C" : "--°C";
+        // rot: unter 3 Grad bzw. gefährliche Wetterlage
+        const bool cold = has_num(id(temp_now)) && lroundf(id(temp_now).state) < 3;  // angezeigter Wert
+        const Color sky = now_w.danger ? RED : INK;
+        text(46, 136, id(font_temperatur), t, cold ? RED : INK);
+        it.print(std::max(236, 46 + width(id(font_temperatur), t) + 36), 110, id(font_mdi_wetter), sky,
+                 TextAlign::CENTER_LEFT, now_w.glyph);
+        text(L, 164, id(font_text), "min " + deg(id(temp_min)) + " / max " + deg(id(temp_max)), INK);
+        // Bei Nässe der Regenschirm, sonst das Symbol der Wetterlage
+        icon(267, 157, now_w.wet ? "\U000F054A" : now_w.glyph, sky);
+        text(284, 164, id(font_text), now_w.label, INK);
       }
 
-      // ===== Niederschlagsdiagramm (adaptiv: 10 h stündlich / 2 h Radar) =====
+      // ===== Regenvorhersage =====
+      // sensor.regen_diagramm liefert bei Regen 24 Radarwerte im 5-Minuten-
+      // Raster, sonst 10 Stundenwerte. Vom Radar werden 60 Minuten gezeichnet.
+      frame_round(L, 176, 424, 160, 10, INK);
       {
-        std::string csv = id(rain_csv).state;
+        const std::string &csv = id(rain_csv).state;
+        const int interval = has_num(id(rain_interval)) ? (int) id(rain_interval).state : 60;
+        const bool radar = interval == 5;
+        const auto now = id(my_time).now();
+        // sensor.state ist float: der Unix-Zeitstempel ist nur auf etwa 2 min
+        // genau, deshalb auf das Raster runden.
+        const long step = interval * 60L;
+        const long start = has_num(id(rain_start_epoch)) ? lround(id(rain_start_epoch).state / (double) step) * step : 0;
+
         float vals[24];
         int n = 0;
-        size_t pos = 0;
-        while (n < 24 && pos <= csv.size()) {
-          size_t comma = csv.find(',', pos);
-          std::string tok = (comma == std::string::npos) ? csv.substr(pos) : csv.substr(pos, comma - pos);
-          if (!tok.empty()) vals[n++] = atof(tok.c_str());
-          if (comma == std::string::npos) break;
-          pos = comma + 1;
+        if (known(csv)) {
+          for (size_t pos = 0; n < 24 && pos < csv.size();) {
+            size_t end = csv.find(',', pos);
+            if (end == std::string::npos) end = csv.size();
+            vals[n++] = atof(csv.substr(pos, end - pos).c_str());
+            pos = end + 1;
+          }
+        }
+        // Bereits vergangene Werte überspringen, falls der Sensor nachhinkt
+        int first = 0;
+        if (start > 0 && now.is_valid())
+          while (first < n && start + (first + 1) * step <= (long) now.timestamp) first++;
+        const int count = std::min(n - first, radar ? 12 : 10);
+
+        const float WET = 0.1f;  // ab hier zählt ein Wert als Regen (mm/h)
+        int rain_at = -1;
+        for (int i = first; i < n && rain_at < 0; i++)
+          if (vals[i] >= WET) rain_at = i - first;
+
+        std::string msg;
+        if (count <= 0) msg = "Keine Regendaten";
+        else if (rain_at < 0) msg = "Kein Regen in Sicht";
+        else if (rain_at == 0) msg = "Regen jetzt";
+        else if (radar) msg = "Regen in " + std::to_string(rain_at * 5) + " Min";
+        else if (start > 0) msg = ESPTime::from_epoch_local(start + (first + rain_at) * step).strftime("Regen ab %H Uhr");
+        else msg = "Regen in " + std::to_string(rain_at) + " Std";
+
+        text(64, 200, id(font_titel), radar ? "REGENVORHERSAGE (NÄCHSTE 60 MIN)" : "REGENVORHERSAGE (NÄCHSTE 10 STD)", INK);
+        text(64, 228, id(font_regen), msg, INK);
+
+        const int x0 = 64, x1 = 456, base = 306, max_h = 56;
+        float peak = 0;
+        for (int i = 0; i < count; i++) peak = std::max(peak, vals[first + i]);
+        if (peak >= WET) {
+          char buf[24];
+          snprintf(buf, sizeof(buf), "max %.1f mm/h", peak);
+          for (char *p = buf; *p; p++) if (*p == '.') *p = ',';
+          text(x1, 228, id(font_klein), buf, INK, TextAlign::BASELINE_RIGHT);
+        }
+        // Volle Höhe = 2 mm/h, bei stärkerem Regen der höchste Wert
+        const float scale = std::max(2.0f, peak);
+        const int slot = radar ? 32 : 39;
+        for (int i = 0; i < count; i++) {
+          const float v = vals[first + i];
+          int h = lroundf(max_h * v / scale);
+          if (v > 0 && h < 2) h = 2;
+          it.filled_rectangle(x0 + i * slot, base - h, 24, h, INK);
+        }
+        it.filled_rectangle(x0, base, x1 - x0, 2, INK);
+
+        if (radar) {
+          text(x0, 326, id(font_klein), "Jetzt", INK);
+          text(172, 326, id(font_klein), "+15m", INK, TextAlign::BASELINE_CENTER);
+          text(268, 326, id(font_klein), "+30m", INK, TextAlign::BASELINE_CENTER);
+          text(364, 326, id(font_klein), "+45m", INK, TextAlign::BASELINE_CENTER);
+          text(x1, 326, id(font_klein), "+60m", INK, TextAlign::BASELINE_RIGHT);
+        } else if (start > 0) {
+          for (int i = 0; i < count; i += 2)
+            text(x0 + i * slot + 12, 326, id(font_klein),
+                 ESPTime::from_epoch_local(start + (first + i) * step).strftime("%H:%M"), INK, TextAlign::BASELINE_CENTER);
+        }
+      }
+      it.filled_rectangle(L, 348, R - L, 2, INK);
+
+      // ===== Hausstatus =====
+      heading(374, true, "HAUSSTATUS");
+      {
+        // sensor.paper_offen: "Haustüre,Garagentor" oder "alle zu ..."
+        const std::string &open = id(open_list).state;
+        int y = 403;
+        if (!known(open) || open.rfind("alle zu", 0) == 0) {
+          icon(60, y - 8, "\U000F081B", INK);
+          text(82, y, id(font_zeile),
+               fit(id(font_zeile), "Türen und Fenster: " + (known(open) ? open : std::string("–")), R - 82), INK);
+        } else {
+          std::vector<std::string> names;
+          for (size_t pos = 0; pos <= open.size();) {
+            size_t end = open.find(',', pos);
+            if (end == std::string::npos) end = open.size();
+            if (end > pos) names.push_back(open.substr(pos, end - pos));
+            pos = end + 1;
+          }
+          const size_t MAX_ROWS = 3;
+          for (size_t i = 0; i < names.size() && i < MAX_ROWS; i++) {
+            const std::string &n = names[i];
+            const bool window = n.find("enster") != std::string::npos;
+            const bool gate = n.find("Tor") != std::string::npos || n.find("tor") != std::string::npos;
+            icon(60, y - 8, window ? "\U000F11DC" : gate ? "\U000F06DA" : "\U000F081C", RED);
+            std::string more;
+            if (i == MAX_ROWS - 1 && names.size() > MAX_ROWS)
+              more = "  +" + std::to_string(names.size() - MAX_ROWS) + " weitere";
+            const std::string label = fit(id(font_zeile), n + ":", 220);
+            text(82, y, id(font_zeile), label, RED);
+            const int x = 82 + width(id(font_zeile), label) + 6;
+            text(x, y, id(font_zeile_fett), "AUF", RED);
+            text(x + width(id(font_zeile_fett), "AUF"), y, id(font_zeile), more, INK);
+            y += 31;
+          }
         }
 
-        int  interval = id(rain_interval).has_state() ? (int) id(rain_interval).state : 60;
-        long start_ep = id(rain_start_epoch).has_state() ? (long) id(rain_start_epoch).state : 0;
-
-        const int   base_y = 640, max_h = 160, x0 = 60, chart_w = 410;
-        const float vmax = (interval == 5) ? 2.0f : 5.0f;
-        const float warn = 2.0f;
-        int slot  = (n > 0) ? chart_w / n : chart_w;
-        int bar_w = (slot * 7) / 10;
-
-        auto y_for = [&](float v) -> int {
-          if (v > vmax) v = vmax;
-          return base_y - (int)(max_h * (v / vmax));
+        // Türschlösser: nicht verriegelt = gefüllt, fällt auf
+        auto lock = [&](int x, int w, const std::string &name, const std::string &state) {
+          const bool alert = known(state) && state != "locked" && state != "locking";
+          std::string s = "–";
+          if (state == "locked") s = "Zu";
+          else if (state == "locking") s = "Schließt";
+          else if (state == "unlocking") s = "Öffnet";
+          else if (state == "jammed") s = "Klemmt";
+          else if (known(state)) s = "Offen";  // unlocked, open, opening
+          if (alert) fill_round(x, 478, w, 34, 16, INK);
+          else frame_round(x, 478, w, 34, 16, INK);
+          const Color c = alert ? PAPER : INK;
+          icon(x + 25, 495, alert ? "\U000F0FC6" : "\U000F033E", c);
+          text(x + 42, 501, id(font_chip), fit(id(font_chip), name + " · " + s, w - 54), c);
         };
+        lock(48, 204, "${name_schloss_1}", id(lock1_state).state);
+        lock(260, 212, "${name_schloss_2}", id(lock2_state).state);
+      }
+      it.filled_rectangle(L, 524, R - L, 2, INK);
 
-        it.print(x0, base_y - max_h - 30, id(font_small), color_text, TextAlign::TOP_LEFT, "Regen mm/h");
+      // ===== Personen und Auto =====
+      heading(550, false, "PERSONEN & FAHRZEUG");
+      {
+        // zu Hause = gefüllt, sonst Rahmen
+        auto person = [&](int x, int y, int w, const std::string &name, const std::string &state) {
+          const bool home = state == "home";
+          if (home) fill_round(x, y, w, 36, 17, INK);
+          else frame_round(x, y, w, 36, 17, INK);
+          const Color c = home ? PAPER : INK;
+          icon(x + 27, y + 18, home ? "\U000F02DC" : "\U000F07D9", c);
+          const std::string rest = " · " + place(state);
+          const int free = w - 44 - 14;
+          const std::string s = fit(id(font_chip), name, std::max(60, free - width(id(font_chip), rest))) + rest;
+          text(x + 44, y + 24, id(font_chip), fit(id(font_chip), s, free), c);
+        };
+        auto name = [&](text_sensor::TextSensor *t, const char *fallback) {
+          return known(t->state) ? t->state : std::string(fallback);
+        };
+        person(48, 560, 204, name(id(person1_name), "Person 1"), id(person1_state).state);
+        person(260, 560, 212, name(id(person2_name), "Person 2"), id(person2_state).state);
+        person(48, 602, 204, name(id(person3_name), "Person 3"), id(person3_state).state);
+        person(260, 602, 212, name(id(person4_name), "Person 4"), id(person4_state).state);
+      }
+      it.filled_rectangle(L, 652, R - L, 1, INK);
+      {
+        icon(60, 682, "\U000F010B", INK);
+        text(82, 690, id(font_text), fit(id(font_text), "Auto: " + place(id(car_state).state), 164), INK);
 
-        // Skala: gestrichelt, Warnschwelle durchgezogen und fett
-        const float levels[] = {1.0f, 2.0f, 3.0f, 4.0f, 5.0f};
-        for (float lv : levels) {
-          if (lv > vmax) continue;
-          int y = y_for(lv);
-          if (lv == warn) {
-            for (int dy = -1; dy <= 1; dy++) it.line(x0, y + dy, x0 + chart_w, y + dy, color_text);
-            it.print(x0 + chart_w + 4, y, id(font_small), color_text, TextAlign::CENTER_LEFT, "!");
-          } else {
-            for (int x = x0; x < x0 + chart_w; x += 12) it.line(x, y, x + 6, y, color_text);
-          }
-          it.printf(x0 - 8, y, id(font_small), color_text, TextAlign::CENTER_RIGHT, "%.0f", lv);
-        }
+        // Akkusymbol mit Füllstand
+        const bool soc_ok = has_num(id(car_soc));
+        const int soc = soc_ok ? std::min(100, std::max(0, (int) lroundf(id(car_soc).state))) : 0;
+        const Color bat = soc_ok && soc < 20 ? RED : INK;
+        frame_round(257, 676, 21, 13, 3, bat);
+        it.filled_rectangle(278, 680, 2, 5, bat);
+        it.filled_rectangle(260, 679, 15 * soc / 100, 7, bat);
+        text(288, 690, id(font_text), soc_ok ? std::to_string(soc) + "% SoC" : "–", bat);
 
-        // Balken und Zeitbeschriftung
-        int label_every = (interval == 5) ? 6 : 1;
-        for (int i = 0; i < n; i++) {
-          int x  = x0 + i * slot;
-          int h  = base_y - y_for(vals[i]);
-          if (h < 2 && vals[i] > 0) h = 2;
-          it.filled_rectangle(x, base_y - h, bar_w, h, color_text);
-          if (vals[i] >= warn) it.rectangle(x - 1, base_y - h - 1, bar_w + 2, h + 2, color_text);
-
-          if (i % label_every == 0 && start_ep > 0) {
-            ESPTime t = ESPTime::from_epoch_local(start_ep + (long) i * interval * 60);
-            std::string lbl = t.strftime("%H:%M");
-            it.print(x + bar_w / 2, base_y + 4, id(font_small), color_text, TextAlign::TOP_CENTER, lbl.c_str());
-          }
-        }
-        it.line(x0, base_y, x0 + chart_w, base_y, color_text);
+        const std::string &cable = id(cable_state).state;
+        const std::string &charge = id(charging_state).state;
+        std::string s = "–";
+        if (cable == "on") s = charge == "on" || charge == "charging" ? "Angesteckt (lädt)" : "Angesteckt";
+        else if (cable == "off") s = "Nicht angesteckt";
+        icon(60, 716, cable == "off" ? "\U000F06A6" : "\U000F06A5", INK);
+        text(82, 724, id(font_text), "Ladekabel: " + s, INK);
       }

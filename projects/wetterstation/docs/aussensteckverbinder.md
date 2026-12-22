@@ -36,7 +36,7 @@ einen 6-poligen Stecker (zwei Pins frei), die Regenwippe einen 2-poligen.
 | 2 | Bodenfeuchte SMT50 | SP1312/S6-C (6-polig) | SP1310/P6 | J7 |
 | 3 | Regenwippe (Reed) | SP1312/S2-C (2-polig) | SP1310/P2 | J5 |
 | 4 | Sensorkopf SHT45 (I²C) | SP1312/S4-C (4-polig) | SP1310/P4 | J6 |
-| 5 | GNSS-Antenne | RF Solutions CBA-SMAMR-SMAF2IP (SMA, IP67, mit 20-cm-Kabel) | | Nav-Platine |
+| 5 | GNSS-Antenne | Delock 88418 (SMA-Einbaubuchse, 50-cm-Kabel mit U.FL/MHF-Stecker; 88419 = 20 cm) | | Nav-Platine |
 
 Bezug: Conrad, Voelkner und TME führen Weipu SP13 (Einzelteile ca. 3,50–5,50 €,
 z. B. [TME](https://www.tme.eu/dk/en/katalog/p,weipu_669/),
@@ -126,9 +126,8 @@ kann.
 | Phoenix Contact PROT-M8 (1682540), nur M8-Variante | dasselbe für M8 | [Phoenix](https://www.phoenixcontact.com/us/products/1682540) |
 | LAPP SKINDICHT VENT 51730200 (schwarz) bzw. 51730202 (lichtgrau) | Druckausgleichselement M12×1,5 mit Membran, IP66/67/69 | [Bürklin 32P2409](https://buerklin.com/en/p/lapp/accessories-for-enclosures/51730200/32P2409) |
 | Amphenol RF 132170-12-EE | SMA-Durchführung Buchse/Buchse, Schott, IP68 | [Digi-Key](https://www.digikey.fr/en/products/detail/amphenol-rf/132170-12-EE/16710728) |
-| SMA-Kabel Stecker/Stecker, RG316, ca. 20 cm | innen von der Durchführung zur SMA-Buchse der Nav-Platine | beliebiger Hersteller |
-| RF Solutions CBA-SMAMR-SMAF2IP | statt der beiden Zeilen darüber: Kabel 200 mm RG316, SMA-Einbaubuchse IP67 auf der einen, SMA-Winkelstecker auf der anderen Seite | [RS 203-4671](https://de.rs-online.com/web/p/koaxialkabel/2034671) |
-| Delock 12110 | gleichwertig, bei Reichelt: SMA-Einbaubuchse spritzwassergeschützt, SMA-Winkelstecker, RG-58, 30 cm | [Delock](https://www.delock.com/produkt/12110/merkmale.html) |
+| Kabel SMA-Stecker auf U.FL (MHF), ca. 20 cm | innen von der Durchführung zur U.FL-Buchse der Nav-Platine | beliebiger Hersteller |
+| Delock 88418 | statt der beiden Zeilen darüber: Antennenkabel SMA-Einbaubuchse (normal, nicht RP-SMA) auf U.FL/MHF-Stecker, 50 cm (88419: 20 cm), Kabel 1,13 mm, Gewinde 10 mm; ob spritzwassergeschützt, ist nicht angegeben (Dichtung/Klebeband am Gehäuse) | [Alternate](https://www.alternate.de/DeLOCK/Antennenkabel-SMA-Buchse-zum-Einbau-MHF-U-FL-LP-068-komp-Stecker/html/product/1515203) |
 | Molex 146153-0100 | WLAN-Klebeantenne 2,4/5 GHz mit U.FL, 100 mm Kabel (siehe unten) | [Molex](https://www.molex.com/en-us/products/part-detail/1461530100) |
 
 ## Pinbelegung M12/M8 und Micro-Fit innen
@@ -194,28 +193,31 @@ Alles 1:1, wie bisher zwischen J6 und Sensorkopf.
 ### 5 GNSS-Antenne und Nav-Platine
 
 Die Nav-Platine (ZED-F9P, [`../../minimo/docs/navplatine.md`](../../minimo/docs/navplatine.md))
-sitzt in ihrem eigenen Hutschienengehäuse (CNMB/2) mit im Verteiler neben
-der Hauptplatine.
+sitzt mit im Verteiler neben der Hauptplatine. Seit 21.12.2026 hat sie den
+Umriss der Service-Platine des Mähers (74 × 38,5 mm, zwei M3-Bohrungen) und
+passt nicht mehr ins CNMB/2; das Gehäuse ist offen (z. B. CNMB/3 oder auf
+Abstandsbolzen).
 
-- **Antenne:** Einfachste Lösung ist das fertige Kabel RF Solutions
-  CBA-SMAMR-SMAF2IP (SMA-Einbaubuchse IP67, 200 mm RG316, SMA-Winkelstecker
-  auf die SMA-Kantenbuchse der Nav-Platine). Alternativ SMA-Durchführung
-  132170-12-EE und ein kurzes SMA-Kabel Stecker/Stecker. Außen das Antennenkabel
-  mit SMA-Stecker (z. B. u-blox ANN-MB-00) direkt auf die Durchführung. Die
+- **Antenne:** Die Nav-Platine hat eine U.FL-Buchse. Innen ein Kabel U.FL auf
+  SMA-Einbaubuchse (IP67) in der Gehäusewand, oder ein kurzes U.FL-auf-SMA-Kabel
+  an die SMA-Durchführung 132170-12-EE. Außen das Antennenkabel mit
+  SMA-Stecker (z. B. u-blox ANN-MB-00) direkt auf die Durchführung. Die
   3,3-V-Fernspeisung der aktiven Antenne geht durch die Durchführung. Die
   Steckverbindung außen mit Selbstverschweißband umwickeln.
 - **Nav-Platine ↔ Hauptplatine** (innen, nicht wasserdicht nötig):
-  4-adriges Kabel von J9 der Hauptplatine (2×3, Gehäuse 43025-0600) zu J1
-  der Nav-Platine (2×2, Gehäuse 43025-0400), Crimpkontakte 43030. J9 ist
-  2×3, damit dort kein 2×2-Kabel eines 3,3-V-Sensors an die 5 V kommt.
+  Kabel 1:1 von J9 der Hauptplatine zu J1 der Nav-Platine, beide 2×3
+  (Gehäuse 43025-0600 an beiden Enden), Crimpkontakte 43030. J9 ist 2×3,
+  damit dort kein 2×2-Kabel eines 3,3-V-Sensors an die 5 V kommt. Pin 3
+  (Hall-Schalter der Haube, nur im Mäher genutzt) bleibt an J9 frei.
 
-| Signal | J9 Hauptplatine (2×3) | J1 Nav-Platine (2×2) |
+| Signal | J9 Hauptplatine | J1 Nav-Platine |
 |---|---|---|
 | +5 V (PTC 200 mA) | 1 | 1 |
 | TX ESP32 → RXD UART1 | 2 | 2 |
-| GND | 4 | 3 |
-| RX ESP32 ← TXD UART1 | 5 | 4 |
-| frei | 3, 6 | – |
+| frei (Nav: Hall-Schalter Haube) | 3 | 3 |
+| GND | 4 | 4 |
+| RX ESP32 ← TXD UART1 | 5 | 5 |
+| frei | 6 | 6 |
 
 ### WLAN-Antenne (ESP32-WROOM-32UE)
 
