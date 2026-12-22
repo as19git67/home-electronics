@@ -38,7 +38,7 @@ Direkt in `paper-1.yaml` stehen `weather.home` (Zustand und Temperatur),
 
 Wetter-Entities haben seit Home Assistant 2024.4 kein `forecast`-Attribut mehr,
 Tiefst- und Höchstwert kommen deshalb aus `weather.get_forecasts`. Bei den
-Lichtern, Türen und Fenstern trägst du die eigenen Entities mit ihrer
+Türen und Fenstern trägst du die eigenen Entities mit ihrer
 Beschriftung ein.
 
 `sensor.paper_offen` listet alles, was offen ist. Die Anzeige zeigt davon die
@@ -71,19 +71,6 @@ template:
         state: "{{ vorhersage['weather.home'].forecast[0].temperature }}"
 
   - sensor:
-      - name: "Paper Lichter"
-        unique_id: paper_lichter
-        state: >
-          {% set lampen = {
-            'light.flur': 'Flur',
-            'light.kueche': 'Küche',
-          } %}
-          {% set ns = namespace(an=[]) %}
-          {% for id, name in lampen.items() if is_state(id, 'on') %}
-            {% set ns.an = ns.an + [name] %}
-          {% endfor %}
-          {{ ns.an | count ~ ' an (' ~ ns.an | join(', ') ~ ')' if ns.an else 'alle aus' }}
-
       - name: "Paper offen"
         unique_id: paper_offen
         state: >
@@ -106,7 +93,7 @@ template:
           {% else %}alle zu{% endif %}
 ```
 
-Daraus entstehen `sensor.paper_temperatur_min`, `sensor.paper_temperatur_max`,
-`sensor.paper_lichter` und `sensor.paper_offen`. Der Regen-Sensor ist in
+Daraus entstehen `sensor.paper_temperatur_min`, `sensor.paper_temperatur_max`
+und `sensor.paper_offen`. Der Regen-Sensor ist in
 [`home-assistant-regen-diagramm.md`](home-assistant-regen-diagramm.md)
 beschrieben.

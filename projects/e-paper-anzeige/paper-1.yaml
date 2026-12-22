@@ -129,8 +129,6 @@ font:
       - "\U000F081B"  # door-closed
       - "\U000F06DA"  # garage-open
       - "\U000F11DC"  # window-open-variant
-      - "\U000F0335"  # lightbulb
-      - "\U000F0336"  # lightbulb-outline
       - "\U000F033E"  # lock
       - "\U000F0FC6"  # lock-open-variant
       - "\U000F02DC"  # home
@@ -160,10 +158,6 @@ text_sensor:
   - platform: homeassistant
     id: open_list
     entity_id: sensor.paper_offen
-    internal: true
-  - platform: homeassistant
-    id: lights_text
-    entity_id: sensor.paper_lichter
     internal: true
   - platform: homeassistant
     id: lock1_state
@@ -252,8 +246,8 @@ interval:
     then:
       - lambda: |-
           std::string c;
-          for (auto *t : {id(weather_state), id(rain_csv), id(open_list), id(lights_text),
-                          id(lock1_state), id(lock2_state), id(person1_state), id(person1_name), id(person2_state),
+          for (auto *t : {id(weather_state), id(rain_csv), id(open_list), id(lock1_state), id(lock2_state),
+                          id(person1_state), id(person1_name), id(person2_state),
                           id(person2_name), id(car_state), id(cable_state), id(charging_state)})
             c += t->state + "|";
           for (auto *s : {id(temp_now), id(temp_min), id(temp_max), id(rain_interval), id(car_soc)})
@@ -471,7 +465,6 @@ display:
           icon(40, y - 8, "\U000F081B", INK);
           text(62, y, id(font_zeile),
                fit(id(font_zeile), "Türen und Fenster: " + (known(open) ? open : std::string("–")), R - 62), INK);
-          y += 33;
         } else {
           std::vector<std::string> names;
           for (size_t pos = 0; pos <= open.size();) {
@@ -497,10 +490,6 @@ display:
             y += 33;
           }
         }
-
-        const std::string lights = known(id(lights_text).state) ? id(lights_text).state : "–";
-        icon(40, y - 8, lights == "alle aus" ? "\U000F0336" : "\U000F0335", INK);
-        text(62, y, id(font_zeile), fit(id(font_zeile), "Lichter: " + lights, R - 62), INK);
 
         // Türschlösser: nicht verriegelt = gefüllt, fällt auf
         auto lock = [&](int x, int w, const std::string &name, const std::string &state) {
