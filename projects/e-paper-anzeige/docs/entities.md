@@ -31,15 +31,14 @@ entity_auto_laedt: binary_sensor.auto_laedt       # on oder charging = lädt
 | `entity_auto_kabel`, `entity_auto_laedt` | Ladekabel: Angesteckt (lädt) / Angesteckt / Nicht angesteckt |
 
 Direkt in `paper-1.yaml` stehen `weather.home` (Zustand und Temperatur),
-`sensor.regen_diagramm` und die Namen der Schlösser (`name_schloss_1`,
+`sensor.wetter_temp_min` und `sensor.weather_today_max_temp` (Tiefst- und
+Höchstwert von heute), `sensor.regen_diagramm` und die Namen der Schlösser (`name_schloss_1`,
 `name_schloss_2` unter `substitutions`).
 
-## 2. Template-Sensoren in Home Assistant anlegen
+## 2. Template-Sensor in Home Assistant anlegen
 
-Wetter-Entities haben seit Home Assistant 2024.4 kein `forecast`-Attribut mehr,
-Tiefst- und Höchstwert kommen deshalb aus `weather.get_forecasts`. Bei den
-Türen und Fenstern trägst du die eigenen Entities mit ihrer
-Beschriftung ein.
+Unter `kontakte` trägst du die eigenen Türen und Fenster mit ihrer Beschriftung
+ein.
 
 `sensor.paper_offen` listet alles, was offen ist. Die Anzeige zeigt davon die
 ersten drei in der Reihenfolge der Liste, Wichtiges gehört also nach oben. Als
@@ -48,28 +47,6 @@ gemeldete Zustand als offen. Beschriftungen dürfen kein Komma enthalten.
 
 ```yaml
 template:
-  - trigger:
-      - trigger: time_pattern
-        minutes: "/30"
-      - trigger: homeassistant
-        event: start
-    action:
-      - action: weather.get_forecasts
-        target:
-          entity_id: weather.home
-        data:
-          type: daily
-        response_variable: vorhersage
-    sensor:
-      - name: "Paper Temperatur min"
-        unique_id: paper_temperatur_min
-        unit_of_measurement: "°C"
-        state: "{{ vorhersage['weather.home'].forecast[0].templow }}"
-      - name: "Paper Temperatur max"
-        unique_id: paper_temperatur_max
-        unit_of_measurement: "°C"
-        state: "{{ vorhersage['weather.home'].forecast[0].temperature }}"
-
   - sensor:
       - name: "Paper offen"
         unique_id: paper_offen
@@ -93,7 +70,6 @@ template:
           {% else %}alle zu{% endif %}
 ```
 
-Daraus entstehen `sensor.paper_temperatur_min`, `sensor.paper_temperatur_max`
-und `sensor.paper_offen`. Der Regen-Sensor ist in
+Der Regen-Sensor ist in
 [`home-assistant-regen-diagramm.md`](home-assistant-regen-diagramm.md)
 beschrieben.

@@ -207,11 +207,11 @@ sensor:
     internal: true
   - platform: homeassistant
     id: temp_min
-    entity_id: sensor.paper_temperatur_min
+    entity_id: sensor.wetter_temp_min
     internal: true
   - platform: homeassistant
     id: temp_max
-    entity_id: sensor.paper_temperatur_max
+    entity_id: sensor.weather_today_max_temp
     internal: true
   - platform: homeassistant
     id: rain_interval
