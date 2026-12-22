@@ -27,6 +27,11 @@ esphome:
 
 esp32:
   board: esp32dev
+  # waveshare_epaper überträgt das Bild Byte für Byte (96 000 SPI-Transfers) und
+  # meldet sich dabei nicht beim Watchdog. Mit den voreingestellten 5 s startet
+  # das Gerät mitten in der Übertragung neu.
+  cpu_frequency: 240MHZ
+  watchdog_timeout: 30s
   framework:
     type: esp-idf
     advanced:
