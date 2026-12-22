@@ -9,8 +9,9 @@ Regen, zeigt das Diagramm die nächsten 60 Minuten, sonst die nächsten
 
 - Waveshare ESP32 E-Paper-Treiberboard (ESP32, Folienstecker 24-polig)
 - Waveshare 7,5" E-Paper 800 × 480, Dreifarb (ESPHome-Modell `7.50in-bv3`),
-  hochkant (Rotation 90°). Aufdruck `075RW-Z08`, Controller UC8179. Das Modell
-  `7.50in-bv3` steuert nur Schwarz und Weiß an
+  hochkant (Rotation 90°). Aufdruck `075RW-Z08`, Controller UC8179. Angesteuert
+  mit `epaper_spi`, Modell `waveshare-7.5in-bv2-bwr`, gezeichnet wird nur
+  Schwarz und Weiß
 - Versorgung über USB
 
 ## Dateien
@@ -55,6 +56,5 @@ ganzen Zeichensatz stürzte das Gerät beim Start ab.
   Assistant erzwingt einen Refresh.
 - Erscheint das Bild weiß auf schwarz, `invertiert` auf `"true"` stellen (oder
   umgekehrt).
-- Die Komponente `waveshare_epaper` entfällt mit ESPHome 2027.5. Der Nachfolger
-  `epaper_spi` hat für dieses Panel das Modell `waveshare-7.5in-bv2-bwr` (mit
-  Rot). An diesem Gerät ist es noch nicht ausprobiert.
+- Die ältere Komponente `waveshare_epaper` mit `7.50in-bv3` lieferte am Gerät
+  nur ein verwaschenes Bild.

@@ -27,9 +27,6 @@ esphome:
 
 esp32:
   board: esp32dev
-  # waveshare_epaper überträgt das Bild Byte für Byte (96 000 SPI-Transfers) und
-  # meldet sich dabei nicht beim Watchdog. Mit den voreingestellten 5 s startet
-  # das Gerät mitten in der Übertragung neu.
   cpu_frequency: 240MHZ
   watchdog_timeout: 30s
   framework:
@@ -279,11 +276,12 @@ spi:
   mosi_pin: GPIO14
 
 display:
-  - platform: waveshare_epaper
+  - platform: epaper_spi
     id: epaper
-    # Panel 075RW-Z08 (800 x 480, UC8179). Dieses Modell steuert das
-    # Dreifarb-Panel nur schwarz/weiß an, das refresht schneller als mit Rot.
-    model: 7.50in-bv3
+    # Panel 075RW-Z08 (800 x 480, Dreifarb, UC8179). Volle Wellenform aus dem
+    # Panel: scharfes Bild, ein Refresh dauert rund 15 bis 20 s. Gezeichnet wird
+    # nur schwarz und weiss.
+    model: waveshare-7.5in-bv2-bwr
     rotation: 90
     update_interval: never
     cs_pin: GPIO15
@@ -293,8 +291,9 @@ display:
       inverted: true
     reset_pin: GPIO26
     lambda: |-
-      const Color INK = ${invertiert} ? COLOR_OFF : COLOR_ON;
-      const Color PAPER = ${invertiert} ? COLOR_ON : COLOR_OFF;
+      // epaper_spi: COLOR_ON ist weiss, COLOR_OFF ist schwarz
+      const Color INK = ${invertiert} ? COLOR_ON : COLOR_OFF;
+      const Color PAPER = ${invertiert} ? COLOR_OFF : COLOR_ON;
       // Das Passepartout verdeckt 56 px oben und unten sowie 40 px links (mit
       // testbild.yaml abgelesen). Sichtbar: x 40..479, y 56..743.
       const int L = 48, R = 472;  // linker und rechter Rand

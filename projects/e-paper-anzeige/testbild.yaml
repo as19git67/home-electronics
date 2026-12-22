@@ -13,9 +13,6 @@ esphome:
 
 esp32:
   board: esp32dev
-  # waveshare_epaper überträgt das Bild Byte für Byte (96 000 SPI-Transfers) und
-  # meldet sich dabei nicht beim Watchdog. Mit den voreingestellten 5 s startet
-  # das Gerät mitten in der Übertragung neu.
   cpu_frequency: 240MHZ
   watchdog_timeout: 30s
   framework:
@@ -57,9 +54,9 @@ spi:
   mosi_pin: GPIO14
 
 display:
-  - platform: waveshare_epaper
+  - platform: epaper_spi
     id: epaper
-    model: 7.50in-bv3
+    model: waveshare-7.5in-bv2-bwr
     rotation: 90
     update_interval: never
     cs_pin: GPIO15
@@ -71,19 +68,20 @@ display:
     lambda: |-
       // Jeder Strich liegt genau "d" Pixel vom Rand entfernt.
       const int W = 480, H = 800;
+      it.fill(COLOR_ON);  // epaper_spi: COLOR_ON ist weiss
       for (int i = 0; i <= 15; i++) {
         const int d = i * 4;
         const int x = 75 + i * 22;   // Skalen oben und unten
         const int y = 235 + i * 22;  // Skalen links und rechts
-        it.filled_rectangle(x, d, 18, 2, COLOR_ON);                // oben
-        it.printf(x + 9, 70, id(f_zahl), COLOR_ON, TextAlign::TOP_CENTER, "%d", d);
-        it.filled_rectangle(x, H - 2 - d, 18, 2, COLOR_ON);        // unten
-        it.printf(x + 9, H - 70, id(f_zahl), COLOR_ON, TextAlign::BOTTOM_CENTER, "%d", d);
-        it.filled_rectangle(d, y, 2, 18, COLOR_ON);                // links
-        it.printf(72, y + 9, id(f_zahl), COLOR_ON, TextAlign::CENTER_LEFT, "%d", d);
-        it.filled_rectangle(W - 2 - d, y, 2, 18, COLOR_ON);        // rechts
-        it.printf(W - 72, y + 9, id(f_zahl), COLOR_ON, TextAlign::CENTER_RIGHT, "%d", d);
+        it.filled_rectangle(x, d, 18, 2, COLOR_OFF);                // oben
+        it.printf(x + 9, 70, id(f_zahl), COLOR_OFF, TextAlign::TOP_CENTER, "%d", d);
+        it.filled_rectangle(x, H - 2 - d, 18, 2, COLOR_OFF);        // unten
+        it.printf(x + 9, H - 70, id(f_zahl), COLOR_OFF, TextAlign::BOTTOM_CENTER, "%d", d);
+        it.filled_rectangle(d, y, 2, 18, COLOR_OFF);                // links
+        it.printf(72, y + 9, id(f_zahl), COLOR_OFF, TextAlign::CENTER_LEFT, "%d", d);
+        it.filled_rectangle(W - 2 - d, y, 2, 18, COLOR_OFF);        // rechts
+        it.printf(W - 72, y + 9, id(f_zahl), COLOR_OFF, TextAlign::CENTER_RIGHT, "%d", d);
       }
       const char *lines[] = {"OBEN", "", "Pro Seite die kleinste Zahl", "notieren, deren Strich", "ganz zu sehen ist."};
       for (int i = 0; i < 5; i++)
-        it.print(W / 2, 330 + i * 30, id(f_text), COLOR_ON, TextAlign::TOP_CENTER, lines[i]);
+        it.print(W / 2, 330 + i * 30, id(f_text), COLOR_OFF, TextAlign::TOP_CENTER, lines[i]);
