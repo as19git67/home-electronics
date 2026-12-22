@@ -166,42 +166,42 @@ text_sensor:
     internal: true
   - platform: homeassistant
     id: lock1_state
-    entity_id: !secret entity_schloss_1
+    entity_id: !secret paper_1__entity_schloss_1
     internal: true
   - platform: homeassistant
     id: lock2_state
-    entity_id: !secret entity_schloss_2
+    entity_id: !secret paper_1__entity_schloss_2
     internal: true
   # Personen (Name kommt aus Home Assistant) und Auto
   - platform: homeassistant
     id: person1_state
-    entity_id: !secret entity_person_1
+    entity_id: !secret paper_1__entity_person_1
     internal: true
   - platform: homeassistant
     id: person1_name
-    entity_id: !secret entity_person_1
+    entity_id: !secret paper_1__entity_person_1
     attribute: friendly_name
     internal: true
   - platform: homeassistant
     id: person2_state
-    entity_id: !secret entity_person_2
+    entity_id: !secret paper_1__entity_person_2
     internal: true
   - platform: homeassistant
     id: person2_name
-    entity_id: !secret entity_person_2
+    entity_id: !secret paper_1__entity_person_2
     attribute: friendly_name
     internal: true
   - platform: homeassistant
     id: car_state
-    entity_id: !secret entity_auto_ort
+    entity_id: !secret paper_1__entity_auto_ort
     internal: true
   - platform: homeassistant
     id: cable_state
-    entity_id: !secret entity_auto_kabel
+    entity_id: !secret paper_1__entity_auto_kabel
     internal: true
   - platform: homeassistant
     id: charging_state
-    entity_id: !secret entity_auto_laedt
+    entity_id: !secret paper_1__entity_auto_laedt
     internal: true
 
 sensor:
@@ -230,7 +230,7 @@ sensor:
     internal: true
   - platform: homeassistant
     id: car_soc
-    entity_id: !secret entity_auto_soc
+    entity_id: !secret paper_1__entity_auto_soc
     internal: true
 
 # --- Neu zeichnen nur bei geändertem Inhalt ---

@@ -12,23 +12,23 @@ Alle Werte rechts sind Platzhalter. Eine falsche oder fehlende Entity stört
 nicht: Die Anzeige zeigt an der Stelle „–“.
 
 ```yaml
-entity_schloss_1: lock.tuer_1
-entity_schloss_2: lock.tuer_2
-entity_person_1: person.person_1
-entity_person_2: person.person_2
-entity_auto_ort: device_tracker.auto          # home/not_home oder Name einer Zone
-entity_auto_soc: sensor.auto_akkustand        # Zahl in Prozent
-entity_auto_kabel: binary_sensor.auto_ladekabel   # on = angesteckt
-entity_auto_laedt: binary_sensor.auto_laedt       # on oder charging = lädt
+paper_1__entity_schloss_1: lock.tuer_1
+paper_1__entity_schloss_2: lock.tuer_2
+paper_1__entity_person_1: person.person_1
+paper_1__entity_person_2: person.person_2
+paper_1__entity_auto_ort: device_tracker.auto          # home/not_home oder Name einer Zone
+paper_1__entity_auto_soc: sensor.auto_akkustand        # Zahl in Prozent
+paper_1__entity_auto_kabel: binary_sensor.auto_ladekabel   # on = angesteckt
+paper_1__entity_auto_laedt: binary_sensor.auto_laedt       # on oder charging = lädt
 ```
 
 | Schlüssel | Anzeige |
 |---|---|
-| `entity_schloss_1`, `entity_schloss_2` | Name · Zu / Offen / Klemmt; nicht verriegelt erscheint schwarz gefüllt |
-| `entity_person_1`, `entity_person_2` | Name · Zuhause / Unterwegs / Zone |
-| `entity_auto_ort` | Auto: Zuhause / Unterwegs / Zone |
-| `entity_auto_soc` | Ladestand mit Akkusymbol |
-| `entity_auto_kabel`, `entity_auto_laedt` | Ladekabel: Angesteckt (lädt) / Angesteckt / Nicht angesteckt |
+| `paper_1__entity_schloss_1`, `paper_1__entity_schloss_2` | Name · Zu / Offen / Klemmt; nicht verriegelt erscheint schwarz gefüllt |
+| `paper_1__entity_person_1`, `paper_1__entity_person_2` | Name · Zuhause / Unterwegs / Zone |
+| `paper_1__entity_auto_ort` | Auto: Zuhause / Unterwegs / Zone |
+| `paper_1__entity_auto_soc` | Ladestand mit Akkusymbol |
+| `paper_1__entity_auto_kabel`, `paper_1__entity_auto_laedt` | Ladekabel: Angesteckt (lädt) / Angesteckt / Nicht angesteckt |
 
 Direkt in `paper-1.yaml` stehen `weather.home` (Zustand und Temperatur),
 `sensor.wetter_temp_min` und `sensor.weather_today_max_temp` (Tiefst- und
