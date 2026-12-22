@@ -260,6 +260,10 @@ globals:
   - id: last_draw_ms
     type: uint32_t
     initial_value: "0"
+  # letzter Zeitpunkt mit Verbindung zu Home Assistant (Unix-Zeit)
+  - id: last_data_epoch
+    type: uint32_t
+    initial_value: "0"
 
 interval:
   - interval: 10s
@@ -276,6 +280,9 @@ interval:
           // Regenbalken rücken im Raster des Sensors nach links (5 min oder 1 h)
           auto now = id(my_time).now();
           if (now.is_valid()) c += std::to_string(now.timestamp / (id(rain_interval).state == 5 ? 300 : 3600));
+
+          // zählt nicht zum Inhalt, sonst würde ständig neu gezeichnet
+          if (now.is_valid() && api::global_api_server->is_connected()) id(last_data_epoch) = now.timestamp;
 
           const bool stable = c == id(seen_content);
           id(seen_content) = c;
@@ -365,6 +372,12 @@ display:
 
       // ===== Wetter =====
       heading(72, true, "WETTER & REGEN");
+      // Stand der Daten: bleibt stehen, wenn Home Assistant nicht verbunden ist
+      text(R, 72, id(font_klein),
+           id(last_data_epoch) > 0
+               ? "Stand " + std::string(ESPTime::from_epoch_local(id(last_data_epoch)).strftime("%d.%m. %H:%M").c_str())
+               : std::string("Stand –"),
+           INK, TextAlign::BASELINE_RIGHT);
       {
         struct Weather { const char *state, *glyph, *label; bool wet; };
         static const Weather WEATHER[] = {

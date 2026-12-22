@@ -58,3 +58,6 @@ ganzen Zeichensatz stürzte das Gerät beim Start ab.
   umgekehrt).
 - Die ältere Komponente `waveshare_epaper` mit `7.50in-bv3` lieferte am Gerät
   nur ein verwaschenes Bild.
+- Oben rechts steht „Stand“ mit Datum und Uhrzeit: der Zeitpunkt, zu dem beim
+  letzten Zeichnen zuletzt eine Verbindung zu Home Assistant bestand. Im Betrieb
+  wird mindestens stündlich neu gezeichnet.
