@@ -189,6 +189,24 @@ text_sensor:
     attribute: friendly_name
     internal: true
   - platform: homeassistant
+    id: person3_state
+    entity_id: !secret paper_1__entity_person_3
+    internal: true
+  - platform: homeassistant
+    id: person3_name
+    entity_id: !secret paper_1__entity_person_3
+    attribute: friendly_name
+    internal: true
+  - platform: homeassistant
+    id: person4_state
+    entity_id: !secret paper_1__entity_person_4
+    internal: true
+  - platform: homeassistant
+    id: person4_name
+    entity_id: !secret paper_1__entity_person_4
+    attribute: friendly_name
+    internal: true
+  - platform: homeassistant
     id: car_state
     entity_id: !secret paper_1__entity_auto_ort
     internal: true
@@ -250,7 +268,8 @@ interval:
           std::string c;
           for (auto *t : {id(weather_state), id(rain_csv), id(open_list), id(lock1_state), id(lock2_state),
                           id(person1_state), id(person1_name), id(person2_state),
-                          id(person2_name), id(car_state), id(cable_state), id(charging_state)})
+                          id(person2_name), id(person3_state), id(person3_name),
+                          id(person4_state), id(person4_name), id(car_state), id(cable_state), id(charging_state)})
             c += t->state + "|";
           for (auto *s : {id(temp_now), id(temp_min), id(temp_max), id(rain_interval), id(car_soc)})
             c += (s->has_state() && !std::isnan(s->state) ? std::to_string((int) lroundf(s->state)) : "-") + "|";
@@ -376,15 +395,15 @@ display:
         text(46, 136, id(font_temperatur), t, INK);
         it.print(std::max(216, 46 + width(id(font_temperatur), t) + 16), 110, id(font_mdi_wetter), INK,
                  TextAlign::CENTER_LEFT, now_w.glyph);
-        text(L, 167, id(font_text), "min " + deg(id(temp_min)) + " / max " + deg(id(temp_max)), INK);
-        if (now_w.wet) icon(267, 160, "\U000F054A", INK);
-        text(now_w.wet ? 284 : 256, 167, id(font_text), now_w.label, INK);
+        text(L, 164, id(font_text), "min " + deg(id(temp_min)) + " / max " + deg(id(temp_max)), INK);
+        if (now_w.wet) icon(267, 157, "\U000F054A", INK);
+        text(now_w.wet ? 284 : 256, 164, id(font_text), now_w.label, INK);
       }
 
       // ===== Regenvorhersage =====
       // sensor.regen_diagramm liefert bei Regen 24 Radarwerte im 5-Minuten-
       // Raster, sonst 10 Stundenwerte. Vom Radar werden 60 Minuten gezeichnet.
-      frame_round(L, 182, 424, 172, 10);
+      frame_round(L, 176, 424, 160, 10);
       {
         const std::string &csv = id(rain_csv).state;
         const int interval = has_num(id(rain_interval)) ? (int) id(rain_interval).state : 60;
@@ -424,17 +443,17 @@ display:
         else if (start > 0) msg = ESPTime::from_epoch_local(start + (first + rain_at) * step).strftime("Regen ab %H Uhr");
         else msg = "Regen in " + std::to_string(rain_at) + " Std";
 
-        text(64, 207, id(font_titel), radar ? "REGENVORHERSAGE (NÄCHSTE 60 MIN)" : "REGENVORHERSAGE (NÄCHSTE 10 STD)", INK);
-        text(64, 236, id(font_regen), msg, INK);
+        text(64, 200, id(font_titel), radar ? "REGENVORHERSAGE (NÄCHSTE 60 MIN)" : "REGENVORHERSAGE (NÄCHSTE 10 STD)", INK);
+        text(64, 228, id(font_regen), msg, INK);
 
-        const int x0 = 64, x1 = 456, base = 324, max_h = 64;
+        const int x0 = 64, x1 = 456, base = 306, max_h = 56;
         float peak = 0;
         for (int i = 0; i < count; i++) peak = std::max(peak, vals[first + i]);
         if (peak >= WET) {
           char buf[24];
           snprintf(buf, sizeof(buf), "max %.1f mm/h", peak);
           for (char *p = buf; *p; p++) if (*p == '.') *p = ',';
-          text(x1, 236, id(font_klein), buf, INK, TextAlign::BASELINE_RIGHT);
+          text(x1, 228, id(font_klein), buf, INK, TextAlign::BASELINE_RIGHT);
         }
         // Volle Höhe = 2 mm/h, bei stärkerem Regen der höchste Wert
         const float scale = std::max(2.0f, peak);
@@ -448,25 +467,25 @@ display:
         it.filled_rectangle(x0, base, x1 - x0, 2, INK);
 
         if (radar) {
-          text(x0, 344, id(font_klein), "Jetzt", INK);
-          text(172, 344, id(font_klein), "+15m", INK, TextAlign::BASELINE_CENTER);
-          text(268, 344, id(font_klein), "+30m", INK, TextAlign::BASELINE_CENTER);
-          text(364, 344, id(font_klein), "+45m", INK, TextAlign::BASELINE_CENTER);
-          text(x1, 344, id(font_klein), "+60m", INK, TextAlign::BASELINE_RIGHT);
+          text(x0, 326, id(font_klein), "Jetzt", INK);
+          text(172, 326, id(font_klein), "+15m", INK, TextAlign::BASELINE_CENTER);
+          text(268, 326, id(font_klein), "+30m", INK, TextAlign::BASELINE_CENTER);
+          text(364, 326, id(font_klein), "+45m", INK, TextAlign::BASELINE_CENTER);
+          text(x1, 326, id(font_klein), "+60m", INK, TextAlign::BASELINE_RIGHT);
         } else if (start > 0) {
           for (int i = 0; i < count; i += 2)
-            text(x0 + i * slot + 12, 344, id(font_klein),
+            text(x0 + i * slot + 12, 326, id(font_klein),
                  ESPTime::from_epoch_local(start + (first + i) * step).strftime("%H:%M"), INK, TextAlign::BASELINE_CENTER);
         }
       }
-      it.filled_rectangle(L, 368, R - L, 2, INK);
+      it.filled_rectangle(L, 348, R - L, 2, INK);
 
       // ===== Hausstatus =====
-      heading(396, true, "HAUSSTATUS");
+      heading(374, true, "HAUSSTATUS");
       {
         // sensor.paper_offen: "Haustüre,Garagentor" oder "alle zu ..."
         const std::string &open = id(open_list).state;
-        int y = 427;
+        int y = 403;
         if (!known(open) || open.rfind("alle zu", 0) == 0) {
           icon(60, y - 8, "\U000F081B", INK);
           text(82, y, id(font_zeile),
@@ -493,7 +512,7 @@ display:
             const int x = 82 + width(id(font_zeile), label) + 6;
             text(x, y, id(font_zeile_fett), "AUF", INK);
             text(x + width(id(font_zeile_fett), "AUF"), y, id(font_zeile), more, INK);
-            y += 32;
+            y += 31;
           }
         }
 
@@ -506,53 +525,58 @@ display:
           else if (state == "unlocking") s = "Öffnet";
           else if (state == "jammed") s = "Klemmt";
           else if (known(state)) s = "Offen";  // unlocked, open, opening
-          if (alert) fill_round(x, 506, w, 36, 17, INK);
-          else frame_round(x, 506, w, 36, 17);
+          if (alert) fill_round(x, 478, w, 34, 16, INK);
+          else frame_round(x, 478, w, 34, 16);
           const Color c = alert ? PAPER : INK;
-          icon(x + 25, 524, alert ? "\U000F0FC6" : "\U000F033E", c);
-          text(x + 42, 530, id(font_chip), fit(id(font_chip), name + " · " + s, w - 54), c);
+          icon(x + 25, 495, alert ? "\U000F0FC6" : "\U000F033E", c);
+          text(x + 42, 501, id(font_chip), fit(id(font_chip), name + " · " + s, w - 54), c);
         };
         lock(48, 204, "${name_schloss_1}", id(lock1_state).state);
         lock(260, 212, "${name_schloss_2}", id(lock2_state).state);
       }
-      it.filled_rectangle(L, 555, R - L, 2, INK);
+      it.filled_rectangle(L, 524, R - L, 2, INK);
 
       // ===== Personen und Auto =====
-      heading(583, false, "PERSONEN & FAHRZEUG");
+      heading(550, false, "PERSONEN & FAHRZEUG");
       {
         // zu Hause = gefüllt, sonst Rahmen
-        auto person = [&](int x, int w, const std::string &name, const std::string &state) {
+        auto person = [&](int x, int y, int w, const std::string &name, const std::string &state) {
           const bool home = state == "home";
-          if (home) fill_round(x, 596, w, 40, 19, INK);
-          else frame_round(x, 596, w, 40, 19);
+          if (home) fill_round(x, y, w, 36, 17, INK);
+          else frame_round(x, y, w, 36, 17);
           const Color c = home ? PAPER : INK;
-          icon(x + 27, 616, home ? "\U000F02DC" : "\U000F07D9", c);
+          icon(x + 27, y + 18, home ? "\U000F02DC" : "\U000F07D9", c);
           const std::string rest = " · " + place(state);
           const int free = w - 44 - 14;
           const std::string s = fit(id(font_chip), name, std::max(60, free - width(id(font_chip), rest))) + rest;
-          text(x + 44, 622, id(font_chip), fit(id(font_chip), s, free), c);
+          text(x + 44, y + 24, id(font_chip), fit(id(font_chip), s, free), c);
         };
-        person(48, 204, known(id(person1_name).state) ? id(person1_name).state : "Person 1", id(person1_state).state);
-        person(260, 212, known(id(person2_name).state) ? id(person2_name).state : "Person 2", id(person2_state).state);
+        auto name = [&](text_sensor::TextSensor *t, const char *fallback) {
+          return known(t->state) ? t->state : std::string(fallback);
+        };
+        person(48, 560, 204, name(id(person1_name), "Person 1"), id(person1_state).state);
+        person(260, 560, 212, name(id(person2_name), "Person 2"), id(person2_state).state);
+        person(48, 602, 204, name(id(person3_name), "Person 3"), id(person3_state).state);
+        person(260, 602, 212, name(id(person4_name), "Person 4"), id(person4_state).state);
       }
-      it.filled_rectangle(L, 654, R - L, 1, INK);
+      it.filled_rectangle(L, 652, R - L, 1, INK);
       {
-        icon(60, 684, "\U000F010B", INK);
-        text(82, 692, id(font_text), fit(id(font_text), "Auto: " + place(id(car_state).state), 164), INK);
+        icon(60, 682, "\U000F010B", INK);
+        text(82, 690, id(font_text), fit(id(font_text), "Auto: " + place(id(car_state).state), 164), INK);
 
         // Akkusymbol mit Füllstand
         const bool soc_ok = has_num(id(car_soc));
         const int soc = soc_ok ? std::min(100, std::max(0, (int) lroundf(id(car_soc).state))) : 0;
-        frame_round(257, 678, 21, 13, 3);
-        it.filled_rectangle(278, 682, 2, 5, INK);
-        it.filled_rectangle(260, 681, 15 * soc / 100, 7, INK);
-        text(288, 692, id(font_text), soc_ok ? std::to_string(soc) + "% SoC" : "–", INK);
+        frame_round(257, 676, 21, 13, 3);
+        it.filled_rectangle(278, 680, 2, 5, INK);
+        it.filled_rectangle(260, 679, 15 * soc / 100, 7, INK);
+        text(288, 690, id(font_text), soc_ok ? std::to_string(soc) + "% SoC" : "–", INK);
 
         const std::string &cable = id(cable_state).state;
         const std::string &charge = id(charging_state).state;
         std::string s = "–";
         if (cable == "on") s = charge == "on" || charge == "charging" ? "Angesteckt (lädt)" : "Angesteckt";
         else if (cable == "off") s = "Nicht angesteckt";
-        icon(60, 718, cable == "off" ? "\U000F06A6" : "\U000F06A5", INK);
-        text(82, 726, id(font_text), "Ladekabel: " + s, INK);
+        icon(60, 716, cable == "off" ? "\U000F06A6" : "\U000F06A5", INK);
+        text(82, 724, id(font_text), "Ladekabel: " + s, INK);
       }

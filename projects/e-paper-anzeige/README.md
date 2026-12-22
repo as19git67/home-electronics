@@ -1,7 +1,7 @@
 # e-paper-anzeige
 
 E-Paper-Anzeige für Home Assistant: Wetter mit Regenvorhersage, Hausstatus
-(offene Türen und Fenster, zwei Türschlösser), zwei Personen und das Auto. Meldet das Radar
+(offene Türen und Fenster, zwei Türschlösser), vier Personen und das Auto. Meldet das Radar
 Regen, zeigt das Diagramm die nächsten 60 Minuten, sonst die nächsten
 10 Stunden.
 

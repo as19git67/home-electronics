@@ -3,7 +3,7 @@
 Die Entity-IDs des Hauses stehen in der `secrets.yaml` von ESPHome (neben
 `paper-1.yaml`, nicht die `secrets.yaml` von Home Assistant) und
 damit nicht im Repo, denn sie enthalten oft Namen oder Kennzeichen. Die Namen
-in den beiden Personenfeldern kommen aus dem `friendly_name` der
+in den vier Personenfeldern kommen aus dem `friendly_name` der
 Personen-Entities.
 
 ## 1. `secrets.yaml` ergänzen
@@ -16,6 +16,8 @@ paper_1__entity_schloss_1: lock.tuer_1
 paper_1__entity_schloss_2: lock.tuer_2
 paper_1__entity_person_1: person.person_1
 paper_1__entity_person_2: person.person_2
+paper_1__entity_person_3: person.person_3
+paper_1__entity_person_4: person.person_4
 paper_1__entity_auto_ort: device_tracker.auto          # home/not_home oder Name einer Zone
 paper_1__entity_auto_soc: sensor.auto_akkustand        # Zahl in Prozent
 paper_1__entity_auto_kabel: binary_sensor.auto_ladekabel   # on = angesteckt
@@ -25,7 +27,7 @@ paper_1__entity_auto_laedt: binary_sensor.auto_laedt       # on oder charging = 
 | Schlüssel | Anzeige |
 |---|---|
 | `paper_1__entity_schloss_1`, `paper_1__entity_schloss_2` | Name · Zu / Offen / Klemmt; nicht verriegelt erscheint schwarz gefüllt |
-| `paper_1__entity_person_1`, `paper_1__entity_person_2` | Name · Zuhause / Unterwegs / Zone |
+| `paper_1__entity_person_1` bis `paper_1__entity_person_4` | Name · Zuhause / Unterwegs / Zone |
 | `paper_1__entity_auto_ort` | Auto: Zuhause / Unterwegs / Zone |
 | `paper_1__entity_auto_soc` | Ladestand mit Akkusymbol |
 | `paper_1__entity_auto_kabel`, `paper_1__entity_auto_laedt` | Ladekabel: Angesteckt (lädt) / Angesteckt / Nicht angesteckt |
