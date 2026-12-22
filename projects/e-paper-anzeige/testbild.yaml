@@ -1,0 +1,87 @@
+# Testbild für das Passepartout: Skalen an allen vier Rändern (Abstand in
+# Pixeln). Gleiche secrets.yaml wie paper-1.yaml. Nach dem Ablesen wieder
+# paper-1.yaml flashen.
+
+esphome:
+  name: paper-1
+  friendly_name: paper-1
+  on_boot:
+    priority: -100
+    then:
+      - delay: 5s
+      - component.update: epaper
+
+esp32:
+  board: esp32dev
+  cpu_frequency: 240MHZ
+  watchdog_timeout: 30s
+  framework:
+    type: esp-idf
+    advanced:
+      minimum_chip_revision: "3.1"
+
+logger:
+  level: DEBUG
+
+api:
+  reboot_timeout: 0s   # ohne Home Assistant nicht neu starten
+  encryption:
+    key: !secret api_key
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap:
+    ssid: "Paper-1 Fallback Hotspot"
+    password: !secret ap_password
+
+captive_portal:
+
+font:
+  - file: "gfonts://Roboto@400"
+    id: f_zahl
+    size: 13
+  - file: "gfonts://Roboto@700"
+    id: f_text
+    size: 20
+
+spi:
+  clk_pin: GPIO13
+  mosi_pin: GPIO14
+
+display:
+  - platform: epaper_spi
+    id: epaper
+    model: waveshare-7.5in-bv2-bwr
+    rotation: 90
+    update_interval: never
+    cs_pin: GPIO15
+    dc_pin: GPIO27
+    busy_pin:
+      number: GPIO25
+      inverted: true
+    reset_pin: GPIO26
+    lambda: |-
+      // Jeder Strich liegt genau "d" Pixel vom Rand entfernt.
+      const int W = 480, H = 800;
+      it.fill(COLOR_ON);  // epaper_spi: COLOR_ON ist weiss
+      for (int i = 0; i <= 15; i++) {
+        const int d = i * 4;
+        const int x = 75 + i * 22;   // Skalen oben und unten
+        const int y = 235 + i * 22;  // Skalen links und rechts
+        it.filled_rectangle(x, d, 18, 2, COLOR_OFF);                // oben
+        it.printf(x + 9, 70, id(f_zahl), COLOR_OFF, TextAlign::TOP_CENTER, "%d", d);
+        it.filled_rectangle(x, H - 2 - d, 18, 2, COLOR_OFF);        // unten
+        it.printf(x + 9, H - 70, id(f_zahl), COLOR_OFF, TextAlign::BOTTOM_CENTER, "%d", d);
+        it.filled_rectangle(d, y, 2, 18, COLOR_OFF);                // links
+        it.printf(72, y + 9, id(f_zahl), COLOR_OFF, TextAlign::CENTER_LEFT, "%d", d);
+        it.filled_rectangle(W - 2 - d, y, 2, 18, COLOR_OFF);        // rechts
+        it.printf(W - 72, y + 9, id(f_zahl), COLOR_OFF, TextAlign::CENTER_RIGHT, "%d", d);
+      }
+      const char *lines[] = {"OBEN", "", "Pro Seite die kleinste Zahl", "notieren, deren Strich", "ganz zu sehen ist."};
+      for (int i = 0; i < 5; i++)
+        it.print(W / 2, 330 + i * 30, id(f_text), COLOR_OFF, TextAlign::TOP_CENTER, lines[i]);
