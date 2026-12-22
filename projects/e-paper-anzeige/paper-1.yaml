@@ -342,7 +342,7 @@ display:
     id: epaper
     # Panel 075RW-Z08 (800 x 480, Dreifarb, UC8179). Volle Wellenform aus dem
     # Panel: scharfes Bild, ein Refresh dauert rund 15 bis 20 s. Schwarz, Weiss und
-    # Rot (nur das grosse Wettersymbol).
+    # Rot als Signalfarbe (Kaelte, Unwetter, offen, Akku).
     model: waveshare-7.5in-bv2-bwr
     rotation: 90
     update_interval: never
@@ -391,8 +391,8 @@ display:
         for (int cx : {x + r, x + w - 1 - r})
           for (int cy : {y + r, y + h - 1 - r}) it.filled_circle(cx, cy, r, c);
       };
-      auto frame_round = [&](int x, int y, int w, int h, int r) {
-        fill_round(x, y, w, h, r, INK);
+      auto frame_round = [&](int x, int y, int w, int h, int r, Color c) {
+        fill_round(x, y, w, h, r, c);
         fill_round(x + 2, y + 2, w - 4, h - 4, r - 2, PAPER);
       };
       auto heading = [&](int y, bool up, const char *s) {
@@ -416,25 +416,25 @@ display:
                : std::string("Stand –"),
            INK, TextAlign::BASELINE_RIGHT);
       {
-        struct Weather { const char *state, *glyph, *label; bool wet; };
+        struct Weather { const char *state, *glyph, *label; bool wet, danger; };
         static const Weather WEATHER[] = {
-          {"sunny",           "\U000F0599", "Sonnig",         false},
-          {"clear-night",     "\U000F0594", "Klare Nacht",    false},
-          {"partlycloudy",    "\U000F0595", "Teils bewölkt",  false},
-          {"cloudy",          "\U000F0590", "Bewölkt",        false},
-          {"fog",             "\U000F0591", "Nebel",          false},
-          {"hail",            "\U000F0592", "Hagel",          true},
-          {"rainy",           "\U000F0597", "Regen",          true},
-          {"pouring",         "\U000F0596", "Starkregen",     true},
-          {"snowy",           "\U000F0598", "Schnee",         false},
-          {"snowy-rainy",     "\U000F067F", "Schneeregen",    true},
-          {"lightning",       "\U000F0593", "Gewitter",       false},
-          {"lightning-rainy", "\U000F067E", "Gewitterregen",  true},
-          {"windy",           "\U000F059D", "Windig",         false},
-          {"windy-variant",   "\U000F059E", "Windig, wolkig", false},
-          {"exceptional",     "\U000F0F2F", "Unwetter",       false},
+          {"sunny",           "\U000F0599", "Sonnig",         false, false},
+          {"clear-night",     "\U000F0594", "Klare Nacht",    false, false},
+          {"partlycloudy",    "\U000F0595", "Teils bewölkt",  false, false},
+          {"cloudy",          "\U000F0590", "Bewölkt",        false, false},
+          {"fog",             "\U000F0591", "Nebel",          false, false},
+          {"hail",            "\U000F0592", "Hagel",          true, true},
+          {"rainy",           "\U000F0597", "Regen",          true, false},
+          {"pouring",         "\U000F0596", "Starkregen",     true, true},
+          {"snowy",           "\U000F0598", "Schnee",         false, false},
+          {"snowy-rainy",     "\U000F067F", "Schneeregen",    true, true},
+          {"lightning",       "\U000F0593", "Gewitter",       false, true},
+          {"lightning-rainy", "\U000F067E", "Gewitterregen",  true, true},
+          {"windy",           "\U000F059D", "Windig",         false, false},
+          {"windy-variant",   "\U000F059E", "Windig, wolkig", false, false},
+          {"exceptional",     "\U000F0F2F", "Unwetter",       false, true},
         };
-        Weather now_w = {"", "\U000F0F2F", "–", false};  // Fallback
+        Weather now_w = {"", "\U000F0F2F", "–", false, false};  // Fallback
         for (const auto &w : WEATHER)
           if (id(weather_state).state == w.state) now_w = w;
 
@@ -442,19 +442,22 @@ display:
           return has_num(s) ? std::to_string((int) lroundf(s->state)) + "°" : std::string("–");
         };
         std::string t = has_num(id(temp_now)) ? deg(id(temp_now)) + "C" : "--°C";
-        text(46, 136, id(font_temperatur), t, INK);
-        it.print(std::max(236, 46 + width(id(font_temperatur), t) + 36), 110, id(font_mdi_wetter), RED,
+        // rot: unter 3 Grad bzw. gefährliche Wetterlage
+        const bool cold = has_num(id(temp_now)) && lroundf(id(temp_now).state) < 3;  // angezeigter Wert
+        const Color sky = now_w.danger ? RED : INK;
+        text(46, 136, id(font_temperatur), t, cold ? RED : INK);
+        it.print(std::max(236, 46 + width(id(font_temperatur), t) + 36), 110, id(font_mdi_wetter), sky,
                  TextAlign::CENTER_LEFT, now_w.glyph);
         text(L, 164, id(font_text), "min " + deg(id(temp_min)) + " / max " + deg(id(temp_max)), INK);
         // Bei Nässe der Regenschirm, sonst das Symbol der Wetterlage
-        icon(267, 157, now_w.wet ? "\U000F054A" : now_w.glyph, INK);
+        icon(267, 157, now_w.wet ? "\U000F054A" : now_w.glyph, sky);
         text(284, 164, id(font_text), now_w.label, INK);
       }
 
       // ===== Regenvorhersage =====
       // sensor.regen_diagramm liefert bei Regen 24 Radarwerte im 5-Minuten-
       // Raster, sonst 10 Stundenwerte. Vom Radar werden 60 Minuten gezeichnet.
-      frame_round(L, 176, 424, 160, 10);
+      frame_round(L, 176, 424, 160, 10, INK);
       {
         const std::string &csv = id(rain_csv).state;
         const int interval = has_num(id(rain_interval)) ? (int) id(rain_interval).state : 60;
@@ -554,14 +557,14 @@ display:
             const std::string &n = names[i];
             const bool window = n.find("enster") != std::string::npos;
             const bool gate = n.find("Tor") != std::string::npos || n.find("tor") != std::string::npos;
-            icon(60, y - 8, window ? "\U000F11DC" : gate ? "\U000F06DA" : "\U000F081C", INK);
+            icon(60, y - 8, window ? "\U000F11DC" : gate ? "\U000F06DA" : "\U000F081C", RED);
             std::string more;
             if (i == MAX_ROWS - 1 && names.size() > MAX_ROWS)
               more = "  +" + std::to_string(names.size() - MAX_ROWS) + " weitere";
             const std::string label = fit(id(font_zeile), n + ":", 220);
-            text(82, y, id(font_zeile), label, INK);
+            text(82, y, id(font_zeile), label, RED);
             const int x = 82 + width(id(font_zeile), label) + 6;
-            text(x, y, id(font_zeile_fett), "AUF", INK);
+            text(x, y, id(font_zeile_fett), "AUF", RED);
             text(x + width(id(font_zeile_fett), "AUF"), y, id(font_zeile), more, INK);
             y += 31;
           }
@@ -577,7 +580,7 @@ display:
           else if (state == "jammed") s = "Klemmt";
           else if (known(state)) s = "Offen";  // unlocked, open, opening
           if (alert) fill_round(x, 478, w, 34, 16, INK);
-          else frame_round(x, 478, w, 34, 16);
+          else frame_round(x, 478, w, 34, 16, INK);
           const Color c = alert ? PAPER : INK;
           icon(x + 25, 495, alert ? "\U000F0FC6" : "\U000F033E", c);
           text(x + 42, 501, id(font_chip), fit(id(font_chip), name + " · " + s, w - 54), c);
@@ -594,7 +597,7 @@ display:
         auto person = [&](int x, int y, int w, const std::string &name, const std::string &state) {
           const bool home = state == "home";
           if (home) fill_round(x, y, w, 36, 17, INK);
-          else frame_round(x, y, w, 36, 17);
+          else frame_round(x, y, w, 36, 17, INK);
           const Color c = home ? PAPER : INK;
           icon(x + 27, y + 18, home ? "\U000F02DC" : "\U000F07D9", c);
           const std::string rest = " · " + place(state);
@@ -618,10 +621,11 @@ display:
         // Akkusymbol mit Füllstand
         const bool soc_ok = has_num(id(car_soc));
         const int soc = soc_ok ? std::min(100, std::max(0, (int) lroundf(id(car_soc).state))) : 0;
-        frame_round(257, 676, 21, 13, 3);
-        it.filled_rectangle(278, 680, 2, 5, INK);
-        it.filled_rectangle(260, 679, 15 * soc / 100, 7, INK);
-        text(288, 690, id(font_text), soc_ok ? std::to_string(soc) + "% SoC" : "–", INK);
+        const Color bat = soc_ok && soc < 20 ? RED : INK;
+        frame_round(257, 676, 21, 13, 3, bat);
+        it.filled_rectangle(278, 680, 2, 5, bat);
+        it.filled_rectangle(260, 679, 15 * soc / 100, 7, bat);
+        text(288, 690, id(font_text), soc_ok ? std::to_string(soc) + "% SoC" : "–", bat);
 
         const std::string &cable = id(cable_state).state;
         const std::string &charge = id(charging_state).state;
