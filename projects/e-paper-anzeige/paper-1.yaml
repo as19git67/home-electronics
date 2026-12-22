@@ -18,8 +18,10 @@ substitutions:
   name_schloss_2: "Carport Türe"
   # "true" = weiße Schrift auf schwarzem Grund
   invertiert: "false"
-  # Mindestabstand zwischen zwei Refreshs in Sekunden
-  refresh_abstand: "180"
+  # Mindestabstand zwischen zwei Refreshs in Sekunden: bei Änderungen im
+  # Hausstatus, bei Personen und Auto bzw. bei Wetter und Regen
+  abstand_haus: "30"
+  abstand_wetter: "180"
 
 esphome:
   name: paper-1
@@ -265,12 +267,18 @@ sensor:
 
 # --- Neu zeichnen nur bei geändertem Inhalt ---
 # Jeder Refresh lässt das Panel flackern. Deshalb wird alle 10 s verglichen und
-# erst gezeichnet, wenn sich ein Wert geändert hat, zwei Vergleiche lang stabil
-# ist und refresh_abstand vergangen ist. Nach 12 h wird immer neu gezeichnet.
+# erst gezeichnet, wenn sich ein Wert geändert hat und zwei Vergleiche lang
+# stabil ist. Hausstatus, Personen und Auto dürfen nach abstand_haus neu
+# zeichnen, Wetter und Regen erst nach abstand_wetter. Nach 12 h wird immer neu
+# gezeichnet.
 globals:
-  - id: drawn_content
+  - id: drawn_house
     type: std::string
-  - id: seen_content
+  - id: seen_house
+    type: std::string
+  - id: drawn_weather
+    type: std::string
+  - id: seen_weather
     type: std::string
   - id: last_draw_ms
     type: uint32_t
@@ -284,29 +292,42 @@ interval:
   - interval: 10s
     then:
       - lambda: |-
-          std::string c;
-          for (auto *t : {id(weather_state), id(rain_csv), id(open_list), id(lock1_state), id(lock2_state),
-                          id(person1_state), id(person1_name), id(person2_state),
-                          id(person2_name), id(person3_state), id(person3_name),
+          auto num = [](sensor::Sensor *s) {
+            return (s->has_state() && !std::isnan(s->state) ? std::to_string((int) lroundf(s->state)) : "-") + "|";
+          };
+          std::string house, weather;
+          for (auto *t : {id(open_list), id(lock1_state), id(lock2_state), id(person1_state), id(person1_name),
+                          id(person2_state), id(person2_name), id(person3_state), id(person3_name),
                           id(person4_state), id(person4_name), id(car_state), id(cable_state), id(charging_state)})
-            c += t->state + "|";
-          for (auto *s : {id(temp_now), id(temp_min), id(temp_max), id(rain_interval), id(car_soc)})
-            c += (s->has_state() && !std::isnan(s->state) ? std::to_string((int) lroundf(s->state)) : "-") + "|";
+            house += t->state + "|";
+          house += num(id(car_soc));
+          for (auto *t : {id(weather_state), id(rain_csv)}) weather += t->state + "|";
+          for (auto *s : {id(temp_now), id(temp_min), id(temp_max), id(rain_interval)}) weather += num(s);
           // Regenbalken rücken im Raster des Sensors nach links (5 min oder 1 h)
           auto now = id(my_time).now();
-          if (now.is_valid()) c += std::to_string(now.timestamp / (id(rain_interval).state == 5 ? 300 : 3600));
+          if (now.is_valid())
+            weather += std::to_string(now.timestamp / (id(rain_interval).state == 5 ? 300 : 3600));
 
           // zählt nicht zum Inhalt, sonst würde ständig neu gezeichnet
           if (now.is_valid() && api::global_api_server->is_connected()) id(last_data_epoch) = now.timestamp;
 
-          const bool stable = c == id(seen_content);
-          id(seen_content) = c;
+          const bool house_new = house == id(seen_house) && house != id(drawn_house);
+          const bool weather_new = weather == id(seen_weather) && weather != id(drawn_weather);
+          id(seen_house) = house;
+          id(seen_weather) = weather;
+
           const uint32_t age = millis() - id(last_draw_ms);
-          const bool first = id(last_draw_ms) == 0;
-          if (first && !id(weather_state).has_state() && millis() < 60000) return;  // auf Home Assistant warten
-          if (!first && age < ${refresh_abstand} * 1000UL) return;
-          if ((stable && c != id(drawn_content)) || age > 12 * 3600 * 1000UL) {
-            id(drawn_content) = c;
+          bool draw;
+          if (id(last_draw_ms) == 0) {
+            // auf Home Assistant warten, höchstens 60 s
+            draw = (house_new || weather_new) && (id(weather_state).has_state() || millis() >= 60000);
+          } else {
+            draw = (house_new && age >= ${abstand_haus} * 1000UL) ||
+                   (weather_new && age >= ${abstand_wetter} * 1000UL) || age > 12 * 3600 * 1000UL;
+          }
+          if (draw) {
+            id(drawn_house) = house;
+            id(drawn_weather) = weather;
             id(last_draw_ms) = millis();
             id(epaper).update();
           }

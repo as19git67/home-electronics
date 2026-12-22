@@ -50,10 +50,13 @@ ganzen Zeichensatz stürzte das Gerät beim Start ab.
 
 ## Hinweise
 
-- Gezeichnet wird nur, wenn sich ein angezeigter Wert ändert, frühestens alle
-  180 s (`refresh_abstand`). Jeder Refresh lässt das Panel sichtbar flackern,
-  deshalb gibt es in diesem Layout keine Uhr. Die Taste „Neu zeichnen“ in Home
-  Assistant erzwingt einen Refresh.
+- Gezeichnet wird nur, wenn sich ein angezeigter Wert ändert: bei Hausstatus,
+  Personen und Auto frühestens nach 30 s (`abstand_haus`), bei Wetter und Regen
+  nach 180 s (`abstand_wetter`). Der Hersteller empfiehlt bei Dreifarb-Panels
+  mindestens 180 s zwischen zwei Refreshs; häufiges Zeichnen kann das Panel
+  schneller altern lassen. Jeder Refresh flackert sichtbar, deshalb gibt es in
+  diesem Layout keine Uhr. Die Taste „Neu zeichnen“ in Home Assistant erzwingt
+  einen Refresh.
 - Erscheint das Bild weiß auf schwarz, `invertiert` auf `"true"` stellen (oder
   umgekehrt).
 - Die ältere Komponente `waveshare_epaper` mit `7.50in-bv3` lieferte am Gerät
