@@ -67,7 +67,7 @@ jobs:
             echo 'ota_password: "ci-platzhalter"'
             echo 'ap_password: "ci-platzhalter"'
             # Entity-IDs der E-Paper-Anzeige (docs/entities.md)
-            for e in tuer fenster alarm person_1 person_2 auto_ort auto_soc auto_kabel auto_laedt; do
+            for e in schloss_1 schloss_2 person_1 person_2 auto_ort auto_soc auto_kabel auto_laedt; do
               echo "entity_$e: sensor.ci_$e"
             done
           } > "$d/secrets.yaml"

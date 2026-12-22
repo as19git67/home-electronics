@@ -1,6 +1,7 @@
 # E-Paper-Anzeige "paper-1": Wetter mit Regenvorhersage, Hausstatus, Personen
 # und Auto auf einem Waveshare 7,5" E-Paper (800 x 480, hochkant) am Waveshare
-# ESP32 E-Paper-Treiberboard. Layout nach mock/layout-mock.svg.
+# ESP32 E-Paper-Treiberboard. Layout nach mock/layout-mock.svg,
+# im Hausstatus mit offenen Türen/Fenstern und Türschlössern.
 #
 # In secrets.yaml neben dieser Datei (nicht im Repo) stehen Zugangsdaten und die
 # Entity-IDs des Hauses. Vorlage und Erklärung: docs/entities.md
@@ -12,9 +13,9 @@
 # docs/home-assistant-regen-diagramm.md und docs/entities.md existieren.
 
 substitutions:
-  # Beschriftung der Zeilen im Hausstatus
-  name_tuer: "Terrassentür"
-  name_fenster: "Badfenster"
+  # Beschriftung der beiden Türschlösser
+  name_schloss_1: "Kellertüre"
+  name_schloss_2: "Carport Türe"
   # "true" = weiße Schrift auf schwarzem Grund
   invertiert: "false"
   # Mindestabstand zwischen zwei Refreshs in Sekunden
@@ -124,14 +125,14 @@ font:
     size: 24
     glyphs:
       - "\U000F054A"  # umbrella
-      - "\U000F081A"  # door
       - "\U000F081C"  # door-open
-      - "\U000F11DB"  # window-closed-variant
+      - "\U000F081B"  # door-closed
+      - "\U000F06DA"  # garage-open
       - "\U000F11DC"  # window-open-variant
       - "\U000F0335"  # lightbulb
       - "\U000F0336"  # lightbulb-outline
-      - "\U000F0565"  # shield-check
-      - "\U000F0ECC"  # shield-alert
+      - "\U000F033E"  # lock
+      - "\U000F0FC6"  # lock-open-variant
       - "\U000F02DC"  # home
       - "\U000F07D9"  # map-marker-outline
       - "\U000F010B"  # car
@@ -157,20 +158,20 @@ text_sensor:
     internal: true
   # Hausstatus
   - platform: homeassistant
-    id: door_state
-    entity_id: !secret entity_tuer
-    internal: true
-  - platform: homeassistant
-    id: window_state
-    entity_id: !secret entity_fenster
+    id: open_list
+    entity_id: sensor.paper_offen
     internal: true
   - platform: homeassistant
     id: lights_text
     entity_id: sensor.paper_lichter
     internal: true
   - platform: homeassistant
-    id: alarm_state
-    entity_id: !secret entity_alarm
+    id: lock1_state
+    entity_id: !secret entity_schloss_1
+    internal: true
+  - platform: homeassistant
+    id: lock2_state
+    entity_id: !secret entity_schloss_2
     internal: true
   # Personen (Name kommt aus Home Assistant) und Auto
   - platform: homeassistant
@@ -251,8 +252,8 @@ interval:
     then:
       - lambda: |-
           std::string c;
-          for (auto *t : {id(weather_state), id(rain_csv), id(door_state), id(window_state), id(lights_text),
-                          id(alarm_state), id(person1_state), id(person1_name), id(person2_state),
+          for (auto *t : {id(weather_state), id(rain_csv), id(open_list), id(lights_text),
+                          id(lock1_state), id(lock2_state), id(person1_state), id(person1_name), id(person2_state),
                           id(person2_name), id(car_state), id(cable_state), id(charging_state)})
             c += t->state + "|";
           for (auto *s : {id(temp_now), id(temp_min), id(temp_max), id(rain_interval), id(car_soc)})
@@ -463,84 +464,100 @@ display:
       // ===== Hausstatus =====
       heading(383, true, "HAUSSTATUS");
       {
-        // Kontakt (on/off), Fenstergriff (offen/gekippt/geschlossen) oder cover
-        auto opening = [&](const std::string &s) -> std::string {
-          if (s == "on" || s == "open" || s == "offen") return "AUF";
-          if (s == "tilted" || s == "gekippt") return "GEKIPPT";
-          if (s == "off" || s == "closed" || s == "geschlossen") return "ZU";
-          return "–";
-        };
-        auto row = [&](int y, const char *glyph, const std::string &label, const std::string &value) {
-          icon(40, y - 8, glyph, INK);
-          text(62, y, id(font_zeile), label, INK);
-          text(62 + width(id(font_zeile), label) + 6, y, id(font_zeile_fett), value, INK);
-        };
-        const std::string door = opening(id(door_state).state);
-        const std::string window = opening(id(window_state).state);
-        row(417, door == "AUF" ? "\U000F081C" : "\U000F081A", "${name_tuer}:", door);
-        row(453, window == "AUF" || window == "GEKIPPT" ? "\U000F11DC" : "\U000F11DB", "${name_fenster}:", window);
+        // sensor.paper_offen: "Haustüre,Garagentor" oder "alle zu ..."
+        const std::string &open = id(open_list).state;
+        int y = 417;
+        if (!known(open) || open.rfind("alle zu", 0) == 0) {
+          icon(40, y - 8, "\U000F081B", INK);
+          text(62, y, id(font_zeile),
+               fit(id(font_zeile), "Türen und Fenster: " + (known(open) ? open : std::string("–")), R - 62), INK);
+          y += 33;
+        } else {
+          std::vector<std::string> names;
+          for (size_t pos = 0; pos <= open.size();) {
+            size_t end = open.find(',', pos);
+            if (end == std::string::npos) end = open.size();
+            if (end > pos) names.push_back(open.substr(pos, end - pos));
+            pos = end + 1;
+          }
+          const size_t MAX_ROWS = 3;
+          for (size_t i = 0; i < names.size() && i < MAX_ROWS; i++) {
+            const std::string &n = names[i];
+            const bool window = n.find("enster") != std::string::npos;
+            const bool gate = n.find("Tor") != std::string::npos || n.find("tor") != std::string::npos;
+            icon(40, y - 8, window ? "\U000F11DC" : gate ? "\U000F06DA" : "\U000F081C", INK);
+            std::string more;
+            if (i == MAX_ROWS - 1 && names.size() > MAX_ROWS)
+              more = "  +" + std::to_string(names.size() - MAX_ROWS) + " weitere";
+            const std::string label = fit(id(font_zeile), n + ":", 220);
+            text(62, y, id(font_zeile), label, INK);
+            const int x = 62 + width(id(font_zeile), label) + 6;
+            text(x, y, id(font_zeile_fett), "AUF", INK);
+            text(x + width(id(font_zeile_fett), "AUF"), y, id(font_zeile), more, INK);
+            y += 33;
+          }
+        }
 
         const std::string lights = known(id(lights_text).state) ? id(lights_text).state : "–";
-        icon(40, 481, lights == "alle aus" ? "\U000F0336" : "\U000F0335", INK);
-        text(62, 489, id(font_zeile), fit(id(font_zeile), "Lichter: " + lights, R - 62), INK);
+        icon(40, y - 8, lights == "alle aus" ? "\U000F0336" : "\U000F0335", INK);
+        text(62, y, id(font_zeile), fit(id(font_zeile), "Lichter: " + lights, R - 62), INK);
 
-        const std::string &a = id(alarm_state).state;
-        std::string alarm = "–";
-        if (a == "disarmed") alarm = "Unscharf";
-        else if (a == "armed_home") alarm = "Scharf (Zuhause)";
-        else if (a == "armed_away") alarm = "Scharf (Abwesend)";
-        else if (a == "armed_night") alarm = "Scharf (Nacht)";
-        else if (a == "armed_vacation") alarm = "Scharf (Urlaub)";
-        else if (a == "armed_custom_bypass") alarm = "Scharf";
-        else if (a == "arming") alarm = "Wird scharf";
-        else if (a == "pending") alarm = "Verzögerung";
-        else if (a == "triggered") alarm = "ALARM";
-        const bool ringing = a == "triggered";
-        icon(40, 518, ringing ? "\U000F0ECC" : "\U000F0565", INK);
-        text(62, 526, id(font_zeile), "Alarm:", INK);
-        const int w = std::max(112, width(id(font_zeile), alarm) + 32);
-        if (ringing) fill_round(128, 503, w, 30, 14, INK);
-        else frame_round(128, 503, w, 30, 14);
-        text(128 + w / 2, 525, id(font_zeile), alarm, ringing ? PAPER : INK, TextAlign::BASELINE_CENTER);
+        // Türschlösser: nicht verriegelt = gefüllt, fällt auf
+        auto lock = [&](int x, int w, const std::string &name, const std::string &state) {
+          const bool alert = known(state) && state != "locked" && state != "locking";
+          std::string s = "–";
+          if (state == "locked") s = "Zu";
+          else if (state == "locking") s = "Schließt";
+          else if (state == "unlocking") s = "Öffnet";
+          else if (state == "jammed") s = "Klemmt";
+          else if (known(state)) s = "Offen";  // unlocked, open, opening
+          if (alert) fill_round(x, 532, w, 36, 17, INK);
+          else frame_round(x, 532, w, 36, 17);
+          const Color c = alert ? PAPER : INK;
+          icon(x + 25, 550, alert ? "\U000F0FC6" : "\U000F033E", c);
+          text(x + 42, 556, id(font_chip), fit(id(font_chip), name + " · " + s, w - 54), c);
+        };
+        lock(28, 204, "${name_schloss_1}", id(lock1_state).state);
+        lock(240, 212, "${name_schloss_2}", id(lock2_state).state);
       }
-      it.filled_rectangle(L, 555, R - L, 2, INK);
+      it.filled_rectangle(L, 585, R - L, 2, INK);
 
       // ===== Personen und Auto =====
-      heading(587, false, "PERSONEN & FAHRZEUG");
+      heading(617, false, "PERSONEN & FAHRZEUG");
       {
         // zu Hause = gefüllt, sonst Rahmen
         auto person = [&](int x, int w, const std::string &name, const std::string &state) {
           const bool home = state == "home";
-          if (home) fill_round(x, 602, w, 40, 19, INK);
-          else frame_round(x, 602, w, 40, 19);
+          if (home) fill_round(x, 632, w, 40, 19, INK);
+          else frame_round(x, 632, w, 40, 19);
           const Color c = home ? PAPER : INK;
-          icon(x + 27, 622, home ? "\U000F02DC" : "\U000F07D9", c);
+          icon(x + 27, 652, home ? "\U000F02DC" : "\U000F07D9", c);
           const std::string rest = " · " + place(state);
           const int free = w - 44 - 14;
           const std::string s = fit(id(font_chip), name, std::max(60, free - width(id(font_chip), rest))) + rest;
-          text(x + 44, 628, id(font_chip), fit(id(font_chip), s, free), c);
+          text(x + 44, 658, id(font_chip), fit(id(font_chip), s, free), c);
         };
         person(28, 204, known(id(person1_name).state) ? id(person1_name).state : "Person 1", id(person1_state).state);
         person(240, 212, known(id(person2_name).state) ? id(person2_name).state : "Person 2", id(person2_state).state);
       }
-      it.filled_rectangle(L, 660, R - L, 1, INK);
+      it.filled_rectangle(L, 690, R - L, 1, INK);
       {
-        icon(40, 688, "\U000F010B", INK);
-        text(62, 696, id(font_text), fit(id(font_text), "Auto: " + place(id(car_state).state), 164), INK);
+        icon(40, 718, "\U000F010B", INK);
+        text(62, 726, id(font_text), fit(id(font_text), "Auto: " + place(id(car_state).state), 164), INK);
 
         // Akkusymbol mit Füllstand
         const bool soc_ok = has_num(id(car_soc));
         const int soc = soc_ok ? std::min(100, std::max(0, (int) lroundf(id(car_soc).state))) : 0;
-        frame_round(237, 682, 21, 13, 3);
-        it.filled_rectangle(258, 686, 2, 5, INK);
-        it.filled_rectangle(240, 685, 15 * soc / 100, 7, INK);
-        text(268, 696, id(font_text), soc_ok ? std::to_string(soc) + "% SoC" : "–", INK);
+        frame_round(237, 712, 21, 13, 3);
+        it.filled_rectangle(258, 716, 2, 5, INK);
+        it.filled_rectangle(240, 715, 15 * soc / 100, 7, INK);
+        text(268, 726, id(font_text), soc_ok ? std::to_string(soc) + "% SoC" : "–", INK);
 
         const std::string &cable = id(cable_state).state;
         const std::string &charge = id(charging_state).state;
         std::string s = "–";
         if (cable == "on") s = charge == "on" || charge == "charging" ? "Angesteckt (lädt)" : "Angesteckt";
         else if (cable == "off") s = "Nicht angesteckt";
-        icon(40, 726, cable == "off" ? "\U000F06A6" : "\U000F06A5", INK);
-        text(62, 734, id(font_text), "Ladekabel: " + s, INK);
+        icon(40, 756, cable == "off" ? "\U000F06A6" : "\U000F06A5", INK);
+        text(62, 764, id(font_text), "Ladekabel: " + s, INK);
       }

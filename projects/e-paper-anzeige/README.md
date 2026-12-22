@@ -1,7 +1,7 @@
 # e-paper-anzeige
 
 E-Paper-Anzeige für Home Assistant: Wetter mit Regenvorhersage, Hausstatus
-(Tür, Fenster, Lichter, Alarm), zwei Personen und das Auto. Meldet das Radar
+(offene Türen und Fenster, Lichter, zwei Türschlösser), zwei Personen und das Auto. Meldet das Radar
 Regen, zeigt das Diagramm die nächsten 60 Minuten, sonst die nächsten
 10 Stunden.
 
@@ -18,7 +18,7 @@ Regen, zeigt das Diagramm die nächsten 60 Minuten, sonst die nächsten
 | Datei | Inhalt |
 |---|---|
 | [`paper-1.yaml`](paper-1.yaml) | ESPHome-Konfiguration des Geräts `paper-1` |
-| [`docs/entities.md`](docs/entities.md) | Liste der nötigen Entity-IDs und Template-Sensoren (Temperatur min/max, Lichter) |
+| [`docs/entities.md`](docs/entities.md) | Liste der nötigen Entity-IDs und Template-Sensoren (Temperatur min/max, Lichter, offene Türen und Fenster) |
 | [`docs/home-assistant-regen-diagramm.md`](docs/home-assistant-regen-diagramm.md) | Template-Sensor `sensor.regen_diagramm` für Home Assistant |
 | [`mock/layout-mock.svg`](mock/layout-mock.svg) | Layout-Entwurf 480 × 800 (Wetter und Regenradar 60 min, Hausstatus, Personen und Auto); Namen und Werte sind Platzhalter |
 | [`docs/akkubetrieb-xiao-nrf52840.md`](docs/akkubetrieb-xiao-nrf52840.md) | Bewertung: Umbau auf XIAO nRF52840 mit flachem LiPo, Laufzeiten |

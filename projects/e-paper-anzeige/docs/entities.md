@@ -1,6 +1,7 @@
 # Entity-IDs für `paper-1.yaml`
 
-Die Entity-IDs des Hauses stehen in `secrets.yaml` neben `paper-1.yaml` und
+Die Entity-IDs des Hauses stehen in der `secrets.yaml` von ESPHome (neben
+`paper-1.yaml`, nicht die `secrets.yaml` von Home Assistant) und
 damit nicht im Repo, denn sie enthalten oft Namen oder Kennzeichen. Die Namen
 in den beiden Personenfeldern kommen aus dem `friendly_name` der
 Personen-Entities.
@@ -11,9 +12,8 @@ Alle Werte rechts sind Platzhalter. Eine falsche oder fehlende Entity stört
 nicht: Die Anzeige zeigt an der Stelle „–“.
 
 ```yaml
-entity_tuer: binary_sensor.terrassentuer      # on/off oder offen/geschlossen
-entity_fenster: sensor.badfenster             # offen/gekippt/geschlossen oder on/off
-entity_alarm: alarm_control_panel.alarm
+entity_schloss_1: lock.tuer_1
+entity_schloss_2: lock.tuer_2
 entity_person_1: person.person_1
 entity_person_2: person.person_2
 entity_auto_ort: device_tracker.auto          # home/not_home oder Name einer Zone
@@ -24,23 +24,27 @@ entity_auto_laedt: binary_sensor.auto_laedt       # on oder charging = lädt
 
 | Schlüssel | Anzeige |
 |---|---|
-| `entity_tuer` | Terrassentür: AUF / ZU |
-| `entity_fenster` | Badfenster: AUF / GEKIPPT / ZU. „Gekippt“ geht nur mit einem Fenstergriff-Sensor, ein einfacher Kontakt meldet nur AUF / ZU |
-| `entity_alarm` | Unscharf, Scharf (…), ALARM |
+| `entity_schloss_1`, `entity_schloss_2` | Name · Zu / Offen / Klemmt; nicht verriegelt erscheint schwarz gefüllt |
 | `entity_person_1`, `entity_person_2` | Name · Zuhause / Unterwegs / Zone |
 | `entity_auto_ort` | Auto: Zuhause / Unterwegs / Zone |
 | `entity_auto_soc` | Ladestand mit Akkusymbol |
 | `entity_auto_kabel`, `entity_auto_laedt` | Ladekabel: Angesteckt (lädt) / Angesteckt / Nicht angesteckt |
 
 Direkt in `paper-1.yaml` stehen `weather.home` (Zustand und Temperatur),
-`sensor.regen_diagramm` und die Zeilenbeschriftungen (`name_tuer`,
-`name_fenster` unter `substitutions`).
+`sensor.regen_diagramm` und die Namen der Schlösser (`name_schloss_1`,
+`name_schloss_2` unter `substitutions`).
 
 ## 2. Template-Sensoren in Home Assistant anlegen
 
 Wetter-Entities haben seit Home Assistant 2024.4 kein `forecast`-Attribut mehr,
 Tiefst- und Höchstwert kommen deshalb aus `weather.get_forecasts`. Bei den
-Lichtern trägst du die eigenen Lampen mit ihrer Beschriftung ein.
+Lichtern, Türen und Fenstern trägst du die eigenen Entities mit ihrer
+Beschriftung ein.
+
+`sensor.paper_offen` listet alles, was offen ist. Die Anzeige zeigt davon die
+ersten drei in der Reihenfolge der Liste, Wichtiges gehört also nach oben. Als
+geschlossen gelten `off`, `geschlossen`, `closed` und `zu`, jeder andere
+gemeldete Zustand als offen. Beschriftungen dürfen kein Komma enthalten.
 
 ```yaml
 template:
@@ -79,9 +83,30 @@ template:
             {% set ns.an = ns.an + [name] %}
           {% endfor %}
           {{ ns.an | count ~ ' an (' ~ ns.an | join(', ') ~ ')' if ns.an else 'alle aus' }}
+
+      - name: "Paper offen"
+        unique_id: paper_offen
+        state: >
+          {% set kontakte = {
+            'binary_sensor.haustuer': 'Haustüre',
+            'binary_sensor.fenster_bad': 'Fenster Bad',
+            'sensor.garagentor': 'Garagentor',
+          } %}
+          {% set ns = namespace(offen=[], unbekannt=0) %}
+          {% for id, name in kontakte.items() %}
+            {% set z = states(id) | lower %}
+            {% if z in ['unknown', 'unavailable', ''] %}
+              {% set ns.unbekannt = ns.unbekannt + 1 %}
+            {% elif z not in ['off', 'geschlossen', 'closed', 'zu'] %}
+              {% set ns.offen = ns.offen + [name] %}
+            {% endif %}
+          {% endfor %}
+          {% if ns.offen %}{{ ns.offen | join(',') }}
+          {% elif ns.unbekannt %}alle zu ({{ ns.unbekannt }} unklar)
+          {% else %}alle zu{% endif %}
 ```
 
-Daraus entstehen `sensor.paper_temperatur_min`, `sensor.paper_temperatur_max`
-und `sensor.paper_lichter`. Der Regen-Sensor ist in
+Daraus entstehen `sensor.paper_temperatur_min`, `sensor.paper_temperatur_max`,
+`sensor.paper_lichter` und `sensor.paper_offen`. Der Regen-Sensor ist in
 [`home-assistant-regen-diagramm.md`](home-assistant-regen-diagramm.md)
 beschrieben.
