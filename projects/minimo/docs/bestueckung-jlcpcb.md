@@ -122,7 +122,7 @@ und VBUS (Pin 5) dürfen nicht vertauscht sein.
 
 | Teil | Grund |
 | --- | --- |
-| STM32G474, DRV8316CT, MP2759A, LMR33640, AP63200, LSM6DSV, MAX98357A, INA181A3 | ICs, im Pool gibt es keine Alternative mit gleicher Funktion |
+| STM32G474VET3 (C2970837; wie VET6, nur bis 125 °C, VET6 nicht lieferbar), DRV8316CT, MP2759A, LMR33640, AP63200, LSM6DSV, MAX98357A, INA181A3 | ICs, im Pool gibt es keine Alternative mit gleicher Funktion |
 | AH1806-W (U9) | kein Hall-Schalter im Basic/Preferred-Pool |
 | AOD4185, SQD50P06-15L | keine P-FETs in TO-252 im Pool (nur SOT-23 bis 5 A) |
 | CELL 165k, VB 64,9k | Fenster 160–170k bzw. 60–70k: E24-Werte (160k, 68k) lägen am Rand; VB wie beschlossen |

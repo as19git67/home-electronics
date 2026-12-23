@@ -660,7 +660,7 @@ def motor_pin_swap():
 
 
 def mcu(v3v3, gnd, sig):
-    u = Part("MCU_ST_STM32G4", "STM32G474VETx", tag="mcu", value="STM32G474VET6",
+    u = Part("MCU_ST_STM32G4", "STM32G474VETx", tag="mcu", value="STM32G474VET3",
              footprint="Package_QFP:LQFP-100_14x14mm_P0.5mm")
     for pin in u["VDD"]:
         pin += v3v3
@@ -896,7 +896,7 @@ LCSC = {
     ("47uF 50V", "Capacitor_SMD:CP_Elec_6.3x7.7"): "C182280",
     ("220uF 10V", "Capacitor_SMD:CP_Elec_6.3x7.7"): "C3342",
     # Halbleiter
-    ("STM32G474VET6", "Package_QFP:LQFP-100_14x14mm_P0.5mm"): "C431632",
+    ("STM32G474VET3", "Package_QFP:LQFP-100_14x14mm_P0.5mm"): "C2970837",
     ("DRV8316CTRGFR", "esp-hardware:Texas_RGF0040E_VQFN-40-1EP_5x7mm_P0.5mm_EP3.52x5.52mm"): "C6602057",
     ("MP2759AGQ", FP_MP2759): "C3682898",                    # MP2759AGQ-0000-Z
     ("LMR33640DDDA", "Package_SO:Texas_HSOP-8-1EP_3.9x4.9mm_P1.27mm_ThermalVias"): "C1852154",
@@ -982,7 +982,7 @@ note(120, 43, "Akku: Spannung, NTC, Kennwiderstand")
 LAYOUT["mcu"] = g(176, 112, 0, "LT")
 row([f"c_vdd{i}" for i in range(1, 6)] + ["c_vdd_bulk", "c_vdda", "c_vdda_hf", "c_nrst",
                                            "r_boot0", "fb_vdda", "c_mcu_vbat"], 140, 166)
-note(150, 66, "STM32G474VET6 (LQFP-100)")
+note(150, 66, "STM32G474VET3 (LQFP-100)")
 note(138, 160, "Abblockkondensatoren, Reset, BOOT0")
 LAYOUT["j_swd"] = g(226, 76, 0)
 LAYOUT["j_ext"] = g(226, 92, 0)

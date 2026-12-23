@@ -47967,7 +47967,7 @@
 				)
 			)
 		)
-		(property "Value" "STM32G474VET6"
+		(property "Value" "STM32G474VET3"
 			(at 0 9.43 0)
 			(layer "F.Fab")
 			(uuid "e525e49f-1a78-4d04-9ab6-9015d8944f08")
@@ -48012,7 +48012,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C431632"
+		(property "LCSC" "C2970837"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)

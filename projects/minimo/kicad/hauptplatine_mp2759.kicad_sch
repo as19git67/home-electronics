@@ -14889,7 +14889,7 @@
 		)
 		(uuid "3bff9548-559c-5261-9dd0-e8e255201990")
 	)
-	(text "STM32G474VET6 (LQFP-100)"
+	(text "STM32G474VET3 (LQFP-100)"
 		(exclude_from_sim no)
 		(at 381 167.64 0)
 		(effects
@@ -14899,7 +14899,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "3ea66575-c348-51ef-97cc-75875aef0e3c")
+		(uuid "50d63328-8db0-5a99-bd53-8a7e7a8a4eb3")
 	)
 	(text "Treiberfreigabe, Not-Aus: Stopptaste (Hall) und Stecker ziehen DRVOFF hart auf 3,3 V"
 		(exclude_from_sim no)
@@ -60882,7 +60882,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "STM32G474VET6"
+		(property "Value" "STM32G474VET3"
 			(at 422.91 214.63 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -60925,7 +60925,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C431632"
+		(property "LCSC" "C2970837"
 			(at 447.04 284.48 0)
 			(hide yes)
 			(show_name no)
