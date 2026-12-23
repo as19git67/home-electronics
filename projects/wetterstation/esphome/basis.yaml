@@ -1,5 +1,5 @@
 # Gemeinsamer Teil der Hauptplatine (Wetterstation und Bewässerung):
-# ESP32-WROOM-32UE, WLAN/API/OTA, Status-LED, I²C-Bus A, ADS1115 und die
+# ESP32-WROOM-32U, WLAN/API/OTA, Status-LED, I²C-Bus A, ADS1115 und die
 # Überwachung der 5-V-Versorgung (AIN2, Teiler 10k/10k).
 #
 # Erwartet die Substitutionen name und friendly_name in der Hauptdatei.

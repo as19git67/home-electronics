@@ -11,6 +11,18 @@ laufend: vor der Bestellung in der JLCPCB-Vorschau prüfen.
 
 Stand 22.12.2026 (JLCPCB-Katalog).
 
+## PCBA-Typ (Economic oder Standard)
+
+Geprüft am 23.12.2026 auf `jlcpcb.com/partdetail/<C-Nummer>`, Feld „PCBA Type“:
+
+- **Bewässerung: Economic.** Alle bestückten Teile gehen in Economic.
+- **Wetterstation: Standard.** Der Drucksensor U5 (BMP388, C779278) ist
+  „Standard Only“.
+- U3 ist deshalb der ESP32-WROOM-32U-N16 (C529580). Der 32UE-N4 (C701344) ist
+  „Standard Only“. Die Drehung von U3 in der JLCPCB-Vorschau prüfen.
+
+Jede Variante ist eine eigene Bestellung.
+
 ## Durchsteckteile: immer selbst löten
 
 Molex-Buchsen, Stiftleisten, Klemmen und Befestigungslöcher haben keine

@@ -42,6 +42,9 @@ def main(net, pcb):
         c = comps.get(fp.GetReference())
         if not c:
             continue
+        if c.get("value") and fp.GetValue() != c["value"]:
+            fp.SetValue(c["value"])
+            changed += 1
         before = fp.GetAttributes()
         set_hand(fp, c["hand"])
         changed += before != fp.GetAttributes()
@@ -58,6 +61,9 @@ def main(net, pcb):
             if (v.GetExcludedFromBOM(), v.GetExcludedFromPosFiles()) != (c["hand"], c["hand"]):
                 v.SetExcludedFromBOM(c["hand"])
                 v.SetExcludedFromPosFiles(c["hand"])
+                changed += 1
+            if "dnp" in diff and v.GetDNP() != diff["dnp"]:
+                v.SetDNP(diff["dnp"])
                 changed += 1
             if "LCSC" not in diff:
                 continue

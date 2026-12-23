@@ -36,7 +36,7 @@ substitutions:
 packages:
   basis: !include ../wetterstation/esphome/basis.yaml   # ESP32, WLAN, API, OTA, LED, I²C A, ADS1115
   # Optional, wenn bestückt bzw. angeschlossen (siehe README, Bestückungsvarianten):
-  # luft: !include ../wetterstation/esphome/luft.yaml   # Sensorkopf SHT45 an J6, BMP390
+  # luft: !include ../wetterstation/esphome/luft.yaml   # Sensorkopf SHT45 an J6 (U5 Luftdruck fehlt hier)
   # boden: !include ../wetterstation/esphome/boden.yaml # SMT50 an J7
   # regen: !include ../wetterstation/esphome/regen.yaml # Regenwippe an J5
   # Ventilerweiterung an J9 (Ventil AC 5–8). Ohne Erweiterungsplatine auskommentieren;

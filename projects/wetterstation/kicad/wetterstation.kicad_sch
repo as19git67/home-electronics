@@ -13701,6 +13701,10 @@
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
 					(reference "U5")
 					(unit 1)
+					(variant
+						(name "Bewaesserung")
+						(dnp yes)
+					)
 				)
 			)
 		)
@@ -22696,7 +22700,7 @@
 				)
 			)
 		)
-		(property "Value" "ESP32-WROOM-32UE-N4"
+		(property "Value" "ESP32-WROOM-32U-N16"
 			(at 223.52 133.35 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22738,7 +22742,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C701344"
+		(property "LCSC" "C529580"
 			(at 223.52 162.56 0)
 			(hide yes)
 			(show_name no)

@@ -285,15 +285,16 @@ def power_input(vin, v5, v3v3, gnd):
 
 def esp32_module(v5, v3v3, gnd, gpio):
     """
-    ESP32-WROOM-32UE (wie der 32E beim Badheizkörper, aber mit U.FL-Buchse für
-    eine externe Antenne; gleiche Pins): 3V3 mit 22 µF + 100 nF und EN 10k + 1 µF
+    ESP32-WROOM-32U-N16 (U.FL-Buchse für eine externe Antenne; gleiche Pins und
+    Maße wie der 32UE, dessen Footprint passt). Der 32U hat den älteren Chip und
+    ist abgekündigt, geht aber bei JLCPCB auch mit Economic-Bestückung. 3V3 mit 22 µF + 100 nF und EN 10k + 1 µF
     wie die Peripherieschaltung im Espressif-Datenblatt (v2.1, S. 39), IO0 10k Pull-up,
     Programmierleiste 1:1 zum Waveshare-FT232-Modul, Zusatzanschluss
     5 V / frei / GND / IO0 zum Flashen ohne Netzteil. Strapping-Pins
     IO2, IO5, IO12, IO15 bleiben frei. U.FL-Buchse zur Platinenkante.
     gpio: dict ESP-Pinname -> Netz
     """
-    esp = ESP32_WROOM(tag="esp", value="ESP32-WROOM-32UE-N4",
+    esp = ESP32_WROOM(tag="esp", value="ESP32-WROOM-32U-N16",
                       footprint="esp-hardware:ESP32-WROOM-32UE_Via0.3")
     esp["VDD"] += v3v3
     for n in ("1", "15", "38", "39"):
@@ -973,7 +974,7 @@ LCSC = {
     ("10uF 50V", FP_C1210): "C13585",               # Basic, 1206 auf 1210-Pads
     ("47uF 10V X5R", FP_C1210): "C96123",           # Basic, 1206 auf 1210-Pads
     # Halbleiter
-    ("ESP32-WROOM-32UE-N4", "esp-hardware:ESP32-WROOM-32UE_Via0.3"): "C701344",
+    ("ESP32-WROOM-32U-N16", "esp-hardware:ESP32-WROOM-32UE_Via0.3"): "C529580",
     ("AP7361C-33E", "Package_TO_SOT_SMD:SOT-223-3_TabPin2"): "C500795",
     ("LMR16006YQ5", "Package_TO_SOT_SMD:SOT-23-6"): "C962072",   # LMR16006YQ5DDCRQ1
     ("ADS1115", "Package_SO:TSSOP-10_3x3mm_P0.5mm"): "C37593",
@@ -1203,11 +1204,14 @@ IRRIGATION_ONLY = [
 # Bei der Bewässerung weggelassen: Brücke statt Buck, Windmesser, Windkopf.
 # J9 (GNSS) bleibt bestückt: bei der Bewässerung Anschluss der Ventilerweiterung
 # (I²C auf GPIO17 = SDA, GPIO16 = SCL, +5 V über PTC), siehe build_ventilerweiterung.
-# Regenwippe, SMT50, BMP390 und Sensorkopf können bleiben (sinnvoll fürs Gießen).
+# Regenwippe, SMT50 und Sensorkopf können bleiben (sinnvoll fürs Gießen).
+# Der Drucksensor U5 (nur Standard-Bestückung bei JLCPCB) entfällt, damit die
+# Bewässerung mit Economic bestellt werden kann.
 WEATHER_ONLY = [
     "r_bypass",
     "j_wind",
     "j_wk", "ptc_wk", "esd_wk", "r_sda_b", "r_scl_b",
+    "bmp",
 ]
 VARIANT_DNP = IRRIGATION_ONLY
 VARIANTS = {

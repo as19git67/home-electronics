@@ -79,11 +79,13 @@ Nacharbeiten** in KiCad.
   Oben die Sensorstecker, unten links die Einspeisung (5 V bzw. 24 V) und
   daneben die Stecker der Gartenbewässerung (J13, J10, J11, J15, J14), darüber
   die Programmierleiste J2, unten rechts J3, rechts das
-  ESP32-Modul **ESP32-WROOM-32UE** mit U.FL-Buchse für eine externe
+  ESP32-Modul **ESP32-WROOM-32U-N16** mit U.FL-Buchse für eine externe
   WLAN-Antenne (2,4 GHz, z. B. Stabantenne außen am Verteiler über ein
   kurzes U.FL-auf-SMA/RP-SMA-Pigtail). Footprint
   `esp-hardware:ESP32-WROOM-32UE_Via0.3` (KiCad-Footprint
-  `RF_Module:ESP32-WROOM-32UE`, Wärmevias auf 0,3 mm aufgebohrt); gleiche Pinbelegung wie der 32E, LCSC C701344.
+  `RF_Module:ESP32-WROOM-32UE`, Wärmevias auf 0,3 mm aufgebohrt); gleiche Pinbelegung wie der 32E, LCSC C529580 (Maße wie
+  der 32UE; 32U statt 32UE, weil er bei JLCPCB auch mit Economic-Bestückung
+  geht).
 - Vier Löcher Ø 3,7 mm für die Schraubdome des CNMB/6 (No.6-Schraube) bei
   ±42,5 / ±25 mm von der Mitte, für beide Diagonalen; benutzt werden zwei.
 - Die Micro-Fit-Buchsen stehen 1,3 mm über die Längskanten, damit sie in die

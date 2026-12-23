@@ -22049,6 +22049,10 @@
 			(net "/+3V3_S")
 			(uuid "5df01f2c-74b0-47c7-97b8-fca5c0c95b19")
 		)
+		(variant
+			(name "Bewaesserung")
+			(dnp yes)
+		)
 		(embedded_fonts no)
 	)
 	(footprint "Capacitor_SMD:C_0805_2012Metric"
@@ -24523,7 +24527,7 @@
 				)
 			)
 		)
-		(property "Value" "ESP32-WROOM-32UE-N4"
+		(property "Value" "ESP32-WROOM-32U-N16"
 			(at 5.7975 0.25 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -24561,7 +24565,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C701344"
+		(property "LCSC" "C529580"
 			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
