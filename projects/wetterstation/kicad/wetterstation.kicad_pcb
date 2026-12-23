@@ -91,6 +91,9 @@
 		(variant
 			(name "Bewaesserung")
 		)
+		(variant
+			(name "Kombi")
+		)
 	)
 	(footprint "Package_SO:TSSOP-10_3x3mm_P0.5mm"
 		(layer "F.Cu")
@@ -467,6 +470,12 @@
 			(net "/IO22_SCL_A")
 			(uuid "10deecdd-3f2c-4cfa-ac47-889b94a913e5")
 		)
+		(variant
+			(name "Bewaesserung")
+		)
+		(variant
+			(name "Kombi")
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/TSSOP-10_3x3mm_P0.5mm.step"
 			(offset
@@ -628,6 +637,12 @@
 			(roundrect_rratio 0.25)
 			(net "GND")
 			(uuid "09e46f3c-628c-4e0b-8bae-86c81cc6facc")
+		)
+		(variant
+			(name "Bewaesserung")
+		)
+		(variant
+			(name "Kombi")
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
@@ -1069,6 +1084,10 @@
 			(name "Bewaesserung")
 			(dnp no)
 		)
+		(variant
+			(name "Kombi")
+			(dnp no)
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/SOIC-16_3.9x9.9mm_P1.27mm.step"
 			(offset
@@ -1443,6 +1462,10 @@
 			(name "Bewaesserung")
 			(dnp no)
 		)
+		(variant
+			(name "Kombi")
+			(dnp no)
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23.step"
 			(offset
@@ -1692,6 +1715,12 @@
 			(roundrect_rratio 0.25)
 			(net "+3V3")
 			(uuid "efb1674c-31eb-4179-9307-9a995100bf94")
+		)
+		(variant
+			(name "Bewaesserung")
+		)
+		(variant
+			(name "Kombi")
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-143.step"
@@ -1979,6 +2008,10 @@
 			(name "Bewaesserung")
 			(dnp no)
 		)
+		(variant
+			(name "Kombi")
+			(dnp no)
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SMA.step"
 			(offset
@@ -2145,6 +2178,10 @@
 			(name "Bewaesserung")
 			(dnp no)
 		)
+		(variant
+			(name "Kombi")
+			(dnp no)
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Fuse.3dshapes/Fuse_1206_3216Metric.step"
 			(offset
@@ -2307,6 +2344,12 @@
 			(net "GND")
 			(uuid "058523eb-0300-4b4d-a9a7-b33c4c3f2099")
 		)
+		(variant
+			(name "Bewaesserung")
+		)
+		(variant
+			(name "Kombi")
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
 			(offset
@@ -2459,6 +2502,10 @@
 		)
 		(variant
 			(name "Bewaesserung")
+			(dnp no)
+		)
+		(variant
+			(name "Kombi")
 			(dnp no)
 		)
 		(embedded_fonts no)
@@ -2622,6 +2669,12 @@
 			(roundrect_rratio 0.25)
 			(net "/WIND_RC")
 			(uuid "bcdf0d51-77e7-4e5a-af7b-c1b9b6365cc0")
+		)
+		(variant
+			(name "Bewaesserung")
+		)
+		(variant
+			(name "Kombi")
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
@@ -2880,6 +2933,12 @@
 			(roundrect_rratio 0.25)
 			(net "+3V3")
 			(uuid "c5607009-be7f-4ffa-84a5-efbb3f7d0ec6")
+		)
+		(variant
+			(name "Bewaesserung")
+		)
+		(variant
+			(name "Kombi")
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-223.step"
@@ -3271,6 +3330,10 @@
 			(name "Bewaesserung")
 			(dnp no)
 		)
+		(variant
+			(name "Kombi")
+			(dnp no)
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23-5.step"
 			(offset
@@ -3520,6 +3583,12 @@
 			(net "/ESP_IO0")
 			(uuid "92fcc677-a2f3-4837-876f-42b1a1de498e")
 		)
+		(variant
+			(name "Bewaesserung")
+		)
+		(variant
+			(name "Kombi")
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x04_P2.54mm_Vertical.step"
 			(offset
@@ -3681,6 +3750,12 @@
 			(roundrect_rratio 0.25)
 			(net "/ADC_AIN2")
 			(uuid "6e6911d4-1177-4308-9c1a-9218bf0be369")
+		)
+		(variant
+			(name "Bewaesserung")
+		)
+		(variant
+			(name "Kombi")
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
@@ -3847,6 +3922,9 @@
 		(variant
 			(name "Bewaesserung")
 			(dnp yes)
+		)
+		(variant
+			(name "Kombi")
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Fuse.3dshapes/Fuse_1206_3216Metric.step"
@@ -4204,6 +4282,12 @@
 			(net "/IO34_WIND")
 			(uuid "29ad8419-47d7-4765-bf8a-78e7cb3ef9e3")
 		)
+		(variant
+			(name "Bewaesserung")
+		)
+		(variant
+			(name "Kombi")
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-363_SC-70-6.step"
 			(offset
@@ -4368,6 +4452,10 @@
 		)
 		(variant
 			(name "Bewaesserung")
+			(dnp no)
+		)
+		(variant
+			(name "Kombi")
 			(dnp no)
 		)
 		(embedded_fonts no)
@@ -4624,6 +4712,10 @@
 			(name "Bewaesserung")
 			(dnp no)
 		)
+		(variant
+			(name "Kombi")
+			(dnp no)
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-143.step"
 			(offset
@@ -4788,6 +4880,10 @@
 		)
 		(variant
 			(name "Bewaesserung")
+			(dnp no)
+		)
+		(variant
+			(name "Kombi")
 			(dnp no)
 		)
 		(embedded_fonts no)
@@ -4955,6 +5051,9 @@
 		(variant
 			(name "Bewaesserung")
 			(dnp no)
+		)
+		(variant
+			(name "Kombi")
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
@@ -5169,6 +5268,10 @@
 		)
 		(variant
 			(name "Bewaesserung")
+			(dnp no)
+		)
+		(variant
+			(name "Kombi")
 			(dnp no)
 		)
 		(embedded_fonts no)
@@ -5513,6 +5616,10 @@
 		)
 		(variant
 			(name "Bewaesserung")
+			(dnp no)
+		)
+		(variant
+			(name "Kombi")
 			(dnp no)
 		)
 		(embedded_fonts no)
@@ -5871,6 +5978,12 @@
 			(net "/IO22_SCL_A")
 			(uuid "09a25a17-cb7a-44e9-9881-4fcf539978a9")
 		)
+		(variant
+			(name "Bewaesserung")
+		)
+		(variant
+			(name "Kombi")
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Connector_Molex.3dshapes/Molex_Micro-Fit_3.0_43045-0400_2x02_P3.00mm_Horizontal.step"
 			(offset
@@ -6032,6 +6145,12 @@
 			(roundrect_rratio 0.25)
 			(net "GND")
 			(uuid "72390922-17ac-408c-9c67-8baf54f7cc5b")
+		)
+		(variant
+			(name "Bewaesserung")
+		)
+		(variant
+			(name "Kombi")
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
@@ -6248,6 +6367,10 @@
 			(name "Bewaesserung")
 			(dnp no)
 		)
+		(variant
+			(name "Kombi")
+			(dnp no)
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_0805_2012Metric.step"
 			(offset
@@ -6367,6 +6490,12 @@
 			(drill 3.7)
 			(layers "*.Cu" "*.Mask")
 			(uuid "e0ffec9f-1894-4def-aaff-f58e0e7188c8")
+		)
+		(variant
+			(name "Bewaesserung")
+		)
+		(variant
+			(name "Kombi")
 		)
 		(embedded_fonts no)
 	)
@@ -6521,6 +6650,10 @@
 		)
 		(variant
 			(name "Bewaesserung")
+			(dnp no)
+		)
+		(variant
+			(name "Kombi")
 			(dnp no)
 		)
 		(embedded_fonts no)
@@ -6684,6 +6817,12 @@
 			(roundrect_rratio 0.25)
 			(net "/ADC_AIN0")
 			(uuid "9ef3370f-9a07-4914-a25a-bccc573c0150")
+		)
+		(variant
+			(name "Bewaesserung")
+		)
+		(variant
+			(name "Kombi")
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
@@ -7027,6 +7166,10 @@
 			(name "Bewaesserung")
 			(dnp no)
 		)
+		(variant
+			(name "Kombi")
+			(dnp no)
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Connector_Molex.3dshapes/Molex_Micro-Fit_3.0_43045-0200_2x01_P3.00mm_Horizontal.step"
 			(offset
@@ -7320,6 +7463,10 @@
 				(value "SMBJ28CA")
 			)
 		)
+		(variant
+			(name "Kombi")
+			(dnp yes)
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SMB.step"
 			(offset
@@ -7481,6 +7628,12 @@
 			(roundrect_rratio 0.25)
 			(net "/ESP_EN")
 			(uuid "cd19733e-3ac2-4723-9e67-6f3b9bc9ad1f")
+		)
+		(variant
+			(name "Bewaesserung")
+		)
+		(variant
+			(name "Kombi")
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
@@ -7797,6 +7950,10 @@
 			(name "Bewaesserung")
 			(dnp no)
 		)
+		(variant
+			(name "Kombi")
+			(dnp no)
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Inductor_SMD.3dshapes/L_Changjiang_FNR5040S.step"
 			(offset
@@ -7958,6 +8115,12 @@
 			(roundrect_rratio 0.25)
 			(net "Net-(D4-A)")
 			(uuid "52404bed-742a-4c42-973c-4d930c2ac3ae")
+		)
+		(variant
+			(name "Bewaesserung")
+		)
+		(variant
+			(name "Kombi")
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
@@ -8319,6 +8482,9 @@
 			(name "Bewaesserung")
 			(dnp no)
 		)
+		(variant
+			(name "Kombi")
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23-6.step"
 			(offset
@@ -8485,6 +8651,10 @@
 			(name "Bewaesserung")
 			(dnp no)
 		)
+		(variant
+			(name "Kombi")
+			(dnp no)
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
 			(offset
@@ -8646,6 +8816,12 @@
 			(roundrect_rratio 0.25)
 			(net "GND")
 			(uuid "ae775f22-e13f-4e3a-9928-368ccab26525")
+		)
+		(variant
+			(name "Bewaesserung")
+		)
+		(variant
+			(name "Kombi")
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
@@ -8813,6 +8989,10 @@
 			(name "Bewaesserung")
 			(dnp yes)
 		)
+		(variant
+			(name "Kombi")
+			(dnp yes)
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step"
 			(offset
@@ -8974,6 +9154,12 @@
 			(roundrect_rratio 0.25)
 			(net "/+3V3_S")
 			(uuid "5f4670b9-5a81-4448-a04c-14c2767e2313")
+		)
+		(variant
+			(name "Bewaesserung")
+		)
+		(variant
+			(name "Kombi")
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Inductor_SMD.3dshapes/L_0603_1608Metric.step"
@@ -9139,6 +9325,10 @@
 		)
 		(variant
 			(name "Bewaesserung")
+			(dnp no)
+		)
+		(variant
+			(name "Kombi")
 			(dnp no)
 		)
 		(embedded_fonts no)
@@ -9504,6 +9694,12 @@
 			(net "/SMT50_TEMP")
 			(uuid "2c1a99dc-c640-42ef-a785-049804b49b3a")
 		)
+		(variant
+			(name "Bewaesserung")
+		)
+		(variant
+			(name "Kombi")
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Connector_Molex.3dshapes/Molex_Micro-Fit_3.0_43650-0400_1x04_P3.00mm_Horizontal.step"
 			(offset
@@ -9665,6 +9861,12 @@
 			(roundrect_rratio 0.25)
 			(net "GND")
 			(uuid "2530b6f0-f47a-4d89-9b9b-45963126837c")
+		)
+		(variant
+			(name "Bewaesserung")
+		)
+		(variant
+			(name "Kombi")
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
@@ -9952,6 +10154,10 @@
 			(name "Bewaesserung")
 			(dnp no)
 		)
+		(variant
+			(name "Kombi")
+			(dnp no)
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SMA.step"
 			(offset
@@ -10113,6 +10319,12 @@
 			(roundrect_rratio 0.25)
 			(net "/IO16_GNSS_RX")
 			(uuid "71ee9a70-489b-4838-8994-548c4d3454ca")
+		)
+		(variant
+			(name "Bewaesserung")
+		)
+		(variant
+			(name "Kombi")
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
@@ -10456,6 +10668,10 @@
 			(name "Bewaesserung")
 			(dnp no)
 		)
+		(variant
+			(name "Kombi")
+			(dnp no)
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Connector_Molex.3dshapes/Molex_Micro-Fit_3.0_43045-0200_2x01_P3.00mm_Horizontal.step"
 			(offset
@@ -10774,6 +10990,12 @@
 			(net "GND")
 			(uuid "1c3d04e5-866f-4ca2-b6a9-6cc92e221112")
 		)
+		(variant
+			(name "Bewaesserung")
+		)
+		(variant
+			(name "Kombi")
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Connector_Molex.3dshapes/Molex_Micro-Fit_3.0_43650-0200_1x02_P3.00mm_Horizontal.step"
 			(offset
@@ -10935,6 +11157,12 @@
 			(roundrect_rratio 0.25)
 			(net "GND")
 			(uuid "4c5f3b4d-3f16-4757-9613-f59bb1dd04ee")
+		)
+		(variant
+			(name "Bewaesserung")
+		)
+		(variant
+			(name "Kombi")
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
@@ -11102,6 +11330,10 @@
 			(name "Bewaesserung")
 			(dnp no)
 		)
+		(variant
+			(name "Kombi")
+			(dnp no)
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
 			(offset
@@ -11263,6 +11495,12 @@
 			(roundrect_rratio 0.25)
 			(net "/IO22_SCL_A")
 			(uuid "73ca02c6-7db6-439f-a03c-96fbb51e71ca")
+		)
+		(variant
+			(name "Bewaesserung")
+		)
+		(variant
+			(name "Kombi")
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
@@ -11430,6 +11668,10 @@
 			(name "Bewaesserung")
 			(dnp no)
 		)
+		(variant
+			(name "Kombi")
+			(dnp no)
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
 			(offset
@@ -11591,6 +11833,12 @@
 			(roundrect_rratio 0.25)
 			(net "/ESP_IO0")
 			(uuid "b5e3bb1b-c60d-470c-ad65-6c073218972e")
+		)
+		(variant
+			(name "Bewaesserung")
+		)
+		(variant
+			(name "Kombi")
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
@@ -11807,6 +12055,10 @@
 			(name "Bewaesserung")
 			(dnp no)
 		)
+		(variant
+			(name "Kombi")
+			(dnp no)
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_0805_2012Metric.step"
 			(offset
@@ -11968,6 +12220,12 @@
 			(roundrect_rratio 0.25)
 			(net "GND")
 			(uuid "29a022c3-f17b-46ab-b3a2-f25ae3dce0b3")
+		)
+		(variant
+			(name "Bewaesserung")
+		)
+		(variant
+			(name "Kombi")
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
@@ -12133,6 +12391,10 @@
 		)
 		(variant
 			(name "Bewaesserung")
+			(dnp no)
+		)
+		(variant
+			(name "Kombi")
 			(dnp no)
 		)
 		(embedded_fonts no)
@@ -12479,6 +12741,10 @@
 			(name "Bewaesserung")
 			(dnp no)
 		)
+		(variant
+			(name "Kombi")
+			(dnp no)
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/SOP-4_3.8x4.1mm_P2.54mm.step"
 			(offset
@@ -12643,6 +12909,10 @@
 		)
 		(variant
 			(name "Bewaesserung")
+			(dnp no)
+		)
+		(variant
+			(name "Kombi")
 			(dnp no)
 		)
 		(embedded_fonts no)
@@ -12926,6 +13196,12 @@
 			(roundrect_rratio 0.1388888889)
 			(net "Net-(D1-A1)")
 			(uuid "ca3c5dc2-4b31-49fa-8280-a2dc14903f01")
+		)
+		(variant
+			(name "Bewaesserung")
+		)
+		(variant
+			(name "Kombi")
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SMA.step"
@@ -13301,6 +13577,12 @@
 			(net "unconnected-(J9-Pin_6-Pad6)")
 			(uuid "398a1974-b740-4f54-9f1a-a417567de3e3")
 		)
+		(variant
+			(name "Bewaesserung")
+		)
+		(variant
+			(name "Kombi")
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Connector_Molex.3dshapes/Molex_Micro-Fit_3.0_43045-0600_2x03_P3.00mm_Horizontal.step"
 			(offset
@@ -13467,6 +13749,9 @@
 			(name "Bewaesserung")
 			(dnp no)
 		)
+		(variant
+			(name "Kombi")
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
 			(offset
@@ -13628,6 +13913,12 @@
 			(roundrect_rratio 0.25)
 			(net "GND")
 			(uuid "6c1b5ec3-e49a-4674-9d6e-b0514a95ab4b")
+		)
+		(variant
+			(name "Bewaesserung")
+		)
+		(variant
+			(name "Kombi")
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
@@ -13791,6 +14082,12 @@
 			(net "/RAIN_RC")
 			(uuid "003fee9e-ac71-4a1f-9757-da2da0f7b775")
 		)
+		(variant
+			(name "Bewaesserung")
+		)
+		(variant
+			(name "Kombi")
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
 			(offset
@@ -13940,6 +14237,12 @@
 			(roundrect_rratio 0.2)
 			(net "/+5V_GNSS")
 			(uuid "69eb4254-a362-4f69-9edf-b9090d953ab9")
+		)
+		(variant
+			(name "Bewaesserung")
+		)
+		(variant
+			(name "Kombi")
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Fuse.3dshapes/Fuse_1206_3216Metric.step"
@@ -14105,6 +14408,10 @@
 		)
 		(variant
 			(name "Bewaesserung")
+			(dnp no)
+		)
+		(variant
+			(name "Kombi")
 			(dnp no)
 		)
 		(embedded_fonts no)
@@ -14273,6 +14580,10 @@
 			(name "Bewaesserung")
 			(dnp no)
 		)
+		(variant
+			(name "Kombi")
+			(dnp no)
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
 			(offset
@@ -14435,6 +14746,12 @@
 			(net "GND")
 			(uuid "4597ff5c-98bf-4904-a2b5-4b27306cef3d")
 		)
+		(variant
+			(name "Bewaesserung")
+		)
+		(variant
+			(name "Kombi")
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_1210_3225Metric.step"
 			(offset
@@ -14584,6 +14901,12 @@
 			(roundrect_rratio 0.222222)
 			(net "GND")
 			(uuid "953f345c-39be-47ea-a429-ac3409b277ae")
+		)
+		(variant
+			(name "Bewaesserung")
+		)
+		(variant
+			(name "Kombi")
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step"
@@ -14926,6 +15249,9 @@
 		(variant
 			(name "Bewaesserung")
 			(dnp yes)
+		)
+		(variant
+			(name "Kombi")
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Connector_Molex.3dshapes/Molex_Micro-Fit_3.0_43045-0200_2x01_P3.00mm_Horizontal.step"
@@ -15271,6 +15597,10 @@
 			(name "Bewaesserung")
 			(dnp no)
 		)
+		(variant
+			(name "Kombi")
+			(dnp no)
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/SOP-4_3.8x4.1mm_P2.54mm.step"
 			(offset
@@ -15390,6 +15720,12 @@
 			(drill 3.7)
 			(layers "*.Cu" "*.Mask")
 			(uuid "c2480fe2-705b-472c-9909-48dc534aa437")
+		)
+		(variant
+			(name "Bewaesserung")
+		)
+		(variant
+			(name "Kombi")
 		)
 		(embedded_fonts no)
 	)
@@ -15541,6 +15877,12 @@
 			(roundrect_rratio 0.25)
 			(net "/ADC_AIN3")
 			(uuid "b6f3dc4f-da4a-462b-ab7e-c403c57ad686")
+		)
+		(variant
+			(name "Bewaesserung")
+		)
+		(variant
+			(name "Kombi")
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
@@ -15703,6 +16045,12 @@
 			(roundrect_rratio 0.25)
 			(net "GND")
 			(uuid "fde75155-ef3b-467e-adcb-8df035a70440")
+		)
+		(variant
+			(name "Bewaesserung")
+		)
+		(variant
+			(name "Kombi")
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
@@ -15914,6 +16262,12 @@
 			(roundrect_rratio 0.25)
 			(net "Net-(D4-A)")
 			(uuid "869c3aa9-cca8-4d23-acde-713159a8dd8c")
+		)
+		(variant
+			(name "Bewaesserung")
+		)
+		(variant
+			(name "Kombi")
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_0805_2012Metric.step"
@@ -16128,6 +16482,10 @@
 		)
 		(variant
 			(name "Bewaesserung")
+			(dnp no)
+		)
+		(variant
+			(name "Kombi")
 			(dnp no)
 		)
 		(embedded_fonts no)
@@ -16384,6 +16742,9 @@
 			(name "Bewaesserung")
 			(dnp yes)
 		)
+		(variant
+			(name "Kombi")
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-143.step"
 			(offset
@@ -16546,6 +16907,12 @@
 			(net "/WIND_REED")
 			(uuid "ce145a9f-736f-4488-88ae-9984266d80e0")
 		)
+		(variant
+			(name "Bewaesserung")
+		)
+		(variant
+			(name "Kombi")
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
 			(offset
@@ -16707,6 +17074,12 @@
 			(roundrect_rratio 0.25)
 			(net "GND")
 			(uuid "82845bf2-c012-4666-ba96-d90ad83ab0fd")
+		)
+		(variant
+			(name "Bewaesserung")
+		)
+		(variant
+			(name "Kombi")
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
@@ -16923,6 +17296,10 @@
 			(name "Bewaesserung")
 			(dnp no)
 		)
+		(variant
+			(name "Kombi")
+			(dnp no)
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_0805_2012Metric.step"
 			(offset
@@ -17084,6 +17461,12 @@
 			(roundrect_rratio 0.25)
 			(net "GND")
 			(uuid "2177d499-ff37-49e9-8c4b-2f589e29dbfd")
+		)
+		(variant
+			(name "Bewaesserung")
+		)
+		(variant
+			(name "Kombi")
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
@@ -17463,6 +17846,10 @@
 			(name "Bewaesserung")
 			(dnp no)
 		)
+		(variant
+			(name "Kombi")
+			(dnp no)
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Connector_Molex.3dshapes/Molex_Micro-Fit_3.0_43045-0600_2x03_P3.00mm_Horizontal.step"
 			(offset
@@ -17624,6 +18011,12 @@
 			(roundrect_rratio 0.25)
 			(net "/IO21_SDA_A")
 			(uuid "436fe814-bbbe-4972-bf52-990ff3fad798")
+		)
+		(variant
+			(name "Bewaesserung")
+		)
+		(variant
+			(name "Kombi")
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
@@ -17966,6 +18359,10 @@
 			(name "Bewaesserung")
 			(dnp no)
 		)
+		(variant
+			(name "Kombi")
+			(dnp no)
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Connector_Molex.3dshapes/Molex_Micro-Fit_3.0_43650-0300_1x03_P3.00mm_Horizontal.step"
 			(offset
@@ -18216,6 +18613,12 @@
 			(net "+3V3")
 			(uuid "5642a5a5-f0a2-4f55-b3ab-5d4aab958814")
 		)
+		(variant
+			(name "Bewaesserung")
+		)
+		(variant
+			(name "Kombi")
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-143.step"
 			(offset
@@ -18380,6 +18783,10 @@
 		)
 		(variant
 			(name "Bewaesserung")
+			(dnp no)
+		)
+		(variant
+			(name "Kombi")
 			(dnp no)
 		)
 		(embedded_fonts no)
@@ -18726,6 +19133,10 @@
 			(name "Bewaesserung")
 			(dnp no)
 		)
+		(variant
+			(name "Kombi")
+			(dnp no)
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/SOP-4_3.8x4.1mm_P2.54mm.step"
 			(offset
@@ -19010,6 +19421,10 @@
 		)
 		(variant
 			(name "Bewaesserung")
+			(dnp no)
+		)
+		(variant
+			(name "Kombi")
 			(dnp no)
 		)
 		(embedded_fonts no)
@@ -19298,6 +19713,10 @@
 			(name "Bewaesserung")
 			(dnp no)
 		)
+		(variant
+			(name "Kombi")
+			(dnp no)
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SMA.step"
 			(offset
@@ -19459,6 +19878,12 @@
 			(roundrect_rratio 0.25)
 			(net "GND")
 			(uuid "340c0a7d-fe5a-48d1-ada2-f7e7fb010485")
+		)
+		(variant
+			(name "Bewaesserung")
+		)
+		(variant
+			(name "Kombi")
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
@@ -19624,6 +20049,10 @@
 		)
 		(variant
 			(name "Bewaesserung")
+			(dnp no)
+		)
+		(variant
+			(name "Kombi")
 			(dnp no)
 		)
 		(embedded_fonts no)
@@ -19792,6 +20221,10 @@
 			(name "Bewaesserung")
 			(dnp no)
 		)
+		(variant
+			(name "Kombi")
+			(dnp no)
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
 			(offset
@@ -19954,6 +20387,12 @@
 			(net "/SMT50_V")
 			(uuid "26085a3b-3da1-4cdf-a99b-df581bb84924")
 		)
+		(variant
+			(name "Bewaesserung")
+		)
+		(variant
+			(name "Kombi")
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Fuse.3dshapes/Fuse_1206_3216Metric.step"
 			(offset
@@ -20115,6 +20554,12 @@
 			(roundrect_rratio 0.25)
 			(net "GND")
 			(uuid "806e4aa5-de32-4b2a-adca-37f22b2289c9")
+		)
+		(variant
+			(name "Bewaesserung")
+		)
+		(variant
+			(name "Kombi")
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
@@ -20280,6 +20725,10 @@
 		)
 		(variant
 			(name "Bewaesserung")
+			(dnp no)
+		)
+		(variant
+			(name "Kombi")
 			(dnp no)
 		)
 		(embedded_fonts no)
@@ -20568,6 +21017,10 @@
 			(name "Bewaesserung")
 			(dnp no)
 		)
+		(variant
+			(name "Kombi")
+			(dnp no)
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SMA.step"
 			(offset
@@ -20854,6 +21307,10 @@
 			(name "Bewaesserung")
 			(dnp no)
 		)
+		(variant
+			(name "Kombi")
+			(dnp no)
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SMA.step"
 			(offset
@@ -21020,6 +21477,10 @@
 			(name "Bewaesserung")
 			(dnp no)
 		)
+		(variant
+			(name "Kombi")
+			(dnp no)
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
 			(offset
@@ -21181,6 +21642,12 @@
 			(roundrect_rratio 0.25)
 			(net "GND")
 			(uuid "435ff12e-1eba-4359-bd98-891c3dc3037b")
+		)
+		(variant
+			(name "Bewaesserung")
+		)
+		(variant
+			(name "Kombi")
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
@@ -21468,6 +21935,10 @@
 			(name "Bewaesserung")
 			(dnp no)
 		)
+		(variant
+			(name "Kombi")
+			(dnp no)
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SMA.step"
 			(offset
@@ -21735,6 +22206,12 @@
 			(net "unconnected-(J2-Pin_6-Pad6)")
 			(uuid "ee46e4be-11e4-4c8c-9d50-9fd1d86330bb")
 		)
+		(variant
+			(name "Bewaesserung")
+		)
+		(variant
+			(name "Kombi")
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x06_P2.54mm_Vertical.step"
 			(offset
@@ -21854,6 +22331,12 @@
 			(drill 3.7)
 			(layers "*.Cu" "*.Mask")
 			(uuid "ac6949b3-04a1-409c-bf45-5622ef7fc59b")
+		)
+		(variant
+			(name "Bewaesserung")
+		)
+		(variant
+			(name "Kombi")
 		)
 		(embedded_fonts no)
 	)
@@ -22051,7 +22534,9 @@
 		)
 		(variant
 			(name "Bewaesserung")
-			(dnp yes)
+		)
+		(variant
+			(name "Kombi")
 		)
 		(embedded_fonts no)
 	)
@@ -22203,6 +22688,12 @@
 			(roundrect_rratio 0.25)
 			(net "GND")
 			(uuid "b7564166-6462-490e-b7af-6fb71cad1633")
+		)
+		(variant
+			(name "Bewaesserung")
+		)
+		(variant
+			(name "Kombi")
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
@@ -22564,6 +23055,9 @@
 			(name "Bewaesserung")
 			(dnp yes)
 		)
+		(variant
+			(name "Kombi")
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Connector_Molex.3dshapes/Molex_Micro-Fit_3.0_43045-0400_2x02_P3.00mm_Horizontal.step"
 			(offset
@@ -22716,6 +23210,10 @@
 		)
 		(variant
 			(name "Bewaesserung")
+			(dnp no)
+		)
+		(variant
+			(name "Kombi")
 			(dnp no)
 		)
 		(embedded_fonts no)
@@ -22884,6 +23382,10 @@
 			(name "Bewaesserung")
 			(dnp no)
 		)
+		(variant
+			(name "Kombi")
+			(dnp no)
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
 			(offset
@@ -23046,6 +23548,12 @@
 			(net "GND")
 			(uuid "2f038c6e-c485-426a-86a9-b5b5bba1273f")
 		)
+		(variant
+			(name "Bewaesserung")
+		)
+		(variant
+			(name "Kombi")
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
 			(offset
@@ -23207,6 +23715,12 @@
 			(roundrect_rratio 0.25)
 			(net "/RAIN_REED")
 			(uuid "de50dea7-25e0-4ac6-8ad6-94df2233d6be")
+		)
+		(variant
+			(name "Bewaesserung")
+		)
+		(variant
+			(name "Kombi")
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
@@ -23566,6 +24080,10 @@
 		)
 		(variant
 			(name "Bewaesserung")
+			(dnp no)
+		)
+		(variant
+			(name "Kombi")
 			(dnp no)
 		)
 		(embedded_fonts no)
@@ -23971,6 +24489,10 @@
 			(name "Bewaesserung")
 			(dnp no)
 		)
+		(variant
+			(name "Kombi")
+			(dnp no)
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Connector_Molex.3dshapes/Molex_Micro-Fit_3.0_43045-0800_2x04_P3.00mm_Horizontal.step"
 			(offset
@@ -24137,6 +24659,9 @@
 			(name "Bewaesserung")
 			(dnp no)
 		)
+		(variant
+			(name "Kombi")
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
 			(offset
@@ -24256,6 +24781,12 @@
 			(drill 3.7)
 			(layers "*.Cu" "*.Mask")
 			(uuid "e25a7b2a-3d0f-48d0-b349-0bb441e1d0d5")
+		)
+		(variant
+			(name "Bewaesserung")
+		)
+		(variant
+			(name "Kombi")
 		)
 		(embedded_fonts no)
 	)
@@ -24496,6 +25027,12 @@
 			(net "+3V3")
 			(uuid "7983110e-d312-409c-ae7f-50c4b39c6a25")
 		)
+		(variant
+			(name "Bewaesserung")
+		)
+		(variant
+			(name "Kombi")
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-143.step"
 			(offset
@@ -24527,7 +25064,7 @@
 				)
 			)
 		)
-		(property "Value" "ESP32-WROOM-32U-N16"
+		(property "Value" "ESP32-WROOM-32UE-N4"
 			(at 5.7975 0.25 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -24565,7 +25102,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C529580"
+		(property "LCSC" "C701344"
 			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
@@ -25244,6 +25781,12 @@
 			(net "GND")
 			(uuid "0a15faad-f584-46f7-9591-1743d1210b62")
 		)
+		(variant
+			(name "Bewaesserung")
+		)
+		(variant
+			(name "Kombi")
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/RF_Module.3dshapes/ESP32-WROOM-32UE.step"
 			(offset
@@ -25410,6 +25953,10 @@
 			(name "Bewaesserung")
 			(dnp yes)
 		)
+		(variant
+			(name "Kombi")
+			(dnp yes)
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
 			(offset
@@ -25570,6 +26117,9 @@
 				(name "Value")
 				(value "3A")
 			)
+		)
+		(variant
+			(name "Kombi")
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Fuse.3dshapes/Fuse_1206_3216Metric.step"
@@ -25909,6 +26459,12 @@
 			(net "GND")
 			(uuid "8d2bd559-b85d-451d-82f6-096cd9fac960")
 		)
+		(variant
+			(name "Bewaesserung")
+		)
+		(variant
+			(name "Kombi")
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Connector_Molex.3dshapes/Molex_Micro-Fit_3.0_43045-0200_2x01_P3.00mm_Horizontal.step"
 			(offset
@@ -26070,6 +26626,12 @@
 			(roundrect_rratio 0.25)
 			(net "/ADC_AIN1")
 			(uuid "f0939cc4-880e-4b98-8b93-da6d0a414513")
+		)
+		(variant
+			(name "Bewaesserung")
+		)
+		(variant
+			(name "Kombi")
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
@@ -26237,6 +26799,9 @@
 			(name "Bewaesserung")
 			(dnp no)
 		)
+		(variant
+			(name "Kombi")
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
 			(offset
@@ -26403,6 +26968,10 @@
 			(name "Bewaesserung")
 			(dnp no)
 		)
+		(variant
+			(name "Kombi")
+			(dnp no)
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Fuse.3dshapes/Fuse_1206_3216Metric.step"
 			(offset
@@ -26567,6 +27136,10 @@
 		)
 		(variant
 			(name "Bewaesserung")
+			(dnp yes)
+		)
+		(variant
+			(name "Kombi")
 			(dnp yes)
 		)
 		(embedded_fonts no)
@@ -26819,6 +27392,12 @@
 			(net "+3V3")
 			(uuid "6e0ee15f-1e9f-48b4-bb40-1c0c0b619544")
 		)
+		(variant
+			(name "Bewaesserung")
+		)
+		(variant
+			(name "Kombi")
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-143.step"
 			(offset
@@ -26981,6 +27560,12 @@
 			(net "GND")
 			(uuid "a940067a-e5d5-48e0-8cc9-e895991887cd")
 		)
+		(variant
+			(name "Bewaesserung")
+		)
+		(variant
+			(name "Kombi")
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 			(offset
@@ -27142,6 +27727,12 @@
 			(roundrect_rratio 0.217391)
 			(net "GND")
 			(uuid "33fc8e4d-25a6-4f42-be97-fcfdcac3ab8c")
+		)
+		(variant
+			(name "Bewaesserung")
+		)
+		(variant
+			(name "Kombi")
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_1210_3225Metric.step"
@@ -27307,6 +27898,10 @@
 		)
 		(variant
 			(name "Bewaesserung")
+			(dnp no)
+		)
+		(variant
+			(name "Kombi")
 			(dnp no)
 		)
 		(embedded_fonts no)
@@ -27524,6 +28119,10 @@
 			(name "Bewaesserung")
 			(dnp no)
 		)
+		(variant
+			(name "Kombi")
+			(dnp no)
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_0805_2012Metric.step"
 			(offset
@@ -27685,6 +28284,12 @@
 			(roundrect_rratio 0.25)
 			(net "GND")
 			(uuid "3c4c42c6-e572-4f81-b0a2-a13d1a73c096")
+		)
+		(variant
+			(name "Bewaesserung")
+		)
+		(variant
+			(name "Kombi")
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"

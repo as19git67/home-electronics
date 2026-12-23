@@ -14,7 +14,7 @@ dort (`wetterstation.py`, `kicad/wetterstation.*`), hier stehen nur die
 Beschreibung der Variante und die ESPHome-Konfiguration
 [`gartenbewaesserung.yaml`](gartenbewaesserung.yaml).
 
-ESP32-Modul ist wie bei der Wetterstation das **ESP32-WROOM-32U-N16** mit
+ESP32-Modul ist wie bei der Wetterstation das **ESP32-WROOM-32UE** mit
 U.FL-Buchse; die WLAN-Antenne sitzt außen am Verteiler (Pigtail U.FL auf
 SMA/RP-SMA).
 
@@ -35,8 +35,7 @@ hinterlegt (Menü „Design-Variante“ im Schaltplan- und PCB-Editor):
 | Relais, DC-Ausgänge, AC-Ventile, 4–20 mA, 1-Wire | unbestückt | bestückt |
 | Windmesser J4, Windkopf J8 | bestückt | unbestückt |
 | J9 (2×3) | GNSS-Basis (UART2) | Anschluss der Ventilerweiterung (I²C) |
-| Regenwippe J5, Sensorkopf J6, SMT50 J7 | bestückt | bestückt (optional, z. B. Regen und Bodenfeuchte fürs Gießen) |
-| Drucksensor U5 (BMP388) | bestückt | nicht bestückt (ginge nur mit Standard-Bestückung) |
+| Regenwippe J5, Sensorkopf J6, SMT50 J7, BMP390 | bestückt | bestückt (optional, z. B. Regen und Bodenfeuchte fürs Gießen) |
 
 **Unterlagen je Variante aus der CI:** Im Artefakt `wetterstation` des
 Workflows „KiCad“ liegt unter `wetterstation/varianten/` je Variante ein
@@ -49,6 +48,9 @@ Ordner (`Wetterstation`, `Bewaesserung`) mit
 - `fabrication-toolkit/` mit Gerber, `bom.csv` und `positions.csv` (mit Drehkorrekturen)
   für die Bestellung bei JLCPCB. LCSC-Nummern und
   handbestückte Teile: [`../wetterstation/docs/bestueckung-jlcpcb.md`](../wetterstation/docs/bestueckung-jlcpcb.md).
+
+Für je eine Platine beider Varianten in einer Bestellung gibt es die Variante
+„Kombi“, siehe [`../wetterstation/docs/bestueckung-jlcpcb.md`](../wetterstation/docs/bestueckung-jlcpcb.md).
 
 Die Platine selbst ist für beide Varianten dieselbe (Gerber im selben
 Artefakt). Lokal geht dasselbe im Ordner `../wetterstation` mit
@@ -229,7 +231,5 @@ Pumpe (Relais 1) bei zu niedrigem Füllstand, DS18B20. Vor dem Einsatz
 Der gemeinsame Teil (WLAN, API, Status-LED, I²C, ADS1115, 5-V-Überwachung)
 kommt als Paket aus [`../wetterstation/esphome/`](../wetterstation/esphome/).
 Sind Sensorkopf, SMT50 oder Regenwippe angeschlossen, die passende Zeile
-unter `packages:` einkommentieren (`luft`, `boden`, `regen`). `luft` enthält
-auch den Luftdruck: ohne U5 den Block `bmp3xx_i2c` weglassen, sonst meldet
-ESPHome den Sensor als fehlend. Beim Kopieren
+unter `packages:` einkommentieren (`luft`, `boden`, `regen`). Beim Kopieren
 in den ESPHome-Ordner von Home Assistant die Ordnerstruktur beibehalten.

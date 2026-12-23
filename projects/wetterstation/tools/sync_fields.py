@@ -38,6 +38,8 @@ def main(net, pcb):
     board = pcbnew.LoadBoard(pcb)
     changed = 0
     drop = set()
+    # board.GetVariantNames() ist in Python nicht iterierbar: aus der Netzliste
+    names = sorted({n for c in comps.values() for n in c.get("variants", {})})
     for fp in board.GetFootprints():
         c = comps.get(fp.GetReference())
         if not c:
@@ -56,14 +58,17 @@ def main(net, pcb):
             fp.SetField("LCSC", want)
             fp.GetField("LCSC").SetVisible(False)
             changed += 1
-        for vname, diff in sorted(c.get("variants", {}).items()):
+        for vname in names:
+            diff = c.get("variants", {}).get(vname, {})
+            if not board.HasVariant(vname):
+                board.AddVariant(vname)
             v = fp.AddVariant(vname)
             if (v.GetExcludedFromBOM(), v.GetExcludedFromPosFiles()) != (c["hand"], c["hand"]):
                 v.SetExcludedFromBOM(c["hand"])
                 v.SetExcludedFromPosFiles(c["hand"])
                 changed += 1
-            if "dnp" in diff and v.GetDNP() != diff["dnp"]:
-                v.SetDNP(diff["dnp"])
+            if v.GetDNP() != diff.get("dnp", c["dnp"]):
+                v.SetDNP(diff.get("dnp", c["dnp"]))
                 changed += 1
             if "LCSC" not in diff:
                 continue

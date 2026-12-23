@@ -11,17 +11,31 @@ laufend: vor der Bestellung in der JLCPCB-Vorschau prüfen.
 
 Stand 22.12.2026 (JLCPCB-Katalog).
 
-## PCBA-Typ (Economic oder Standard)
+## Bestellen: eine Bestellung mit „Kombi“
 
-Geprüft am 23.12.2026 auf `jlcpcb.com/partdetail/<C-Nummer>`, Feld „PCBA Type“:
+Für je eine Platine Wetterstation und Bewässerung reicht **eine** Bestellung:
+BOM und Positionsdatei aus `varianten/Kombi/fabrication-toolkit/`, 2 Stück
+bestückt, PCBA-Typ **Standard** (U3 ESP32-WROOM-32UE-N4 und U5 BMP388 sind bei
+JLCPCB „Standard Only“, geprüft am 23.12.2026).
 
-- **Bewässerung: Economic.** Alle bestückten Teile gehen in Economic.
-- **Wetterstation: Standard.** Der Drucksensor U5 (BMP388, C779278) ist
-  „Standard Only“.
-- U3 ist deshalb der ESP32-WROOM-32U-N16 (C529580). Der 32UE-N4 (C701344) ist
-  „Standard Only“. Die Drehung von U3 in der JLCPCB-Vorschau prüfen.
+„Kombi“ bestückt alles außer dem, was auf der jeweils anderen Platine stören
+würde. Entlötet wird nichts. Nach der Lieferung von Hand:
 
-Jede Variante ist eine eigene Bestellung.
+| Platine | Zusätzlich löten |
+| --- | --- |
+| Wetterstation | R1 (0 Ω, 1206), D1 (SMBJ5.0CA), R16 und R17 (2,2 kΩ, 0603) |
+| Bewässerung | U1 (LMR16006YQ5DDCRQ1), D1 (SMBJ28CA), R27 und R28 (330 Ω, 0603), R32 und R33 (680 Ω, 0603) |
+
+Dazu auf beiden die Handlötteile unten (F1 auf der Wetterstation 1 A, auf der
+Bewässerung 3 A). Platinen gleich beschriften.
+
+- R27, R28, R32, R33 gehören **nicht** auf die Wetterstation: Sie hängen am
+  I²C-Bus B zum Windkopf.
+- R16, R17 gehören **nicht** auf die Bewässerung: Ihre Pull-ups können Ventil 3
+  und 4 beim Booten ansteuern.
+
+Die Listen der Varianten „Wetterstation“ und „Bewaesserung“ bleiben für
+Einzelbestellungen.
 
 ## Durchsteckteile: immer selbst löten
 
