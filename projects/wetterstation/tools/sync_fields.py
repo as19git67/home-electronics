@@ -54,6 +54,11 @@ def main(net, pcb):
             fp.GetField("LCSC").SetVisible(False)
             changed += 1
         for vname, diff in sorted(c.get("variants", {}).items()):
+            v = fp.AddVariant(vname)
+            if (v.GetExcludedFromBOM(), v.GetExcludedFromPosFiles()) != (c["hand"], c["hand"]):
+                v.SetExcludedFromBOM(c["hand"])
+                v.SetExcludedFromPosFiles(c["hand"])
+                changed += 1
             if "LCSC" not in diff:
                 continue
             if fp.GetFieldValueForVariant(vname, "LCSC") != diff["LCSC"]:

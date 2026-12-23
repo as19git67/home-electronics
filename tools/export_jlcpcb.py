@@ -59,9 +59,8 @@ def main(pcb_path, out_dir, variant=""):
             dnp, no_bom, no_pos = fp.IsDNP(), fp.IsExcludedFromBOM(), fp.IsExcludedFromPosFiles()
         value = field(fp, "Value", variant) or fp.GetValue()
         package = str(fp.GetFPID().GetLibItemName())
-        # Durchsteckteile, die aus der Stückliste genommen sind: Handlötliste
-        if no_bom and not dnp and fp.GetAttributes() & pcbnew.FP_THROUGH_HOLE \
-                and not ref.startswith("H"):
+        # Teile, die aus der Stückliste genommen sind (ohne Löcher): Handlötliste
+        if no_bom and not dnp and not ref.startswith("H"):
             hand.setdefault((value, package), []).append(ref)
         if not (no_bom or dnp):
             key = (value, package, field(fp, "LCSC", variant))

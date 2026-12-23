@@ -388,6 +388,9 @@ def main():
             if not board.HasVariant(vname):
                 board.AddVariant(vname)
             v = fp.AddVariant(vname)
+            # Varianten führen die Attribute selbst: Handlötteile auch hier
+            v.SetExcludedFromBOM(c["hand"])
+            v.SetExcludedFromPosFiles(c["hand"])
             if "dnp" in diff:
                 v.SetDNP(diff["dnp"])
             for fname, fval in diff.items():

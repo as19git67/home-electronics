@@ -773,7 +773,7 @@ def build_main():
     state_leds(gnd, [("DC", outs[0]), ("AC1", ac[0]), ("AC2", ac[1]), ("AC3", sda_b),
                      ("AC4", scl_b), ("Trafo", relays[1])])
     mounting_holes()
-    assign_lcsc()
+    assign_lcsc(HAND_SMD)
 
 
 # ---------------------------------------------------------------------------
@@ -1012,11 +1012,20 @@ LCSC = {
 HANDLOETEN = ("Connector_Molex:", "Connector_PinHeader", "TerminalBlock", "MountingHole:")
 
 
-def assign_lcsc():
+# SMD-Teile der Hauptplatine, die je Platine nur einmal vorkommen, bei JLCPCB
+# Extended wären und sich gut von Hand löten lassen (Tags aus build_main):
+# F1, F4, F5, F7, R22, U2, Q1, U8. Behandlung wie die Durchsteckteile;
+# Bestellnummern in docs/bestueckung-jlcpcb.md.
+HAND_SMD = ("f_in", "ptc_gnss", "ptc_420", "f_ac", "r_shunt", "ldo_3v3", "q_out1", "drv_out1")
+
+
+def assign_lcsc(hand_tags=()):
     import builtins
     for part in builtins.default_circuit.parts:
-        if str(part.footprint).startswith(HANDLOETEN):
+        if part.tag in hand_tags or str(part.footprint).startswith(HANDLOETEN):
             part.handloeten = True
+        if part.tag in hand_tags:
+            continue
         nr = LCSC.get((part.value, part.footprint))
         if nr and not part.fields.get("LCSC"):
             part.fields["LCSC"] = nr
@@ -1205,7 +1214,7 @@ VARIANTS = {
     "Bewaesserung": {
         **{t: {"dnp": False} for t in IRRIGATION_ONLY},
         **{t: {"dnp": True} for t in WEATHER_ONLY},
-        "f_in": {"Value": "3A", "LCSC": "C14165"},           # 0466003.NRHF, 32 V
+        "f_in": {"Value": "3A"},                             # Handlötteil, 0466003.NRHF
         "tvs_in": {"Value": "SMBJ28CA", "LCSC": "C19077583"},
     },
 }

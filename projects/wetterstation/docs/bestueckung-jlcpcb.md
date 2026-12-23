@@ -2,8 +2,8 @@
 
 Die LCSC-Nummern stehen in `wetterstation.py` (Tabelle `LCSC`, Schlüssel Wert +
 Footprint) und landen über den Schaltplan im Feld `LCSC` jedes Bauteils. Teile,
-die nur in der Variante „Bewaesserung“ einen anderen Wert haben (F1 3 A, D1
-SMBJ28CA), tragen ihre Nummer in `VARIANTS`. Die CI erzeugt daraus je Variante
+die nur in der Variante „Bewaesserung“ einen anderen Wert haben (D1 SMBJ28CA),
+tragen ihre Nummer in `VARIANTS`. Die CI erzeugt daraus je Variante
 `bom.csv` und `positions.csv` mit den Drehkorrekturen des Fabrication Toolkits
 (`varianten/<Variante>/fabrication-toolkit/`).
 Gesucht am 14.12.2026 über lcsc.com. Lagerbestand und Basic/Extended ändern sich
@@ -20,6 +20,23 @@ markiert (`HANDLOETEN` in `wetterstation.py`). Sie fehlen damit in `bom.csv` und
 `…-handloeten.csv` dazu. Bestellnummern:
 [docs/durchsteckteile-digikey.md](../../../docs/durchsteckteile-digikey.md),
 Kabelseite [docs/steckverbinder-molex.md](../../../docs/steckverbinder-molex.md).
+
+## SMD-Teile zum Selberlöten (Hauptplatine)
+
+Extended-Teile, die je Platine nur einmal vorkommen und sich gut von Hand löten
+lassen, bestückt JLCPCB nicht (`HAND_SMD` in `wetterstation.py`). Sie werden wie
+die Durchsteckteile behandelt und stehen in `…-handloeten.csv`.
+
+| Ref | Teil | Bauform | Herstellernummer | Wetterstation | Bewässerung |
+| --- | --- | --- | --- | --- | --- |
+| F1 | Sicherung 1 A bzw. 3 A | 1206 | Littelfuse 0466001.NRHF bzw. 0466003.NRHF | 1 A | 3 A |
+| F4 | PTC 200 mA | 1206 | Littelfuse 1206L020YR | ja | ja |
+| F5 | PTC 50 mA | 1206 | Littelfuse 1206L005/60WR | – | ja |
+| F7 | Sicherung 2 A träge | 1206 | Littelfuse 0437002.WR | – | ja |
+| R22 | 120 Ω 0,1 % | 1206 | Yageo RT1206BRD07120RL | ja | ja |
+| U2 | LDO 3,3 V | SOT-223 | Diodes AP7361C-33E-13 | ja | ja |
+| Q1 | MOSFET | SOT-23 | Diodes DMN6075S-7 | – | ja |
+| U8 | Gate-Treiber | SOT-23-5 | Nexperia 74AHCT1G125GV,125 | – | ja |
 
 ## SMD ohne LCSC-Nummer
 
@@ -41,7 +58,7 @@ C779278 (ESPHome `bmp3xx_i2c` kann beide), Shunt R22 120 Ω 0,1 % 2512 durch
 dauerhafter Kurzschluss der Schleife belastet ihn mit bis zu 4,8 W, bis die
 PTC F5 auslöst, das kann ihn beschädigen.
 
-Extended bleiben mangels Basic-/Preferred-Teil: alle Sicherungen und PTCs,
+Extended bleiben mangels Basic-/Preferred-Teil: die übrigen Sicherungen und PTCs,
 74LVC2G17, PRTR5V0U2X sowie die ICs, die Spule und die meisten Dioden der
 Bewässerung.
 
