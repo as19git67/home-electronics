@@ -343,6 +343,10 @@ FT_KORREKTUR = {
     # Elkos CP_Elec (C182280, C3342): heben die 180° der FT-Tabelle für CP_Elec auf
     "chg_c_in_bulk": (180, None),
     "c_5v_bulk": (180, None),
+    # SRV05-4 (U14): in der JLCPCB-Vorschau um 90° nach rechts verdreht
+    "u_usb_esd": (90, None),
+    # MAX98357A (U16, TQFN-16): ebenfalls 90° nach rechts verdreht
+    "u_amp": (90, None),
 }
 
 
