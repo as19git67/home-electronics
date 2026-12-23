@@ -48,6 +48,7 @@ def main(pcb_path, out_dir, variant=""):
 
     groups = {}
     cpl = []
+    hand = {}
     for fp in board.GetFootprints():
         ref = fp.GetReference()
         if variant:
@@ -58,6 +59,9 @@ def main(pcb_path, out_dir, variant=""):
             dnp, no_bom, no_pos = fp.IsDNP(), fp.IsExcludedFromBOM(), fp.IsExcludedFromPosFiles()
         value = field(fp, "Value", variant) or fp.GetValue()
         package = str(fp.GetFPID().GetLibItemName())
+        # Teile, die aus der Stückliste genommen sind (ohne Löcher): Handlötliste
+        if no_bom and not dnp and not ref.startswith("H"):
+            hand.setdefault((value, package), []).append(ref)
         if not (no_bom or dnp):
             key = (value, package, field(fp, "LCSC", variant))
             groups.setdefault(key, []).append(ref)
@@ -88,6 +92,13 @@ def main(pcb_path, out_dir, variant=""):
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["Designator", "Val", "Package", "Mid X", "Mid Y", "Rotation", "Layer"])
         w.writerows(cpl)
+
+    if hand:
+        with (out_dir / f"{stem}-handloeten.csv").open("w", newline="") as f:
+            w = csv.writer(f, lineterminator="\n")
+            w.writerow(["Designator", "Comment", "Footprint"])
+            w.writerows(sorted(([",".join(sorted(r, key=natural_key)), v, p] for (v, p), r in hand.items()),
+                               key=lambda r: natural_key(r[0])))
 
     missing = [r[1] for r in rows if not r[3]]
     print(f"{bom_file}: {len(rows)} Positionen, {cpl_file}: {len(cpl)} Bauteile")

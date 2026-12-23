@@ -6,6 +6,9 @@ ggf. Größe der Referenztexte ändern sich.
 
     python3 tools/place_refs.py board.kicad_pcb out.kicad_pcb [--report bericht.txt]
 
+Zusätzlich werden auf der Fab-Lage Referenz und Wert je Bauteil in dessen
+Courtyard gesetzt (arrange_fab); mit --nur-fab nur das, der Siebdruck bleibt.
+
 Läuft mit dem Python von KiCad 10 (pcbnew). Vorgehen:
   * Hindernisse je Seite: Pads (Lötstopp-Öffnung) und Bohrungen, Siebdruck der
     Bauteile und der Platine, Courtyards der anderen Bauteile (Text soll nicht
@@ -299,6 +302,79 @@ class Placer:
             f.SetMirrored(fp.GetLayer() == pcbnew.B_Cu)
 
 
+def _free_band(lo, hi, spans):
+    """Größter Abschnitt von lo..hi, den keine der Strecken belegt."""
+    best, start = (lo, lo), lo
+    for a, b in sorted(spans) + [(hi, hi)]:
+        if min(a, hi) - start > best[1] - best[0]:
+            best = (start, min(a, hi))
+        start = max(start, b)
+    return best
+
+
+def arrange_fab(board):
+    """Referenz und Wert auf der Fab-Lage (Bestückungsplan) überlappungsfrei
+    setzen: beide Zeilen mittig in den Courtyard des eigenen Bauteils,
+    längs zur langen Seite, so groß, wie sie hineinpassen (höchstens 1 mm).
+    Courtyards überlappen sich nicht, also auch die Texte nicht. Bei
+    Durchsteckteilen kommt der Text in den größten Streifen ohne Bohrungen;
+    reicht der nicht, neben das Bauteil zur Platinenmitte hin. Bei reinen
+    Befestigungslöchern entfällt er."""
+    edges = board.GetBoardEdgesBoundingBox()
+    middle = edges.GetCenter()
+    for fp in board.GetFootprints():
+        fab, crt = ((pcbnew.B_Fab, pcbnew.B_CrtYd) if fp.GetLayer() == pcbnew.B_Cu
+                    else (pcbnew.F_Fab, pcbnew.F_CrtYd))
+        # Referenztext des Footprints (${REFERENCE}) und Wert-Feld
+        texts = [it for it in fp.GraphicalItems()
+                 if it.GetLayer() == fab and isinstance(it, pcbnew.PCB_TEXT) and it.GetText() == "${REFERENCE}"][:1]
+        value = fp.Value()
+        if value.GetLayer() == fab and value.IsVisible():
+            texts.append(value)
+        if not texts:
+            continue
+        if str(fp.GetFPIDAsString()).startswith("MountingHole:"):
+            for t in texts:
+                t.SetVisible(False)
+            continue
+        cy = fp.GetCourtyard(crt)
+        bb = cy.BBox() if cy.OutlineCount() else fp.GetBoundingBox(False)
+        x0, x1, y0, y1 = bb.GetLeft(), bb.GetRight(), bb.GetTop(), bb.GetBottom()
+        # Stecker ragen über den Rand: nur den Teil auf der Platine nutzen
+        x0, x1 = max(x0, edges.GetLeft()), min(x1, edges.GetRight())
+        y0, y1 = max(y0, edges.GetTop()), min(y1, edges.GetBottom())
+        angle = 0 if x1 - x0 >= y1 - y0 else 90
+        chars = max(len(fp.GetReference()), len(fp.GetValue()) if value in texts else 0, 1)
+        drills = [p.GetBoundingBox() for p in fp.Pads() if p.HasHole()]
+        if drills:
+            if angle == 0:
+                y0, y1 = _free_band(y0, y1, [(d.GetTop(), d.GetBottom()) for d in drills])
+            else:
+                x0, x1 = _free_band(x0, x1, [(d.GetLeft(), d.GetRight()) for d in drills])
+            need = int(MM(0.7) * 1.6 * len(texts))
+            if (y1 - y0 if angle == 0 else x1 - x0) < need:
+                if angle == 0:
+                    y0 = bb.GetTop() - need if bb.GetCenter().y > middle.y else bb.GetBottom()
+                    y1 = y0 + need
+                else:
+                    x0 = bb.GetLeft() - need if bb.GetCenter().x > middle.x else bb.GetRight()
+                    x1 = x0 + need
+        w, h = x1 - x0, y1 - y0
+        long_, short = (w, h) if angle == 0 else (h, w)
+        size = min(MM(1.0), short * 0.9 / (1.6 * len(texts)), long_ * 0.9 / (0.95 * chars))
+        for i, t in enumerate(texts):
+            off = int((i - (len(texts) - 1) / 2) * size * 1.6)
+            t.SetTextSize(pcbnew.VECTOR2I(int(size), int(size)))
+            t.SetTextThickness(int(size * 0.12))
+            t.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_CENTER)
+            t.SetVertJustify(pcbnew.GR_TEXT_V_ALIGN_CENTER)
+            t.SetKeepUpright(False)
+            t.SetTextAngleDegrees(angle)
+            t.SetMirrored(fp.GetLayer() == pcbnew.B_Cu)
+            t.SetPosition(pcbnew.VECTOR2I((x0 + x1) // 2 + (off if angle else 0),
+                                          (y0 + y1) // 2 + (0 if angle else off)))
+
+
 DRC_KINDS = ("silk_overlap", "silk_over_copper", "silk_edge_clearance")
 
 
@@ -331,8 +407,15 @@ def main():
         i = args.index("--report")
         report = args[i + 1]
         del args[i:i + 2]
+    only_fab = "--nur-fab" in args
+    if only_fab:
+        args.remove("--nur-fab")
     src, out = args[:2]
     board = pcbnew.LoadBoard(src)
+    arrange_fab(board)
+    if only_fab:
+        board.Save(out)
+        return
     fps = [fp for fp in board.GetFootprints() if fp.GetLayer() in (pcbnew.F_Cu, pcbnew.B_Cu)]
     placer = Placer(board)
     missing = placer.place_all(fps)

@@ -15,7 +15,7 @@ sensor:
     heater_power: Low
     heater_time: Short
 
-  - platform: bmp3xx_i2c      # BMP390
+  - platform: bmp3xx_i2c      # BMP388 (oder BMP390)
     i2c_id: bus_a
     address: 0x76
     iir_filter: 2X

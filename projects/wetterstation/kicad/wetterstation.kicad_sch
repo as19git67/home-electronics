@@ -13098,7 +13098,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp yes)
@@ -13173,6 +13173,10 @@
 					(unit 1)
 					(variant
 						(name "Bewaesserung")
+						(dnp no)
+					)
+					(variant
+						(name "Kombi")
 						(dnp no)
 					)
 				)
@@ -13266,6 +13270,10 @@
 					(unit 1)
 					(variant
 						(name "Bewaesserung")
+						(dnp no)
+					)
+					(variant
+						(name "Kombi")
 						(dnp no)
 					)
 				)
@@ -13613,7 +13621,7 @@
 				)
 			)
 		)
-		(property "Value" "BMP390"
+		(property "Value" "BMP388"
 			(at 335.28 77.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13655,7 +13663,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C5124834"
+		(property "LCSC" "C779278"
 			(at 335.28 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -13711,7 +13719,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp yes)
@@ -13770,17 +13778,6 @@
 				)
 			)
 		)
-		(property "LCSC" "C587577"
-			(at 563.88 127 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(pin "1"
 			(uuid "03d0c5d9-69d1-5846-ab0d-df310f4da9e9")
 		)
@@ -13806,6 +13803,10 @@
 					(unit 1)
 					(variant
 						(name "Bewaesserung")
+						(dnp no)
+					)
+					(variant
+						(name "Kombi")
 						(dnp no)
 					)
 				)
@@ -13977,6 +13978,10 @@
 					(unit 1)
 					(variant
 						(name "Bewaesserung")
+						(dnp no)
+					)
+					(variant
+						(name "Kombi")
 						(dnp no)
 					)
 				)
@@ -14562,6 +14567,10 @@
 						(name "Bewaesserung")
 						(dnp no)
 					)
+					(variant
+						(name "Kombi")
+						(dnp no)
+					)
 				)
 			)
 		)
@@ -14803,7 +14812,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp yes)
@@ -14862,17 +14871,6 @@
 				)
 			)
 		)
-		(property "LCSC" "C587568"
-			(at 563.88 345.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(pin "1"
 			(uuid "c6c79aeb-db4e-54a2-8cf0-3e6869e6c50b")
 		)
@@ -14892,6 +14890,10 @@
 					(unit 1)
 					(variant
 						(name "Bewaesserung")
+						(dnp no)
+					)
+					(variant
+						(name "Kombi")
 						(dnp no)
 					)
 				)
@@ -15063,6 +15065,10 @@
 						(name "Bewaesserung")
 						(dnp no)
 					)
+					(variant
+						(name "Kombi")
+						(dnp no)
+					)
 				)
 			)
 		)
@@ -15230,6 +15236,10 @@
 					(unit 1)
 					(variant
 						(name "Bewaesserung")
+						(dnp no)
+					)
+					(variant
+						(name "Kombi")
 						(dnp no)
 					)
 				)
@@ -15421,7 +15431,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_0603_1608Metric"
+		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
 			(at 264.16 233.68 90)
 			(hide yes)
 			(show_name no)
@@ -15453,7 +15463,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C12624"
+		(property "LCSC" "C2297"
 			(at 264.16 233.68 90)
 			(hide yes)
 			(show_name no)
@@ -15735,6 +15745,10 @@
 						(name "Bewaesserung")
 						(dnp no)
 					)
+					(variant
+						(name "Kombi")
+						(dnp no)
+					)
 				)
 			)
 		)
@@ -15745,7 +15759,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -15796,17 +15810,6 @@
 		)
 		(property "Description" ""
 			(at 396.24 182.88 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C587568"
-			(at 396.24 182.88 0)
-			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16089,7 +16092,7 @@
 				)
 			)
 		)
-		(property "Value" "BLM18PG221SN1"
+		(property "Value" "GZ1608D601TF"
 			(at 213.36 42.6212 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16131,7 +16134,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C80165"
+		(property "LCSC" "C1002"
 			(at 213.36 45.72 90)
 			(hide yes)
 			(show_name no)
@@ -16244,6 +16247,10 @@
 					(unit 1)
 					(variant
 						(name "Bewaesserung")
+						(dnp no)
+					)
+					(variant
+						(name "Kombi")
 						(dnp no)
 					)
 				)
@@ -16560,7 +16567,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp yes)
@@ -16617,17 +16624,6 @@
 				)
 			)
 		)
-		(property "LCSC" "C99538"
-			(at 233.68 299.72 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(pin "1"
 			(uuid "f6fb65c2-89bc-5b77-bbaa-4632b12ba370")
 		)
@@ -16641,6 +16637,10 @@
 					(unit 1)
 					(variant
 						(name "Bewaesserung")
+						(dnp no)
+					)
+					(variant
+						(name "Kombi")
 						(dnp no)
 					)
 				)
@@ -17388,6 +17388,10 @@
 						(name "Bewaesserung")
 						(dnp no)
 					)
+					(variant
+						(name "Kombi")
+						(dnp no)
+					)
 				)
 			)
 		)
@@ -17632,6 +17636,10 @@
 					(unit 1)
 					(variant
 						(name "Bewaesserung")
+						(dnp no)
+					)
+					(variant
+						(name "Kombi")
 						(dnp no)
 					)
 				)
@@ -18498,6 +18506,10 @@
 						(name "Bewaesserung")
 						(dnp no)
 					)
+					(variant
+						(name "Kombi")
+						(dnp no)
+					)
 				)
 			)
 		)
@@ -18591,6 +18603,10 @@
 					(unit 1)
 					(variant
 						(name "Bewaesserung")
+						(dnp no)
+					)
+					(variant
+						(name "Kombi")
 						(dnp no)
 					)
 				)
@@ -18762,6 +18778,10 @@
 					(unit 1)
 					(variant
 						(name "Bewaesserung")
+						(dnp no)
+					)
+					(variant
+						(name "Kombi")
 						(dnp no)
 					)
 				)
@@ -19039,6 +19059,10 @@
 						(name "Bewaesserung")
 						(dnp no)
 					)
+					(variant
+						(name "Kombi")
+						(dnp no)
+					)
 				)
 			)
 		)
@@ -19208,6 +19232,10 @@
 						(name "Bewaesserung")
 						(dnp no)
 					)
+					(variant
+						(name "Kombi")
+						(dnp no)
+					)
 				)
 			)
 		)
@@ -19294,7 +19322,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp yes)
@@ -19351,17 +19379,6 @@
 				)
 			)
 		)
-		(property "LCSC" "C12494"
-			(at 457.2 182.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(pin "1"
 			(uuid "2371d278-cba1-5165-9c22-20520039bb55")
 		)
@@ -19384,6 +19401,10 @@
 					(unit 1)
 					(variant
 						(name "Bewaesserung")
+						(dnp no)
+					)
+					(variant
+						(name "Kombi")
 						(dnp no)
 					)
 				)
@@ -19491,7 +19512,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -19518,7 +19539,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_2512_6332Metric"
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
 			(at 523.24 304.8 0)
 			(hide yes)
 			(show_name no)
@@ -19628,7 +19649,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C19290"
+		(property "LCSC" "C17888"
 			(at 472.44 27.94 90)
 			(hide yes)
 			(show_name no)
@@ -19652,6 +19673,10 @@
 					(unit 1)
 					(variant
 						(name "Bewaesserung")
+						(dnp yes)
+					)
+					(variant
+						(name "Kombi")
 						(dnp yes)
 					)
 				)
@@ -19745,6 +19770,10 @@
 					(unit 1)
 					(variant
 						(name "Bewaesserung")
+						(dnp no)
+					)
+					(variant
+						(name "Kombi")
 						(dnp no)
 					)
 				)
@@ -19987,7 +20016,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp yes)
@@ -20046,17 +20075,6 @@
 				)
 			)
 		)
-		(property "LCSC" "C587558"
-			(at 563.88 203.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(pin "1"
 			(uuid "481ac87f-5a2d-52f7-8f43-d72d9b93ad40")
 		)
@@ -20070,6 +20088,10 @@
 					(unit 1)
 					(variant
 						(name "Bewaesserung")
+						(dnp no)
+					)
+					(variant
+						(name "Kombi")
 						(dnp no)
 					)
 				)
@@ -20243,6 +20265,10 @@
 					(unit 1)
 					(variant
 						(name "Bewaesserung")
+						(dnp no)
+					)
+					(variant
+						(name "Kombi")
 						(dnp no)
 					)
 				)
@@ -20504,6 +20530,10 @@
 						(name "Bewaesserung")
 						(dnp no)
 					)
+					(variant
+						(name "Kombi")
+						(dnp no)
+					)
 				)
 			)
 		)
@@ -20514,7 +20544,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -20838,6 +20868,10 @@
 						(name "Bewaesserung")
 						(dnp no)
 					)
+					(variant
+						(name "Kombi")
+						(dnp no)
+					)
 				)
 			)
 		)
@@ -20935,6 +20969,10 @@
 					(unit 1)
 					(variant
 						(name "Bewaesserung")
+						(dnp no)
+					)
+					(variant
+						(name "Kombi")
 						(dnp no)
 					)
 				)
@@ -21121,6 +21159,10 @@
 						(name "Bewaesserung")
 						(dnp no)
 					)
+					(variant
+						(name "Kombi")
+						(dnp no)
+					)
 				)
 			)
 		)
@@ -21292,6 +21334,10 @@
 						(name "Bewaesserung")
 						(dnp no)
 					)
+					(variant
+						(name "Kombi")
+						(dnp no)
+					)
 				)
 			)
 		)
@@ -21391,6 +21437,10 @@
 						(name "Bewaesserung")
 						(dnp no)
 					)
+					(variant
+						(name "Kombi")
+						(dnp no)
+					)
 				)
 			)
 		)
@@ -21482,6 +21532,10 @@
 					(unit 1)
 					(variant
 						(name "Bewaesserung")
+						(dnp no)
+					)
+					(variant
+						(name "Kombi")
 						(dnp no)
 					)
 				)
@@ -22469,6 +22523,10 @@
 						(name "Bewaesserung")
 						(dnp no)
 					)
+					(variant
+						(name "Kombi")
+						(dnp no)
+					)
 				)
 			)
 		)
@@ -22644,6 +22702,10 @@
 						(name "Bewaesserung")
 						(dnp no)
 					)
+					(variant
+						(name "Kombi")
+						(dnp no)
+					)
 				)
 			)
 		)
@@ -22735,6 +22797,10 @@
 					(unit 1)
 					(variant
 						(name "Bewaesserung")
+						(dnp no)
+					)
+					(variant
+						(name "Kombi")
 						(dnp no)
 					)
 				)
@@ -22947,7 +23013,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -23251,7 +23317,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -23308,17 +23374,6 @@
 				)
 			)
 		)
-		(property "LCSC" "C151135"
-			(at 45.72 45.72 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(pin "1"
 			(uuid "48b69cbb-3fa4-5f73-8526-88cb2c688ce8")
 		)
@@ -23332,10 +23387,6 @@
 					(unit 1)
 					(variant
 						(name "Bewaesserung")
-						(field
-							(name "LCSC")
-							(value "C14165")
-						)
 						(field
 							(name "Value")
 							(value "3A")
@@ -23410,7 +23461,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C138687"
+		(property "LCSC" "C13585"
 			(at 436.88 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -23785,6 +23836,10 @@
 						(name "Bewaesserung")
 						(dnp no)
 					)
+					(variant
+						(name "Kombi")
+						(dnp no)
+					)
 				)
 			)
 		)
@@ -23876,6 +23931,10 @@
 					(unit 1)
 					(variant
 						(name "Bewaesserung")
+						(dnp no)
+					)
+					(variant
+						(name "Kombi")
 						(dnp no)
 					)
 				)
@@ -23977,7 +24036,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp yes)
@@ -24036,17 +24095,6 @@
 				)
 			)
 		)
-		(property "LCSC" "C505074"
-			(at 264.16 330.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(pin "1"
 			(uuid "77512ef7-6022-588b-99c1-5cc23d775aac")
 		)
@@ -24078,6 +24126,10 @@
 					(unit 1)
 					(variant
 						(name "Bewaesserung")
+						(dnp no)
+					)
+					(variant
+						(name "Kombi")
 						(dnp no)
 					)
 				)
@@ -24394,7 +24446,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp yes)
@@ -24451,17 +24503,6 @@
 				)
 			)
 		)
-		(property "LCSC" "C155242"
-			(at 513.08 182.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(pin "1"
 			(uuid "885e11b0-ef22-56ad-b34f-5e01e43c9852")
 		)
@@ -24478,6 +24519,10 @@
 					(unit 1)
 					(variant
 						(name "Bewaesserung")
+						(dnp no)
+					)
+					(variant
+						(name "Kombi")
 						(dnp no)
 					)
 				)
@@ -25390,7 +25435,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -25716,7 +25761,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -25773,17 +25818,6 @@
 				)
 			)
 		)
-		(property "LCSC" "C17257630"
-			(at 20.32 45.72 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(pin "1"
 			(uuid "5ee6b261-d36e-582d-b12a-7bb1f8a5c5a8")
 		)
@@ -25820,7 +25854,7 @@
 				)
 			)
 		)
-		(property "Value" "PESD5V0S1BA"
+		(property "Value" "H5VHD3BC"
 			(at 538.48 308.61 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25862,7 +25896,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C19224"
+		(property "LCSC" "C20615804"
 			(at 538.48 304.8 0)
 			(hide yes)
 			(show_name no)
@@ -25886,6 +25920,10 @@
 					(unit 1)
 					(variant
 						(name "Bewaesserung")
+						(dnp no)
+					)
+					(variant
+						(name "Kombi")
 						(dnp no)
 					)
 				)
@@ -25975,7 +26013,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -26404,6 +26442,10 @@
 						(name "Bewaesserung")
 						(dnp no)
 					)
+					(variant
+						(name "Kombi")
+						(dnp no)
+					)
 				)
 			)
 		)
@@ -26594,7 +26636,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -27123,7 +27165,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp yes)
@@ -27182,17 +27224,6 @@
 				)
 			)
 		)
-		(property "LCSC" "C587558"
-			(at 563.88 284.48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(pin "1"
 			(uuid "0eefcbe2-2b6d-5b6c-b1e6-e479209c7e50")
 		)
@@ -27206,6 +27237,10 @@
 					(unit 1)
 					(variant
 						(name "Bewaesserung")
+						(dnp no)
+					)
+					(variant
+						(name "Kombi")
 						(dnp no)
 					)
 				)
@@ -27387,7 +27422,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -27436,17 +27471,6 @@
 		)
 		(property "Description" ""
 			(at 167.64 45.72 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C500795"
-			(at 167.64 45.72 0)
-			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -27570,7 +27594,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -27621,17 +27645,6 @@
 		)
 		(property "Description" ""
 			(at 396.24 81.28 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C587568"
-			(at 396.24 81.28 0)
-			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -27826,6 +27839,10 @@
 					(unit 1)
 					(variant
 						(name "Bewaesserung")
+						(dnp no)
+					)
+					(variant
+						(name "Kombi")
 						(dnp no)
 					)
 				)
@@ -28028,7 +28045,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -28079,17 +28096,6 @@
 		)
 		(property "Description" ""
 			(at 396.24 35.56 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C587577"
-			(at 396.24 35.56 0)
-			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -28398,6 +28404,10 @@
 						(name "Bewaesserung")
 						(dnp no)
 					)
+					(variant
+						(name "Kombi")
+						(dnp no)
+					)
 				)
 			)
 		)
@@ -28500,7 +28510,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -28549,17 +28559,6 @@
 		)
 		(property "Description" ""
 			(at 20.32 104.14 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C587558"
-			(at 20.32 104.14 0)
-			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -28752,6 +28751,10 @@
 					(unit 1)
 					(variant
 						(name "Bewaesserung")
+						(dnp yes)
+					)
+					(variant
+						(name "Kombi")
 						(dnp yes)
 					)
 				)
@@ -29185,6 +29188,10 @@
 						(name "Bewaesserung")
 						(dnp no)
 					)
+					(variant
+						(name "Kombi")
+						(dnp no)
+					)
 				)
 			)
 		)
@@ -29593,7 +29600,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -29986,7 +29993,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C83323"
+		(property "LCSC" "C19077559"
 			(at 63.5 58.42 90)
 			(hide yes)
 			(show_name no)
@@ -30012,12 +30019,16 @@
 						(name "Bewaesserung")
 						(field
 							(name "LCSC")
-							(value "C133664")
+							(value "C19077583")
 						)
 						(field
 							(name "Value")
 							(value "SMBJ28CA")
 						)
+					)
+					(variant
+						(name "Kombi")
+						(dnp yes)
 					)
 				)
 			)
@@ -30118,6 +30129,10 @@
 						(name "Bewaesserung")
 						(dnp no)
 					)
+					(variant
+						(name "Kombi")
+						(dnp no)
+					)
 				)
 			)
 		)
@@ -30204,7 +30219,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -30253,17 +30268,6 @@
 		)
 		(property "Description" ""
 			(at 360.68 25.4 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C207035"
-			(at 360.68 25.4 90)
-			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -30452,6 +30456,10 @@
 					(unit 1)
 					(variant
 						(name "Bewaesserung")
+						(dnp yes)
+					)
+					(variant
+						(name "Kombi")
 						(dnp yes)
 					)
 				)
@@ -30716,6 +30724,10 @@
 					(unit 1)
 					(variant
 						(name "Bewaesserung")
+						(dnp no)
+					)
+					(variant
+						(name "Kombi")
 						(dnp no)
 					)
 				)
@@ -31047,6 +31059,10 @@
 						(name "Bewaesserung")
 						(dnp no)
 					)
+					(variant
+						(name "Kombi")
+						(dnp no)
+					)
 				)
 			)
 		)
@@ -31296,6 +31312,10 @@
 						(name "Bewaesserung")
 						(dnp no)
 					)
+					(variant
+						(name "Kombi")
+						(dnp no)
+					)
 				)
 			)
 		)
@@ -31460,7 +31480,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -31568,7 +31588,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "47uF 16V X5R"
+		(property "Value" "47uF 10V X5R"
 			(at 109.982 54.61 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31611,7 +31631,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2961286"
+		(property "LCSC" "C96123"
 			(at 106.68 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -32142,6 +32162,10 @@
 						(name "Bewaesserung")
 						(dnp no)
 					)
+					(variant
+						(name "Kombi")
+						(dnp no)
+					)
 				)
 			)
 		)
@@ -32229,7 +32253,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -32278,17 +32302,6 @@
 		)
 		(property "Description" ""
 			(at 20.32 119.38 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C587558"
-			(at 20.32 119.38 0)
-			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -32441,6 +32454,10 @@
 					(unit 1)
 					(variant
 						(name "Bewaesserung")
+						(dnp no)
+					)
+					(variant
+						(name "Kombi")
 						(dnp no)
 					)
 				)
@@ -32629,6 +32646,10 @@
 						(name "Bewaesserung")
 						(dnp no)
 					)
+					(variant
+						(name "Kombi")
+						(dnp no)
+					)
 				)
 			)
 		)
@@ -32639,7 +32660,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp yes)
@@ -32696,17 +32717,6 @@
 				)
 			)
 		)
-		(property "LCSC" "C315892"
-			(at 457.2 284.48 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(pin "1"
 			(uuid "bc13ef67-8c0b-56c6-98af-86a8aa4304cc")
 		)
@@ -32720,6 +32730,10 @@
 					(unit 1)
 					(variant
 						(name "Bewaesserung")
+						(dnp no)
+					)
+					(variant
+						(name "Kombi")
 						(dnp no)
 					)
 				)

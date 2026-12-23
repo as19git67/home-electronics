@@ -274,7 +274,8 @@ def write_schematic(circuit, layout, notes, out_path: Path, project: str,
         mirror_txt = " (mirror y)" if mirror else ""
         items.append(
             f'  (symbol (lib_id {_q(lid)}) (at {_f(x)} {_f(y)} {_f(rot)}){mirror_txt} (unit 1)'
-            f'\n    (in_bom yes) (on_board yes) (dnp {"yes" if tag in dnp else "no"})'
+            f'\n    (in_bom {"no" if getattr(part, "handloeten", False) else "yes"}) (on_board yes)'
+            f' (dnp {"yes" if tag in dnp else "no"})'
             f'\n    (uuid {su}){prop_txt}{pin_txt}'
             f'\n    (instances (project {_q(project)} (path "/{root_uuid}" (reference {_q(part.ref)}) (unit 1)'
             f'{_variant_txt(tag, variants)})))'

@@ -268,7 +268,7 @@ def power_input(vin, v5, v3v3, gnd):
     c_bout = cap("c_buck_out", "22uF", FP_C0805)
     c_bout[1, 2] += v5, gnd
 
-    c_bulk = cap("c_5v_bulk", "47uF 16V X5R", FP_C1210)
+    c_bulk = cap("c_5v_bulk", "47uF 10V X5R", FP_C1210)
     c_bulk[1, 2] += v5, gnd
     c_hf = cap("c_5v_hf", "100nF")
     c_hf[1, 2] += v5, gnd
@@ -342,7 +342,7 @@ def sensor_supply(v3v3, v3s, gnd):
     geführt werden, wie Espressif es für die Modulversorgung verlangt
     (mind. 20 mil), und Barometer und ADC bekommen eine ruhigere Versorgung.
     """
-    fb = Part("Device", "FerriteBead_Small", tag="fb_3v3s", value="BLM18PG221SN1",
+    fb = Part("Device", "FerriteBead_Small", tag="fb_3v3s", value="GZ1608D601TF",
               footprint="Inductor_SMD:L_0603_1608Metric")
     fb[1, 2] += v3v3, v3s
     c = cap("c_3v3s", "1uF")
@@ -353,7 +353,7 @@ def status_led(gpio, gnd):
     """Grüne LED an GPIO4 (high = an), ca. 1 mA – reicht im Gehäuse zur Kontrolle."""
     r = resistor("r_led", "1k")
     led = Part("Device", "LED", tag="led", value="grün",
-               footprint="LED_SMD:LED_0603_1608Metric")
+               footprint="LED_SMD:LED_0805_2012Metric")
     gpio & r & led["A K"] & gnd
     r[2].net.name = "LED_A"
 
@@ -406,7 +406,7 @@ def i2c_local(v3v3, v3s, gnd, sda, scl):
 
     # Luftdruck: im Gehäuse unkritisch (Druck hängt nicht von der Gehäusewärme ab),
     # Gehäuse braucht aber einen Druckausgleich (Membranventil).
-    bmp = BMP390(tag="bmp", value="BMP390")
+    bmp = BMP390(tag="bmp", value="BMP388")    # pingleich zum BMP390
     bmp["VDD"] += v3s
     bmp["VDDIO"] += v3s
     bmp["CSB"] += v3s           # CSB high = I²C
@@ -618,9 +618,9 @@ def level_4_20ma(vin, gnd, ain3):
     ptc[1, 2] += vin, loop_p
     j = microfit("j_420", "2x1", "4-20mA")
     j[1, 2] += loop_p, loop_m
-    shunt = resistor("r_shunt", "120R 0.1%", "Resistor_SMD:R_2512_6332Metric")
+    shunt = resistor("r_shunt", "120R 0.1%", FP_R1206)
     shunt[1, 2] += loop_m, gnd
-    tvs = Part("Device", "D_TVS", tag="tvs_420", value="PESD5V0S1BA",
+    tvs = Part("Device", "D_TVS", tag="tvs_420", value="H5VHD3BC",
                footprint="Diode_SMD:D_SOD-323")
     tvs[1, 2] += ain3, gnd
     r = resistor("r_ain3", "4k7")
@@ -773,7 +773,7 @@ def build_main():
     state_leds(gnd, [("DC", outs[0]), ("AC1", ac[0]), ("AC2", ac[1]), ("AC3", sda_b),
                      ("AC4", scl_b), ("Trafo", relays[1])])
     mounting_holes()
-    assign_lcsc()
+    assign_lcsc(HAND_SMD)
 
 
 # ---------------------------------------------------------------------------
@@ -947,15 +947,11 @@ def build_ventilerweiterung():
 
 # ---------------------------------------------------------------------------
 # LCSC-Teilenummern (JLCPCB-Bestückung), gesucht 2026-12-14 über lcsc.com.
-# Schlüssel: (Wert, Footprint). Ohne Eintrag: Stiftleisten, Befestigungslöcher,
-# Shunt 120 Ohm 0,1 % (2512, bei LCSC nicht lieferbar), SHT45-AD1F (bei LCSC
-# nicht geführt), Klemme des Windkopfs – siehe docs/bestueckung-jlcpcb.md.
+# Schlüssel: (Wert, Footprint). Ohne Eintrag: Durchsteckteile und Löcher (HANDLOETEN),
+# SHT45-AD1F (bei LCSC nicht geführt) – siehe docs/bestueckung-jlcpcb.md.
 # Werte der Variante „Bewaesserung“ (3 A, SMBJ28CA) stehen bei VARIANTS.
 # ---------------------------------------------------------------------------
 _SOT23_5 = "Package_TO_SOT_SMD:SOT-23-5"
-_MF = "Connector_Molex:Molex_Micro-Fit_3.0_"
-_MF2X1 = _MF + "43045-0200_2x01_P3.00mm_Horizontal"
-_MF2X2 = _MF + "43045-0400_2x02_P3.00mm_Horizontal"
 LCSC = {
     # Widerstände
     ("100R", FP_R0603): "C22775",
@@ -965,40 +961,41 @@ LCSC = {
     ("2k2", FP_R0603): "C4190",
     ("4k7", FP_R0603): "C23162",
     ("10k", FP_R0603): "C25804",
+    ("120R 0.1%", FP_R1206): "C870389",                   # RT1206BRD07120RL, 250 mW
     ("100k", FP_R0603): "C25803",
-    ("0R", FP_R1206): "C19290",
+    ("0R", FP_R1206): "C17888",
     # Kondensatoren
     ("100nF", FP_C0603): "C14663",
     ("1uF", FP_C0603): "C15849",
     ("10uF", FP_C0805): "C15850",
     ("22uF", FP_C0805): "C45783",
     ("2.2uF 50V", FP_C1206): "C50254",
-    ("10uF 50V", FP_C1210): "C138687",
-    ("47uF 16V X5R", FP_C1210): "C2961286",
+    ("10uF 50V", FP_C1210): "C13585",               # Basic, 1206 auf 1210-Pads
+    ("47uF 10V X5R", FP_C1210): "C96123",           # Basic, 1206 auf 1210-Pads
     # Halbleiter
     ("ESP32-WROOM-32UE-N4", "esp-hardware:ESP32-WROOM-32UE_Via0.3"): "C701344",
     ("AP7361C-33E", "Package_TO_SOT_SMD:SOT-223-3_TabPin2"): "C500795",
     ("LMR16006YQ5", "Package_TO_SOT_SMD:SOT-23-6"): "C962072",   # LMR16006YQ5DDCRQ1
     ("ADS1115", "Package_SO:TSSOP-10_3x3mm_P0.5mm"): "C37593",
     ("TCA9554PWR", "Package_SO:TSSOP-16_4.4x5mm_P0.65mm"): "C477924",
-    ("BMP390", "esp-hardware:Bosch_BMP390_LGA-10_2x2mm"): "C5124834",
+    ("BMP388", "esp-hardware:Bosch_BMP390_LGA-10_2x2mm"): "C779278",
     ("74LVC2G17", "Package_TO_SOT_SMD:SOT-363_SC-70-6"): "C80500",  # 74LVC2G17GW,125
     ("74AHCT1G125", _SOT23_5): "C12494",                      # 74AHCT1G125GV,125
     ("ULN2003A", "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm"): "C7512",  # ULN2003ADR
     ("CPC1019N", "Package_SO:SOP-4_3.8x4.1mm_P2.54mm"): "C1854946",  # CPC1019NTR
     ("DMN6075S", "Package_TO_SOT_SMD:SOT-23"): "C155242",       # DMN6075S-7
     ("PRTR5V0U2X", "Package_TO_SOT_SMD:SOT-143"): "C12333",
-    ("PESD5V0S1BA", "Diode_SMD:D_SOD-323"): "C19224",
+    ("H5VHD3BC", "Diode_SMD:D_SOD-323"): "C20615804",   # Preferred
     ("SS34", "Diode_SMD:D_SMA"): "C8678",
     ("B360", "Diode_SMD:D_SMA"): "C94193",                     # B360A-13-F
     ("SMAJ40CA", "Diode_SMD:D_SMA"): "C223989",
-    ("SMBJ5.0CA", "Diode_SMD:D_SMB"): "C83323",
-    ("grün", "LED_SMD:LED_0603_1608Metric"): "C12624",
+    ("SMBJ5.0CA", "Diode_SMD:D_SMB"): "C19077559",    # Preferred
+    ("grün", "LED_SMD:LED_0805_2012Metric"): "C2297",      # KT-0805G, Basic
     **{(f"grün {n}", "LED_SMD:LED_0805_2012Metric"): "C2297"   # KT-0805G
        for n in ("DC", "AC1", "AC2", "AC3", "AC4", "AC5", "AC6", "AC7", "AC8", "Trafo")},
     ("VEML7700-TT", "esp-hardware:Vishay_VEML7700-TT"): "C1850416",
     # Induktivitäten, Sicherungen
-    ("BLM18PG221SN1", "Inductor_SMD:L_0603_1608Metric"): "C80165",
+    ("GZ1608D601TF", "Inductor_SMD:L_0603_1608Metric"): "C1002",   # Basic, 600 Ohm
     ("6.8uH Isat>=1.6A", "Inductor_SMD:L_Changjiang_FNR5040S"): "C167965",  # FNR5040S6R8MT
     ("1A", FP_1206_FUSE): "C151135",                           # 0466001.NRHF, 63 V
     ("2A träge", FP_1206_FUSE): "C99538",                      # 0437002.WR
@@ -1006,21 +1003,29 @@ LCSC = {
     ("PTC 50mA", FP_1206_FUSE): "C315892",                     # 1206L005/60WR
     ("PTC 100mA", FP_1206_FUSE): "C2153714",                   # 1206L010/60WR
     ("PTC 200mA", FP_1206_FUSE): "C207035",                    # 1206L020YR, 24 V
-    # Steckverbinder Micro-Fit 3.0 (THT, liegend)
-    ("5V/24V DC", _MF + "43650-0200_1x02_P3.00mm_Horizontal"): "C17257630",  # 43650-0202
-    **{(v, _MF2X1): "C587558" for v in (                       # 43045-0202
-        "Windmesser", "Regenwippe", "Ausgang 24V", "4-20mA")},
-    **{(v, _MF2X2): "C587568" for v in (                       # 43045-0402
-        "Sensorkopf", "Windkopf", "1-Wire")},
-    **{(v, _MF + "43045-0600_2x03_P3.00mm_Horizontal"): "C587577"   # 43045-0602
-       for v in ("Relais 24V", "GNSS F9P", "Erweiterung")},
-    ("Ventile 24VAC", _MF + "43045-0800_2x04_P3.00mm_Horizontal"): "C505074",  # 43045-0802
 }
 
 
-def assign_lcsc():
+# Durchsteckteile und Befestigungslöcher: bestückt JLCPCB nicht. Sie haben keine
+# LCSC-Nummer und sind im Schaltplan „nicht in Stückliste“ (auf der Platine auch
+# „nicht in Positionsdateien“); gelötet wird von Hand.
+HANDLOETEN = ("Connector_Molex:", "Connector_PinHeader", "TerminalBlock", "MountingHole:")
+
+
+# SMD-Teile der Hauptplatine, die je Platine nur einmal vorkommen, bei JLCPCB
+# Extended wären und sich gut von Hand löten lassen (Tags aus build_main):
+# F1, F4, F5, F7, R22, U2, Q1, U8. Behandlung wie die Durchsteckteile;
+# Bestellnummern in docs/bestueckung-jlcpcb.md.
+HAND_SMD = ("f_in", "ptc_gnss", "ptc_420", "f_ac", "r_shunt", "ldo_3v3", "q_out1", "drv_out1")
+
+
+def assign_lcsc(hand_tags=()):
     import builtins
     for part in builtins.default_circuit.parts:
+        if part.tag in hand_tags or str(part.footprint).startswith(HANDLOETEN):
+            part.handloeten = True
+        if part.tag in hand_tags:
+            continue
         nr = LCSC.get((part.value, part.footprint))
         if nr and not part.fields.get("LCSC"):
             part.fields["LCSC"] = nr
@@ -1205,12 +1210,25 @@ WEATHER_ONLY = [
     "j_wk", "ptc_wk", "esd_wk", "r_sda_b", "r_scl_b",
 ]
 VARIANT_DNP = IRRIGATION_ONLY
+# Variante „Kombi“: nur zum Bestellen. Eine Bestellung bei JLCPCB bestückt je eine
+# Platine für Wetterstation und Bewässerung gleich; bestückt wird alles außer dem,
+# was auf der jeweils anderen Platine stören würde. Das Fehlende wird von Hand
+# gelötet, entlötet wird nichts (Liste: docs/bestueckung-jlcpcb.md).
+KOMBI_OFFEN = [
+    "buck", "tvs_in", "r_bypass",       # U1, D1, R1: Versorgung 5 V bzw. 24 V
+    "r_sda_b", "r_scl_b",               # R16, R17: würden Ventil 3/4 beim Booten ansteuern
+    "r_ssr3", "r_ssr4", "r_zled4", "r_zled5",  # R27, R28, R32, R33: belasten I²C B
+]
 VARIANTS = {
+    "Kombi": {
+        **{t: {"dnp": False} for t in IRRIGATION_ONLY if t not in KOMBI_OFFEN},
+        **{t: {"dnp": True} for t in KOMBI_OFFEN},
+    },
     "Bewaesserung": {
         **{t: {"dnp": False} for t in IRRIGATION_ONLY},
         **{t: {"dnp": True} for t in WEATHER_ONLY},
-        "f_in": {"Value": "3A", "LCSC": "C14165"},           # 0466003.NRHF, 32 V
-        "tvs_in": {"Value": "SMBJ28CA", "LCSC": "C133664"},
+        "f_in": {"Value": "3A"},                             # Handlötteil, 0466003.NRHF
+        "tvs_in": {"Value": "SMBJ28CA", "LCSC": "C19077583"},
     },
 }
 
