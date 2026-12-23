@@ -113,10 +113,10 @@ Handlötteile (DigiKey), damit bleiben **23** Extended-Sorten.
 | Ferrit VDDA | BLM18PG221SN1 C80165 | BLM18PG121SN1D C14709 (Basic) | 120 Ω statt 220 Ω bei 100 MHz, 2 A |
 | USB-ESD U14 | USBLC6-2SC6 C7519 | SRV05-4 C7420376 (Preferred) | gleiche Pinlage (Pin 1/6 D+, 3/4 D−, 2 GND, 5 VBUS), 1 pF |
 
-**Vor der Bestellung prüfen:** Drehung von U14 (SRV05-4) in der JLCPCB-Vorschau. Der
-USBLC6 brauchte 90° Korrektur, für den SRV05-4 ist keine eingetragen (wie beim
-INA181 im gleichen Gehäuse). Pin 1 muss am Punkt des Footprints liegen; GND (Pin 2)
-und VBUS (Pin 5) dürfen nicht vertauscht sein.
+**Drehung U14 und U16:** SRV05-4 (U14) und MAX98357A (U16) standen in der
+JLCPCB-Vorschau um 90° verdreht. Eingetragen ist je „FT Rotation Offset“ 90
+(gegen den Uhrzeigersinn); in der Positionsdatei stehen U14 damit bei 270° und
+U16 bei 90°. Vor der Bestellung in der Vorschau kontrollieren.
 
 ### Bleiben Extended (kein gleichwertiges Basic/Preferred-Teil)
 
