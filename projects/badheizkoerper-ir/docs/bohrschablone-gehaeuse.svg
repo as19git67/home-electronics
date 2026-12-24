@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297" font-family="Liberation Sans, Arial, sans-serif">
+<title>Bohrschablone Badheizkörper IR, BOPLA SE 420 EU, Maßstab 1:1</title>
+<rect width="210" height="297" fill="white"/>
+<text x="15" y="17" font-size="5" text-anchor="start" fill="black" stroke="white" stroke-width="0.8" paint-order="stroke" font-weight="bold">Bohrschablone Badheizkörper IR – Gehäuse BOPLA SE 420 EU</text>
+<text x="15" y="23" font-size="2.8" text-anchor="start" fill="black" stroke="white" stroke-width="0.8" paint-order="stroke" >Maßstab 1:1. Mit „Tatsächliche Größe“ (100 %) drucken und beide Prüfbalken nachmessen. Alle Maße in mm.</text>
+<text x="33" y="34" font-size="3.6" text-anchor="start" fill="black" stroke="white" stroke-width="0.8" paint-order="stroke" font-weight="bold">A  Deckel, von außen gesehen</text>
+<rect x="33" y="50" width="50" height="100" rx="2.9" fill="none" stroke="black" stroke-width="0.25"/>
+<rect x="35.9" y="52.9" width="44.2" height="94.2" fill="none" stroke="#777" stroke-width="0.1" stroke-dasharray="1 1"/>
+<path d="M58 47L58 153" stroke="#777" stroke-width="0.1" fill="none" stroke-dasharray="4 1 1 1"/>
+<path d="M30 100L86 100" stroke="#777" stroke-width="0.1" fill="none" stroke-dasharray="4 1 1 1"/>
+<text x="58" y="58" font-size="4" text-anchor="middle" fill="black" stroke="white" stroke-width="0.8" paint-order="stroke" font-weight="bold">OBEN</text>
+<text x="58" y="62" font-size="2.4" text-anchor="middle" fill="black" stroke="white" stroke-width="0.8" paint-order="stroke" >(Seite mit dem Netzstecker)</text>
+<text x="58" y="144" font-size="3" text-anchor="middle" fill="black" stroke="white" stroke-width="0.8" paint-order="stroke" >UNTEN (Fühler)</text>
+<circle cx="45.5" cy="96" r="2.6" fill="none" stroke="black" stroke-width="0.15"/>
+<path d="M41 96L50 96" stroke="black" stroke-width="0.1" fill="none"/>
+<path d="M45.5 91.5L45.5 100.5" stroke="black" stroke-width="0.1" fill="none"/>
+<text x="45.5" y="104" font-size="2.6" text-anchor="middle" fill="black" stroke="white" stroke-width="0.8" paint-order="stroke" >IR</text>
+<text x="45.5" y="107" font-size="2.4" text-anchor="middle" fill="black" stroke="white" stroke-width="0.8" paint-order="stroke" >Ø 5,2</text>
+<circle cx="58" cy="95.8" r="2.6" fill="none" stroke="black" stroke-width="0.15"/>
+<path d="M53.5 95.8L62.5 95.8" stroke="black" stroke-width="0.1" fill="none"/>
+<path d="M58 91.3L58 100.3" stroke="black" stroke-width="0.1" fill="none"/>
+<text x="58" y="103.8" font-size="2.6" text-anchor="middle" fill="black" stroke="white" stroke-width="0.8" paint-order="stroke" >Taster</text>
+<text x="58" y="106.8" font-size="2.4" text-anchor="middle" fill="black" stroke="white" stroke-width="0.8" paint-order="stroke" >Ø 5,2</text>
+<circle cx="70.5" cy="96" r="2.6" fill="none" stroke="black" stroke-width="0.15"/>
+<path d="M66 96L75 96" stroke="black" stroke-width="0.1" fill="none"/>
+<path d="M70.5 91.5L70.5 100.5" stroke="black" stroke-width="0.1" fill="none"/>
+<text x="70.5" y="104" font-size="2.6" text-anchor="middle" fill="black" stroke="white" stroke-width="0.8" paint-order="stroke" >IR</text>
+<text x="70.5" y="107" font-size="2.4" text-anchor="middle" fill="black" stroke="white" stroke-width="0.8" paint-order="stroke" >Ø 5,2</text>
+<path d="M33 88L45.5 88" stroke="black" stroke-width="0.1" fill="none"/>
+<path d="M32.3 88.7L33.7 87.3" stroke="black" stroke-width="0.2" fill="none"/>
+<path d="M44.8 88.7L46.2 87.3" stroke="black" stroke-width="0.2" fill="none"/>
+<text x="39.25" y="87.2" font-size="2.4" text-anchor="middle" fill="black" stroke="white" stroke-width="0.8" paint-order="stroke" >12,5</text>
+<path d="M45.5 88L58 88" stroke="black" stroke-width="0.1" fill="none"/>
+<path d="M44.8 88.7L46.2 87.3" stroke="black" stroke-width="0.2" fill="none"/>
+<path d="M57.3 88.7L58.7 87.3" stroke="black" stroke-width="0.2" fill="none"/>
+<text x="51.75" y="87.2" font-size="2.4" text-anchor="middle" fill="black" stroke="white" stroke-width="0.8" paint-order="stroke" >12,5</text>
+<path d="M58 88L70.5 88" stroke="black" stroke-width="0.1" fill="none"/>
+<path d="M57.3 88.7L58.7 87.3" stroke="black" stroke-width="0.2" fill="none"/>
+<path d="M69.8 88.7L71.2 87.3" stroke="black" stroke-width="0.2" fill="none"/>
+<text x="64.25" y="87.2" font-size="2.4" text-anchor="middle" fill="black" stroke="white" stroke-width="0.8" paint-order="stroke" >12,5</text>
+<path d="M45.5 91.5L45.5 87" stroke="black" stroke-width="0.1" fill="none"/>
+<path d="M58 91.3L58 87" stroke="black" stroke-width="0.1" fill="none"/>
+<path d="M70.5 91.5L70.5 87" stroke="black" stroke-width="0.1" fill="none"/>
+<path d="M24 96L41 96" stroke="black" stroke-width="0.1" fill="none"/>
+<path d="M24 50L33 50" stroke="black" stroke-width="0.1" fill="none"/>
+<path d="M25 50L25 96" stroke="black" stroke-width="0.1" fill="none"/>
+<path d="M24.3 50.7L25.7 49.3" stroke="black" stroke-width="0.2" fill="none"/>
+<path d="M24.3 96.7L25.7 95.3" stroke="black" stroke-width="0.2" fill="none"/>
+<text x="24.2" y="73" font-size="2.4" text-anchor="middle" fill="black" stroke="white" stroke-width="0.8" paint-order="stroke" transform="rotate(-90 24.2 73)">46,0</text>
+<text x="33" y="172" font-size="3.6" text-anchor="start" fill="black" stroke="white" stroke-width="0.8" paint-order="stroke" font-weight="bold">B  Unterteil, untere Stirnwand von außen gesehen, offene Seite oben</text>
+<path d="M33 200H36.5A1.5 1.5 0 0 0 38 198.5V193.5A2.5 2.5 0 0 1 40.5 191H75.5A2.5 2.5 0 0 1 78 193.5V198.5A1.5 1.5 0 0 0 79.5 200H83V209.1A2.9 2.9 0 0 1 80.1 212H35.9A2.9 2.9 0 0 1 33 209.1Z" fill="none" stroke="black" stroke-width="0.25"/>
+<path d="M58 188L58 215" stroke="#777" stroke-width="0.1" fill="none" stroke-dasharray="4 1 1 1"/>
+<rect x="66" y="191" width="4.5" height="13" fill="#ddd" stroke="black" stroke-width="0.15"/>
+<text x="54" y="198" font-size="2.6" text-anchor="middle" fill="black" stroke="white" stroke-width="0.8" paint-order="stroke" >Kerbe</text>
+<path d="M58 197.2L67 197.2" stroke="black" stroke-width="0.1" fill="none"/>
+<text x="49" y="209" font-size="2.6" text-anchor="middle" fill="black" stroke="white" stroke-width="0.8" paint-order="stroke" >Boden (Steckerseite)</text>
+<path d="M58 185L66 185" stroke="black" stroke-width="0.1" fill="none"/>
+<path d="M57.3 185.7L58.7 184.3" stroke="black" stroke-width="0.2" fill="none"/>
+<path d="M65.3 185.7L66.7 184.3" stroke="black" stroke-width="0.2" fill="none"/>
+<text x="62" y="184.2" font-size="2.4" text-anchor="middle" fill="black" stroke="white" stroke-width="0.8" paint-order="stroke" >8,0</text>
+<path d="M66 185L70.5 185" stroke="black" stroke-width="0.1" fill="none"/>
+<path d="M65.3 185.7L66.7 184.3" stroke="black" stroke-width="0.2" fill="none"/>
+<path d="M69.8 185.7L71.2 184.3" stroke="black" stroke-width="0.2" fill="none"/>
+<text x="68.25" y="184.2" font-size="2.4" text-anchor="middle" fill="black" stroke="white" stroke-width="0.8" paint-order="stroke" >4,5</text>
+<path d="M58 191L58 184" stroke="black" stroke-width="0.1" fill="none"/>
+<path d="M66 191L66 184" stroke="black" stroke-width="0.1" fill="none"/>
+<path d="M70.5 191L70.5 184" stroke="black" stroke-width="0.1" fill="none"/>
+<path d="M70.5 191L92 191" stroke="black" stroke-width="0.1" fill="none"/>
+<path d="M70.5 204L92 204" stroke="black" stroke-width="0.1" fill="none"/>
+<path d="M83 212L92 212" stroke="black" stroke-width="0.1" fill="none"/>
+<path d="M91 191L91 204" stroke="black" stroke-width="0.1" fill="none"/>
+<path d="M90.3 191.7L91.7 190.3" stroke="black" stroke-width="0.2" fill="none"/>
+<path d="M90.3 204.7L91.7 203.3" stroke="black" stroke-width="0.2" fill="none"/>
+<text x="90.2" y="197.5" font-size="2.4" text-anchor="middle" fill="black" stroke="white" stroke-width="0.8" paint-order="stroke" transform="rotate(-90 90.2 197.5)">13,0</text>
+<path d="M91 204L91 212" stroke="black" stroke-width="0.1" fill="none"/>
+<path d="M90.3 204.7L91.7 203.3" stroke="black" stroke-width="0.2" fill="none"/>
+<path d="M90.3 212.7L91.7 211.3" stroke="black" stroke-width="0.2" fill="none"/>
+<text x="90.2" y="208" font-size="2.4" text-anchor="middle" fill="black" stroke="white" stroke-width="0.8" paint-order="stroke" transform="rotate(-90 90.2 208)">8,0</text>
+<text x="100" y="62" font-size="3" text-anchor="start" fill="black" stroke="white" stroke-width="0.8" paint-order="stroke" font-weight="bold">Deckel (A)</text>
+<text x="100" y="66.6" font-size="2.8" text-anchor="start" fill="black" stroke="white" stroke-width="0.8" paint-order="stroke" >1. Schablone an der durchgezogenen Linie</text>
+<text x="100" y="71.2" font-size="2.8" text-anchor="start" fill="black" stroke="white" stroke-width="0.8" paint-order="stroke" >ausschneiden, mittig auf den Deckel kleben.</text>
+<text x="100" y="75.8" font-size="2.8" text-anchor="start" fill="black" stroke="white" stroke-width="0.8" paint-order="stroke" >Die Kanten sind gerundet (gestrichelt = eben).</text>
+<text x="100" y="80.4" font-size="2.8" text-anchor="start" fill="black" stroke="white" stroke-width="0.8" paint-order="stroke" >2. Mitten ankörnen, mit 2 mm vorbohren.</text>
+<text x="100" y="85" font-size="2.8" text-anchor="start" fill="black" stroke="white" stroke-width="0.8" paint-order="stroke" >3. Nach Teil B: Platine einbauen, Deckel aufsetzen</text>
+<text x="100" y="89.6" font-size="2.8" text-anchor="start" fill="black" stroke="white" stroke-width="0.8" paint-order="stroke" >und prüfen, ob LEDs und Taste mittig stehen.</text>
+<text x="100" y="94.2" font-size="2.8" text-anchor="start" fill="black" stroke="white" stroke-width="0.8" paint-order="stroke" >4. Auf Ø 5,2 aufbohren, innen entgraten.</text>
+<text x="100" y="98.8" font-size="2.8" text-anchor="start" fill="black" stroke="white" stroke-width="0.8" paint-order="stroke" ></text>
+<text x="100" y="103.4" font-size="2.8" text-anchor="start" fill="black" stroke="white" stroke-width="0.8" paint-order="stroke" >IR-LEDs: 12,5 links und 12,5 rechts der Mitte,</text>
+<text x="100" y="108" font-size="2.8" text-anchor="start" fill="black" stroke="white" stroke-width="0.8" paint-order="stroke" >4,0 über der Mitte.</text>
+<text x="100" y="112.6" font-size="2.8" text-anchor="start" fill="black" stroke="white" stroke-width="0.8" paint-order="stroke" >Taster: auf der Mittellinie, 4,2 über der Mitte,</text>
+<text x="100" y="117.2" font-size="2.8" text-anchor="start" fill="black" stroke="white" stroke-width="0.8" paint-order="stroke" >also 0,2 höher als die LEDs.</text>
+<text x="100" y="180" font-size="3" text-anchor="start" fill="black" stroke="white" stroke-width="0.8" paint-order="stroke" font-weight="bold">Unterteil (B)</text>
+<text x="100" y="184.6" font-size="2.8" text-anchor="start" fill="black" stroke="white" stroke-width="0.8" paint-order="stroke" >1. Obere Kontur bündig an die Trennkante des</text>
+<text x="100" y="189.2" font-size="2.8" text-anchor="start" fill="black" stroke="white" stroke-width="0.8" paint-order="stroke" >Unterteils kleben (Deckel abgenommen).</text>
+<text x="100" y="193.8" font-size="2.8" text-anchor="start" fill="black" stroke="white" stroke-width="0.8" paint-order="stroke" >2. Graue Fläche aussägen und feilen, von der</text>
+<text x="100" y="198.4" font-size="2.8" text-anchor="start" fill="black" stroke="white" stroke-width="0.8" paint-order="stroke" >Trennkante bis zur Unterseite der Platine.</text>
+<text x="100" y="203" font-size="2.8" text-anchor="start" fill="black" stroke="white" stroke-width="0.8" paint-order="stroke" >3. Platine mit der Fühlerzunge von oben einlegen.</text>
+<text x="100" y="207.6" font-size="2.8" text-anchor="start" fill="black" stroke="white" stroke-width="0.8" paint-order="stroke" >4. Spalt über der Zunge mit Silikon schließen.</text>
+<text x="100" y="212.2" font-size="2.8" text-anchor="start" fill="black" stroke="white" stroke-width="0.8" paint-order="stroke" >Zunge 3,5 breit, Kerbe 4,5.</text>
+<text x="15" y="232" font-size="2.8" text-anchor="start" fill="black" stroke="white" stroke-width="0.8" paint-order="stroke" font-weight="bold">Nur am ausgesteckten, leeren Gehäuse bohren und sägen (Platine herausnehmen).</text>
+<path d="M33 250L133 250" stroke="black" stroke-width="0.4" fill="none"/>
+<path d="M33 247.5L33 250" stroke="black" stroke-width="0.2" fill="none"/>
+<path d="M43 248.5L43 250" stroke="black" stroke-width="0.2" fill="none"/>
+<path d="M53 248.5L53 250" stroke="black" stroke-width="0.2" fill="none"/>
+<path d="M63 248.5L63 250" stroke="black" stroke-width="0.2" fill="none"/>
+<path d="M73 248.5L73 250" stroke="black" stroke-width="0.2" fill="none"/>
+<path d="M83 247.5L83 250" stroke="black" stroke-width="0.2" fill="none"/>
+<path d="M93 248.5L93 250" stroke="black" stroke-width="0.2" fill="none"/>
+<path d="M103 248.5L103 250" stroke="black" stroke-width="0.2" fill="none"/>
+<path d="M113 248.5L113 250" stroke="black" stroke-width="0.2" fill="none"/>
+<path d="M123 248.5L123 250" stroke="black" stroke-width="0.2" fill="none"/>
+<path d="M133 247.5L133 250" stroke="black" stroke-width="0.2" fill="none"/>
+<text x="83" y="255" font-size="2.8" text-anchor="middle" fill="black" stroke="white" stroke-width="0.8" paint-order="stroke" >Prüfbalken waagerecht: 100 mm</text>
+<path d="M185 50L185 150" stroke="black" stroke-width="0.4" fill="none"/>
+<path d="M182.5 50L185 50" stroke="black" stroke-width="0.2" fill="none"/>
+<path d="M183.5 60L185 60" stroke="black" stroke-width="0.2" fill="none"/>
+<path d="M183.5 70L185 70" stroke="black" stroke-width="0.2" fill="none"/>
+<path d="M183.5 80L185 80" stroke="black" stroke-width="0.2" fill="none"/>
+<path d="M183.5 90L185 90" stroke="black" stroke-width="0.2" fill="none"/>
+<path d="M182.5 100L185 100" stroke="black" stroke-width="0.2" fill="none"/>
+<path d="M183.5 110L185 110" stroke="black" stroke-width="0.2" fill="none"/>
+<path d="M183.5 120L185 120" stroke="black" stroke-width="0.2" fill="none"/>
+<path d="M183.5 130L185 130" stroke="black" stroke-width="0.2" fill="none"/>
+<path d="M183.5 140L185 140" stroke="black" stroke-width="0.2" fill="none"/>
+<path d="M182.5 150L185 150" stroke="black" stroke-width="0.2" fill="none"/>
+<text x="190" y="100" font-size="2.8" text-anchor="middle" fill="black" stroke="white" stroke-width="0.8" paint-order="stroke" transform="rotate(-90 190 100)">Prüfbalken senkrecht: 100 mm</text>
+</svg>

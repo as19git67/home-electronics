@@ -215,8 +215,9 @@ hoher Feuchte; ESPHome steuert es periodisch an.
   unten rechts durch die untere Gehäusewand nach außen ragt: x = 8,5…12 mm,
   bis y = 54 mm (Ursprung Gehäusemitte). Er misst so Raumluft statt der
   warmen Gehäuseluft, und Tropfen von oben laufen am Gehäuse vorbei.
-- Unterteil: Kerbe ca. 4,5 mm breit in der unteren Wand, von der
-  Trennkante bis auf Platinenhöhe; die Platine wird mit der Zunge von oben eingelegt. Den Spalt
+- Unterteil: Kerbe 4,5 mm breit in der unteren Wand (x = 8…12,5 mm), von der
+  Trennkante 13 mm tief bis zur Platinenunterseite (8 mm über der Außenseite
+  des Bodens), siehe [Bohrschablone](docs/bohrschablone-gehaeuse.pdf); die Platine wird mit der Zunge von oben eingelegt. Den Spalt
   über der Zunge mit Silikon schließen, sonst strömt warme Innenluft am
   Sensor vorbei.
 - Unter dem Sensor kein Kupfer außer den vier Pads (Datenblatt), das
@@ -290,8 +291,10 @@ durch den Deckel nach vorne in den Raum.
   Abstandshaltern (~19 mm) montieren, damit die Linse in der Bohrung sitzt bzw.
   1–2 mm darunter. Stehen die LEDs tiefer, schneidet die Bohrung den Strahl
   (±17°) ab.
-- Bohrpositionen erst an der bestückten Platine anzeichnen (Deckel aufsetzen,
-  LED-Spitzen mit Farbe markieren).
+- [Bohrschablone 1:1](docs/bohrschablone-gehaeuse.pdf) (A4) für Deckel und
+  Fühlerkerbe, erzeugt mit `python3 tools/make_bohrschablone.py` aus der Platine
+  und der BOPLA-Zeichnung. Mit 2 mm vorbohren, Lage an der bestückten Platine
+  prüfen (LED-Spitzen mit Farbe markieren), dann aufbohren.
 
 ## EnOcean-Empfang (TCM 310)
 
