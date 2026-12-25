@@ -123,6 +123,35 @@ def prepare_buck(board):
     return poly(buck_block.NOTCH)
 
 
+# Kupferflächen auf der Oberseite an den Pads des Verpolschutzes D2 (SS34): Mit
+# beiden 24-V-Ausgängen fließen gut 2 A, das sind rund 1 W in der Diode. Die
+# Flächen führen die Wärme ab und verstärken den Lastpfad. (Pad, x0, y0, x1, y1)
+# in mm ab Padmitte.
+KUEHLFLAECHEN = {"D2": [("1", -2.4, -1.8, 1.4, 4.0), ("2", -1.4, -1.8, 2.4, 4.0)]}
+
+
+def add_kuehlflaechen(board):
+    fps = {f.GetReference(): f for f in board.GetFootprints()}
+    for ref, flaechen in KUEHLFLAECHEN.items():
+        for num, x0, y0, x1, y1 in flaechen:
+            pad = next(p for p in fps[ref].Pads() if p.GetNumber() == num)
+            c = pad.GetPosition()
+            z = pcbnew.ZONE(board)
+            z.SetLayer(pcbnew.F_Cu)
+            z.SetNet(pad.GetNet())
+            z.SetZoneName(f"{pad.GetNetname()} {ref}")
+            z.SetAssignedPriority(5)
+            z.SetLocalClearance(pcbnew.FromMM(0.25))
+            z.SetMinThickness(pcbnew.FromMM(0.25))
+            z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL)
+            z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
+            ol = z.Outline()
+            ol.NewOutline()
+            for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1)):
+                ol.Append(c.x + pcbnew.FromMM(x), c.y + pcbnew.FromMM(y))
+            board.Add(z)
+
+
 def main():
     src, out = sys.argv[1:3]
     board = pcbnew.LoadBoard(src)
@@ -150,6 +179,7 @@ def main():
         if notch and layer == pcbnew.F_Cu:
             ol.BooleanSubtract(notch)
         board.Add(z)
+    add_kuehlflaechen(board)
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
     n = stitch_islands(board)
     if n:
