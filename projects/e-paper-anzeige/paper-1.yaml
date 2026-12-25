@@ -593,12 +593,13 @@ display:
       // ===== Personen und Auto =====
       heading(550, false, "PERSONEN & FAHRZEUG");
       {
-        // zu Hause = gefüllt, sonst Rahmen
+        // abwesend = schwarz gefüllt, zu Hause oder unbekannt = Rahmen
         auto person = [&](int x, int y, int w, const std::string &name, const std::string &state) {
           const bool home = state == "home";
-          if (home) fill_round(x, y, w, 36, 17, INK);
+          const bool away = known(state) && !home;
+          if (away) fill_round(x, y, w, 36, 17, INK);
           else frame_round(x, y, w, 36, 17, INK);
-          const Color c = home ? PAPER : INK;
+          const Color c = away ? PAPER : INK;
           icon(x + 27, y + 18, home ? "\U000F02DC" : "\U000F07D9", c);
           const std::string rest = " · " + place(state);
           const int free = w - 44 - 14;
