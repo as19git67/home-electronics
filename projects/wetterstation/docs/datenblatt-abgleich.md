@@ -74,7 +74,7 @@ Die Datenblätter liegen nicht im Repo, nur die Links:
   (6×), Pads oben/unten 0,25 × 0,275 mm (4×), Raster 0,5 mm, Abstand der
   Seitenreihen 1,525 mm, Pads 0,1 mm vom Gehäuserand – stimmt. Pin 1 (VDDIO) in
   der Draufsicht oben rechts, Zählrichtung wie Abb. 25 (S. 48) – stimmt.
-- **VEML7700 (Windkopf, nicht gebaut):** Pins 1 SCL, 2 VDD, 3 GND, 4 SDA (S. 1).
+- **VEML7700 (Windkopf, nicht gebaut, und Sensorkopf „Licht“ mit 100 nF + 10 µF):** Pins 1 SCL, 2 VDD, 3 GND, 4 SDA (S. 1).
   **Footprint** `esp-hardware:Vishay_VEML7700-TT` gegen die „Proposed pad layout,
   Top View“ (S. 10): 4 Pads 0,7 × 1,6 mm, Raster 1,27 mm, symmetrisch zur Mitte –
   stimmt. Die Seitenansicht-Montage hätte 1,4 mm lange Pads. Das
