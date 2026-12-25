@@ -33,14 +33,14 @@ Drei Platinen:
 |---|---|---|
 | Hauptplatine `kicad/wetterstation.*` | Hutschienengehäuse im Verteiler (ELS RK) | ESP32, Versorgung, Reed-Eingänge, ADC für SMT50, Luftdruck, I²C-Bus zum Windkopf, UART zur GNSS-Basis |
 | Windkopf `kicad/windkopf.*` | im Gehäuse des Windmessers | VEML7700 (3,3 V und Pull-ups von der Hauptplatine) |
-| Sensorkopf `kicad/sensorkopf.*` | im Strahlungsschutz | SHT45 mit 100 nF, vier Lötaugen fürs Kabel |
+| Sensorkopf `kicad/sensorkopf.*` | im bzw. auf dem Lamellengehäuse | SHT45 (Klima) oder VEML7700 (Licht), Lötaugen für ankommendes und weiterführendes Kabel |
 | Ventilerweiterung `kicad/ventilerweiterung.*` | nur Bewässerung: Hutschienengehäuse CNMB/2 neben der Hauptplatine | Ventil AC 5–8 über I²C-Portexpander an J9, siehe [`docs/ventilerweiterung.md`](docs/ventilerweiterung.md) |
 
 ```
 Hutschienen-Netzteil 5 V ── J1 Hauptplatine J8 ──Kabel ≤ 3 m── Windkopf (VEML7700)
                                    │ J4 ─────────── Reed Windmesser (2-adrig)
                                    │ J5 ─────────── Regenwippe (2-adrig)
-                                   │ J6 ─ 4-adrig ─ Sensorkopf (SHT45) im Strahlungsschutz
+                                   │ J6 ─ 4-adrig ─ Sensorkopf Klima (SHT45) ── Sensorkopf Licht (VEML7700)
                                    │ J7 ─────────── SMT50 (eigenes Kabel, 10 m)
                                    └ J9 ─ 4-adrig ─ RTK-Basis ZED-F9P (optional)
 ```
@@ -119,17 +119,27 @@ Vor der Bestellung im PCB-Editor: Leitungen glätten, Lage der Stecker und Dome 
 
 ## Platine (Sensorkopf)
 
-12 × 42 mm, komplett aus Code (`tools/make_sensorkopf.py`, Python von KiCad 10)
-– dort ändern und neu erzeugen, nicht in KiCad:
+12 × 49,5 mm, komplett aus Code (`tools/make_sensorkopf.py`, Python von KiCad 10)
+– dort ändern und neu erzeugen, nicht in KiCad. Eine Platine, zwei Bestückungen
+(KiCad 10 Design Variants):
+
+| Variante | Bestückt | Einbau |
+|---|---|---|
+| Klima (Standard) | U1 SHT45, C1 100 nF | senkrecht in der Mitte des Lamellengehäuses, Sensor unten |
+| Licht | U2 VEML7700, C2 100 nF, C3 10 µF | flach unter der klaren Kuppel auf dem Deckel |
 
 - SHT45 an der Spitze, 100 nF daneben, keine Kupferflächen.
-- Zwei gefräste Längsschlitze (1,2 × 18 mm) hinter dem Sensor: Die vier
+- Zwei gefräste Längsschlitze (1,2 × 18 mm) hinter dem SHT45: Die vier
   Leitungen laufen auf dem Mittelsteg, über die Platine kommt kaum Wärme vom
-  Kabel zum Sensor.
-- Vier Lötaugen (2,54 mm) für das Kabel: 1 +3,3 V, 2 SDA, 3 GND, 4 SCL, 1:1 wie
-  J6 der Hauptplatine. Darunter zwei Löcher (Ø 2,2 mm) für einen Kabelbinder.
-- Einbau senkrecht in der Mitte der Lamellenhütte, Sensor nach unten; alles
-  außer dem Sensor lackieren.
+  Kabel zum Sensor. Der VEML7700 sitzt hinter den Schlitzen auf der Kabelseite.
+- Zwei parallele Reihen Lötaugen J1 und J2 (2,54 mm): 1 +3,3 V, 2 SDA, 3 GND,
+  4 SCL, 1:1 wie J6 der Hauptplatine. J1 nimmt das Kabel von der Hauptplatine
+  auf, von J2 geht es zur zweiten Platine. Darunter zwei Löcher (Ø 2,2 mm) für einen
+  Kabelbinder.
+- Klimaplatine lackieren, nur den Sensor aussparen.
+
+Gehäuse zum Drucken (OpenSCAD, STL) mit Stückliste und Zusammenbau:
+[`docs/lamellengehaeuse.md`](docs/lamellengehaeuse.md).
 
 ## Stecker (Molex Micro-Fit 3.0, rechtwinklig)
 

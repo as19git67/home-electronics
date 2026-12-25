@@ -7,6 +7,7 @@
 	(title_block
 		(title "Wetterstation – Sensorkopf")
 		(comment 1 "Erzeugt aus wetterstation.py - Änderungen im Code machen, nicht hier")
+		(comment 2 "Bestückungsvariante: ${VARIANT}")
 	)
 	(lib_symbols
 		(symbol "Connector_Generic:Conn_01x04"
@@ -552,6 +553,154 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "esp-hardware:VEML7700"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at 0 6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "VEML7700"
+				(at 0 -6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "VEML7700_0_1"
+				(rectangle
+					(start -7.62 5.08)
+					(end 7.62 -5.08)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "VEML7700_1_1"
+				(pin passive line
+					(at -10.16 0 0)
+					(length 2.54)
+					(name "SCL"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 2.54 180)
+					(length 2.54)
+					(name "VDD"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 0 180)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -10.16 2.54 0)
+					(length 2.54)
+					(name "SDA"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "power:+3V3"
 			(power global)
 			(pin_numbers
@@ -807,9 +956,20 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "Sensorkopf – SHT45 im Strahlungsschutz"
+	(text "Bestückung Klima (Standard)"
 		(exclude_from_sim no)
-		(at 50.8 66.04 0)
+		(at 76.2 81.28 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "1e0ae2ae-2a3a-5db2-b282-34ec5533e0f3")
+	)
+	(text "Sensorkopf – SHT45 (Klima) oder VEML7700 (Licht)"
+		(exclude_from_sim no)
+		(at 35.56 66.04 0)
 		(effects
 			(font
 				(size 2 2)
@@ -817,184 +977,343 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "4b64fdf5-1601-55f0-b63a-09c651d34b7b")
+		(uuid "833960fe-4cb4-5339-88a5-b717733f0ed3")
 	)
-	(text "Abgesetzt vom Stationsgehäuse (mind. 10-20 cm), in einer belüfteten Lamellenhütte.\nUnter dem Sensor kein Kupfer außer den Pads, Platine ohne Kupferflächen.\nPull-ups (4,7 kΩ) auf der Hauptplatine. Kabel bis ca. 2 m."
+	(text "Bestückung Licht"
 		(exclude_from_sim no)
-		(at 50.8 132.08 0)
+		(at 152.4 81.28 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "4d692195-d892-5481-8630-1025bdfa1ee2")
+		(uuid "94d5e82a-a087-5ec3-90eb-f61b9f89b769")
 	)
-	(wire
-		(pts
-			(xy 81.28 104.14) (xy 83.82 104.14)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "011793b9-59eb-5b93-bb32-fc9188631e9a")
-	)
-	(wire
-		(pts
-			(xy 129.54 93.98) (xy 129.54 91.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "10ee7912-0723-59bc-a1bf-3566d4c81b31")
-	)
-	(wire
-		(pts
-			(xy 129.54 109.22) (xy 129.54 111.76)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2e4477ce-97dd-52b7-aea1-f7b4bdf1c504")
-	)
-	(wire
-		(pts
-			(xy 81.28 101.6) (xy 83.82 101.6)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5bd56e73-69d9-5e5c-93db-3e40cb582ab5")
-	)
-	(wire
-		(pts
-			(xy 101.6 97.79) (xy 101.6 95.25)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6faed710-bf65-5b4b-96c3-51358329a950")
-	)
-	(wire
-		(pts
-			(xy 101.6 105.41) (xy 101.6 107.95)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "83a42c89-1d9d-5eb4-a1ba-32285d455757")
-	)
-	(wire
-		(pts
-			(xy 119.38 99.06) (xy 116.84 99.06)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a087fc6a-2fd6-5ed1-a627-b5c6746b5aff")
-	)
-	(wire
-		(pts
-			(xy 119.38 104.14) (xy 116.84 104.14)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a36fe9ee-d5ed-5711-8438-043d5fe5b2bd")
-	)
-	(wire
-		(pts
-			(xy 81.28 106.68) (xy 83.82 106.68)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b00bc23e-ea1f-58ed-9f3a-a27ef514a1c9")
-	)
-	(wire
-		(pts
-			(xy 81.28 99.06) (xy 83.82 99.06)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "efde3c2e-d3b6-580f-8e13-992d12c4a97d")
-	)
-	(label "SCL"
-		(at 83.82 106.68 0)
+	(text "Klima: im Lamellengehäuse, abgesetzt vom Stationsgehäuse (mind. 10-20 cm).\nLicht: flach unter der klaren Kuppel auf dem Deckel.\nUnter dem SHT45 kein Kupfer außer den Pads, Platine ohne Kupferflächen.\nJ1 und J2 parallel: J1 von der Hauptplatine (J6), J2 weiter zur zweiten Platine.\nPull-ups (4,7 kΩ) auf der Hauptplatine. Kabel insgesamt bis ca. 2 m."
+		(exclude_from_sim no)
+		(at 35.56 157.48 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "1fa41de2-c384-584c-b668-8550118ecd04")
+		(uuid "befc4cd7-f08b-5edc-9fb1-3c925831796f")
+	)
+	(wire
+		(pts
+			(xy 119.38 93.98) (xy 119.38 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "04d76b2d-5b46-595b-9317-2f2a6f68f9dc")
+	)
+	(wire
+		(pts
+			(xy 55.88 132.08) (xy 58.42 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "108c90a4-8942-5109-bbaf-db6423824898")
+	)
+	(wire
+		(pts
+			(xy 198.12 105.41) (xy 198.12 107.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1a487704-38fa-5ccd-af0c-12b27284158d")
+	)
+	(wire
+		(pts
+			(xy 213.36 105.41) (xy 213.36 107.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1d8465f2-5ecf-5c7a-adca-13be1da6e20f")
+	)
+	(wire
+		(pts
+			(xy 177.8 99.06) (xy 180.34 99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "208e80a1-af5d-5ada-91e4-6a1b6842618c")
+	)
+	(wire
+		(pts
+			(xy 55.88 129.54) (xy 58.42 129.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2100556d-5e44-5976-977e-e3a2c1a5046e")
+	)
+	(wire
+		(pts
+			(xy 55.88 101.6) (xy 58.42 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2932e935-ce2f-5528-8764-beb57c747f56")
+	)
+	(wire
+		(pts
+			(xy 55.88 106.68) (xy 58.42 106.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3cc064cf-44a9-58c2-9641-f2c8b4b5c67a")
+	)
+	(wire
+		(pts
+			(xy 109.22 104.14) (xy 106.68 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "417f6764-681c-5675-84e3-4fc2255ce715")
+	)
+	(wire
+		(pts
+			(xy 213.36 97.79) (xy 213.36 95.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4665ad76-f0ed-565f-89a4-8a7f7f5c88ac")
+	)
+	(wire
+		(pts
+			(xy 86.36 105.41) (xy 86.36 107.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "556e4de2-2259-5161-a6ac-c731ffcc1544")
+	)
+	(wire
+		(pts
+			(xy 55.88 104.14) (xy 58.42 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7151bc3e-636b-5e9f-a5f1-5c040b68c4c0")
+	)
+	(wire
+		(pts
+			(xy 157.48 101.6) (xy 154.94 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9732372c-93c3-5d6f-8db5-7b6e7f20929a")
+	)
+	(wire
+		(pts
+			(xy 55.88 137.16) (xy 58.42 137.16)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bbf851f6-2bb9-5954-8901-da49be126404")
+	)
+	(wire
+		(pts
+			(xy 198.12 97.79) (xy 198.12 95.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bcbaa62b-0521-57c8-af16-4712d48962f8")
+	)
+	(wire
+		(pts
+			(xy 55.88 134.62) (xy 58.42 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c0de578b-d1a3-5127-8d89-4d39d5ac5ca5")
+	)
+	(wire
+		(pts
+			(xy 119.38 109.22) (xy 119.38 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c242d102-10ed-57f1-ab15-346bfd6c51e4")
+	)
+	(wire
+		(pts
+			(xy 157.48 99.06) (xy 154.94 99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c4f10bbc-7717-5cb7-a805-c477172682de")
+	)
+	(wire
+		(pts
+			(xy 109.22 99.06) (xy 106.68 99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c6b2c02d-14a2-5f4c-b807-cccb28738a7a")
+	)
+	(wire
+		(pts
+			(xy 86.36 97.79) (xy 86.36 95.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dbdfae12-e6f5-520c-8c5f-021c6981759c")
+	)
+	(wire
+		(pts
+			(xy 177.8 101.6) (xy 180.34 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "eafd9745-5ba0-5c46-8638-987733262ab0")
+	)
+	(wire
+		(pts
+			(xy 55.88 99.06) (xy 58.42 99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ef7c8888-1f58-5250-ba85-1aabae9435c2")
 	)
 	(label "SCL"
-		(at 116.84 99.06 180)
+		(at 58.42 137.16 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "06f88890-869c-5c63-8192-f7fe932841a7")
+	)
+	(label "SDA"
+		(at 154.94 99.06 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right bottom)
 		)
-		(uuid "60345bee-615b-5373-8d7d-64e56e3db0d8")
+		(uuid "1646ecf2-2569-5d7b-97c3-3c8b4d02379e")
 	)
-	(label "SDA"
-		(at 116.84 104.14 180)
+	(label "SCL"
+		(at 154.94 101.6 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right bottom)
 		)
-		(uuid "9bdf7e37-eb62-5c20-9edc-d5aa31101514")
+		(uuid "33c19ff5-1c96-524e-b7f3-1077589fc408")
 	)
 	(label "SDA"
-		(at 83.82 101.6 0)
+		(at 58.42 101.6 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "d8f1599d-05de-578a-a51b-fce32776d33b")
+		(uuid "40ec8370-7e4a-5154-90cf-a592f41a0acd")
+	)
+	(label "SDA"
+		(at 58.42 132.08 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "48db13af-3cbf-5b03-b156-9f1055a1b7a4")
+	)
+	(label "SCL"
+		(at 106.68 99.06 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "a224cd16-6cd3-5b52-8c03-0157a7102543")
+	)
+	(label "SCL"
+		(at 58.42 106.68 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "bc3d863b-e604-5983-95ca-b0a94cf3bd75")
+	)
+	(label "SDA"
+		(at 106.68 104.14 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "c7136bcc-04d9-5f48-aed2-d10140cc02a3")
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 83.82 104.14 90)
+		(lib_id "Device:C")
+		(at 198.12 101.6 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
-		(uuid "01400ad7-5767-5a16-b2f4-f05b88f7ae37")
-		(property "Reference" "#PWR04"
-			(at 83.82 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 87.63 104.14 90)
-			(hide yes)
+		(dnp yes)
+		(uuid "0a1ec141-b4cc-5a77-ace2-e7f62dc7211e")
+		(property "Reference" "C2"
+			(at 201.422 100.33 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1004,8 +1323,19 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
-			(at 83.82 104.14 0)
+		(property "Value" "100nF"
+			(at 201.422 102.87 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 198.12 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1016,7 +1346,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 83.82 104.14 0)
+			(at 198.12 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1027,7 +1357,18 @@
 			)
 		)
 		(property "Description" ""
-			(at 83.82 104.14 0)
+			(at 198.12 101.6 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 198.12 101.6 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1037,20 +1378,126 @@
 			)
 		)
 		(pin "1"
-			(uuid "d5a2d4c4-028e-5126-b1a9-5b7ff885b82a")
+			(uuid "2596f4d9-de49-5893-bb90-1d06164fd976")
+		)
+		(pin "2"
+			(uuid "7785c815-521e-5ccd-b7a9-ec6da706b575")
 		)
 		(instances
 			(project "sensorkopf"
 				(path "/dd2bf2db-74d8-5fda-9c3c-8ba5e64391d6"
-					(reference "#PWR04")
+					(reference "C2")
 					(unit 1)
+					(variant
+						(name "Licht")
+						(dnp no)
+					)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "esp-hardware:VEML7700")
+		(at 167.64 101.6 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(uuid "12367b1f-f6e1-592b-b296-4f72f7a7e0e7")
+		(property "Reference" "U2"
+			(at 167.64 92.71 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VEML7700-TT"
+			(at 167.64 95.25 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "esp-hardware:Vishay_VEML7700-TT"
+			(at 167.64 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 167.64 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 167.64 101.6 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1850416"
+			(at 167.64 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f38b74c4-f30e-55c6-a745-971ccb613ede")
+		)
+		(pin "2"
+			(uuid "4bc02e4c-3941-58c0-9139-324798b0a102")
+		)
+		(pin "3"
+			(uuid "696a3693-bb25-56d2-b50d-9568d8007d14")
+		)
+		(pin "4"
+			(uuid "64a6c612-14dc-5037-83d4-eded3b35f54a")
+		)
+		(instances
+			(project "sensorkopf"
+				(path "/dd2bf2db-74d8-5fda-9c3c-8ba5e64391d6"
+					(reference "U2")
+					(unit 1)
+					(variant
+						(name "Licht")
+						(dnp no)
+					)
 				)
 			)
 		)
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 129.54 91.44 0)
+		(at 198.12 95.25 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1058,9 +1505,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "2ff3c27f-1c2d-54e1-be25-2f244330d9ee")
-		(property "Reference" "#PWR03"
-			(at 129.54 91.44 0)
+		(uuid "43d2755b-1e4c-5172-9b91-5bf8e99dafd8")
+		(property "Reference" "#PWR06"
+			(at 198.12 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1071,7 +1518,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 129.54 86.36 0)
+			(at 198.12 90.17 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1081,7 +1528,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 129.54 91.44 0)
+			(at 198.12 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1092,7 +1539,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 129.54 91.44 0)
+			(at 198.12 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1103,7 +1550,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 129.54 91.44 0)
+			(at 198.12 95.25 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1113,159 +1560,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "52241515-2ec9-5366-8cdf-baedfb05e0fb")
-		)
-		(instances
-			(project "sensorkopf"
-				(path "/dd2bf2db-74d8-5fda-9c3c-8ba5e64391d6"
-					(reference "#PWR03")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 101.6 107.95 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "60e2537c-c4d8-5875-b803-afac6e11d7cb")
-		(property "Reference" "#PWR05"
-			(at 101.6 107.95 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 101.6 113.03 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 101.6 107.95 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 101.6 107.95 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 101.6 107.95 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "f0e77503-7dc8-5ab7-aaf1-493e8fc9e84a")
-		)
-		(instances
-			(project "sensorkopf"
-				(path "/dd2bf2db-74d8-5fda-9c3c-8ba5e64391d6"
-					(reference "#PWR05")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 129.54 111.76 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "8a3b663e-756c-5cf6-9fe6-822eae1f54f4")
-		(property "Reference" "#PWR06"
-			(at 129.54 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 129.54 116.84 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 129.54 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 129.54 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 129.54 111.76 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "3af88011-41ff-540d-bd11-17fbf44bdb7f")
+			(uuid "9014ecb3-f26f-55b1-9fac-e251976b3ccc")
 		)
 		(instances
 			(project "sensorkopf"
@@ -1277,8 +1572,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
-		(at 101.6 95.25 0)
+		(lib_id "power:GND")
+		(at 86.36 107.95 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1286,9 +1581,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "a9c4e4d5-ceab-52dd-8549-987673cac184")
-		(property "Reference" "#PWR02"
-			(at 101.6 95.25 0)
+		(uuid "47bebd9e-617d-5d35-9a8b-099962faea77")
+		(property "Reference" "#PWR10"
+			(at 86.36 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1298,8 +1593,8 @@
 				)
 			)
 		)
-		(property "Value" "+3V3"
-			(at 101.6 90.17 0)
+		(property "Value" "GND"
+			(at 86.36 113.03 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1309,7 +1604,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 101.6 95.25 0)
+			(at 86.36 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1320,7 +1615,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 101.6 95.25 0)
+			(at 86.36 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1331,7 +1626,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 101.6 95.25 0)
+			(at 86.36 107.95 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1341,12 +1636,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "f846a033-1ada-5fca-a155-63674fc6aff1")
+			(uuid "098edb50-daa0-513f-b0a4-cf56422c817c")
 		)
 		(instances
 			(project "sensorkopf"
 				(path "/dd2bf2db-74d8-5fda-9c3c-8ba5e64391d6"
-					(reference "#PWR02")
+					(reference "#PWR10")
 					(unit 1)
 				)
 			)
@@ -1354,7 +1649,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 83.82 99.06 270)
+		(at 58.42 99.06 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1362,9 +1657,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "c96b1766-e061-5382-867e-3be3bac58dc4")
+		(uuid "49ad2a22-9db5-557f-8743-cd6ceb6ab88c")
 		(property "Reference" "#PWR01"
-			(at 83.82 99.06 0)
+			(at 58.42 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1375,7 +1670,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 87.63 99.06 90)
+			(at 62.23 99.06 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1386,7 +1681,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 83.82 99.06 0)
+			(at 58.42 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1397,7 +1692,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 83.82 99.06 0)
+			(at 58.42 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1408,7 +1703,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 83.82 99.06 0)
+			(at 58.42 99.06 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1418,7 +1713,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "ba724a75-44ac-5088-9a63-af8ffe9365e6")
+			(uuid "7170443b-ea43-5490-a545-6ec054fb8b7d")
 		)
 		(instances
 			(project "sensorkopf"
@@ -1430,19 +1725,19 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector_Generic:Conn_01x04")
-		(at 76.2 101.6 0)
-		(mirror y)
+		(lib_id "power:GND")
+		(at 213.36 107.95 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom no)
+		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "cf01edb4-16bc-5044-bb3c-7112bb83a10e")
-		(property "Reference" "J1"
-			(at 78.105 93.98 0)
+		(uuid "6ca1f436-ada6-5273-98b9-8624a2219c8b")
+		(property "Reference" "#PWR14"
+			(at 213.36 107.95 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1451,8 +1746,8 @@
 				)
 			)
 		)
-		(property "Value" "zur Station"
-			(at 78.105 96.52 0)
+		(property "Value" "GND"
+			(at 213.36 113.03 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1461,8 +1756,8 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical"
-			(at 76.2 101.6 0)
+		(property "Footprint" ""
+			(at 213.36 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1473,7 +1768,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 76.2 101.6 0)
+			(at 213.36 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1484,7 +1779,641 @@
 			)
 		)
 		(property "Description" ""
-			(at 76.2 101.6 0)
+			(at 213.36 107.95 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6b6b4b14-3aad-56b1-847f-ff2988cd55a1")
+		)
+		(instances
+			(project "sensorkopf"
+				(path "/dd2bf2db-74d8-5fda-9c3c-8ba5e64391d6"
+					(reference "#PWR14")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 58.42 129.54 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "6f8fb7da-cc01-5645-9d7a-cd9bfa5fd175")
+		(property "Reference" "#PWR02"
+			(at 58.42 129.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 62.23 129.54 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 58.42 129.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 58.42 129.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 58.42 129.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d6a78eb2-803b-5a75-9e7d-d1183a4724fa")
+		)
+		(instances
+			(project "sensorkopf"
+				(path "/dd2bf2db-74d8-5fda-9c3c-8ba5e64391d6"
+					(reference "#PWR02")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 58.42 134.62 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "79420389-7e66-523c-8ab8-6f883bc7cba6")
+		(property "Reference" "#PWR09"
+			(at 58.42 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 62.23 134.62 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 58.42 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 58.42 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 58.42 134.62 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8c042560-1dc7-51af-90ab-d8dbb2ae95f2")
+		)
+		(instances
+			(project "sensorkopf"
+				(path "/dd2bf2db-74d8-5fda-9c3c-8ba5e64391d6"
+					(reference "#PWR09")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 213.36 101.6 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(uuid "b5113d42-b49b-5946-89ce-8f6086a9593d")
+		(property "Reference" "C3"
+			(at 216.662 100.33 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10uF"
+			(at 216.662 102.87 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+			(at 213.36 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 213.36 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 213.36 101.6 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C15850"
+			(at 213.36 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "752aa29c-989f-5c11-bbda-31b7aabfc253")
+		)
+		(pin "2"
+			(uuid "d4982f49-fd48-5833-acf5-871bbed4efd7")
+		)
+		(instances
+			(project "sensorkopf"
+				(path "/dd2bf2db-74d8-5fda-9c3c-8ba5e64391d6"
+					(reference "C3")
+					(unit 1)
+					(variant
+						(name "Licht")
+						(dnp no)
+					)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 58.42 104.14 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ba29eafd-da17-5134-ac7e-f785dbfb15c4")
+		(property "Reference" "#PWR08"
+			(at 58.42 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 62.23 104.14 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 58.42 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 58.42 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 58.42 104.14 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "fe26f7c4-6135-5183-9a93-829f3a78784c")
+		)
+		(instances
+			(project "sensorkopf"
+				(path "/dd2bf2db-74d8-5fda-9c3c-8ba5e64391d6"
+					(reference "#PWR08")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 119.38 91.44 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "bfdfb6c6-b9c5-57b2-91d2-e152f3c458d9")
+		(property "Reference" "#PWR04"
+			(at 119.38 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 119.38 86.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 119.38 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 119.38 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 119.38 91.44 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ccf1cba7-fe48-5f3d-84ce-a55ca03221f5")
+		)
+		(instances
+			(project "sensorkopf"
+				(path "/dd2bf2db-74d8-5fda-9c3c-8ba5e64391d6"
+					(reference "#PWR04")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 180.34 101.6 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c79f83f3-ffec-5e98-84b9-3dd5919b946e")
+		(property "Reference" "#PWR12"
+			(at 180.34 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 184.15 101.6 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 180.34 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 180.34 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 180.34 101.6 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "55557491-32b7-5b35-90c3-464d1e624148")
+		)
+		(instances
+			(project "sensorkopf"
+				(path "/dd2bf2db-74d8-5fda-9c3c-8ba5e64391d6"
+					(reference "#PWR12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 213.36 95.25 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c94b140e-04b4-5abd-8340-f692f2bacf5f")
+		(property "Reference" "#PWR07"
+			(at 213.36 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 213.36 90.17 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 213.36 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 213.36 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 213.36 95.25 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ce9a16e5-cf32-50f8-9d0f-c8b18ecf0f90")
+		)
+		(instances
+			(project "sensorkopf"
+				(path "/dd2bf2db-74d8-5fda-9c3c-8ba5e64391d6"
+					(reference "#PWR07")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x04")
+		(at 50.8 101.6 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "cf01edb4-16bc-5044-bb3c-7112bb83a10e")
+		(property "Reference" "J1"
+			(at 52.705 93.98 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "zur Station"
+			(at 52.705 96.52 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical"
+			(at 50.8 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 50.8 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 50.8 101.6 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1515,8 +2444,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Sensor_Humidity:SHT4x")
-		(at 127 101.6 0)
+		(lib_id "power:+3V3")
+		(at 180.34 99.06 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1524,9 +2453,10 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "e54c1263-d470-5cad-9379-2250082d2bf5")
-		(property "Reference" "U1"
-			(at 125.73 90.17 0)
+		(uuid "d232fe14-7d3e-59ed-bf40-8c2472ad3168")
+		(property "Reference" "#PWR05"
+			(at 180.34 99.06 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1535,18 +2465,19 @@
 				)
 			)
 		)
-		(property "Value" "SHT45-AD1F"
-			(at 125.73 92.71 0)
+		(property "Value" "+3V3"
+			(at 184.15 99.06 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
-		(property "Footprint" "Sensor_Humidity:Sensirion_DFN-4_1.5x1.5mm_P0.8mm_SHT4x_NoCentralPad"
-			(at 127 101.6 0)
+		(property "Footprint" ""
+			(at 180.34 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1557,7 +2488,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 127 101.6 0)
+			(at 180.34 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1568,7 +2499,234 @@
 			)
 		)
 		(property "Description" ""
-			(at 127 101.6 0)
+			(at 180.34 99.06 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "41e19bdc-28ef-5a9f-a93c-cc6f43f2e18f")
+		)
+		(instances
+			(project "sensorkopf"
+				(path "/dd2bf2db-74d8-5fda-9c3c-8ba5e64391d6"
+					(reference "#PWR05")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 86.36 95.25 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "de3a2449-346e-50e7-8f87-5ecc634a674a")
+		(property "Reference" "#PWR03"
+			(at 86.36 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 86.36 90.17 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 86.36 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 86.36 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 86.36 95.25 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2d46a171-5bc4-57eb-9ca0-24d59fc5d5b9")
+		)
+		(instances
+			(project "sensorkopf"
+				(path "/dd2bf2db-74d8-5fda-9c3c-8ba5e64391d6"
+					(reference "#PWR03")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 198.12 107.95 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e074c0be-6fe8-5a26-b787-5b25af06642b")
+		(property "Reference" "#PWR13"
+			(at 198.12 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 198.12 113.03 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 198.12 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 198.12 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 198.12 107.95 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "88b2d342-8671-5393-a663-16edf33fb3c2")
+		)
+		(instances
+			(project "sensorkopf"
+				(path "/dd2bf2db-74d8-5fda-9c3c-8ba5e64391d6"
+					(reference "#PWR13")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Sensor_Humidity:SHT4x")
+		(at 116.84 101.6 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e54c1263-d470-5cad-9379-2250082d2bf5")
+		(property "Reference" "U1"
+			(at 115.57 90.17 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "SHT45-AD1F"
+			(at 115.57 92.71 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Sensor_Humidity:Sensirion_DFN-4_1.5x1.5mm_P0.8mm_SHT4x_NoCentralPad"
+			(at 116.84 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 116.84 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 116.84 101.6 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1594,13 +2752,17 @@
 				(path "/dd2bf2db-74d8-5fda-9c3c-8ba5e64391d6"
 					(reference "U1")
 					(unit 1)
+					(variant
+						(name "Licht")
+						(dnp yes)
+					)
 				)
 			)
 		)
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 101.6 101.6 0)
+		(at 86.36 101.6 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1610,7 +2772,7 @@
 		(dnp no)
 		(uuid "e5dab045-6b25-53c6-af05-d50ecc6d0117")
 		(property "Reference" "C1"
-			(at 104.902 100.33 0)
+			(at 89.662 100.33 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1621,7 +2783,7 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at 104.902 102.87 0)
+			(at 89.662 102.87 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1632,7 +2794,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 101.6 101.6 0)
+			(at 86.36 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1643,7 +2805,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 101.6 101.6 0)
+			(at 86.36 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1654,7 +2816,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 101.6 101.6 0)
+			(at 86.36 101.6 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1664,7 +2826,7 @@
 			)
 		)
 		(property "LCSC" "C14663"
-			(at 101.6 101.6 0)
+			(at 86.36 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1684,6 +2846,171 @@
 			(project "sensorkopf"
 				(path "/dd2bf2db-74d8-5fda-9c3c-8ba5e64391d6"
 					(reference "C1")
+					(unit 1)
+					(variant
+						(name "Licht")
+						(dnp yes)
+					)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 119.38 111.76 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ed1588ef-6999-5bb4-87b9-740ef112b9c2")
+		(property "Reference" "#PWR11"
+			(at 119.38 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 119.38 116.84 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 119.38 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 119.38 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 119.38 111.76 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b86d8b70-130c-5206-a38e-bfb83e6a8da2")
+		)
+		(instances
+			(project "sensorkopf"
+				(path "/dd2bf2db-74d8-5fda-9c3c-8ba5e64391d6"
+					(reference "#PWR11")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x04")
+		(at 50.8 132.08 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "effb6cc5-ca7c-5737-aca1-3957d0ae99a1")
+		(property "Reference" "J2"
+			(at 52.705 124.46 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "weiter"
+			(at 52.705 127 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical"
+			(at 50.8 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 50.8 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 50.8 132.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e1408601-e536-5726-a787-f8bd999c1b07")
+		)
+		(pin "2"
+			(uuid "b1251678-d7f1-59a6-adef-be8a436731e6")
+		)
+		(pin "3"
+			(uuid "39919c77-401f-578f-9520-91c3100a5bb1")
+		)
+		(pin "4"
+			(uuid "6d7498d1-fa66-5153-9225-4d9fa96a14f9")
+		)
+		(instances
+			(project "sensorkopf"
+				(path "/dd2bf2db-74d8-5fda-9c3c-8ba5e64391d6"
+					(reference "J2")
 					(unit 1)
 				)
 			)

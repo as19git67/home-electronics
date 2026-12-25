@@ -73,6 +73,14 @@ auf Lager).
 | --- | --- | --- | --- |
 | Sensorkopf | U1 | SHT45-AD1F | bei LCSC nicht geführt (Sensirion-Distributor) |
 
+## Sensorkopf: Klima und Licht
+
+Standard ist „Klima“ (U1, C1), die Variante „Licht“ bestückt stattdessen U2
+VEML7700 (C1850416), C2 100 nF (C14663) und C3 10 µF (C15850). Die CI legt beide
+Listen unter `sensorkopf/varianten/` ab. Für eine einzelne Lichtplatine lohnt keine
+eigene Bestellung: eine unbestückt gelieferte Platine nehmen und U2, C2, C3 von
+Hand löten (alle Pads liegen offen). Punkt neben U2 = Pin 1 (SCL).
+
 ## Basic/Preferred und Ersatzteile
 
 Ohne Zusatzgebühr (Basic bzw. Preferred Extended): 0 Ω 1206 C17888, 10 µF 50 V

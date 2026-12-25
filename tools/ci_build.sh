@@ -12,7 +12,8 @@
 #   BOM_CHECK  "datei:board" – eingecheckte JLCPCB-Stückliste gegen die erzeugte prüfen
 #   GERBER_LAYERS  Lagen für die Gerber (Standard: 2 Lagen, siehe unten)
 #   STANDARD_VARIANT  Name des Standard-Stands, wenn der Schaltplan
-#              Bestückungsvarianten hat (Standard: "Standard")
+#              Bestückungsvarianten hat (Standard: "Standard");
+#              STANDARD_VARIANT_<platine> setzt ihn für eine einzelne Platine
 #
 # Bestückungsvarianten (KiCad 10, Design Variants) werden aus dem Schaltplan
 # gelesen. Dann entsteht je Variante (Standard-Stand eingeschlossen) ein Ordner
@@ -38,6 +39,7 @@ find "$OUT" -mindepth 1 -delete
 GENERATE="" GENERATED="" BOARDS="" BOM_CHECK="" STANDARD_VARIANT="Standard"
 GERBER_LAYERS="F.Cu,B.Cu,F.Paste,B.Paste,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts"
 [ -f "$PROJ/ci.conf" ] && . "$PROJ/ci.conf"
+STANDARD_PROJEKT=$STANDARD_VARIANT
 cd "$PROJ"
 [ -n "$BOARDS" ] || BOARDS=$(for p in kicad/*.kicad_pro; do if [ -f "$p" ]; then basename "$p" .kicad_pro; fi; done)
 if [ -z "$GENERATE" ] && [ -z "$BOARDS" ]; then
@@ -91,6 +93,7 @@ fi
 for b in $BOARDS; do
   d="$OUT/$b"
   varianten=""
+  eval "STANDARD_VARIANT=\${STANDARD_VARIANT_$(printf %s "$b" | tr -c 'A-Za-z0-9_' _):-$STANDARD_PROJEKT}"
   mkdir -p "$d/gerber"
   echo "== $NAME: Exporte für $b"
   # Mit der KiCad-Version im Container öffnen und im aktuellen Format speichern

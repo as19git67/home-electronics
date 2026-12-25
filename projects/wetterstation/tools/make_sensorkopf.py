@@ -1,11 +1,14 @@
 """
 Erzeugt das fertig geroutete Layout des Sensorkopfs (kicad/sensorkopf.kicad_pcb).
 
-Schmaler Streifen 12 × 42 mm ohne Kupferflächen: SHT45 an der Spitze, 100 nF
-daneben, dahinter zwei Längsschlitze (wenig FR4 zwischen Kabelende und Sensor,
-die vier Leitungen laufen auf dem Mittelsteg), am Ende vier Lötaugen
-(1 +3,3 V, 2 SDA, 3 GND, 4 SCL – 1:1 wie J6 der Hauptplatine) und zwei
-Löcher für einen Kabelbinder als Zugentlastung.
+Schmaler Streifen 12 × 49,5 mm ohne Kupferflächen für zwei Bestückungen:
+- Klima (Standard): SHT45 an der Spitze, 100 nF daneben
+- Licht: VEML7700 hinter den Schlitzen, 100 nF und 10 µF daneben
+Hinter dem SHT45 zwei Längsschlitze (wenig FR4 zwischen Kabelende und Sensor, die
+vier Leitungen laufen auf dem Mittelsteg), am Ende zwei parallele Reihen mit
+vier Lötaugen (1 +3,3 V, 2 SDA, 3 GND, 4 SCL – 1:1 wie J6 der Hauptplatine; eine
+Reihe fürs ankommende, eine fürs weiterführende Kabel) und zwei Löcher für
+einen Kabelbinder als Zugentlastung.
 
 Die Platine ist klein genug, um sie komplett im Code zu legen: hier ändern
 und neu erzeugen, nicht in KiCad.
@@ -22,16 +25,16 @@ from pathlib import Path
 import pcbnew
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from make_board import load_fp, parse_netlist  # noqa: E402
+from make_board import load_fp, parse_netlist, set_hand  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 KICAD = ROOT / "kicad"
 PROJECT = "sensorkopf"
 OX, OY = 100.0, 60.0
 
-W, L, R = 12.0, 42.0, 1.0            # Breite, Länge, Eckradius
+W, L, R = 12.0, 49.5, 1.0            # Breite, Länge, Eckradius
 SLOT_X, SLOT_W, SLOT_Y0, SLOT_Y1 = 3.0, 1.2, 9.0, 27.0   # Schlitze bei ±SLOT_X
-TIE_HOLES = [(-3.5, 39.5), (3.5, 39.5)]                    # Kabelbinder, Ø 2,2 mm
+TIE_HOLES = [(-3.5, 47.0), (3.5, 47.0)]                    # Kabelbinder, Ø 2,2 mm
 TIE_D = 2.2
 TRACK = 0.25
 
@@ -39,33 +42,47 @@ TRACK = 0.25
 PLACE = {
     "sht":     (0.0, 2.5, 180),      # links VDD/VSS, rechts SCL/SDA
     "c_sht":   (-2.6, 2.5, 270),     # Pin 1 (+3V3) oben
-    "j_kabel": (-3.81, 34.0, 90),    # Pin 1 links, Pins nach rechts
+    "veml":    (0.0, 31.5, 180),     # Pads zur Spitze: SDA, GND, VDD, SCL
+    "c_veml":  (1.6, 34.3, 0),       # Pin 1 (+3V3) links
+    "c_veml2": (-1.9, 34.3, 0),
+    "j_kabel":  (-3.81, 38.0, 90),   # Pin 1 links, Pins nach rechts
+    "j_weiter": (-3.81, 42.5, 90),
 }
 
 # Leitungen: (Netz, Lage, Punkte); Vias: (Netz, x, y)
 TRACKS = [
     # +3V3: Sensor -> C (Pin 1) -> außen herum -> Mittelsteg links -> Pin 1
     ("+3V3", "F", [(-0.7, 2.1), (-1.8, 2.1), (-2.2, 1.72), (-2.6, 1.72)]),
-    ("+3V3", "F", [(-2.6, 1.72), (-3.6, 1.72), (-3.6, 5.0), (-1.5, 7.1), (-1.5, 29.0),
-                   (-3.81, 31.31), (-3.81, 34.0)]),
-    # GND: Sensor -> C (Pin 2) -> Mittelsteg -> Via, unten zu Pin 3
+    ("+3V3", "F", [(-2.6, 1.72), (-3.6, 1.72), (-3.6, 5.0), (-1.5, 7.1), (-1.5, 27.6),
+                   (-3.81, 29.91), (-3.81, 42.5)]),
+    # +3V3 zum VEML7700 (Pin 2) und seinen Kondensatoren
+    ("+3V3", "F", [(-3.81, 34.3), (-2.85, 34.3)]),
+    ("+3V3", "F", [(-3.81, 36.0), (0.825, 36.0), (0.825, 34.3), (0.635, 34.11), (0.635, 30.4)]),
+    # GND: Sensor -> C (Pin 2) -> Mittelsteg -> VEML Pin 3 -> Via, unten zu Pin 3
     ("GND", "F", [(-0.7, 2.9), (-1.9, 2.9), (-2.2, 3.28), (-2.6, 3.28)]),
-    ("GND", "F", [(-2.6, 3.28), (-2.6, 4.2), (-0.5, 6.3), (-0.5, 28.5)]),
-    ("GND", "B", [(-0.5, 28.5), (1.27, 30.27), (1.27, 34.0)]),
-    # SDA: Sensor Pin 1 -> Mittelsteg -> Pin 2 (kreuzt GND, das unten läuft)
-    ("/SDA", "F", [(0.7, 2.9), (1.5, 2.9), (1.5, 4.0), (0.5, 5.0), (0.5, 30.0),
-                   (-1.27, 31.77), (-1.27, 34.0)]),
-    # SCL: Sensor Pin 2 -> außen -> Mittelsteg rechts -> Pin 4
-    ("/SCL", "F", [(0.7, 2.1), (2.5, 2.1), (2.5, 5.0), (1.5, 6.0), (1.5, 29.0),
-                   (3.81, 31.31), (3.81, 34.0)]),
+    ("GND", "F", [(-2.6, 3.28), (-2.6, 4.2), (-0.5, 6.3), (-0.5, 29.8), (-0.635, 29.935),
+                  (-0.635, 32.2), (-0.95, 32.515), (-0.95, 34.3)]),
+    ("GND", "B", [(-0.635, 32.2), (1.27, 34.105), (1.27, 42.5)]),
+    ("GND", "F", [(2.375, 34.3), (2.375, 35.4)]),
+    ("GND", "B", [(2.375, 35.4), (1.27, 35.4)]),
+    # SDA: Sensor Pin 1 -> Mittelsteg -> Via, unten am VEML vorbei -> Pin 2
+    ("/SDA", "F", [(0.7, 2.9), (1.5, 2.9), (1.5, 4.0), (0.5, 5.0), (0.5, 28.0)]),
+    ("/SDA", "B", [(0.5, 28.0), (-1.905, 30.405), (-1.905, 32.2), (-1.27, 32.835), (-1.27, 42.5)]),
+    ("/SDA", "F", [(-1.905, 32.2), (-1.905, 30.4)]),
+    # SCL: Sensor Pin 2 -> außen -> Mittelsteg rechts -> Pin 4, Abzweig zum VEML
+    ("/SCL", "F", [(0.7, 2.1), (2.5, 2.1), (2.5, 5.0), (1.5, 6.0), (1.5, 27.6),
+                   (3.81, 29.91), (3.81, 42.5)]),
+    ("/SCL", "F", [(3.81, 30.4), (1.905, 30.4)]),
 ]
-VIAS = [("GND", -0.5, 28.5)]
+VIAS = [("GND", -0.635, 32.2), ("GND", 2.375, 35.4), ("/SDA", 0.5, 28.0), ("/SDA", -1.905, 32.2)]
 
 TEXTS = [  # (Text, x, y, Lage, Größe, Drehung)
-    ("+3V3", -3.81, 36.3, "F.SilkS", 0.8, 0),
-    ("SDA", -1.27, 37.5, "F.SilkS", 0.8, 0),
-    ("GND", 1.27, 36.3, "F.SilkS", 0.8, 0),
-    ("SCL", 3.81, 37.5, "F.SilkS", 0.8, 0),
+    ("3V3", -3.81, 40.25, "F.SilkS", 0.8, 0),
+    ("SDA", -1.27, 40.25, "F.SilkS", 0.8, 0),
+    ("GND", 1.27, 40.25, "F.SilkS", 0.8, 0),
+    ("SCL", 3.81, 40.25, "F.SilkS", 0.8, 0),
+    ("10u", -1.9, 35.85, "F.SilkS", 0.8, 0),
+    ("100n", 1.6, 35.85, "F.SilkS", 0.8, 0),
     ("Wetterstation Sensorkopf", 0.0, 18.0, "B.SilkS", 0.8, 90),
 ]
 
@@ -148,6 +165,17 @@ def main():
             fp.SetField(fname, fval)
             fp.GetField(fname).SetVisible(False)
         fp.SetPath(pcbnew.KIID_PATH(f"/{c['tstamp'].strip('/')}"))
+        set_hand(fp, c["hand"])
+        # Bestückungsvarianten (KiCad 10): Standard = Klima, „Licht“ = VEML7700
+        fp.SetDNP(c["dnp"])
+        for vname, diff in sorted(c["variants"].items()):
+            if not board.HasVariant(vname):
+                board.AddVariant(vname)
+            v = fp.AddVariant(vname)
+            v.SetExcludedFromBOM(c["hand"])
+            v.SetExcludedFromPosFiles(c["hand"])
+            if "dnp" in diff:
+                v.SetDNP(diff["dnp"])
         board.Add(fp)
         for pad in fp.Pads():
             name = pin_net.get((ref, pad.GetNumber()))
