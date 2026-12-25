@@ -4,7 +4,12 @@ Strahlungsschutz für Lufttemperatur und Luftfeuchte (SHT45), oben mit klarer
 Kuppel für einen Helligkeitssensor (VEML7700). Beide Sensoren sitzen auf der
 gleichen Platine `kicad/sensorkopf.*`, nur anders bestückt.
 
-![Zusammenbau und Schnitt](lamellengehaeuse.png)
+![Zusammenbau, Schnitt und Detail der Kuppelbefestigung](lamellengehaeuse.png)
+
+Unten im Bild der Rand der Kuppel: Der Ring (blau) deckt die Krempe ab und drückt
+sie auf die Dichtung (schwarz). Die M3-Schrauben kommen von unten durch den Deckel
+in den Ring. Von oben ist keine Schraube zu sehen, und die Kuppel wird nicht gebohrt
+(Acryl reißt an Bohrungen leicht).
 
 Modell: [`gehaeuse/lamellengehaeuse.scad`](../gehaeuse/lamellengehaeuse.scad)
 (OpenSCAD, alle Maße als Parameter), STL-Dateien in `gehaeuse/stl/`, neu
@@ -15,7 +20,8 @@ Kollisionen geprüft, noch nicht gedruckt.**
 
 | Datei | Stück | Zweck |
 |---|---|---|
-| `deckel.stl` | 1 | Ø 120 mm, Nut für die Kuppel, Tasche für die Lichtplatine, Muttertaschen |
+| `deckel.stl` | 1 | Ø 145 mm, Tasche für die Lichtplatine, Muttertaschen, 6 Löcher für den Ring |
+| `ring.stl` | 1 | Ø 116 mm, deckt die Krempe der Kuppel ab und klemmt sie |
 | `aufhaenger.stl` | 1 | geschlossener Teller, daran hängt die Klimaplatine |
 | `teller.stl` | 5 | Ø 110 mm, Mittelloch 40 mm |
 | `boden.stl` | 1 | geschlossen mit Ablauflöchern, gegen Rückstrahlung vom Boden |
@@ -25,7 +31,7 @@ Kollisionen geprüft, noch nicht gedruckt.**
   Not. Kein dunkles Filament für die Teller.
 - Schichthöhe 0,2 mm, 4 Wände, 30 % Füllung, Arm 50 %.
 - Keine Stützen: Die STL-Dateien liegen schon richtig (Teller mit der Oberseite
-  auf dem Druckbett). Der Deckel überbrückt die 13 mm breite Platinentasche.
+  auf dem Druckbett, der Ring auch). Der Deckel überbrückt die 13 mm breite Platinentasche.
 - Über den drei Muttertaschen im Deckel ist eine 0,3 mm dünne Haut, damit sie sauber
   drucken. Danach mit einem 4,5-mm-Bohrer durchstoßen.
 - Zuerst einen Teller als Probe drucken und mit M4-Stange prüfen.
@@ -34,7 +40,10 @@ Kollisionen geprüft, noch nicht gedruckt.**
 
 | Teil | Stück | Hinweis |
 |---|---|---|
-| Halbkugel Acryl oder Polycarbonat klar, Außen-Ø 80 mm, Wand 3 mm, ohne Rand | 1 | vor dem Druck nachmessen: `kuppel_d`, `kuppel_wand` |
+| Halbkugel Acryl oder Polycarbonat klar, Ø 80 mm, Krempe 10 mm ringsum (außen 100 mm), 3 mm dick | 1 | vor dem Druck nachmessen: `kuppel_d`, `kuppel_wand`, `krempe_b`, `krempe_dicke` |
+| Dichtband EPDM, selbstklebend, 8–10 mm breit, 2 mm dick | ca. 30 cm | unter die Krempe |
+| Schraube M3 × 10 A2 mit Scheibe | 6 | von unten in den Ring |
+| Einschmelzmutter M3, Außen-Ø für 4,0-mm-Loch, höchstens 5,7 mm lang | 6 | in den Ring; ohne: `einsatz_d = 2.5`, Schrauben direkt in den Kunststoff |
 | Gewindestange M4, Edelstahl A2, 120 mm | 3 | aus einer 1-m-Stange absägen |
 | Mutter M4 A2 | 3 | in die Taschen im Deckel |
 | Stoppmutter und Scheibe M4 A2 | je 3 | unter dem Arm |
@@ -75,14 +84,18 @@ VEML7700 laut ESPHome ungenau.
 4. Lichtplatine von unten verdrahten (Adern durch die Öffnung im Deckel, oben
    verlötet), in die Tasche legen und mit etwas Silikon fixieren.
    Erst mit der Hauptplatine testen.
-5. Silikon ganz aushärten lassen, dann die Kuppel mit Silikon in die Nut
-   kleben, Fuge außen glatt abziehen. Die Kabelöffnung nach unten nicht luftdicht
-   verschließen, sondern mit etwas Schaumstoff gegen Insekten füllen, sonst beschlägt
-   die Kuppel.
+5. Einschmelzmuttern von unten in den Ring setzen. Dichtband auf den Deckel kleben, wo
+   die Krempe aufliegt, Stoß dicht an dicht. Silikon der Lichtplatine ganz
+   aushärten lassen, Kuppel auflegen, Ring darüber und die sechs Schrauben von unten
+   über Kreuz anziehen, nur bis der Ring auf dem Deckel aufliegt.
+   Die Fuge zwischen Kuppel und Ring mit Silikon füllen, damit dort kein Wasser
+   steht. Die sechs Rinnen unten am Ring frei lassen. Die Kabelöffnung nach unten nicht
+   luftdicht verschließen, sondern mit etwas Schaumstoff gegen Insekten füllen, sonst
+   beschlägt die Kuppel.
 6. Teller, Boden und Arm auffädeln, Scheiben und Stoppmuttern handfest anziehen.
 
-Die Muttern sitzen danach unzugänglich unter der Kuppel. Zerlegt wird immer von
-unten, die Klimaplatine bleibt so ohne Eingriff an der Kuppel erreichbar.
+Zerlegt wird von unten: Stoppmuttern lösen, Teller abziehen, dann sind auch die
+Schrauben des Rings erreichbar. Zum Tausch der Kuppel nur die Silikonfuge aufschneiden.
 
 ## Standort
 
@@ -93,7 +106,7 @@ gelegentlich abwischen.
 
 ## Annahmen
 
-Kuppelmaße, Mastdurchmesser und Lage des Arms sind Vorschläge. Reihenfolge beim
-Anpassen: Kuppel kaufen und messen, Parameter eintragen, `export.sh`, drucken.
-Passt etwas nicht zusammen (zum Beispiel Mutter in der Kuppelnut), bricht das Modell
+Kuppelmaße, Mastdurchmesser und Lage des Arms sind Vorschläge. Deckel und
+Ring wachsen mit Kuppel und Krempe mit. Reihenfolge beim Anpassen: Kuppel kaufen und messen, Parameter eintragen, `export.sh`, drucken.
+Passt etwas nicht zusammen (zum Beispiel Kuppel zu klein für die Lichtplatine), bricht das Modell
 mit einer Meldung ab.
