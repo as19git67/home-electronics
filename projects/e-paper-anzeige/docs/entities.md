@@ -27,7 +27,7 @@ paper_1__entity_auto_laedt: binary_sensor.auto_laedt       # on oder charging = 
 | Schlüssel | Anzeige |
 |---|---|
 | `paper_1__entity_schloss_1`, `paper_1__entity_schloss_2` | Name · Zu / Offen / Klemmt; nicht verriegelt erscheint schwarz gefüllt |
-| `paper_1__entity_person_1` bis `paper_1__entity_person_4` | Name · Zuhause / Unterwegs / Zone |
+| `paper_1__entity_person_1` bis `paper_1__entity_person_4` | Name · Zuhause / Unterwegs / Zone; abwesend erscheint schwarz gefüllt |
 | `paper_1__entity_auto_ort` | Auto: Zuhause / Unterwegs / Zone |
 | `paper_1__entity_auto_soc` | Ladestand mit Akkusymbol |
 | `paper_1__entity_auto_kabel`, `paper_1__entity_auto_laedt` | Ladekabel: Angesteckt (lädt) / Angesteckt / Nicht angesteckt |
