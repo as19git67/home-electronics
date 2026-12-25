@@ -2,8 +2,8 @@
 
 Steuerung für die Gartenbewässerung mit ESP32 und ESPHome: Füllstand der
 Zisterne (hydrostatischer Sensor, 4–20 mA), Temperaturen (DS18B20 an
-1-Wire), vier 24-V-Koppelrelais (z. B. Pumpe, Trafo, Nachspeisung), einen
-geschalteten 24-V-DC-Ausgang und vier Ausgänge für 24-V-AC-Magnetventile
+1-Wire), vier 24-V-Koppelrelais (z. B. Pumpe, Trafo, Nachspeisung), zwei
+geschaltete 24-V-DC-Ausgänge und vier Ausgänge für 24-V-AC-Magnetventile
 (Photorelais auf der Platine).
 
 **Gleiche Platine wie die Wetterstation.** Es gibt keine eigene Leiterplatte:
@@ -69,7 +69,8 @@ heil, F1 tauschen). Platinen nach dem Bestücken beschriften.
 ```
 LOGO!Power 24 V ── J1 ── F1 3 A ── TVS ── SS34 ── VIN (24 V) ──┬── Buck LMR16006 ── +5 V ── AP7361C ── +3,3 V
                                                                ├── J10 Relais 1–4 (ULN2003A) ── Koppelrelais (Hutschiene)
-                                                               ├── J11 Ausgang (MOSFET low-side) ──── Magnetventil 24 V DC
+                                                               ├── J11 Ausgang 1 (MOSFET low-side) ── Magnetventil 24 V DC
+                                                               ├── J16 Ausgang 2 (MOSFET low-side) ── Magnetventil 24 V DC
                                                                └── PTC 50 mA ── J12 4–20 mA ── Füllstandssensor ── Shunt 120 Ω
 Trafo 24 V AC ── J15 ── F 2 A träge ── je Ventil F 0,5 A flink ── 4 × Photorelais CPC1019N ── J14 Ventil 1–4 ── Ventile ── J14 Rückleiter ── J15
 J9 ── Kabel 2×3 ── Ventilerweiterung (CNMB/2): TCA9554 ── 4 × CPC1019N ── J3 Ventil 5–8 (Trafo parallel an J2)
@@ -99,21 +100,22 @@ L1–L3/N/PE, Pumpe, Ventile, Sensoren im Brunnenschacht):
 ## Stecker (Molex Micro-Fit 3.0, rechtwinklig)
 
 Zusätzlich zu den Steckern der Wetterstation (Belegung dort). J10, J11, J13,
-J14 und J15 sitzen an der Unterkante neben J1 (J11, J15, J14 rechts vom
-Mittelsteg des Gehäuses CNMB/6), J12 oben zwischen J6 und J7.
+J14, J15 und J16 sitzen an der Unterkante neben J1 (J11, J15, J14 rechts, J16
+direkt links vom Mittelsteg des Gehäuses CNMB/6), J12 oben zwischen J6 und J7.
 Die Programmierleiste J2 sitzt dafür etwa 12 mm von der Unterkante entfernt
 über J14, J3 senkrecht am rechten Rand neben J14.
 
 J15 (Trafo, 24 V AC) ist bewusst einreihig 1×3 mit freiem Mittelpin: Aus
 diesem Kabel kommt als einzigem Spannung, in einer der 2×1-Buchsen (J5, J11,
-J12) würde es Schutzdioden bzw. den MOSFET zerstören. Übersicht aller
+J12, J16) würde es Schutzdioden bzw. den MOSFET zerstören. Übersicht aller
 Verwechslungsfälle: [`../wetterstation/docs/verwechslungsschutz.md`](../wetterstation/docs/verwechslungsschutz.md).
 
 | Stecker | Leiste | Pin 1 | Pin 2 | Pin 3 | Pin 4 | Pin 5 | Pin 6 | Pin 7 | Pin 8 |
 |---|---|---|---|---|---|---|---|---|---|
 | J1 Versorgung | 43650-0202 (1×2) | +24 V | GND | | | | |
 | J10 Relais | 43045-0602 (2×3) | +24 V | Relais 1 | Relais 2 | +24 V | Relais 3 | Relais 4 |
-| J11 Ausgang | 43045-0202 (2×1) | +24 V | Ausgang (−) | | | | |
+| J11 Ausgang 1 | 43045-0202 (2×1) | +24 V | Ausgang (−) | | | | |
+| J16 Ausgang 2 | 43045-0202 (2×1) | +24 V | Ausgang (−) | | | | |
 | J12 4–20 mA | 43045-0202 (2×1) | Schleife + (24 V) | Schleife − (Signal) | | | | |
 | J13 1-Wire | 43045-0402 (2×2) | +3,3 V | DQ | GND | GND | | |
 | J14 Ventile 24 V AC | 43045-0802 (2×4) | Ventil 1 | Ventil 2 | Ventil 3 | Ventil 4 | Rückleiter 1 | Rückleiter 2 | Rückleiter 3 | Rückleiter 4 |
@@ -129,7 +131,7 @@ Relais und Ausgänge schalten nach GND (low-side): Die Last hängt zwischen
 | Funktion | GPIO |
 |---|---|
 | Relais 1 / 2 / 3 / 4 | 13 / 18 / 19 / 23 |
-| Ausgang (24 V) | 25 |
+| Ausgang 1 / 2 (24 V) | 25 / 26 |
 | 1-Wire (DS18B20) | 27 |
 | Ventil AC 1 / 2 / 3 / 4 | 2 / 12 / 32 / 33 |
 | 4–20 mA | ADS1115 AIN3 (I²C A, 0x48) |
@@ -160,20 +162,42 @@ Freilaufdioden sind eingebaut (COM an +24 V), und die internen Widerstände
 halten die Ausgänge beim Booten aus. Spannungsabfall ca. 1 V, bei 24-V-Spulen
 egal. Pinkompatibel ist der **TPL7407LA** (TI, MOSFET-Ausgänge, 40 V,
 kleinerer Abfall). Nicht für Magnetventile direkt gedacht (Summe aller Kanäle
-thermisch begrenzt), dafür ist der FET-Ausgang da. Kanäle 5–7 bleiben
+thermisch begrenzt), dafür sind die FET-Ausgänge da. Kanäle 5–7 bleiben
 frei; mehr Relais gingen mit einem I²C-Portexpander auf Bus A.
 
-**Ausgang 24 V.** Ein N-MOSFET 60 V (DMN6075S, SOT-23; pinkompatibel
-z. B. IRLML0060) low-side, bis **1,5 A dauerhaft** (24-V-Magnetventile
-brauchen typisch 0,2–0,5 A; eine Pumpe über ein Relais an J10 schalten). Damit der MOSFET voll durchschaltet, hebt ein 74AHCT1G125 an
+**Ausgänge 24 V (J11, J16).** Zwei gleiche Kanäle, je ein N-MOSFET 60 V (DMN6075S, SOT-23; pinkompatibel
+z. B. IRLML0060) low-side, je bis **1,5 A dauerhaft**, **zusammen höchstens 2 A** (24-V-Magnetventile
+brauchen typisch 0,2–1 A; eine Pumpe über ein Relais an J10 schalten). Damit der MOSFET voll durchschaltet, hebt ein 74AHCT1G125 an
 5 V das 3,3-V-Signal auf 5 V; 100 kΩ am Treibereingang und zwischen Gate und
-Source halten den Ausgang beim Booten sicher aus. Freilaufdiode B360. Summe Ausgang + Relais + Elektronik unter 3 A (Sicherung F1).
+Source halten den Ausgang beim Booten sicher aus. Freilaufdiode B360.
+
+Strombudget an J1 mit zwei Ventilen zu je 1 A: 2,0 A Ventile, bis 0,16 A Relais
+(4 × 40 mA), ca. 0,13 A Elektronik (Buck, 5 V / 0,5 A in WLAN-Spitzen), 0,02 A
+Füllstand, zusammen etwa **2,3 A**. Das Netzteil braucht dafür mindestens
+2,5 A (24 V). F1 mit 3 A ist damit zu gut drei Vierteln ausgelastet, mehr sollte
+es dauerhaft nicht sein; daher die Grenze von 2 A für beide Ausgänge. Der
+Verpolschutz D2 (SS34, 3 A) setzt dabei rund 1 W um und bekommt deshalb eigene
+Kupferflächen. Beide Ventile brauchen je eine Freilaufdiode auf der Platine
+(D10, D23), am Ventil ist keine nötig.
+
 DMN6075S laut Diodes-Datenblatt (DS37023): 60 V, RDS(on) max. 85 mΩ bei
 10 V und 120 mΩ bei 4,5 V, VGS(th) 1–3 V, RθJA 157 K/W (minimale Pads) bzw.
 110 K/W (Kupferfläche). Mit 5 V Gate sind das bei 1,5 A höchstens 0,27 W,
 also etwa 30–40 K über der Umgebung; bei 2 A wären es bis 0,48 W (über 50 K),
 das ist im geschlossenen Verteiler im Sommer zu knapp. Die Lastleitungen
 (J1, VIN, Ausgänge) sind 0,8 mm breit.
+
+**Motorkugelhahn statt Magnetventil (Möglichkeit, nicht erprobt).** Ein
+Kugelhahn 24 V DC mit getrennten Leitungen für Auf und Zu und **gemeinsamem
+Plus** passt an die beiden Ausgänge: Plus an J11 Pin 1, Auf an J11 Pin 2, Zu an
+J16 Pin 2; nie beide gleichzeitig einschalten (in ESPHome mit `interlock`). Hat er
+Plus und eine Steuerleitung (Rückstellung selbsttätig), reicht ein Ausgang. Braucht er
+einen gemeinsamen Minus oder eine Umpolung, geht es nur über Koppelrelais an
+J10. Potentialfreie Endlagenkontakte (nach GND schaltend) passen an die beiden
+Reed-Eingänge J5 (GPIO35) und J4 (GPIO34): Die Eingangsschaltung ist in der
+Variante Bewässerung bestückt, nur die Buchse J4 muss nachgelötet werden; J5
+ist dann nicht mehr für die Regenwippe frei. Vor dem Kauf Anschlussbild und
+Anlaufstrom prüfen.
 
 **Füllstand 4–20 mA.** Zweileiter-Sensor, versorgt aus den 24 V über PTC
 50 mA. Der Strom fließt durch einen 120-Ω-Shunt (0,1 %, Bauform 1206) nach
@@ -206,9 +230,9 @@ geschaltet, Pin 5–8 Rückleiter, jedes Ventil eine Spalte), so lässt sich
 jedes Ventil einzeln abstecken. Die AC-Seite hat keine Verbindung zur
 Elektronik.
 
-**Zustands-LEDs.** Sechs grüne LEDs (0805, je 680 Ω nach GND, ca. 2 mA am
-GPIO) zeigen den Soll-Zustand: DC-Ventil (GPIO25), AC-Ventil 1–4 (GPIO 2,
-12, 32, 33) und Trafo (Relais 2, GPIO18). Sie sitzen in einer Reihe im Raster
+**Zustands-LEDs.** Sieben grüne LEDs (0805, je 680 Ω nach GND, ca. 2 mA am
+GPIO) zeigen den Soll-Zustand: DC-Ventil 1 (GPIO25), AC-Ventil 1–4 (GPIO 2,
+12, 32, 33), Trafo (Relais 2, GPIO18) und DC-Ventil 2 (GPIO26). Sie sitzen in einer Reihe im Raster
 4,5 mm für Lichtleiter (3 mm) durch den Gehäusedeckel, Maße und Schablone in
 [../wetterstation/docs/bohrschablone-leds.md](../wetterstation/docs/bohrschablone-leds.md).
 Die LEDs von GPIO2/12 ziehen beim Booten ebenfalls nach low, das passt.

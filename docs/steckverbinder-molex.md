@@ -27,7 +27,7 @@ Keine Molex-Stecker haben die Badheizkörper-Platine und der Sensorkopf
 | 43650-0202 | 1×2 liegend, Gold | J1 | J1 | – | 2 |
 | 43650-0302 | 1×3 liegend, Gold | – | J15 | – | 1 |
 | 43650-0402 | 1×4 liegend, Gold | J7 | J7 | – | 2 |
-| 43045-0202 | 2×1 liegend, Gold | J4, J5 | J5, J11, J12 | – | 5 |
+| 43045-0202 | 2×1 liegend, Gold | J4, J5 | J5, J11, J12, J16 | – | 6 |
 | 43045-0402 | 2×2 liegend, Gold | J6, J8 | J6, J13 | – | 4 |
 | 43045-0602 | 2×3 liegend, Gold | J9 | J10 | – | 2 |
 | 43045-0802 | 2×4 liegend, Gold | – | J14 | – | 1 |
@@ -54,7 +54,7 @@ die entsprechenden Kabelgehäuse.
 | 43645-0200 | 43650 (1×2) | 2 | 3 |
 | 43645-0300 | 43650 (1×3) | 1 | 2 |
 | 43645-0400 | 43650 (1×4) | 2 | 3 |
-| 43025-0200 | 2×1 | 5 | 7 |
+| 43025-0200 | 2×1 | 6 | 8 |
 | 43025-0400 | 2×2 (Platinenseite) | 4 | 6 |
 | 43025-0600 | 2×3 (Bewässerung J10, Nav-Kabel Mäher beide Enden, Nav-Kabel Wetterstation beide Enden) | 5 | 7 |
 | 43025-0800 | 2×4 | 1 | 2 |
@@ -63,7 +63,7 @@ die entsprechenden Kabelgehäuse.
 
 | Molex-Nr. | Oberfläche | Draht | für | Bedarf | bestellen |
 |---|---|---|---|---|---|
-| 43030-0008 | Gold, Beutel | 20–24 AWG | alle liegenden Buchsen (43045-xx02, 43650-0202) | 58 | 100 |
+| 43030-0008 | Gold, Beutel | 20–24 AWG | alle liegenden Buchsen (43045-xx02, 43650-0202) | 60 | 100 |
 | 43030-0007 | Zinn, Beutel | 20–24 AWG | Zinn-Buchsen 43045-0612 (Nav-Kabel: Mäher 2 × 5, Wetterstation Nav-Ende 4) | 14 | 25 |
 
 - Kontaktoberflächen nicht mischen: Gold auf Gold, Zinn auf Zinn. Das
@@ -71,7 +71,7 @@ die entsprechenden Kabelgehäuse.
   Zinnkontakte.
 - 20–24 AWG entspricht etwa 0,2–0,5 mm², Isolierung höchstens 1,85 mm.
   Die Litzen der Einbaubuchsen für die Außenstecker (0,25 mm², etwa 24 AWG)
-  passen. 24-V-Leitungen der Bewässerung (J1, J10, J11, J14, J15) mit
+  passen. 24-V-Leitungen der Bewässerung (J1, J10, J11, J14, J15, J16) mit
   0,5 mm² (20 AWG) ausführen.
 - Die Reserve deckt Crimpfehler und Probecrimps ab.
 

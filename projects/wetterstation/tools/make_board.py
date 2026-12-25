@@ -66,9 +66,12 @@ PLACE = {
     "j_420":  (8.5, MF_Y, 0),         # Bewässerung: 4–20 mA (2x1), rechts vom Mittelsteg
     "j_dc":   (-40.0, -MF_Y, 180),    # 5 V / 24 V vom Hutschienen-Netzteil, Steckseite unten
     # Bewässerung unten, Steckseite unten (bei 180° liegt Pin 1 rechts)
-    "j_ow":   (-28.0, -MF_Y, 180),    # 1-Wire (2x2)
-    "j_rel":  (-12.4, -MF_Y, 180),    # Relais (2x3)
-    "j_out":  (7.0, -MF_Y, 180),      # Ausgang 24 V (2x1), rechts vom Mittelsteg
+    # J13, J10, J16 dicht an dicht (Courtyards berühren sich fast), damit J16
+    # noch links vom Mittelsteg ins Fenster passt
+    "j_ow":   (-29.05, -MF_Y, 180),   # 1-Wire (2x2)
+    "j_rel":  (-14.85, -MF_Y, 180),   # Relais (2x3)
+    "j_out2": (-6.65, -MF_Y, 180),    # Ausgang 2 24 V (2x1), links vom Mittelsteg
+    "j_out1": (7.0, -MF_Y, 180),      # Ausgang 1 24 V (2x1), rechts vom Mittelsteg
     "j_trafo": (21.3, -MF_Y, 180),    # Trafo 24 V AC (1x3, Mitte frei: nicht verwechselbar)
     "j_ac":   (38.6, -MF_Y, 180),     # Ventile 24 V AC mit Rückleiter (2x4)
     "esp":    (32.6, 8.0, 270),       # WROOM-32UE, U.FL-Buchse nach rechts
@@ -78,10 +81,10 @@ PLACE = {
     # Datenblatt Abb. 15 (buck_block.py); bei 180° zeigt VOUT zum 3,3-V-Regler
     "buck":   (-39.2, 6.3, 180),
     # Zustands-LEDs (Bewässerung) in einer Reihe, Raster 4,5 mm, für Lichtleiter
-    # durch den Deckel: DC, AC1–AC4, Trafo (links nach rechts); Bohrschablone
+    # durch den Deckel: DC, AC1–AC4, Trafo, DC2 (links nach rechts); Bohrschablone
     # in docs/bohrschablone-leds.md. Widerstände je LED direkt darunter.
-    **{f"zled{i}": (ZLED_X0 + ZLED_PITCH * (i - 1), ZLED_Y, 90) for i in range(1, 7)},
-    **{f"r_zled{i}": (ZLED_X0 + ZLED_PITCH * (i - 1), ZLED_Y + 3.6, 90) for i in range(1, 7)},
+    **{f"zled{i}": (ZLED_X0 + ZLED_PITCH * (i - 1), ZLED_Y, 90) for i in range(1, 8)},
+    **{f"r_zled{i}": (ZLED_X0 + ZLED_PITCH * (i - 1), ZLED_Y + 3.6, 90) for i in range(1, 8)},
     # Schraubdome CNMB/6: zwei Dome diagonal, 85 mm (entlang der Schiene) ×
     # 50 mm auseinander, symmetrisch zur Gehäusemitte -> ±42,5 / ±25 mm.
     # Beide Diagonalen gebohrt, es werden nur zwei Löcher benutzt. Bohrung
@@ -123,6 +126,10 @@ GROUPS = [
     (["drv_out1", "c_drv_out1", "r_pd_out1", "r_g_out1", "r_gs_out1",
       "q_out1", "d_out1"],
      [(-5.0, 11.0, 21.0, 26.0)]),
+    # Ausgang 2 (über J16 und J10)
+    (["drv_out2", "c_drv_out2", "r_pd_out2", "r_g_out2", "r_gs_out2",
+      "q_out2", "d_out2"],
+     [(-18.3, 19.5, 3.0, 29.5)]),
     # Ventile 24 V AC (Photorelais) in der Mitte über den Ausgängen
     (["f_ac", "ssr1", "ssr2", "ssr3", "ssr4", "tvs_ac1", "tvs_ac2", "tvs_ac3", "tvs_ac4",
       "r_ssr1", "r_ssr2", "r_ssr3", "r_ssr4"],
@@ -130,7 +137,7 @@ GROUPS = [
     # Einzelsicherungen der Ventile (0,5 A) über J11/J15, nahe der Phase vom Trafo
     (["f_ac1", "f_ac2", "f_ac3", "f_ac4"], [(3.0, 19.5, 15.5, 26.5)]),
     # 4–20 mA (unter J12)
-    (["ptc_420", "r_shunt", "tvs_420", "r_ain3", "c_ain3"], [(-6.0, -11.0, 18.0, -2.0)]),
+    (["ptc_420", "r_shunt", "tvs_420", "r_ain3", "c_ain3"], [(-6.0, -9.8, 18.0, -2.0)]),
 ]
 
 # Vorverlegte GND-Anbindungen (gesperrt): (tag, Pad, dx, dy) -> kurze Leitung
@@ -151,7 +158,7 @@ POWER_WIDTH = 0.5
 # Lastpfad der Bewässerung (24 V bis 3 A an J1, je Ausgang bis 1,5 A): 0,8 mm
 # (passt noch an die SOT-23-6-Pins des Buck-Wandlers, Raster 0,95 mm)
 # Gemeinsamer Pfad der Ventile 24 V AC (alle vier gleichzeitig bis gut 2 A): 0,8 mm
-LOAD_NETS = ["Net-(J1-Pin_1)", "Net-(D1-A1)", "/VIN", "/AUSGANG1", "/VAC_IN", "/VAC", "/VAC_RET"]
+LOAD_NETS = ["Net-(J1-Pin_1)", "Net-(D1-A1)", "/VIN", "/AUSGANG1", "/AUSGANG2", "/VAC_IN", "/VAC", "/VAC_RET"]
 LOAD_WIDTH = 0.8
 SIGNAL_WIDTH = 0.25
 

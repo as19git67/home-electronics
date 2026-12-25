@@ -61,8 +61,11 @@ die Durchsteckteile behandelt und stehen in `…-handloeten.csv`.
 | F7 | Sicherung 2 A träge | 1206 | Littelfuse 0437002.WR | – | ja |
 | R22 | 120 Ω 0,1 % | 1206 | Yageo RT1206BRD07120RL | ja | ja |
 | U2 | LDO 3,3 V | SOT-223 | Diodes AP7361C-33E-13 | ja | ja |
-| Q1 | MOSFET | SOT-23 | Diodes DMN6075S-7 | – | ja |
-| U8 | Gate-Treiber | SOT-23-5 | Nexperia 74AHCT1G125GV,125 | – | ja |
+
+MOSFET DMN6075S (Q1, Q2, C155242) und Gate-Treiber 74AHCT1G125 (U8, U13, C12494)
+kommen seit dem zweiten 24-V-Ausgang zweimal je Platine vor und werden deshalb
+von JLCPCB bestückt (geprüft am 25.12.2026: beide Extended, 35 186 bzw. 1 663 Stück
+auf Lager).
 
 ## SMD ohne LCSC-Nummer
 

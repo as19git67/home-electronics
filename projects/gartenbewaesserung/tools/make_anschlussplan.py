@@ -144,7 +144,8 @@ conn("J1", [(24, 1, "+24 V"), (30, 2, "GND")])
 conn("J10", [(42, 1, "+24 V"), (48, 2, "Rel. 1"), (54, 3, "Rel. 2"), (60, 4, "+24 V"),
              (66, 5, "Rel. 3"), (72, 6, "Rel. 4")], "Relais 1, 3, 4 frei (A8)")
 conn("J15", [(84, 1, "24 V~"), (90, 3, "Rückl.")], "1×3, Pin 2 frei")
-conn("J11", [(102, 1, "+24 V"), (108, 2, "Ausg.")], "frei (A9)")
+conn("J11", [(97, 1, "+24 V"), (102, 2, "Ausg. 1")], "frei (A9)")
+conn("J16", [(109, 1, "+24 V"), (113, 2, "Ausg. 2")], "frei (A9)")
 conn("J12", [(120, 2, "Schl. −"), (126, 1, "Schl. +")], "4–20 mA")
 conn("J13", [(138, 4, "GND"), (144, 3, "GND"), (150, 2, "DQ"), (156, 1, "+3,3 V")], "1-Wire")
 J14X = [210 - 6 * k for k in range(8)]          # Pin 1 rechts
@@ -287,7 +288,7 @@ notes = [
     "A6  0 V des Netzteils und die 24-V-AC-Seite sind nicht mit PE verbunden (SELV).",
     "A7  Beide 1-Wire-Kabel parallel auf X4.1–3 (Klemmen mit 2 Klemmstellen außen), J13 Pin 4 frei. Lage von X0 in Reihe 1 angenommen.",
     "A8  Relais 1 heißt in ESPHome „Pumpe“ (Trockenlaufschutz). Hier schaltet der KNX-Aktor die Pumpe: Schutz wirkt so nicht.",
-    "A9  J11 (24-V-DC-Ausgang) und Relais 1, 3, 4 an J10 bleiben frei; +24 V für weitere Koppelrelais an J10 Pin 1/4.",
+    "A9  J11 und J16 (24-V-DC-Ausgänge, zusammen höchstens 2 A) und Relais 1, 3, 4 an J10 bleiben frei; +24 V für weitere Koppelrelais an J10 Pin 1/4.",
     "A10 Q1 trennt nur L2 (einpolig). Zum Arbeiten im Verteiler L1–L3 im Haus abschalten; nur durch eine Elektrofachkraft.",
     "A11 Ventilkabel und Lage der Ventile offen. Die Platine führt je Ventil einen eigenen Rückleiter.",
     "A12 Kabelschirm des 4–20-mA-Sensors (falls vorhanden): Anschluss offen, z. B. einseitig im Verteiler.",

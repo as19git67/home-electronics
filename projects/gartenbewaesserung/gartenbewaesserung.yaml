@@ -11,7 +11,7 @@
 # Füllstandssensors), tank_height_cm, pump_min_level_cm, valve_max_minutes.
 #
 # GPIO (aus ../wetterstation/wetterstation.py, Variante „Bewaesserung“):
-#   Relais 1–4 GPIO 13/18/19/23, Ausgang 24 V DC GPIO25, 1-Wire GPIO27,
+#   Relais 1–4 GPIO 13/18/19/23, Ausgänge 24 V DC GPIO25/26, 1-Wire GPIO27,
 #   Ventile 24 V AC GPIO 2/12/32/33, I²C A 21/22, LED 4, Regen 35 (optional),
 #   Ventilerweiterung an J9: I²C GPIO17 (SDA) / GPIO16 (SCL), Paket erweiterung.yaml.
 #   4–20 mA an ADS1115 AIN3, Versorgung an AIN2.
@@ -119,7 +119,7 @@ sensor:
     update_interval: 60s
 
 # ---------------------------------------------------------------------------
-# Relais (J10, ULN2003A) und Ausgang 24 V DC (J11, MOSFET)
+# Relais (J10, ULN2003A) und Ausgänge 24 V DC (J11, J16, MOSFET)
 # ---------------------------------------------------------------------------
 switch:
   - platform: gpio
@@ -152,13 +152,23 @@ switch:
 
   - platform: gpio
     id: valve_1
-    name: "Ventil DC"
+    name: "Ventil DC 1"
     pin: GPIO25
     restore_mode: ALWAYS_OFF
     on_turn_on:
       - script.execute: valve_1_timeout
     on_turn_off:
       - script.stop: valve_1_timeout
+  # Beide DC-Ausgänge zusammen höchstens 2 A (Sicherung F1 3 A)
+  - platform: gpio
+    id: valve_2
+    name: "Ventil DC 2"
+    pin: GPIO26
+    restore_mode: ALWAYS_OFF
+    on_turn_on:
+      - script.execute: valve_2_timeout
+    on_turn_off:
+      - script.stop: valve_2_timeout
 
   # -------------------------------------------------------------------------
   # Ventile 24 V AC (J14, Photorelais CPC1019N). Der Trafo hängt über ein
@@ -227,6 +237,11 @@ script:
     then:
       - delay: ${valve_max_minutes}min
       - switch.turn_off: valve_1
+  - id: valve_2_timeout
+    mode: restart
+    then:
+      - delay: ${valve_max_minutes}min
+      - switch.turn_off: valve_2
   - id: ac_valve_1_timeout
     mode: restart
     then:

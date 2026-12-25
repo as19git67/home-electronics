@@ -29,6 +29,10 @@
 <path d="M39.5 27.5H44.5M42 25V30" stroke="black" stroke-width="0.1"/>
 <text x="42" y="32.5" font-size="2" text-anchor="middle" font-family="sans-serif">Trafo</text>
 <text x="42" y="35" font-size="1.6" text-anchor="middle" font-family="sans-serif">42.0</text>
+<circle cx="46.5" cy="27.5" r="1.5" fill="none" stroke="black" stroke-width="0.15"/>
+<path d="M44 27.5H49M46.5 25V30" stroke="black" stroke-width="0.1"/>
+<text x="46.5" y="32.5" font-size="2" text-anchor="middle" font-family="sans-serif">DC2</text>
+<text x="46.5" y="35" font-size="1.6" text-anchor="middle" font-family="sans-serif">46.5</text>
 <text x="2" y="23.5" font-size="2" font-family="sans-serif">Mitten 27.5 mm von oben (15.5 mm über der Gehäusemitte), Abstand 4.5 mm (Zahlen: mm von links)</text>
 <path d="M0 91h50" stroke="black" stroke-width="0.4"/><text x="52" y="92" font-size="2.5" font-family="sans-serif">50 mm</text>
 </svg>

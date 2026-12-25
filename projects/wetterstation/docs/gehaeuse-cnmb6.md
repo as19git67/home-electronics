@@ -50,18 +50,22 @@ bemaßt.
   J15 und J14 nach rechts gerückt, J3 steht senkrecht am rechten Rand. Die
   Breite der einreihigen Kabelgehäuse 43645 steht nicht in der Tabelle oben:
   am echten Teil prüfen, ob sie durch die Fenster passen.
+- J16 (zweiter 24-V-Ausgang, 25.12.2026) sitzt bei x = −6,65 links vom
+  Mittelsteg; sein Kabelstecker beginnt ca. 4,7 mm von der Mitte, knapp 1 mm neben
+  dem Steg. J13 und J10 sind dafür um 1,0 bzw. 2,5 mm nach links gerückt, J1 bleibt.
 - Die gesteckten Buchsen ragen durch die Seitenfenster nach außen. Die
   geschlossenen Terminal Covers werden an diesen Stellen ausgeklinkt (oder
   weggelassen). Das ist vertretbar, weil das Gehäuse im geschlossenen
   RK-Verteiler sitzt und nur Kleinspannung führt.
-- Die Zustands-LEDs bleiben bei (−29,5 … −7 / −15,5) und liegen damit unter
+- Die Zustands-LEDs bleiben bei (−29,5 … −2,5 / −15,5) und liegen damit unter
   dem 45 mm breiten Deckelbereich.
 
 ## Vor der Fertigung am echten Gehäuse prüfen
 
 1. Abstand Innenwand der Klemmenkammer zur Gehäusemitte (Annahme ±31 mm) und
    ob die Wand bis auf die Platine reicht.
-2. Lage und Breite des Mittelstegs und der Fensterenden.
+2. Lage und Breite des Mittelstegs und der Fensterenden (J16 und J11 sitzen am
+   dichtesten daran).
 3. Unterkante der Seitenfenster (Annahme: auf Höhe der Platinenoberseite,
    ca. 11,6 mm über dem Boden), damit die überstehenden Buchsen aufliegen.
 4. Welche Dom-Diagonale benutzt wird.

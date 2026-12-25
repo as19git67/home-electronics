@@ -11,7 +11,7 @@ src = (ROOT / "tools" / "make_board.py").read_text()
 x0, pitch, y = map(float, re.search(
     r"ZLED_X0, ZLED_PITCH, ZLED_Y = ([-\d.]+), ([-\d.]+), ([-\d.]+)", src).groups())
 W, H = map(float, re.search(r"BOARD_W, BOARD_H, CORNER_R = ([\d.]+), ([\d.]+)", src).groups())
-NAMES = ["DC", "AC1", "AC2", "AC3", "AC4", "Trafo"]
+NAMES = ["DC", "AC1", "AC2", "AC3", "AC4", "Trafo", "DC2"]
 F = 'font-family="sans-serif"'
 
 o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W + 20:g}mm" height="{H + 30:g}mm" '

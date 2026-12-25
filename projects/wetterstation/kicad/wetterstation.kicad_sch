@@ -7163,6 +7163,17 @@
 		)
 		(uuid "1c9a20c6-d67c-5184-bd30-36b6ee57ca5b")
 	)
+	(text "Ausgänge 24 V low-side (J11, J16), je bis 1,5 A, zusammen bis 2 A: Treiber 74AHCT1G125 an 5 V, MOSFET 60 V"
+		(exclude_from_sim no)
+		(at 426.72 157.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5a712598-212d-5d82-8085-456c0f6ab8c5")
+	)
 	(text "Bodenfeuchte SMT50 + ADC ADS1115 (I²C A, 0x48)"
 		(exclude_from_sim no)
 		(at 10.16 157.48 0)
@@ -7209,6 +7220,17 @@
 			(justify left bottom)
 		)
 		(uuid "77085dfb-a6e2-5307-a9ed-27a3883f287e")
+	)
+	(text "Zustands-LEDs (Bewässerung, Soll-Zustand am GPIO) für Lichtleiter im Deckel, Raster 4,5 mm: DC, AC1-AC4, Trafo (Relais 2), DC2"
+		(exclude_from_sim no)
+		(at 15.24 365.76 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "7a229aec-effc-589c-9bd6-c3a6012c8a8a")
 	)
 	(text "Ventile 24 V AC (Bewässerung): Photorelais CPC1019N, GPIO 2/12/32/33 (32/33 = I²C B der Wetterstation)"
 		(exclude_from_sim no)
@@ -7313,28 +7335,6 @@
 		)
 		(uuid "ed17bceb-884d-5057-ad83-3f6ba27ac3cd")
 	)
-	(text "Ausgänge 24 V low-side, je bis 1,5 A: Treiber 74AHCT1G125 an 5 V, MOSFET 60 V"
-		(exclude_from_sim no)
-		(at 426.72 157.48 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "eedb80ac-0c18-5300-8b23-caee6c8cceb0")
-	)
-	(text "Zustands-LEDs (Bewässerung, Soll-Zustand am GPIO) für Lichtleiter im Deckel, Raster 4,5 mm: DC, AC1-AC4, Trafo (Relais 2)"
-		(exclude_from_sim no)
-		(at 15.24 365.76 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "feb30de6-a91a-5592-b6d9-bb73e1f8b336")
-	)
 	(junction
 		(at 63.5 45.72)
 		(diameter 0)
@@ -7346,6 +7346,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "5c3823b0-417d-586a-af1e-462393647eee")
+	)
+	(junction
+		(at 497.84 228.6)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e09a0800-bbdc-5c3b-a844-2ab85492460b")
 	)
 	(no_connect
 		(at 259.08 284.48)
@@ -7410,10 +7416,6 @@
 	(no_connect
 		(at 226.06 134.62)
 		(uuid "bb2f0fd2-9f89-5424-a839-6fae410c699a")
-	)
-	(no_connect
-		(at 236.22 157.48)
-		(uuid "c742bbf0-34c4-5818-bc6b-3352ae64b713")
 	)
 	(no_connect
 		(at 345.44 86.36)
@@ -7795,6 +7797,16 @@
 	)
 	(wire
 		(pts
+			(xy 436.88 242.57) (xy 436.88 245.11)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1b4dc843-45ba-57ab-a5a1-0bcd72f001ee")
+	)
+	(wire
+		(pts
 			(xy 477.52 127) (xy 474.98 127)
 		)
 		(stroke
@@ -8045,6 +8057,16 @@
 	)
 	(wire
 		(pts
+			(xy 441.96 228.6) (xy 439.42 228.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "28302e1e-572c-5a28-a85a-c067dfda1040")
+	)
+	(wire
+		(pts
 			(xy 259.08 281.94) (xy 256.54 281.94)
 		)
 		(stroke
@@ -8225,6 +8247,16 @@
 	)
 	(wire
 		(pts
+			(xy 558.8 243.84) (xy 556.26 243.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "34b378e4-9fe8-5bca-8f2a-ee1f01fcf8d2")
+	)
+	(wire
+		(pts
 			(xy 236.22 144.78) (xy 238.76 144.78)
 		)
 		(stroke
@@ -8285,6 +8317,16 @@
 	)
 	(wire
 		(pts
+			(xy 313.69 381) (xy 316.23 381)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3d940ae6-6d42-5bc3-867e-86249418c8b5")
+	)
+	(wire
+		(pts
 			(xy 130.81 314.96) (xy 133.35 314.96)
 		)
 		(stroke
@@ -8335,6 +8377,36 @@
 	)
 	(wire
 		(pts
+			(xy 452.12 238.76) (xy 452.12 241.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "404bf538-cb64-57d3-821f-25cd0607beb1")
+	)
+	(wire
+		(pts
+			(xy 452.12 218.44) (xy 452.12 215.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "41851c0a-3dcf-5272-902b-26bd9414d542")
+	)
+	(wire
+		(pts
+			(xy 497.84 242.57) (xy 497.84 245.11)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "41af36ee-dc98-5e8a-bd57-bbfb9a83bef8")
+	)
+	(wire
+		(pts
 			(xy 25.4 180.34) (xy 27.94 180.34)
 		)
 		(stroke
@@ -8372,6 +8444,16 @@
 			(type default)
 		)
 		(uuid "434c330f-e53b-5bbe-ac1a-19a6a81ec1d8")
+	)
+	(wire
+		(pts
+			(xy 515.62 223.52) (xy 515.62 220.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "43575996-612f-5744-bdff-91407971f389")
 	)
 	(wire
 		(pts
@@ -8825,6 +8907,16 @@
 	)
 	(wire
 		(pts
+			(xy 290.83 381) (xy 288.29 381)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5f7eeddb-9bce-51c0-b503-ad1aba640cf9")
+	)
+	(wire
+		(pts
 			(xy 95.25 345.44) (xy 97.79 345.44)
 		)
 		(stroke
@@ -9125,6 +9217,16 @@
 	)
 	(wire
 		(pts
+			(xy 298.45 381) (xy 306.07 381)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "74d5c04f-1a2d-5316-b45f-86da5ea27019")
+	)
+	(wire
+		(pts
 			(xy 236.22 182.88) (xy 238.76 182.88)
 		)
 		(stroke
@@ -9365,6 +9467,16 @@
 	)
 	(wire
 		(pts
+			(xy 457.2 218.44) (xy 457.2 215.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "82fa5814-2e20-5ba4-a43c-2b7e69e1e157")
+	)
+	(wire
+		(pts
 			(xy 391.16 187.96) (xy 388.62 187.96)
 		)
 		(stroke
@@ -9382,6 +9494,16 @@
 			(type default)
 		)
 		(uuid "86880912-8c41-5344-98ad-3203369e686b")
+	)
+	(wire
+		(pts
+			(xy 469.9 228.6) (xy 481.33 228.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "86ad8d64-1a3a-506b-835e-c3de41248b86")
 	)
 	(wire
 		(pts
@@ -9665,6 +9787,16 @@
 	)
 	(wire
 		(pts
+			(xy 530.86 219.71) (xy 530.86 222.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9bb83c25-f446-592e-8705-6d79290ddc63")
+	)
+	(wire
+		(pts
 			(xy 530.86 173.99) (xy 530.86 176.53)
 		)
 		(stroke
@@ -9775,6 +9907,16 @@
 	)
 	(wire
 		(pts
+			(xy 497.84 234.95) (xy 497.84 228.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a6d5a1d6-6391-5f6c-8be3-f38cc389110b")
+	)
+	(wire
+		(pts
 			(xy 193.04 228.6) (xy 195.58 228.6)
 		)
 		(stroke
@@ -9812,6 +9954,16 @@
 			(type default)
 		)
 		(uuid "a96b6d4a-c11a-5fa4-99da-b51e0fbbd86a")
+	)
+	(wire
+		(pts
+			(xy 436.88 234.95) (xy 436.88 232.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "aa877151-1521-57e1-9a77-09910248f7b4")
 	)
 	(wire
 		(pts
@@ -9902,6 +10054,16 @@
 			(type default)
 		)
 		(uuid "b300bdd3-a60e-547e-b648-ae1b2303f2d3")
+	)
+	(wire
+		(pts
+			(xy 488.95 228.6) (xy 497.84 228.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b41a29d6-6100-5ec9-bb54-ad64c359bfaf")
 	)
 	(wire
 		(pts
@@ -10045,6 +10207,16 @@
 	)
 	(wire
 		(pts
+			(xy 497.84 228.6) (xy 508 228.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c39f6711-1fdc-5bfd-8fbb-6a585fb50eff")
+	)
+	(wire
+		(pts
 			(xy 177.8 156.21) (xy 177.8 158.75)
 		)
 		(stroke
@@ -10072,6 +10244,16 @@
 			(type default)
 		)
 		(uuid "c6619863-aa2c-56cf-b5b9-e5f04385e425")
+	)
+	(wire
+		(pts
+			(xy 472.44 209.55) (xy 472.44 207.01)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c68458cb-2cf8-5f43-8abb-809410f61b08")
 	)
 	(wire
 		(pts
@@ -10545,6 +10727,26 @@
 	)
 	(wire
 		(pts
+			(xy 472.44 217.17) (xy 472.44 219.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "eb5447a1-f491-5765-bd57-9a20c30cc778")
+	)
+	(wire
+		(pts
+			(xy 236.22 157.48) (xy 238.76 157.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ebbf04e7-c285-5edb-9c35-5ad64749de4f")
+	)
+	(wire
+		(pts
 			(xy 121.92 49.53) (xy 121.92 46.99)
 		)
 		(stroke
@@ -10765,6 +10967,16 @@
 	)
 	(wire
 		(pts
+			(xy 530.86 212.09) (xy 530.86 209.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f75bab96-d800-5c78-ab14-fcddc5ecb7dc")
+	)
+	(wire
+		(pts
 			(xy 472.44 171.45) (xy 472.44 173.99)
 		)
 		(stroke
@@ -10785,6 +10997,16 @@
 	)
 	(wire
 		(pts
+			(xy 558.8 246.38) (xy 556.26 246.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f917b735-1866-5095-b592-82d0f70a62ee")
+	)
+	(wire
+		(pts
 			(xy 210.82 142.24) (xy 208.28 142.24)
 		)
 		(stroke
@@ -10802,6 +11024,16 @@
 			(type default)
 		)
 		(uuid "fb02cfe9-79bc-5d57-a38c-23f796cf9287")
+	)
+	(wire
+		(pts
+			(xy 515.62 233.68) (xy 515.62 236.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fb8a6545-863d-5749-b94d-90b82b94f9cb")
 	)
 	(wire
 		(pts
@@ -10882,6 +11114,16 @@
 			(justify right bottom)
 		)
 		(uuid "016c64a9-1977-5474-b045-27e6ba4bf8ad")
+	)
+	(label "VIN"
+		(at 530.86 222.25 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "066759c7-996d-53b5-bda4-61d86a1b9227")
 	)
 	(label "IO21_SDA_A"
 		(at 238.76 149.86 0)
@@ -11553,6 +11795,16 @@
 		)
 		(uuid "68c0ac17-59a3-5189-bf2c-d64770310b31")
 	)
+	(label "IO26_AUSGANG2"
+		(at 439.42 228.6 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "697a0cbc-cb25-5114-ba50-8e65179a9502")
+	)
 	(label "RELAIS2"
 		(at 556.26 127 180)
 		(effects
@@ -12163,6 +12415,16 @@
 		)
 		(uuid "a540eca2-8d13-5368-9506-917fb632f42b")
 	)
+	(label "IO26_AUSGANG2"
+		(at 238.76 157.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a6094752-94bb-5ca8-a19b-96b06107d6a8")
+	)
 	(label "VAC1"
 		(at 82.55 304.8 0)
 		(effects
@@ -12212,6 +12474,26 @@
 			(justify right bottom)
 		)
 		(uuid "ae7c4614-df5d-5a30-b798-94b1cd8b4b41")
+	)
+	(label "IO26_AUSGANG2"
+		(at 436.88 232.41 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "afab7fb3-63e1-5770-8d0e-81faf6f94295")
+	)
+	(label "AUSGANG2"
+		(at 556.26 246.38 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "affb69ac-8ba6-5a39-ad45-dbb4278db062")
 	)
 	(label "IO33_SCL_B"
 		(at 238.76 165.1 0)
@@ -12323,6 +12605,16 @@
 		)
 		(uuid "bcf12fa3-3672-5c79-82c4-5b1ecd390169")
 	)
+	(label "AUSGANG2"
+		(at 530.86 209.55 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "be1244f7-ee07-5286-a87d-674b5662c661")
+	)
 	(label "VENTIL3"
 		(at 256.54 327.66 180)
 		(effects
@@ -12362,6 +12654,16 @@
 			(justify left bottom)
 		)
 		(uuid "c23273ff-5bd0-5950-98bd-cc2cb871f1e6")
+	)
+	(label "VIN"
+		(at 556.26 243.84 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "c257c884-faca-513e-a902-ac938776ba23")
 	)
 	(label "VIN"
 		(at 450.85 284.48 180)
@@ -12673,6 +12975,16 @@
 		)
 		(uuid "e5101b8e-8532-53a3-9b7d-7e8c2cf4abeb")
 	)
+	(label "AUSGANG2"
+		(at 515.62 220.98 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e7c068af-d56a-5311-93ca-40110633b971")
+	)
 	(label "VAC3"
 		(at 173.99 304.8 0)
 		(effects
@@ -12813,6 +13125,16 @@
 		)
 		(uuid "f9d0fcde-d715-5098-b579-378cdb50d93c")
 	)
+	(label "IO26_AUSGANG2"
+		(at 288.29 381 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "facc6579-7477-56e0-9e9b-f6643bac077a")
+	)
 	(label "VENTIL1"
 		(at 256.54 322.58 180)
 		(effects
@@ -12854,7 +13176,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "004379c6-fb1f-5055-8c10-e1d3eace253e")
-		(property "Reference" "#PWR64"
+		(property "Reference" "#PWR66"
 			(at 142.24 347.98 0)
 			(hide yes)
 			(show_name no)
@@ -12915,7 +13237,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR64")
+					(reference "#PWR66")
 					(unit 1)
 				)
 			)
@@ -12992,6 +13314,82 @@
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
 					(reference "#PWR34")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 472.44 207.01 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "0113f56c-f082-5b37-89a8-b295b1b6ac5d")
+		(property "Reference" "#PWR37"
+			(at 472.44 207.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 472.44 201.93 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 472.44 207.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 472.44 207.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 472.44 207.01 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "61422c31-1c20-5480-842a-9a54172ec68c")
+		)
+		(instances
+			(project "wetterstation"
+				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
+					(reference "#PWR37")
 					(unit 1)
 				)
 			)
@@ -13282,6 +13680,82 @@
 	)
 	(symbol
 		(lib_id "power:GND")
+		(at 497.84 245.11 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "04ff8c35-7242-5805-874f-3af8412f580f")
+		(property "Reference" "#PWR109"
+			(at 497.84 245.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 497.84 250.19 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 497.84 245.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 497.84 245.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 497.84 245.11 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "fc716310-0a0a-5151-87c7-0475fd0483d3")
+		)
+		(instances
+			(project "wetterstation"
+				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
+					(reference "#PWR109")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
 		(at 561.34 67.31 0)
 		(unit 1)
 		(body_style 1)
@@ -13291,7 +13765,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "055b16c3-b358-5165-96aa-b91b13ff459a")
-		(property "Reference" "#PWR108"
+		(property "Reference" "#PWR117"
 			(at 561.34 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -13350,8 +13824,204 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR108")
+					(reference "#PWR117")
 					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 485.14 228.6 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(uuid "074c2e43-8a83-50a0-926c-67a59ea903f0")
+		(property "Reference" "R36"
+			(at 485.14 223.774 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100R"
+			(at 485.14 226.314 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 485.14 228.6 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 485.14 228.6 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 485.14 228.6 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C22775"
+			(at 485.14 228.6 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "aaf9cc06-fdac-5cb6-a2ee-06261a79541e")
+		)
+		(pin "2"
+			(uuid "d6bf07f6-39ba-5e1e-bd67-e84940a731bc")
+		)
+		(instances
+			(project "wetterstation"
+				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
+					(reference "R36")
+					(unit 1)
+					(variant
+						(name "Bewaesserung")
+						(dnp no)
+					)
+					(variant
+						(name "Kombi")
+						(dnp no)
+					)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 436.88 238.76 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(uuid "094858fa-b3e6-5279-9069-02f73b47687c")
+		(property "Reference" "R35"
+			(at 439.166 237.49 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100k"
+			(at 439.166 240.03 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 436.88 238.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 436.88 238.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 436.88 238.76 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25803"
+			(at 436.88 238.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "fd29efef-71e8-58bc-8dc0-61c49d783575")
+		)
+		(pin "2"
+			(uuid "64ad4b12-a334-5d75-ab54-cd284e41d039")
+		)
+		(instances
+			(project "wetterstation"
+				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
+					(reference "R35")
+					(unit 1)
+					(variant
+						(name "Bewaesserung")
+						(dnp no)
+					)
+					(variant
+						(name "Kombi")
+						(dnp no)
+					)
 				)
 			)
 		)
@@ -13444,7 +14114,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0a49c5ee-ae34-53f2-8c11-649a25943ff3")
-		(property "Reference" "#PWR78"
+		(property "Reference" "#PWR80"
 			(at 228.6 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -13503,7 +14173,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR78")
+					(reference "#PWR80")
 					(unit 1)
 				)
 			)
@@ -13824,7 +14494,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0d894e38-39f8-5f65-bca4-ed863ad0f2e5")
-		(property "Reference" "#PWR106"
+		(property "Reference" "#PWR115"
 			(at 544.83 304.8 0)
 			(hide yes)
 			(show_name no)
@@ -13885,7 +14555,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR106")
+					(reference "#PWR115")
 					(unit 1)
 				)
 			)
@@ -14065,6 +14735,82 @@
 		)
 	)
 	(symbol
+		(lib_id "power:GND")
+		(at 457.2 215.9 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "0f1536b1-e5c8-558c-b64e-ec4fc7e025cb")
+		(property "Reference" "#PWR101"
+			(at 457.2 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 457.2 210.82 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 457.2 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 457.2 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 457.2 215.9 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "60fb7e0e-a623-5cab-b714-95fbc0a6f28f")
+		)
+		(instances
+			(project "wetterstation"
+				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
+					(reference "#PWR101")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:+5V")
 		(at 561.34 54.61 0)
 		(unit 1)
@@ -14075,7 +14821,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "10a0d540-f931-5608-94da-100bef12fc72")
-		(property "Reference" "#PWR39"
+		(property "Reference" "#PWR41"
 			(at 561.34 54.61 0)
 			(hide yes)
 			(show_name no)
@@ -14134,7 +14880,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR39")
+					(reference "#PWR41")
 					(unit 1)
 				)
 			)
@@ -14151,7 +14897,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "156ac96c-45a5-5094-912e-294d93dd7eb7")
-		(property "Reference" "#PWR65"
+		(property "Reference" "#PWR67"
 			(at 149.86 198.12 0)
 			(hide yes)
 			(show_name no)
@@ -14212,7 +14958,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR65")
+					(reference "#PWR67")
 					(unit 1)
 				)
 			)
@@ -14400,6 +15146,82 @@
 	)
 	(symbol
 		(lib_id "power:GND")
+		(at 515.62 236.22 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1dcc1f3e-b138-5018-97bd-70b048dea4f9")
+		(property "Reference" "#PWR112"
+			(at 515.62 236.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 515.62 241.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 515.62 236.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 515.62 236.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 515.62 236.22 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b8f8e67e-010d-5463-bdca-18e6d2aab64a")
+		)
+		(instances
+			(project "wetterstation"
+				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
+					(reference "#PWR112")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
 		(at 57.15 381 90)
 		(unit 1)
 		(body_style 1)
@@ -14409,7 +15231,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "1ec2429e-2e75-58ae-ac7d-7fb5b9a54585")
-		(property "Reference" "#PWR48"
+		(property "Reference" "#PWR50"
 			(at 57.15 381 0)
 			(hide yes)
 			(show_name no)
@@ -14470,7 +15292,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR48")
+					(reference "#PWR50")
 					(unit 1)
 				)
 			)
@@ -14586,7 +15408,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "21c1a6bd-cf12-5cb3-8acc-4e80b4be6fd9")
-		(property "Reference" "#PWR81"
+		(property "Reference" "#PWR84"
 			(at 322.58 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -14647,8 +15469,96 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR81")
+					(reference "#PWR84")
 					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x02")
+		(at 563.88 243.84 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(uuid "21ec435e-4641-5344-8ca6-fba16df291f4")
+		(property "Reference" "J16"
+			(at 566.42 243.84 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Ausgang 2 24V"
+			(at 566.42 246.38 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Connector_Molex:Molex_Micro-Fit_3.0_43045-0200_2x01_P3.00mm_Horizontal"
+			(at 563.88 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 563.88 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 563.88 243.84 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "cf11cd1f-73e2-530a-8ee1-57d7d61d3fd6")
+		)
+		(pin "2"
+			(uuid "9aaf42a0-b017-53c4-aebe-b07727fc1637")
+		)
+		(instances
+			(project "wetterstation"
+				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
+					(reference "J16")
+					(unit 1)
+					(variant
+						(name "Bewaesserung")
+						(dnp no)
+					)
+					(variant
+						(name "Kombi")
+						(dnp no)
+					)
 				)
 			)
 		)
@@ -14664,7 +15574,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "24040502-fd55-5547-9cbe-2600a7e59d9a")
-		(property "Reference" "#PWR101"
+		(property "Reference" "#PWR108"
 			(at 497.84 199.39 0)
 			(hide yes)
 			(show_name no)
@@ -14723,7 +15633,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR101")
+					(reference "#PWR108")
 					(unit 1)
 				)
 			)
@@ -14740,7 +15650,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "245fb970-c9ea-573d-bfec-a8212c342b40")
-		(property "Reference" "#PWR36"
+		(property "Reference" "#PWR38"
 			(at 478.79 27.94 0)
 			(hide yes)
 			(show_name no)
@@ -14800,7 +15710,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR36")
+					(reference "#PWR38")
 					(unit 1)
 				)
 			)
@@ -14911,7 +15821,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "24c3f6e3-348c-5991-bd69-d3b3c2e17be1")
-		(property "Reference" "#PWR57"
+		(property "Reference" "#PWR59"
 			(at 127 148.59 0)
 			(hide yes)
 			(show_name no)
@@ -14970,7 +15880,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR57")
+					(reference "#PWR59")
 					(unit 1)
 				)
 			)
@@ -15084,7 +15994,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "25934c8a-0448-5610-962f-ec1dc446ee0e")
-		(property "Reference" "#PWR85"
+		(property "Reference" "#PWR88"
 			(at 360.68 92.71 0)
 			(hide yes)
 			(show_name no)
@@ -15143,7 +16053,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR85")
+					(reference "#PWR88")
 					(unit 1)
 				)
 			)
@@ -15257,7 +16167,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "26a926d0-4070-513e-8486-6c037c5d42a2")
-		(property "Reference" "#PWR91"
+		(property "Reference" "#PWR94"
 			(at 436.88 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -15316,7 +16226,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR91")
+					(reference "#PWR94")
 					(unit 1)
 				)
 			)
@@ -15854,7 +16764,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "30137d95-cbce-545a-ab21-170c8cf27323")
-		(property "Reference" "#PWR35"
+		(property "Reference" "#PWR36"
 			(at 472.44 161.29 0)
 			(hide yes)
 			(show_name no)
@@ -15913,7 +16823,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR35")
+					(reference "#PWR36")
 					(unit 1)
 				)
 			)
@@ -16066,6 +16976,82 @@
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
 					(reference "#PWR24")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 452.12 215.9 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "32649fbe-acfe-5259-b693-f3b938369c78")
+		(property "Reference" "#PWR35"
+			(at 452.12 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 452.12 210.82 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 452.12 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 452.12 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 452.12 215.9 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f82292d2-40f5-5242-b273-4f929b79d708")
+		)
+		(instances
+			(project "wetterstation"
+				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
+					(reference "#PWR35")
 					(unit 1)
 				)
 			)
@@ -16344,7 +17330,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "365a94cb-c5fa-5d8d-83f0-a7016b718cc2")
-		(property "Reference" "#PWR92"
+		(property "Reference" "#PWR95"
 			(at 436.88 199.39 0)
 			(hide yes)
 			(show_name no)
@@ -16403,7 +17389,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR92")
+					(reference "#PWR95")
 					(unit 1)
 				)
 			)
@@ -16420,7 +17406,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "38f28736-eabd-57ff-be8c-2383416edf74")
-		(property "Reference" "#PWR93"
+		(property "Reference" "#PWR97"
 			(at 449.58 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -16479,7 +17465,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR93")
+					(reference "#PWR97")
 					(unit 1)
 				)
 			)
@@ -16496,7 +17482,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "391676c4-69e3-5977-8430-111ad6b283aa")
-		(property "Reference" "#PWR76"
+		(property "Reference" "#PWR78"
 			(at 220.98 193.04 0)
 			(hide yes)
 			(show_name no)
@@ -16555,7 +17541,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR76")
+					(reference "#PWR78")
 					(unit 1)
 				)
 			)
@@ -16747,7 +17733,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "3d8c662e-1659-591d-bb8c-1b6089f97a58")
-		(property "Reference" "#PWR44"
+		(property "Reference" "#PWR46"
 			(at 40.64 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -16806,7 +17792,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR44")
+					(reference "#PWR46")
 					(unit 1)
 				)
 			)
@@ -17005,7 +17991,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "404ce6c4-9894-5ccc-96b8-b2b3c88ab3fb")
-		(property "Reference" "#PWR70"
+		(property "Reference" "#PWR72"
 			(at 167.64 153.67 0)
 			(hide yes)
 			(show_name no)
@@ -17064,7 +18050,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR70")
+					(reference "#PWR72")
 					(unit 1)
 				)
 			)
@@ -17081,7 +18067,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "40555f6c-8bbb-5736-8ec9-d4b0c636ce2a")
-		(property "Reference" "#PWR62"
+		(property "Reference" "#PWR64"
 			(at 144.78 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -17140,7 +18126,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR62")
+					(reference "#PWR64")
 					(unit 1)
 				)
 			)
@@ -17234,7 +18220,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "450099c1-14ba-560b-bd75-525b2907b757")
-		(property "Reference" "#PWR87"
+		(property "Reference" "#PWR90"
 			(at 381 127 0)
 			(hide yes)
 			(show_name no)
@@ -17293,7 +18279,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR87")
+					(reference "#PWR90")
 					(unit 1)
 				)
 			)
@@ -17407,7 +18393,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "46677699-0da9-58e4-9879-fb908ddc9a7b")
-		(property "Reference" "#PWR102"
+		(property "Reference" "#PWR110"
 			(at 513.08 381 0)
 			(hide yes)
 			(show_name no)
@@ -17466,7 +18452,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR102")
+					(reference "#PWR110")
 					(unit 1)
 				)
 			)
@@ -17647,6 +18633,103 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:LED")
+		(at 309.88 381 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(uuid "472591da-4242-53af-bdb1-6e70ab76fdbe")
+		(property "Reference" "D24"
+			(at 310.261 377.444 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "grün DC2"
+			(at 310.261 384.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
+			(at 309.88 381 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 309.88 381 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 309.88 381 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2297"
+			(at 309.88 381 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "977f841b-6919-5018-9a23-3062f47d6308")
+		)
+		(pin "2"
+			(uuid "53ca5084-a7d3-5ee5-bf17-0d19b1c4af85")
+		)
+		(instances
+			(project "wetterstation"
+				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
+					(reference "D24")
+					(unit 1)
+					(variant
+						(name "Bewaesserung")
+						(dnp no)
+					)
+					(variant
+						(name "Kombi")
+						(dnp no)
+					)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 388.62 38.1 270)
 		(unit 1)
@@ -17657,7 +18740,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4809c40e-ffba-55b4-917b-9d94ca6ef7d2")
-		(property "Reference" "#PWR88"
+		(property "Reference" "#PWR91"
 			(at 388.62 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -17718,7 +18801,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR88")
+					(reference "#PWR91")
 					(unit 1)
 				)
 			)
@@ -17811,7 +18894,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "48f744e1-a68c-5819-8004-c1853de3fee4")
-		(property "Reference" "#PWR53"
+		(property "Reference" "#PWR55"
 			(at 106.68 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -17870,7 +18953,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR53")
+					(reference "#PWR55")
 					(unit 1)
 				)
 			)
@@ -17887,7 +18970,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4add500e-952b-5cee-aea4-2e7af8a29397")
-		(property "Reference" "#PWR75"
+		(property "Reference" "#PWR77"
 			(at 195.58 256.54 0)
 			(hide yes)
 			(show_name no)
@@ -17948,7 +19031,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR75")
+					(reference "#PWR77")
 					(unit 1)
 				)
 			)
@@ -17965,7 +19048,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4c9e832b-503b-525a-b4a7-0d507c924e8f")
-		(property "Reference" "#PWR37"
+		(property "Reference" "#PWR39"
 			(at 502.92 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -18025,7 +19108,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR37")
+					(reference "#PWR39")
 					(unit 1)
 				)
 			)
@@ -18042,7 +19125,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4ec1a2a8-e8c9-5a4e-8942-3cb2586c487c")
-		(property "Reference" "#PWR94"
+		(property "Reference" "#PWR98"
 			(at 452.12 195.58 0)
 			(hide yes)
 			(show_name no)
@@ -18101,7 +19184,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR94")
+					(reference "#PWR98")
 					(unit 1)
 				)
 			)
@@ -18118,7 +19201,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4fb59dbb-e871-5965-b897-b5486e1a677a")
-		(property "Reference" "#PWR61"
+		(property "Reference" "#PWR63"
 			(at 139.7 127 0)
 			(hide yes)
 			(show_name no)
@@ -18179,7 +19262,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR61")
+					(reference "#PWR63")
 					(unit 1)
 				)
 			)
@@ -18272,7 +19355,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "50883b6b-f53f-5be1-941a-014668d1f131")
-		(property "Reference" "#PWR74"
+		(property "Reference" "#PWR76"
 			(at 195.58 226.06 0)
 			(hide yes)
 			(show_name no)
@@ -18333,7 +19416,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR74")
+					(reference "#PWR76")
 					(unit 1)
 				)
 			)
@@ -18350,7 +19433,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "508dc94f-b4ec-528e-8419-e049b40715df")
-		(property "Reference" "#PWR107"
+		(property "Reference" "#PWR116"
 			(at 556.26 350.52 0)
 			(hide yes)
 			(show_name no)
@@ -18411,7 +19494,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR107")
+					(reference "#PWR116")
 					(unit 1)
 				)
 			)
@@ -18510,6 +19593,82 @@
 						(name "Kombi")
 						(dnp no)
 					)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 436.88 245.11 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "53536007-d35f-5d48-9d99-a5565e02b47e")
+		(property "Reference" "#PWR96"
+			(at 436.88 245.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 436.88 250.19 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 436.88 245.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 436.88 245.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 436.88 245.11 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "275ae0e6-4544-5f15-9cb7-e62e6f2e529d")
+		)
+		(instances
+			(project "wetterstation"
+				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
+					(reference "#PWR96")
+					(unit 1)
 				)
 			)
 		)
@@ -18624,7 +19783,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "55c766f2-1e18-5e47-8c24-abafce5176eb")
-		(property "Reference" "#PWR97"
+		(property "Reference" "#PWR104"
 			(at 474.98 139.7 0)
 			(hide yes)
 			(show_name no)
@@ -18685,7 +19844,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR97")
+					(reference "#PWR104")
 					(unit 1)
 				)
 			)
@@ -19322,7 +20481,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom no)
+		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp yes)
@@ -19371,6 +20530,17 @@
 		)
 		(property "Description" ""
 			(at 457.2 182.88 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C12494"
+			(at 457.2 182.88 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19791,7 +20961,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "632c32e6-50eb-519c-a8a8-8091327147a1")
-		(property "Reference" "#PWR105"
+		(property "Reference" "#PWR114"
 			(at 523.24 311.15 0)
 			(hide yes)
 			(show_name no)
@@ -19850,7 +21020,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR105")
+					(reference "#PWR114")
 					(unit 1)
 				)
 			)
@@ -19943,7 +21113,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "633b4d04-7d58-5e69-86ab-071968b1f969")
-		(property "Reference" "#PWR80"
+		(property "Reference" "#PWR82"
 			(at 273.05 381 0)
 			(hide yes)
 			(show_name no)
@@ -20004,96 +21174,8 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR80")
+					(reference "#PWR82")
 					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector_Generic:Conn_01x02")
-		(at 563.88 203.2 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp yes)
-		(uuid "64bb3dfa-b836-5e43-81f0-0ce13945288f")
-		(property "Reference" "J11"
-			(at 566.42 203.2 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "Ausgang 24V"
-			(at 566.42 205.74 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Connector_Molex:Molex_Micro-Fit_3.0_43045-0200_2x01_P3.00mm_Horizontal"
-			(at 563.88 203.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 563.88 203.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 563.88 203.2 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "481ac87f-5a2d-52f7-8f43-d72d9b93ad40")
-		)
-		(pin "2"
-			(uuid "cc67d56c-533c-5b0c-a2c1-2ec2e0a522a2")
-		)
-		(instances
-			(project "wetterstation"
-				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "J11")
-					(unit 1)
-					(variant
-						(name "Bewaesserung")
-						(dnp no)
-					)
-					(variant
-						(name "Kombi")
-						(dnp no)
-					)
 				)
 			)
 		)
@@ -20109,7 +21191,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "65156c37-b78f-5946-a5d6-b19208e39d49")
-		(property "Reference" "#PWR63"
+		(property "Reference" "#PWR65"
 			(at 142.24 317.5 0)
 			(hide yes)
 			(show_name no)
@@ -20170,7 +21252,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR63")
+					(reference "#PWR65")
 					(unit 1)
 				)
 			)
@@ -20286,7 +21368,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "67e4d48d-d69d-583a-aa81-4cfbb6f59bdb")
-		(property "Reference" "#PWR38"
+		(property "Reference" "#PWR40"
 			(at 547.37 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -20346,7 +21428,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR38")
+					(reference "#PWR40")
 					(unit 1)
 				)
 			)
@@ -20714,7 +21796,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "6a3a45fd-66d0-5962-aeb4-1c21566ad433")
-		(property "Reference" "#PWR50"
+		(property "Reference" "#PWR52"
 			(at 93.98 204.47 0)
 			(hide yes)
 			(show_name no)
@@ -20773,7 +21855,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR50")
+					(reference "#PWR52")
 					(unit 1)
 				)
 			)
@@ -21178,7 +22260,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "6b7296af-c1aa-59b7-ad0a-aeeaab356144")
-		(property "Reference" "#PWR104"
+		(property "Reference" "#PWR113"
 			(at 523.24 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -21237,7 +22319,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR104")
+					(reference "#PWR113")
 					(unit 1)
 				)
 			)
@@ -21543,6 +22625,82 @@
 		)
 	)
 	(symbol
+		(lib_id "power:GND")
+		(at 452.12 241.3 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "71473185-50ca-5d4a-8c13-4c8c16b96e5c")
+		(property "Reference" "#PWR99"
+			(at 452.12 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 452.12 246.38 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 452.12 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 452.12 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 452.12 241.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1b746ec5-5708-555a-a579-4e6ba6feb688")
+		)
+		(instances
+			(project "wetterstation"
+				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
+					(reference "#PWR99")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Analog_ADC:ADS1115IDGS")
 		(at 137.16 193.04 0)
 		(unit 1)
@@ -21742,7 +22900,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "77dd9494-0432-5c19-bbf8-0cf9bd0841a0")
-		(property "Reference" "#PWR54"
+		(property "Reference" "#PWR56"
 			(at 116.84 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -21801,7 +22959,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR54")
+					(reference "#PWR56")
 					(unit 1)
 				)
 			)
@@ -21818,7 +22976,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "7aa767f5-ec31-5862-bd96-53b40af9b0bf")
-		(property "Reference" "#PWR67"
+		(property "Reference" "#PWR69"
 			(at 162.56 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -21877,7 +23035,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR67")
+					(reference "#PWR69")
 					(unit 1)
 				)
 			)
@@ -21985,7 +23143,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "7b413220-2701-5161-ba90-898bd2e2727e")
-		(property "Reference" "#PWR72"
+		(property "Reference" "#PWR74"
 			(at 186.69 381 0)
 			(hide yes)
 			(show_name no)
@@ -22046,7 +23204,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR72")
+					(reference "#PWR74")
 					(unit 1)
 				)
 			)
@@ -22140,7 +23298,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "7ce41558-8cf8-5432-99d3-a1f5edd44d6e")
-		(property "Reference" "#PWR55"
+		(property "Reference" "#PWR57"
 			(at 121.92 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -22199,7 +23357,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR55")
+					(reference "#PWR57")
 					(unit 1)
 				)
 			)
@@ -22216,7 +23374,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "7d34752e-f37b-5011-beb4-bb7c42720766")
-		(property "Reference" "#PWR68"
+		(property "Reference" "#PWR70"
 			(at 162.56 179.07 0)
 			(hide yes)
 			(show_name no)
@@ -22275,7 +23433,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR68")
+					(reference "#PWR70")
 					(unit 1)
 				)
 			)
@@ -22292,7 +23450,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "7d3da745-e72c-56e0-9e60-a0d622e9f131")
-		(property "Reference" "#PWR99"
+		(property "Reference" "#PWR106"
 			(at 487.68 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -22351,7 +23509,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR99")
+					(reference "#PWR106")
 					(unit 1)
 				)
 			)
@@ -22429,6 +23587,84 @@
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
 					(reference "#PWR20")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 316.23 381 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7e7a5e6c-b41f-5b46-b584-82c08e58e21e")
+		(property "Reference" "#PWR83"
+			(at 316.23 381 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 320.04 381 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 316.23 381 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 316.23 381 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 316.23 381 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ff684375-ce54-56b5-8336-d722d677f70d")
+		)
+		(instances
+			(project "wetterstation"
+				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
+					(reference "#PWR83")
 					(unit 1)
 				)
 			)
@@ -22711,6 +23947,200 @@
 		)
 	)
 	(symbol
+		(lib_id "74xGxx:74AHCT1G125")
+		(at 457.2 228.6 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(uuid "825d3e90-fc9f-5159-946c-0c730f95eb9c")
+		(property "Reference" "U13"
+			(at 455.93 214.63 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "74AHCT1G125"
+			(at 455.93 217.17 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
+			(at 457.2 228.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 457.2 228.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 457.2 228.6 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C12494"
+			(at 457.2 228.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "804d28aa-d5c0-50bd-83d9-75f3f9b00688")
+		)
+		(pin "2"
+			(uuid "63ec1053-d8f0-5ac3-8d70-eec50c33fdc1")
+		)
+		(pin "3"
+			(uuid "19a91b26-408b-5443-8011-faa6ffb4de4f")
+		)
+		(pin "4"
+			(uuid "3f895e44-d81e-5b66-b2c6-7606adfa2667")
+		)
+		(pin "5"
+			(uuid "d8f4adaa-25fc-5335-bf77-6b073bff158a")
+		)
+		(instances
+			(project "wetterstation"
+				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
+					(reference "U13")
+					(unit 1)
+					(variant
+						(name "Bewaesserung")
+						(dnp no)
+					)
+					(variant
+						(name "Kombi")
+						(dnp no)
+					)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x02")
+		(at 563.88 203.2 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(uuid "8555d430-29e2-501e-b538-a5f02fc75530")
+		(property "Reference" "J11"
+			(at 566.42 203.2 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Ausgang 24V"
+			(at 566.42 205.74 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Connector_Molex:Molex_Micro-Fit_3.0_43045-0200_2x01_P3.00mm_Horizontal"
+			(at 563.88 203.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 563.88 203.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 563.88 203.2 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a5410b4b-9b44-595d-98c4-f42e486a7c9f")
+		)
+		(pin "2"
+			(uuid "159c601c-734c-59c4-9e0d-05e4fd657bfe")
+		)
+		(instances
+			(project "wetterstation"
+				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
+					(reference "J11")
+					(unit 1)
+					(variant
+						(name "Bewaesserung")
+						(dnp no)
+					)
+					(variant
+						(name "Kombi")
+						(dnp no)
+					)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:D_TVS")
 		(at 91.44 314.96 0)
 		(unit 1)
@@ -22803,6 +24233,82 @@
 						(name "Kombi")
 						(dnp no)
 					)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 472.44 219.71 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "88d203a1-95c4-5397-90f8-709269c7a826")
+		(property "Reference" "#PWR103"
+			(at 472.44 219.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 472.44 224.79 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 472.44 219.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 472.44 219.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 472.44 219.71 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d1d8175c-479e-57b6-a6f0-17f98e33da6d")
+		)
+		(instances
+			(project "wetterstation"
+				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
+					(reference "#PWR103")
+					(unit 1)
 				)
 			)
 		)
@@ -23092,7 +24598,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "8a54c71a-df33-504b-97d3-261177b22bcc")
-		(property "Reference" "#PWR60"
+		(property "Reference" "#PWR62"
 			(at 143.51 381 0)
 			(hide yes)
 			(show_name no)
@@ -23153,7 +24659,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR60")
+					(reference "#PWR62")
 					(unit 1)
 				)
 			)
@@ -23246,7 +24752,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "8bfa8dcf-9979-59e5-a431-95651b79e5ad")
-		(property "Reference" "#PWR103"
+		(property "Reference" "#PWR111"
 			(at 515.62 190.5 0)
 			(hide yes)
 			(show_name no)
@@ -23305,7 +24811,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR103")
+					(reference "#PWR111")
 					(unit 1)
 				)
 			)
@@ -23680,7 +25186,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "8f64f456-c6c9-5885-b15b-3e962a27a32d")
-		(property "Reference" "#PWR89"
+		(property "Reference" "#PWR92"
 			(at 388.62 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -23741,7 +25247,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR89")
+					(reference "#PWR92")
 					(unit 1)
 				)
 			)
@@ -24299,7 +25805,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "96add43d-76eb-5ce6-be8f-933f5d76baef")
-		(property "Reference" "#PWR52"
+		(property "Reference" "#PWR54"
 			(at 104.14 204.47 0)
 			(hide yes)
 			(show_name no)
@@ -24358,7 +25864,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR52")
+					(reference "#PWR54")
 					(unit 1)
 				)
 			)
@@ -24375,7 +25881,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "98ad51a4-404b-572c-8e94-516d7426a6a1")
-		(property "Reference" "#PWR69"
+		(property "Reference" "#PWR71"
 			(at 167.64 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -24434,7 +25940,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR69")
+					(reference "#PWR71")
 					(unit 1)
 				)
 			)
@@ -24446,7 +25952,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom no)
+		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp yes)
@@ -24503,6 +26009,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C155242"
+			(at 513.08 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "885e11b0-ef22-56ad-b34f-5e01e43c9852")
 		)
@@ -24540,7 +26057,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "9934d455-102e-5a4d-84d2-9aba63878350")
-		(property "Reference" "#PWR90"
+		(property "Reference" "#PWR93"
 			(at 388.62 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -24601,7 +26118,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR90")
+					(reference "#PWR93")
 					(unit 1)
 				)
 			)
@@ -24694,7 +26211,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "9aa94fa0-de55-5bbb-9dfd-7c4837878704")
-		(property "Reference" "#PWR51"
+		(property "Reference" "#PWR53"
 			(at 100.33 381 0)
 			(hide yes)
 			(show_name no)
@@ -24755,7 +26272,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR51")
+					(reference "#PWR53")
 					(unit 1)
 				)
 			)
@@ -24772,7 +26289,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "9b6ccb8a-108f-596f-8897-7a5cbb497b10")
-		(property "Reference" "#PWR59"
+		(property "Reference" "#PWR61"
 			(at 137.16 205.74 0)
 			(hide yes)
 			(show_name no)
@@ -24831,7 +26348,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR59")
+					(reference "#PWR61")
 					(unit 1)
 				)
 			)
@@ -24947,7 +26464,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "9bf2d174-d331-5b0f-ac91-3ccb560d1eab")
-		(property "Reference" "#PWR83"
+		(property "Reference" "#PWR86"
 			(at 332.74 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -25006,7 +26523,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR83")
+					(reference "#PWR86")
 					(unit 1)
 				)
 			)
@@ -25023,7 +26540,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "9d233d0e-d515-54f8-8941-f7637adc18b8")
-		(property "Reference" "#PWR66"
+		(property "Reference" "#PWR68"
 			(at 157.48 153.67 0)
 			(hide yes)
 			(show_name no)
@@ -25082,7 +26599,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR66")
+					(reference "#PWR68")
 					(unit 1)
 				)
 			)
@@ -25285,7 +26802,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "9f718019-87a3-542f-a32c-918fbb20cf95")
-		(property "Reference" "#PWR100"
+		(property "Reference" "#PWR107"
 			(at 487.68 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -25344,7 +26861,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR100")
+					(reference "#PWR107")
 					(unit 1)
 				)
 			)
@@ -25361,7 +26878,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a4446b88-92db-5762-b815-1ddddd4e2a91")
-		(property "Reference" "#PWR40"
+		(property "Reference" "#PWR42"
 			(at 27.94 48.26 0)
 			(hide yes)
 			(show_name no)
@@ -25422,7 +26939,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR40")
+					(reference "#PWR42")
 					(unit 1)
 				)
 			)
@@ -25941,7 +27458,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a95f8bf7-00c8-5a03-b4fb-14862091116f")
-		(property "Reference" "#PWR73"
+		(property "Reference" "#PWR75"
 			(at 193.04 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -26000,7 +27517,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR73")
+					(reference "#PWR75")
 					(unit 1)
 				)
 			)
@@ -26286,7 +27803,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ae9e629c-7aff-5085-9fe0-f7b9cb1821a5")
-		(property "Reference" "#PWR46"
+		(property "Reference" "#PWR48"
 			(at 50.8 317.5 0)
 			(hide yes)
 			(show_name no)
@@ -26347,7 +27864,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR46")
+					(reference "#PWR48")
 					(unit 1)
 				)
 			)
@@ -26437,6 +27954,106 @@
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
 					(reference "F11")
+					(unit 1)
+					(variant
+						(name "Bewaesserung")
+						(dnp no)
+					)
+					(variant
+						(name "Kombi")
+						(dnp no)
+					)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Transistor_FET:DMN6075S")
+		(at 513.08 228.6 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(uuid "af81150c-9777-5ee0-8897-7f22204462a7")
+		(property "Reference" "Q2"
+			(at 512.381 219.71 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "DMN6075S"
+			(at 512.381 222.25 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+			(at 513.08 228.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 513.08 228.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 513.08 228.6 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C155242"
+			(at 513.08 228.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "427b392a-f12a-5b61-a494-0e0ed4f911a2")
+		)
+		(pin "2"
+			(uuid "e38e85c3-b55d-561d-989c-6d09e092de3f")
+		)
+		(pin "3"
+			(uuid "83954374-87d5-5783-a857-5c589ba16ed0")
+		)
+		(instances
+			(project "wetterstation"
+				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
+					(reference "Q2")
 					(unit 1)
 					(variant
 						(name "Bewaesserung")
@@ -27349,7 +28966,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "bc504ec4-f5dd-509c-93ba-b20438969aa2")
-		(property "Reference" "#PWR41"
+		(property "Reference" "#PWR43"
 			(at 27.94 106.68 0)
 			(hide yes)
 			(show_name no)
@@ -27410,7 +29027,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR41")
+					(reference "#PWR43")
 					(unit 1)
 				)
 			)
@@ -27685,7 +29302,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c51b0b92-565a-5a79-b5d8-4cf7908129e7")
-		(property "Reference" "#PWR84"
+		(property "Reference" "#PWR87"
 			(at 340.36 198.12 0)
 			(hide yes)
 			(show_name no)
@@ -27744,7 +29361,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR84")
+					(reference "#PWR87")
 					(unit 1)
 				)
 			)
@@ -28035,6 +29652,103 @@
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
 					(reference "U4")
 					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Diode:B360")
+		(at 530.86 215.9 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(uuid "c8b58a6b-8490-534c-b38b-61272ef41f9c")
+		(property "Reference" "D23"
+			(at 530.86 208.28 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "B360"
+			(at 530.86 210.82 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SMA"
+			(at 530.86 215.9 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 530.86 215.9 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 530.86 215.9 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C94193"
+			(at 530.86 215.9 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "eb53833f-3daf-5843-b6f4-ba00afe1585e")
+		)
+		(pin "2"
+			(uuid "424a2f5f-d264-5f16-9ef7-5314eed75044")
+		)
+		(instances
+			(project "wetterstation"
+				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
+					(reference "D23")
+					(unit 1)
+					(variant
+						(name "Bewaesserung")
+						(dnp no)
+					)
+					(variant
+						(name "Kombi")
+						(dnp no)
+					)
 				)
 			)
 		)
@@ -28597,7 +30311,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d0babc49-a26b-5061-832d-bc6c84909686")
-		(property "Reference" "#PWR71"
+		(property "Reference" "#PWR73"
 			(at 177.8 158.75 0)
 			(hide yes)
 			(show_name no)
@@ -28656,7 +30370,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR71")
+					(reference "#PWR73")
 					(unit 1)
 				)
 			)
@@ -28956,7 +30670,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d61f0701-0c84-57dc-9046-94063cd7eba5")
-		(property "Reference" "#PWR96"
+		(property "Reference" "#PWR102"
 			(at 472.44 173.99 0)
 			(hide yes)
 			(show_name no)
@@ -29015,7 +30729,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR96")
+					(reference "#PWR102")
 					(unit 1)
 				)
 			)
@@ -29679,7 +31393,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "dd928cba-3129-589e-8906-a14871cdcdb7")
-		(property "Reference" "#PWR77"
+		(property "Reference" "#PWR79"
 			(at 229.87 381 0)
 			(hide yes)
 			(show_name no)
@@ -29740,7 +31454,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR77")
+					(reference "#PWR79")
 					(unit 1)
 				)
 			)
@@ -29924,6 +31638,103 @@
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
 					(reference "R3")
 					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 294.64 381 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(uuid "e3232b43-32f7-5e10-adfb-2f81cddebf57")
+		(property "Reference" "R38"
+			(at 294.64 376.174 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "680R"
+			(at 294.64 378.714 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 294.64 381 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 294.64 381 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 294.64 381 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23228"
+			(at 294.64 381 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "bcf26921-1074-562c-821f-29fb17f5f75b")
+		)
+		(pin "2"
+			(uuid "65e2c9ed-0622-5b26-ba0f-574cb9c6b9f1")
+		)
+		(instances
+			(project "wetterstation"
+				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
+					(reference "R38")
+					(unit 1)
+					(variant
+						(name "Bewaesserung")
+						(dnp no)
+					)
+					(variant
+						(name "Kombi")
+						(dnp no)
+					)
 				)
 			)
 		)
@@ -30148,7 +31959,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e3f4ed20-eb33-5961-9769-d51d7ead5c82")
-		(property "Reference" "#PWR58"
+		(property "Reference" "#PWR60"
 			(at 132.08 240.03 0)
 			(hide yes)
 			(show_name no)
@@ -30207,7 +32018,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR58")
+					(reference "#PWR60")
 					(unit 1)
 				)
 			)
@@ -30302,7 +32113,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e619df67-24e3-5392-9e60-720fec9e466a")
-		(property "Reference" "#PWR95"
+		(property "Reference" "#PWR100"
 			(at 457.2 170.18 0)
 			(hide yes)
 			(show_name no)
@@ -30361,7 +32172,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR95")
+					(reference "#PWR100")
 					(unit 1)
 				)
 			)
@@ -30477,7 +32288,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e85d4085-c919-53fc-a06a-dfc0f58a444d")
-		(property "Reference" "#PWR49"
+		(property "Reference" "#PWR51"
 			(at 63.5 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -30536,7 +32347,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR49")
+					(reference "#PWR51")
 					(unit 1)
 				)
 			)
@@ -30821,7 +32632,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "edae9207-63de-535a-ae25-e68c53c80d5a")
-		(property "Reference" "#PWR98"
+		(property "Reference" "#PWR105"
 			(at 477.52 316.23 0)
 			(hide yes)
 			(show_name no)
@@ -30880,7 +32691,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR98")
+					(reference "#PWR105")
 					(unit 1)
 				)
 			)
@@ -30897,7 +32708,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ef1d1187-cec7-5865-95f3-06ffcde9578e")
-		(property "Reference" "#PWR42"
+		(property "Reference" "#PWR44"
 			(at 27.94 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -30958,7 +32769,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR42")
+					(reference "#PWR44")
 					(unit 1)
 				)
 			)
@@ -31078,7 +32889,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "efaccf4a-fc4c-52f0-87d1-c497eb3ec2c0")
-		(property "Reference" "#PWR86"
+		(property "Reference" "#PWR89"
 			(at 370.84 92.71 0)
 			(hide yes)
 			(show_name no)
@@ -31137,7 +32948,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR86")
+					(reference "#PWR89")
 					(unit 1)
 				)
 			)
@@ -31154,7 +32965,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f0c0ee97-2fa9-575c-81fb-1c87ea9c1074")
-		(property "Reference" "#PWR43"
+		(property "Reference" "#PWR45"
 			(at 27.94 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -31215,7 +33026,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR43")
+					(reference "#PWR45")
 					(unit 1)
 				)
 			)
@@ -31761,7 +33572,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f6365fbc-4884-5c6c-ad65-d4c76ff8a1d3")
-		(property "Reference" "#PWR82"
+		(property "Reference" "#PWR85"
 			(at 330.2 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -31820,7 +33631,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR82")
+					(reference "#PWR85")
 					(unit 1)
 				)
 			)
@@ -31930,7 +33741,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f676a3cf-5bdc-5e79-896c-8c3659d04949")
-		(property "Reference" "#PWR79"
+		(property "Reference" "#PWR81"
 			(at 264.16 240.03 0)
 			(hide yes)
 			(show_name no)
@@ -31989,7 +33800,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR79")
+					(reference "#PWR81")
 					(unit 1)
 				)
 			)
@@ -32006,7 +33817,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f676d284-9515-5d72-a5d5-cc700350d2c0")
-		(property "Reference" "#PWR45"
+		(property "Reference" "#PWR47"
 			(at 40.64 228.6 0)
 			(hide yes)
 			(show_name no)
@@ -32065,8 +33876,107 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR45")
+					(reference "#PWR47")
 					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 497.84 238.76 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(uuid "f7236d3e-dd80-5204-9f36-c93ba8aa70a2")
+		(property "Reference" "R37"
+			(at 500.126 237.49 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100k"
+			(at 500.126 240.03 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 497.84 238.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 497.84 238.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 497.84 238.76 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25803"
+			(at 497.84 238.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d998ab21-3fd1-5a32-98a9-a2e47418e3ee")
+		)
+		(pin "2"
+			(uuid "b03aa545-430a-5ced-ae75-fb9d55473137")
+		)
+		(instances
+			(project "wetterstation"
+				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
+					(reference "R37")
+					(unit 1)
+					(variant
+						(name "Bewaesserung")
+						(dnp no)
+					)
+					(variant
+						(name "Kombi")
+						(dnp no)
+					)
 				)
 			)
 		)
@@ -32181,7 +34091,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f9861f7b-adab-58c7-bb4b-e345e37ebc65")
-		(property "Reference" "#PWR56"
+		(property "Reference" "#PWR58"
 			(at 121.92 240.03 0)
 			(hide yes)
 			(show_name no)
@@ -32240,7 +34150,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR56")
+					(reference "#PWR58")
 					(unit 1)
 				)
 			)
@@ -32655,6 +34565,105 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:C")
+		(at 472.44 213.36 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(uuid "fb76613a-32e9-5f26-831c-076bf7144bc7")
+		(property "Reference" "C24"
+			(at 475.742 212.09 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100nF"
+			(at 475.742 214.63 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 472.44 213.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 472.44 213.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 472.44 213.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 472.44 213.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9c01d97d-c71f-55c2-b2cb-c5d59b40a15a")
+		)
+		(pin "2"
+			(uuid "07c25bba-1034-56ea-8a6a-daf0d8f1c045")
+		)
+		(instances
+			(project "wetterstation"
+				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
+					(reference "C24")
+					(unit 1)
+					(variant
+						(name "Bewaesserung")
+						(dnp no)
+					)
+					(variant
+						(name "Kombi")
+						(dnp no)
+					)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:Polyfuse")
 		(at 457.2 284.48 90)
 		(unit 1)
@@ -32751,7 +34760,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ff4a4871-0550-5ed6-b83e-58d59f3a32a9")
-		(property "Reference" "#PWR47"
+		(property "Reference" "#PWR49"
 			(at 50.8 347.98 0)
 			(hide yes)
 			(show_name no)
@@ -32812,7 +34821,7 @@
 		(instances
 			(project "wetterstation"
 				(path "/b7aa9de0-1db7-5079-b6d5-b4178da36c98"
-					(reference "#PWR47")
+					(reference "#PWR49")
 					(unit 1)
 				)
 			)
