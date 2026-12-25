@@ -1,0 +1,209 @@
+// Lamellengehäuse (Strahlungsschutz) für den Sensorkopf der Wetterstation.
+//
+// Aufbau von oben nach unten, zusammengehalten von 3 Gewindestangen M4:
+//   Deckel   mit klarer Kuppel, darunter die Sensorplatine „Licht“ (VEML7700)
+//   Aufhaenger  geschlossener Teller, trägt die hängende Platine „Klima“ (SHT45)
+//   Teller   mit Mittelloch (5 Stück)
+//   Boden    geschlossen mit Ablauflöchern (hält Rückstrahlung vom Boden ab)
+//   Arm      mit V-Nut zum Mast, zwei Schlauchschellen
+//
+// Alle Teile drucken ohne Stützen in der exportierten Lage (Teller mit der
+// Oberseite auf dem Druckbett, der Rand steigt dabei mit 45° an).
+//
+//   openscad -D 'teil="deckel"' -o deckel.stl lamellengehaeuse.scad
+//   sh gehaeuse/export.sh      (alle STL-Dateien)
+//
+// Maße in mm. Zusammenbau: Oberseite des Deckels bei z = 0, nach unten negativ.
+
+teil = "zusammenbau";   // deckel, aufhaenger, teller, boden, arm, zusammenbau, schnitt
+
+/* [Lamellen] */
+teller_d      = 110;    // Außendurchmesser der Teller
+deckel_d      = 120;    // Deckel steht über
+rand          = 14;     // Breite und Höhe des 45°-Rands
+wand          = 2.0;    // Dicke der Teller
+luft          = 10;     // lichter Abstand zwischen zwei Tellern
+anzahl_teller = 5;      // Teller mit Mittelloch (dazu Deckel, Aufhänger, Boden)
+mittelloch_d  = 40;
+
+/* [Verschraubung M4] */
+stangen_r     = 30;     // Lochkreisradius
+stange_loch   = 4.5;
+huelse_d      = 10;     // angedruckte Abstandshülsen
+mutter_sw     = 7.3;    // Schlüsselweite 7 + Spiel
+mutter_h      = 3.4;
+
+/* [Kuppel (Halbkugel ohne Rand, Acryl/PC klar)] */
+kuppel_d      = 80;     // Außendurchmesser, nachmessen!
+kuppel_wand   = 3;
+kuppel_spiel  = 0.5;    // je Seite, für Silikon
+nut_tiefe     = 2.5;
+deckel_dicke  = 5;
+
+/* [Platine Sensorkopf (tools/make_sensorkopf.py)] */
+pl_b = 12; pl_l = 49.5; pl_d = 1.6;
+pl_veml   = 31.5;       // Lage des VEML7700 ab der Spitze
+pl_binder = 47;         // Kabelbinderlöcher ab der Spitze, bei ±3,5 mm
+pl_spiel  = 0.4;
+
+/* [Arm und Mast] */
+arm_l        = 105;     // Gehäusemitte bis Vorderkante Mastplatte
+arm_b        = 28;
+arm_dicke    = 9;
+mast_h       = 60;
+mast_b       = 44;
+mast_dicke   = 22;
+nut_b        = 28;      // Öffnung der V-Nut (Mast ca. Ø 25–50 mm)
+schelle_b    = 14;      // Schlauchschelle, Bandbreite 12 mm
+schelle_d    = 3;
+
+$fn = 128;
+e = 0.01;
+wv = wand * sqrt(2);                    // senkrechte Dicke des 45°-Rands
+raster = wand + luft;
+huelse_boden = rand - wand + 2;         // Arm sitzt 2 mm unter dem Rand des Bodens
+lochwinkel = [0, 120, 240];
+
+// Lage der Teile im Zusammenbau (Oberseite)
+z_aufh  = -(deckel_dicke + luft);
+z_tell  = function(i) z_aufh - raster * (i + 1);
+z_boden = z_tell(anzahl_teller);
+z_arm   = z_boden - wand - huelse_boden;
+stange  = -z_arm + arm_dicke + 1 + 5 + 2;   // Scheibe, Stoppmutter, Überstand
+
+assert(stangen_r + mutter_sw / sqrt(3) < kuppel_d / 2 - kuppel_wand - kuppel_spiel - 0.8,
+       "Muttern liegen in der Kuppelnut");
+assert(stangen_r - huelse_d / 2 > mittelloch_d / 2, "Hülsen ragen ins Mittelloch");
+assert(rand > raster, "Rand kürzer als das Raster: seitlicher Lichteinfall");
+assert(4 + pl_l < (anzahl_teller + 1) * raster - wand - 5, "Platine stößt am Boden an");
+echo(gewindestange_laenge = stange, hoehe_ohne_kuppel = -z_arm + arm_dicke);
+
+module stangen() for (a = lochwinkel) rotate(a) translate([stangen_r, 0, 0]) children();
+
+// Teller, Oberseite bei z = 0; ri = Radius Mittelloch, h = Höhe der Hülsen
+module lamelle(d, ri, dicke, h) {
+    ra = d / 2; rf = ra - rand;
+    difference() {
+        union() {
+            rotate_extrude() polygon([[ri, 0], [rf, 0], [ra, -rand], [ra - wv, -rand],
+                                      [rf + dicke - wv, -dicke], [ri, -dicke]]);
+            stangen() translate([0, 0, -dicke - h]) cylinder(d = huelse_d, h = h + e);
+        }
+        stangen() translate([0, 0, -dicke - h - 1]) cylinder(d = stange_loch, h = dicke + h + 2, $fn = 48);
+    }
+}
+
+module teller() lamelle(teller_d, mittelloch_d / 2, wand, luft);
+
+module boden() difference() {
+    lamelle(teller_d, 0, wand, huelse_boden);
+    for (a = [0 : 60 : 300]) rotate(a + 30) translate([15, 0, -wand - 1]) cylinder(d = 4, h = wand + 2, $fn = 32);
+    translate([0, 0, -wand - 1]) cylinder(d = 4, h = wand + 2, $fn = 32);
+}
+
+// Lasche: Platinenende 4 mm unter dem Teller, Rückseite liegt an der Lasche an
+lasche_ende = 4 + pl_l - 44.6;          // endet vor den Lötaugen
+module aufhaenger() difference() {
+    union() {
+        lamelle(teller_d, 0, wand, luft);
+        translate([-pl_d / 2 - 4, -8, -wand - lasche_ende]) cube([4, 16, lasche_ende + e]);
+    }
+    for (y = [-3.5, 3.5]) translate([-10, y, -wand - 4 - (pl_l - pl_binder)])
+        rotate([0, 90, 0]) cylinder(d = 2.6, h = 12, $fn = 32);
+    // Kabeldurchgang: Kabel zur Station und Kabel zur Lichtplatine
+    hull() for (y = [-4, 4]) translate([9, y, -wand - 1]) cylinder(d = 10, h = wand + 2, $fn = 48);
+}
+
+module deckel() difference() {
+    lamelle(deckel_d, 0, deckel_dicke, luft);
+    // Nut für die Kuppel
+    translate([0, 0, -nut_tiefe]) difference() {
+        cylinder(d = kuppel_d + 2 * kuppel_spiel, h = nut_tiefe + 1);
+        translate([0, 0, -1]) cylinder(d = kuppel_d - 2 * kuppel_wand - 2 * kuppel_spiel, h = nut_tiefe + 3);
+    }
+    // Muttern von oben eingelegt (trocken unter der Kuppel)
+    stangen() translate([0, 0, -mutter_h]) cylinder(d = mutter_sw / cos(30), h = mutter_h + 1, $fn = 6);
+    // Tasche für die Lichtplatine, VEML7700 genau in der Mitte
+    translate([-pl_veml - pl_spiel, -pl_b / 2 - pl_spiel, -pl_d - 0.2])
+        cube([pl_l + 2 * pl_spiel, pl_b + 2 * pl_spiel, pl_d + 1.2]);
+    // Kabel von unten an die Lötaugen
+    translate([36 - pl_veml, -5, -deckel_dicke - 1]) cube([48.3 - 36, 10, deckel_dicke + 2]);
+}
+// Dünne Haut über den Stangenlöchern: überbrückt beim Druck die Muttertasche,
+// danach mit dem 4,5-mm-Bohrer durchstoßen
+module deckel_druck() union() {
+    deckel();
+    stangen() translate([0, 0, -mutter_h - 0.3]) cylinder(d = stange_loch + 1, h = 0.3, $fn = 48);
+}
+
+// Arm: Oberseite bei z = 0, Mastplatte nach oben
+module arm() difference() {
+    union() {
+        translate([0, 0, -arm_dicke]) linear_extrude(arm_dicke) difference() {
+            union() {
+                for (a = lochwinkel) hull() {
+                    circle(d = 16);
+                    rotate(a) translate([stangen_r, 0]) circle(d = 16);
+                }
+                translate([0, -arm_b / 2]) square([arm_l + mast_dicke, arm_b]);
+                translate([arm_l, -mast_b / 2]) square([mast_dicke, mast_b]);
+            }
+            // Gehäusemitte offen lassen, damit Wasser aus dem Boden abtropft
+            circle(d = 8);
+        }
+        translate([arm_l, -mast_b / 2, -arm_dicke]) cube([mast_dicke, mast_b, mast_h]);
+        // Zwickel zwischen Arm und Mastplatte
+        for (y = [-arm_b / 2, arm_b / 2 - 6]) translate([arm_l, y + 6, -e]) rotate([90, 0, 0])
+            linear_extrude(6) polygon([[-32, 0], [e, 0], [e, 32]]);
+    }
+    translate([0, 0, -arm_dicke - 1]) stangen() cylinder(d = stange_loch, h = arm_dicke + 2, $fn = 48);
+    // V-Nut 90° für den Mast
+    translate([0, 0, -arm_dicke - 1]) linear_extrude(mast_h + 2)
+        polygon([[arm_l + mast_dicke - nut_b / 2, 0], [arm_l + mast_dicke + e, -nut_b / 2 - e],
+                 [arm_l + mast_dicke + e, nut_b / 2 + e]]);
+    // Schlitze für die Schlauchschellen, zwischen Vorderkante und V-Nut
+    for (z = [4, mast_h - arm_dicke - schelle_b - 5]) translate([arm_l + 2.5, -mast_b / 2 - 1, z])
+        cube([schelle_d, mast_b + 2, schelle_b]);
+}
+
+// Farbe und beim Schnittbild (teil = "schnitt") vordere Hälfte weg
+module f(farbe, alpha = 1) color(farbe, alpha) render() difference() {
+    children();
+    if (teil == "schnitt") translate([-200, -400, -300]) cube([400, 400, 500]);
+}
+
+module platine(licht) {                 // nur zur Ansicht, Spitze bei x = 0
+    color("green") difference() {
+        translate([0, -pl_b / 2, 0]) cube([pl_l, pl_b, pl_d]);
+        for (y = [-3, 3]) translate([9, y - 0.6, -1]) cube([18, 1.2, 4]);
+    }
+    color("black") if (licht) translate([pl_veml - 1.2, -3.4, pl_d]) cube([2.4, 6.8, 3]);
+                   else translate([1.75, -0.75, pl_d]) cube([1.5, 1.5, 0.5]);
+}
+
+module zusammenbau() {
+    translate([-pl_veml, 0, -pl_d - 0.2]) platine(true);
+    // hängend, Spitze unten, Bestückungsseite zum Kabeldurchgang (+x)
+    translate([-pl_d / 2, 0, z_aufh - wand - 4 - pl_l]) rotate([90, 0, 90]) rotate([0, 0, 90]) platine(false);
+    f("white") deckel();
+    f("lightsteelblue") translate([0, 0, z_aufh]) aufhaenger();
+    for (i = [0 : anzahl_teller - 1]) f(i % 2 ? "gainsboro" : "white") translate([0, 0, z_tell(i)]) teller();
+    f("lightsteelblue") translate([0, 0, z_boden]) boden();
+    f("silver") stangen() translate([0, 0, -stange]) cylinder(d = 4, h = stange - 0.4, $fn = 32);
+    f("dimgray") translate([0, 0, z_arm]) arm();
+    // durchsichtig, daher zuletzt
+    f("lightblue", 0.3) difference() {
+        translate([0, 0, -nut_tiefe]) sphere(d = kuppel_d);
+        translate([0, 0, -nut_tiefe]) sphere(d = kuppel_d - 2 * kuppel_wand);
+        translate([-100, -100, -200 - nut_tiefe]) cube(200);
+    }
+}
+
+module drucklage() rotate([180, 0, 0]) children();
+
+if (teil == "deckel") drucklage() deckel_druck();
+else if (teil == "aufhaenger") drucklage() aufhaenger();
+else if (teil == "teller") drucklage() teller();
+else if (teil == "boden") drucklage() boden();
+else if (teil == "arm") translate([0, 0, arm_dicke]) arm();
+else zusammenbau();

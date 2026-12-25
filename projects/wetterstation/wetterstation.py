@@ -21,8 +21,8 @@ Vier Platinen, alle aus diesem Skript:
    - Stecker: Molex Micro-Fit 3.0 (rechtwinklig), Sensoren oben, 5 V unten
 2. Windkopf (kicad/windkopf.*) im Gehäuse des Windmessers
    - Helligkeitssensor VEML7700 (3,3 V kommen über das Kabel)
-3. Sensorkopf (kicad/sensorkopf.*) im Strahlungsschutz
-   - SHT45 (Temperatur/Feuchte), abgesetzt vom Gehäuse
+3. Sensorkopf (kicad/sensorkopf.*) im Strahlungsschutz (SHT45) bzw. darauf (VEML7700)
+   - SHT45 (Temperatur/Feuchte), abgesetzt vom Gehäuse; Variante „Licht“: VEML7700
 4. Ventilerweiterung (kicad/ventilerweiterung.*, nur Bewässerung) im eigenen
    Hutschienengehäuse CNMB/2: vier weitere Ventile 24 V AC über einen
    I²C-Portexpander TCA9554 an J9 (docs/ventilerweiterung.md)
@@ -811,10 +811,17 @@ def build_windkopf():
 # ---------------------------------------------------------------------------
 def build_sensorkopf():
     """
-    SHT45-AD1F auf einer kleinen Platine im Strahlungsschutz (Lamellenhütte),
-    mindestens 10–20 cm unter/neben dem Stationsgehäuse. Unter dem Sensor kein
-    Kupfer außer den Pads, Platine schmal und ohne Kupferflächen, damit kaum
-    Wärme vom Kabel zum Sensor kommt. Pull-ups sitzen auf der Hauptplatine.
+    Eine Platine, zwei Bestückungen (nie beide Sensoren zugleich nötig):
+    - Klima (Standard): SHT45-AD1F im Strahlungsschutz (Lamellengehäuse),
+      mindestens 10–20 cm unter/neben dem Stationsgehäuse. Unter dem Sensor kein
+      Kupfer außer den Pads, Platine schmal und ohne Kupferflächen, damit kaum
+      Wärme vom Kabel zum Sensor kommt.
+    - Licht: VEML7700 mit 100 nF + 10 µF (Datenblatt S. 6), Platine liegt unter
+      einer klaren Kuppel auf dem Deckel des Lamellengehäuses.
+    J1 und J2 sind 1:1 parallel: Das Kabel von J6 der Hauptplatine kommt an J1 der
+    ersten Platine an, von J2 geht es zu J1 der zweiten. Beide Sensoren hängen an
+    I²C-Bus A (SHT45 0x44, VEML7700 0x10; der VEML7700 im Windrad ist an Bus B).
+    Pull-ups sitzen auf der Hauptplatine.
     """
     gnd = Net("GND")
     v3v3 = Net("+3V3")
@@ -823,6 +830,8 @@ def build_sensorkopf():
     sda, scl = Net("SDA"), Net("SCL")
     j = solder_pads("j_kabel", 4, "zur Station")
     j[1, 2, 3, 4] += v3v3, sda, gnd, scl          # 1:1 wie J6 der Hauptplatine
+    j2 = solder_pads("j_weiter", 4, "weiter")
+    j2[1, 2, 3, 4] += v3v3, sda, gnd, scl
     sht = Part("Sensor_Humidity", "SHT4x", tag="sht", value="SHT45-AD1F")
     sht["VDD"] += v3v3
     sht["VSS"] += gnd
@@ -830,6 +839,14 @@ def build_sensorkopf():
     sht["SCL"] += scl
     c = cap("c_sht", "100nF")
     c[1, 2] += v3v3, gnd
+    u = VEML7700(tag="veml", value="VEML7700-TT")
+    u["VDD"] += v3v3
+    u["GND"] += gnd
+    u["SDA"] += sda
+    u["SCL"] += scl
+    for tag, val, fp in (("c_veml", "100nF", FP_C0603), ("c_veml2", "10uF", FP_C0805)):
+        c = cap(tag, val, fp)
+        c[1, 2] += v3v3, gnd
     assign_lcsc()
 
 
@@ -1280,17 +1297,33 @@ WINDKOPF_NOTES = [
 ]
 
 SENSORKOPF_LAYOUT = {
-    "j_kabel": g(30, 40, 0, True, "A"),
-    "sht":     g(50, 40, 0, "A"),
-    "c_sht":   g(40, 40, 0),
+    "j_kabel":  g(20, 40, 0, True, "A"),
+    "j_weiter": g(20, 52, 0, True, "A"),
+    "c_sht":    g(34, 40, 0),
+    "sht":      g(46, 40, 0, "A"),
+    "veml":     g(66, 40, 0, "A"),
+    "c_veml":   g(78, 40, 0),
+    "c_veml2":  g(84, 40, 0),
 }
 SENSORKOPF_NOTES = [
-    (g(20, 26)[0], g(20, 26)[1], "Sensorkopf – SHT45 im Strahlungsschutz", 2),
-    (g(20, 52)[0], g(20, 52)[1],
-     "Abgesetzt vom Stationsgehäuse (mind. 10-20 cm), in einer belüfteten Lamellenhütte.\n"
-     "Unter dem Sensor kein Kupfer außer den Pads, Platine ohne Kupferflächen.\n"
-     "Pull-ups (4,7 kΩ) auf der Hauptplatine. Kabel bis ca. 2 m.", 1.27),
+    (g(14, 26)[0], g(14, 26)[1], "Sensorkopf – SHT45 (Klima) oder VEML7700 (Licht)", 2),
+    (g(30, 32)[0], g(30, 32)[1], "Bestückung Klima (Standard)", 1.27),
+    (g(60, 32)[0], g(60, 32)[1], "Bestückung Licht", 1.27),
+    (g(14, 62)[0], g(14, 62)[1],
+     "Klima: im Lamellengehäuse, abgesetzt vom Stationsgehäuse (mind. 10-20 cm).\n"
+     "Licht: flach unter der klaren Kuppel auf dem Deckel.\n"
+     "Unter dem SHT45 kein Kupfer außer den Pads, Platine ohne Kupferflächen.\n"
+     "J1 und J2 parallel: J1 von der Hauptplatine (J6), J2 weiter zur zweiten Platine.\n"
+     "Pull-ups (4,7 kΩ) auf der Hauptplatine. Kabel insgesamt bis ca. 2 m.", 1.27),
 ]
+# Bestückungsvarianten: Standard = Klima (SHT45), „Licht“ = VEML7700
+SENSORKOPF_LICHT = ["veml", "c_veml", "c_veml2"]
+SENSORKOPF_VARIANTS = {
+    "Licht": {
+        **{t: {"dnp": False} for t in SENSORKOPF_LICHT},
+        **{t: {"dnp": True} for t in ("sht", "c_sht")},
+    },
+}
 
 ERWEITERUNG_LAYOUT = {
     # Bus und Versorgung (links)
@@ -1341,6 +1374,12 @@ BOARDS = [
      "Gartenbewässerung – Ventilerweiterung (4 × 24 V AC)", "A3"),
 ]
 
+# Platinen mit Bestückungsvarianten (KiCad 10)
+BOARD_VARIANTS = {
+    "wetterstation": {"dnp": VARIANT_DNP, "variants": VARIANTS},
+    "sensorkopf": {"dnp": SENSORKOPF_LICHT, "variants": SENSORKOPF_VARIANTS},
+}
+
 
 if __name__ == "__main__":
     import builtins
@@ -1359,8 +1398,7 @@ if __name__ == "__main__":
         sch = KICAD_DIR / f"{project}.kicad_sch"
         write_schematic(builtins.default_circuit, layout, notes, sch, project,
                         title=title, paper=paper, source="wetterstation.py",
-                        **({"dnp": VARIANT_DNP, "variants": VARIANTS}
-                           if project == "wetterstation" else {}))
+                        **BOARD_VARIANTS.get(project, {}))
         print(f"Schaltplan: kicad/{project}.kicad_sch")
         result = verify_with_kicad(builtins.default_circuit, sch)
         if result is None:

@@ -25,6 +25,7 @@ substitutions:
 packages:
   basis: !include esphome/basis.yaml     # ESP32, WLAN, API, OTA, LED, I²C A, ADS1115
   luft: !include esphome/luft.yaml       # SHT45 (Sensorkopf), BMP390
+  licht: !include esphome/licht.yaml     # VEML7700 auf dem Lamellengehäuse (Sensorkopf Licht)
   boden: !include esphome/boden.yaml     # SMT50 an J7
   regen: !include esphome/regen.yaml     # Regenwippe an J5
 

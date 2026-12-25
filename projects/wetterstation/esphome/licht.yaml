@@ -1,0 +1,13 @@
+# Licht: VEML7700 auf der zweiten Sensorplatine (Bestückung „Licht“, unter der
+# Kuppel auf dem Lamellengehäuse, docs/lamellengehaeuse.md). Hängt mit dem SHT45
+# an J6 (I²C A, 0x10). Der VEML7700 im Windrad ist an I²C B. Braucht basis.yaml.
+# Ist die Platine nicht angeschlossen, meldet nur dieser Sensor einen Fehler.
+
+sensor:
+  - platform: veml7700
+    i2c_id: bus_a
+    ambient_light:
+      name: "Helligkeit Strahlungsschutz"
+    # Klare Kuppel, ca. 92 % Transmission (Annahme): 1 / 0,92
+    glass_attenuation_factor: 1.09
+    update_interval: 60s
