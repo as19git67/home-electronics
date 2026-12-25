@@ -62,7 +62,7 @@ Platinenseitige Verdrahtung (Micro-Fit, 0,5 mm²):
 | J12 | 1 / 2 | X4.4 / X4.5 |
 | J13 | 1 / 2 / 3 | X4.1 / X4.2 / X4.3 (Pin 4 GND frei) |
 | J14 | 1–8 | X3.1–8 |
-| J11, J10 Pin 2/4/5/6 | – | frei |
+| J11, J16, J10 Pin 2/4/5/6 | – | frei |
 
 ## Annahmen und offene Punkte
 
@@ -88,7 +88,8 @@ Diese Punkte sind nicht festgelegt und stehen auch in der Zeichnung (A1–A12):
 8. **A8 Pumpe:** Relais 1 heißt in `gartenbewaesserung.yaml` „Pumpe“ mit
    Trockenlaufschutz. In diesem Aufbau schaltet der KNX-Aktor die Pumpe, der
    Trockenlaufschutz der Platine wirkt dann nicht.
-9. **A9 Reserve:** J11 (24-V-DC-Ausgang) und Relais 1, 3, 4 bleiben frei.
+9. **A9 Reserve:** J11 und J16 (24-V-DC-Ausgänge, zusammen höchstens
+   2 A) und Relais 1, 3, 4 bleiben frei.
 10. **A10 Q1** trennt nur L2. Zum Arbeiten im Verteiler L1–L3 im Haus
     abschalten. Arbeiten an 230 V nur durch eine Elektrofachkraft.
 11. **A11 Ventile:** Kabel und Lage der Ventile offen; die Platine führt je

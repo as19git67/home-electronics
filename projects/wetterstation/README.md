@@ -77,7 +77,7 @@ Nacharbeiten** in KiCad.
 
 - Annahme zur Lage: Blick auf die Bestückungsseite, 99 mm waagerecht.
   Oben die Sensorstecker, unten links die Einspeisung (5 V bzw. 24 V) und
-  daneben die Stecker der Gartenbewässerung (J13, J10, J11, J15, J14), darüber
+  daneben die Stecker der Gartenbewässerung (J13, J10, J16, J11, J15, J14), darüber
   die Programmierleiste J2, unten rechts J3, rechts das
   ESP32-Modul **ESP32-WROOM-32UE** mit U.FL-Buchse für eine externe
   WLAN-Antenne (2,4 GHz, z. B. Stabantenne außen am Verteiler über ein
@@ -151,7 +151,7 @@ und Pin 3 (GND), rechts Pin 2 und Pin 4. Die beiden 5-V-Stecker für Sensoren
 | J9 GNSS-Basis (UART2) | 43045-0602 (2×3) | +5 V (PTC 200 mA) | TX (ESP → F9P RXD1) | frei | GND | RX (F9P TXD1 → ESP) | frei |
 | J9 bei der Bewässerung: Ventilerweiterung (I²C) | 43045-0602 (2×3) | +5 V (PTC 200 mA) | SDA (GPIO17) | frei | GND | SCL (GPIO16) | frei |
 
-J10–J15 gehören zur Gartenbewässerung (bei der Wetterstation unbestückt),
+J10–J16 gehören zur Gartenbewässerung (bei der Wetterstation unbestückt),
 Belegung im [README der Bewässerung](../gartenbewaesserung/README.md).
 
 **Außen am Verteiler** kommen die Sensoren über wasserdichte
@@ -179,7 +179,7 @@ Einkaufsliste mit allen Teilenummern: [`docs/steckverbinder-molex.md`](../../doc
 | Regenwippe (Reed) | 35 |
 | Status-LED | 4 |
 | UART2 GNSS-Basis TX / RX (Bewässerung: I²C zur Ventilerweiterung SDA / SCL) | 17 / 16 |
-| nur Bewässerung: Relais 1–4 / Ausgang / 1-Wire / Ventile AC 1–4 | 13, 18, 19, 23 / 25 / 27 / 2, 12, 32, 33 |
+| nur Bewässerung: Relais 1–4 / Ausgang 1–2 / 1-Wire / Ventile AC 1–4 | 13, 18, 19, 23 / 25, 26 / 27 / 2, 12, 32, 33 |
 | Flashen: TXD0 / RXD0 / IO0 / EN | 1 / 3 / 0 / – |
 
 Strapping-Pins IO5 und IO15 bleiben frei. IO2 und IO12 sind nur in der Variante

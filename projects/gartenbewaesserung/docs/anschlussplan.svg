@@ -151,17 +151,28 @@
 <text x="90" y="148.2" font-size="1.7" text-anchor="middle" font-weight="normal" fill="black" font-family="DejaVu Sans, Arial, sans-serif"></text>
 <text x="90" y="153.4" font-size="1.7" text-anchor="middle" font-weight="bold" fill="black" font-family="DejaVu Sans, Arial, sans-serif">3</text>
 <text x="90.6" y="155" font-size="1.5" text-anchor="start" font-weight="normal" fill="black" transform="rotate(90 90.6 155)" font-family="DejaVu Sans, Arial, sans-serif">Rückl.</text>
-<rect x="99" y="150" width="12" height="13" rx="0.4" fill="white" stroke="black" stroke-width="0.25"/>
-<text x="105" y="166.5" font-size="2.2" text-anchor="middle" font-weight="bold" fill="black" font-family="DejaVu Sans, Arial, sans-serif">J11</text>
-<text x="105" y="169.5" font-size="1.7" text-anchor="middle" font-weight="normal" fill="#555555" font-family="DejaVu Sans, Arial, sans-serif">frei (A9)</text>
+<rect x="94" y="150" width="11" height="13" rx="0.4" fill="white" stroke="black" stroke-width="0.25"/>
+<text x="99.5" y="166.5" font-size="2.2" text-anchor="middle" font-weight="bold" fill="black" font-family="DejaVu Sans, Arial, sans-serif">J11</text>
+<text x="99.5" y="169.5" font-size="1.7" text-anchor="middle" font-weight="normal" fill="#555555" font-family="DejaVu Sans, Arial, sans-serif">frei (A9)</text>
+<circle cx="97" cy="150" r="0.9" fill="white" stroke="black" stroke-width="0.2"/>
+<text x="97" y="148.2" font-size="1.7" text-anchor="middle" font-weight="normal" fill="black" font-family="DejaVu Sans, Arial, sans-serif"></text>
+<text x="97" y="153.4" font-size="1.7" text-anchor="middle" font-weight="bold" fill="black" font-family="DejaVu Sans, Arial, sans-serif">1</text>
+<text x="97.6" y="155" font-size="1.5" text-anchor="start" font-weight="normal" fill="black" transform="rotate(90 97.6 155)" font-family="DejaVu Sans, Arial, sans-serif">+24 V</text>
 <circle cx="102" cy="150" r="0.9" fill="white" stroke="black" stroke-width="0.2"/>
 <text x="102" y="148.2" font-size="1.7" text-anchor="middle" font-weight="normal" fill="black" font-family="DejaVu Sans, Arial, sans-serif"></text>
-<text x="102" y="153.4" font-size="1.7" text-anchor="middle" font-weight="bold" fill="black" font-family="DejaVu Sans, Arial, sans-serif">1</text>
-<text x="102.6" y="155" font-size="1.5" text-anchor="start" font-weight="normal" fill="black" transform="rotate(90 102.6 155)" font-family="DejaVu Sans, Arial, sans-serif">+24 V</text>
-<circle cx="108" cy="150" r="0.9" fill="white" stroke="black" stroke-width="0.2"/>
-<text x="108" y="148.2" font-size="1.7" text-anchor="middle" font-weight="normal" fill="black" font-family="DejaVu Sans, Arial, sans-serif"></text>
-<text x="108" y="153.4" font-size="1.7" text-anchor="middle" font-weight="bold" fill="black" font-family="DejaVu Sans, Arial, sans-serif">2</text>
-<text x="108.6" y="155" font-size="1.5" text-anchor="start" font-weight="normal" fill="black" transform="rotate(90 108.6 155)" font-family="DejaVu Sans, Arial, sans-serif">Ausg.</text>
+<text x="102" y="153.4" font-size="1.7" text-anchor="middle" font-weight="bold" fill="black" font-family="DejaVu Sans, Arial, sans-serif">2</text>
+<text x="102.6" y="155" font-size="1.5" text-anchor="start" font-weight="normal" fill="black" transform="rotate(90 102.6 155)" font-family="DejaVu Sans, Arial, sans-serif">Ausg. 1</text>
+<rect x="106" y="150" width="10" height="13" rx="0.4" fill="white" stroke="black" stroke-width="0.25"/>
+<text x="111" y="166.5" font-size="2.2" text-anchor="middle" font-weight="bold" fill="black" font-family="DejaVu Sans, Arial, sans-serif">J16</text>
+<text x="111" y="169.5" font-size="1.7" text-anchor="middle" font-weight="normal" fill="#555555" font-family="DejaVu Sans, Arial, sans-serif">frei (A9)</text>
+<circle cx="109" cy="150" r="0.9" fill="white" stroke="black" stroke-width="0.2"/>
+<text x="109" y="148.2" font-size="1.7" text-anchor="middle" font-weight="normal" fill="black" font-family="DejaVu Sans, Arial, sans-serif"></text>
+<text x="109" y="153.4" font-size="1.7" text-anchor="middle" font-weight="bold" fill="black" font-family="DejaVu Sans, Arial, sans-serif">1</text>
+<text x="109.6" y="155" font-size="1.5" text-anchor="start" font-weight="normal" fill="black" transform="rotate(90 109.6 155)" font-family="DejaVu Sans, Arial, sans-serif">+24 V</text>
+<circle cx="113" cy="150" r="0.9" fill="white" stroke="black" stroke-width="0.2"/>
+<text x="113" y="148.2" font-size="1.7" text-anchor="middle" font-weight="normal" fill="black" font-family="DejaVu Sans, Arial, sans-serif"></text>
+<text x="113" y="153.4" font-size="1.7" text-anchor="middle" font-weight="bold" fill="black" font-family="DejaVu Sans, Arial, sans-serif">2</text>
+<text x="113.6" y="155" font-size="1.5" text-anchor="start" font-weight="normal" fill="black" transform="rotate(90 113.6 155)" font-family="DejaVu Sans, Arial, sans-serif">Ausg. 2</text>
 <rect x="117" y="150" width="12" height="13" rx="0.4" fill="white" stroke="black" stroke-width="0.25"/>
 <text x="123" y="166.5" font-size="2.2" text-anchor="middle" font-weight="bold" fill="black" font-family="DejaVu Sans, Arial, sans-serif">J12</text>
 <text x="123" y="169.5" font-size="1.7" text-anchor="middle" font-weight="normal" fill="#555555" font-family="DejaVu Sans, Arial, sans-serif">4–20 mA</text>
@@ -446,7 +457,7 @@
 <text x="12" y="238.5" font-size="1.95" text-anchor="start" font-weight="normal" fill="black" font-family="DejaVu Sans, Arial, sans-serif">A6  0 V des Netzteils und die 24-V-AC-Seite sind nicht mit PE verbunden (SELV).</text>
 <text x="12" y="241.25" font-size="1.95" text-anchor="start" font-weight="normal" fill="black" font-family="DejaVu Sans, Arial, sans-serif">A7  Beide 1-Wire-Kabel parallel auf X4.1–3 (Klemmen mit 2 Klemmstellen außen), J13 Pin 4 frei. Lage von X0 in Reihe 1 angenommen.</text>
 <text x="12" y="244" font-size="1.95" text-anchor="start" font-weight="normal" fill="black" font-family="DejaVu Sans, Arial, sans-serif">A8  Relais 1 heißt in ESPHome „Pumpe“ (Trockenlaufschutz). Hier schaltet der KNX-Aktor die Pumpe: Schutz wirkt so nicht.</text>
-<text x="12" y="246.75" font-size="1.95" text-anchor="start" font-weight="normal" fill="black" font-family="DejaVu Sans, Arial, sans-serif">A9  J11 (24-V-DC-Ausgang) und Relais 1, 3, 4 an J10 bleiben frei; +24 V für weitere Koppelrelais an J10 Pin 1/4.</text>
+<text x="12" y="246.75" font-size="1.95" text-anchor="start" font-weight="normal" fill="black" font-family="DejaVu Sans, Arial, sans-serif">A9  J11 und J16 (24-V-DC-Ausgänge, zusammen höchstens 2 A) und Relais 1, 3, 4 an J10 bleiben frei; +24 V für weitere Koppelrelais an J10 Pin 1/4.</text>
 <text x="12" y="249.5" font-size="1.95" text-anchor="start" font-weight="normal" fill="black" font-family="DejaVu Sans, Arial, sans-serif">A10 Q1 trennt nur L2 (einpolig). Zum Arbeiten im Verteiler L1–L3 im Haus abschalten; nur durch eine Elektrofachkraft.</text>
 <text x="12" y="252.25" font-size="1.95" text-anchor="start" font-weight="normal" fill="black" font-family="DejaVu Sans, Arial, sans-serif">A11 Ventilkabel und Lage der Ventile offen. Die Platine führt je Ventil einen eigenen Rückleiter.</text>
 <text x="12" y="255" font-size="1.95" text-anchor="start" font-weight="normal" fill="black" font-family="DejaVu Sans, Arial, sans-serif">A12 Kabelschirm des 4–20-mA-Sensors (falls vorhanden): Anschluss offen, z. B. einseitig im Verteiler.</text>

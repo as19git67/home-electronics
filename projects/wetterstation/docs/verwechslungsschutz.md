@@ -38,10 +38,15 @@ Verwechslung harmlos ist:
 - 1×2: J1 (Netzteil) – einzige
 - 1×3: J15 (Trafo) – einzige
 - 1×4: J7 (SMT50) – einzige
-- 2×1: Wind, Regen, DC-Ausgang, 4–20 mA – passive Kontakte bzw. Verbraucher, PTC begrenzt
+- 2×1: Wind, Regen, DC-Ausgang 1 und 2 (J11, J16), 4–20 mA – passive Kontakte bzw. Verbraucher, PTC begrenzt
 - 2×2: Sensorkopf, Windkopf, 1-Wire – alle 3,3 V, Pin 1 Versorgung, Pin 3 GND
 - 2×3: J9 (Wetterstation) bzw. J10 (Bewässerung) – je Variante nur einer
 - 2×4: J14 – einzige
+
+Der zweite 24-V-Ausgang (25.12.2026) hat deshalb eine eigene 2×1-Buchse J16
+statt einer gemeinsamen 2×2 mit J11: In eine 2×2 mit +24 V passten die Kabel
+von Sensorkopf, Windkopf und 1-Wire (3,3 V). J11 und J16 vertauscht schaltet
+nur das falsche Ventil.
 
 ## Offen (am echten Teil prüfen)
 
