@@ -111,7 +111,9 @@ Bewässerung.
 ## Ventilerweiterung
 
 Gleiche Tabelle `LCSC` wie die Hauptplatine; neu dazu: TCA9554PWR C477924
-(Extended), 1k C21190, LEDs „grün AC5–AC8“ C2297. Die Platine wird getrennt bestellt
+(Extended), LEDs „grün AC5–AC8“, „grün Auf“, „grün Zu“ C2297.
+Für den Motorkugelhahn: 1k8 C4177 (Basic), SMBJ28CA C19077583, SS34 C8678,
+1 A flink C151135, H5VHD3BC C20615804. Die Platine wird getrennt bestellt
 (eigene Gerber und JLCPCB-Listen im CI-Artefakt unter `ventilerweiterung/`).
 
 ## Platine aktualisieren ohne neues Routing

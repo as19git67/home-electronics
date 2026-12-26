@@ -34,7 +34,7 @@ Drei Platinen:
 | Hauptplatine `kicad/wetterstation.*` | Hutschienengehäuse im Verteiler (ELS RK) | ESP32, Versorgung, Reed-Eingänge, ADC für SMT50, Luftdruck, I²C-Bus zum Windkopf, UART zur GNSS-Basis |
 | Windkopf `kicad/windkopf.*` | im Gehäuse des Windmessers | VEML7700 (3,3 V und Pull-ups von der Hauptplatine) |
 | Sensorkopf `kicad/sensorkopf.*` | im bzw. auf dem Lamellengehäuse | SHT45 (Klima) oder VEML7700 (Licht), Lötaugen für ankommendes und weiterführendes Kabel |
-| Ventilerweiterung `kicad/ventilerweiterung.*` | nur Bewässerung: Hutschienengehäuse CNMB/2 neben der Hauptplatine | Ventil AC 5–8 über I²C-Portexpander an J9, siehe [`docs/ventilerweiterung.md`](docs/ventilerweiterung.md) |
+| Ventilerweiterung `kicad/ventilerweiterung.*` | nur Bewässerung: Hutschienengehäuse CNMB/3 neben der Hauptplatine | Ventil AC 5–8 und ein Motorkugelhahn 24 V DC über I²C-Portexpander an J9, siehe [`docs/ventilerweiterung.md`](docs/ventilerweiterung.md) |
 
 ```
 Hutschienen-Netzteil 5 V ── J1 Hauptplatine J8 ──Kabel ≤ 3 m── Windkopf (VEML7700)

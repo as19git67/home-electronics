@@ -42,6 +42,8 @@ packages:
   # Ventilerweiterung an J9 (Ventil AC 5–8). Ohne Erweiterungsplatine auskommentieren;
   # fehlt sie trotz Paket, bleiben die Ventile 5–8 aus (Erkennung beim Start).
   erweiterung: !include erweiterung.yaml
+  # Motorkugelhahn an J4 der Ventilerweiterung (braucht das Paket erweiterung)
+  kugelhahn: !include kugelhahn.yaml
 
 # Offenes Ventil auf der Erweiterung (setzt erweiterung.yaml, ohne Paket immer false)
 globals:

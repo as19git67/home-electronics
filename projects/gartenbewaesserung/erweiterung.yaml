@@ -1,5 +1,5 @@
 # Ventilerweiterung: vier weitere Ventile 24 V AC (Ventil AC 5–8) auf der
-# eigenen Platine im CNMB/2 (../wetterstation/kicad/ventilerweiterung.*,
+# eigenen Platine im CNMB/3 (../wetterstation/kicad/ventilerweiterung.*,
 # Beschreibung ../wetterstation/docs/ventilerweiterung.md).
 #
 # Paket für gartenbewaesserung.yaml. Ohne Erweiterungsplatine die Zeile
@@ -10,7 +10,7 @@
 #
 # Verbindung: J9 der Hauptplatine (Variante Bewaesserung) 1:1 an J1 der
 # Erweiterung, I²C auf GPIO17 (SDA) und GPIO16 (SCL), Portexpander TCA9554
-# an 0x20 (registergleich mit PCA9554). Ausgang low = Ventil an (inverted).
+# an 0x20 (Lötbrücken JP1/JP2 in Auslieferung, registergleich mit PCA9554). Ausgang low = Ventil an (inverted).
 #
 # Braucht aus gartenbewaesserung.yaml: relay_2 (Trafo), script trafo_off und
 # den globalen Wert erw_any_on.

@@ -1,0 +1,92 @@
+# Motorkugelhahn 24 V DC an J4 der Ventilerweiterung (FSA BM-1-24LM5FS-2W),
+# Beschreibung ../wetterstation/docs/ventilerweiterung.md.
+#
+# Paket für gartenbewaesserung.yaml, braucht das Paket erweiterung.yaml
+# (Portexpander „erweiterung“). Ohne Kugelhahn die Zeile „kugelhahn:“ unter
+# packages auskommentieren.
+#
+# Steuersignal an = auf, aus = zu; der Antrieb fährt selbst in die Endlage und
+# schaltet dort ab. Beim Start des ESP ist das Signal aus, der Hahn schließt also.
+# Zustand in Home Assistant kommt von den Endlagen, nicht vom Schaltbefehl.
+# Schließt spätestens nach valve_max_minutes.
+
+substitutions:
+  # Laufzeit laut Datenblatt 7 s; danach gilt eine fehlende Endlage als Störung
+  kugelhahn_laufzeit: "15s"
+
+switch:
+  - platform: gpio
+    id: kugelhahn_signal
+    internal: true
+    pin:
+      pca9554: erweiterung
+      number: 4
+      inverted: true
+    restore_mode: ALWAYS_OFF
+
+binary_sensor:
+  - platform: gpio
+    id: kugelhahn_zu
+    name: "Kugelhahn Endlage zu"
+    entity_category: diagnostic
+    pin:
+      pca9554: erweiterung
+      number: 5
+      mode:
+        input: true
+    filters:
+      - delayed_on_off: 100ms
+  - platform: gpio
+    id: kugelhahn_auf
+    name: "Kugelhahn Endlage auf"
+    entity_category: diagnostic
+    pin:
+      pca9554: erweiterung
+      number: 6
+      mode:
+        input: true
+    filters:
+      - delayed_on_off: 100ms
+  # Endlage passt länger als die Laufzeit nicht zum Steuersignal: Hahn klemmt,
+  # Kabel ab, 24 V fehlen oder Erweiterung nicht erkannt
+  - platform: template
+    name: "Kugelhahn Störung"
+    device_class: problem
+    lambda: |-
+      if (id(erweiterung).is_failed()) return true;
+      const bool soll = id(kugelhahn_signal).state;
+      return id(kugelhahn_auf).state != soll || id(kugelhahn_zu).state == soll;
+    filters:
+      - delayed_on: ${kugelhahn_laufzeit}
+
+valve:
+  - platform: template
+    id: kugelhahn
+    name: "Kugelhahn"
+    device_class: water
+    # Zwischen den Endlagen bleibt der letzte Zustand stehen
+    lambda: |-
+      if (id(kugelhahn_auf).state && !id(kugelhahn_zu).state) return VALVE_OPEN;
+      if (id(kugelhahn_zu).state && !id(kugelhahn_auf).state) return VALVE_CLOSED;
+      return {};
+    open_action:
+      - if:
+          condition:
+            lambda: 'return id(erweiterung).is_failed();'
+          then:
+            - logger.log:
+                level: WARN
+                format: "Ventilerweiterung nicht erkannt: Kugelhahn bleibt zu"
+          else:
+            - switch.turn_on: kugelhahn_signal
+            - script.execute: kugelhahn_timeout
+    close_action:
+      - script.stop: kugelhahn_timeout
+      - switch.turn_off: kugelhahn_signal
+
+script:
+  - id: kugelhahn_timeout
+    mode: restart
+    then:
+      - delay: ${valve_max_minutes}min
+      - valve.close: kugelhahn

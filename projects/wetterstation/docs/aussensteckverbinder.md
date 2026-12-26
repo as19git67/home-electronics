@@ -195,8 +195,7 @@ Alles 1:1, wie bisher zwischen J6 und Sensorkopf.
 Die Nav-Platine (ZED-F9P, [`../../minimo/docs/navplatine.md`](../../minimo/docs/navplatine.md))
 sitzt mit im Verteiler neben der Hauptplatine. Seit 21.12.2026 hat sie den
 Umriss der Service-Platine des Mähers (74 × 38,5 mm, zwei M3-Bohrungen) und
-passt nicht mehr ins CNMB/2; das Gehäuse ist offen (z. B. CNMB/3 oder auf
-Abstandsbolzen).
+sitzt im CNMB/3 (Bohrungen im Domraster, siehe Nav-Platine).
 
 - **Antenne:** Die Nav-Platine hat eine U.FL-Buchse. Innen ein Kabel U.FL auf
   SMA-Einbaubuchse (IP67) in der Gehäusewand, oder ein kurzes U.FL-auf-SMA-Kabel

@@ -15,7 +15,7 @@ if [ "${STEP:-alle}" != nach ]; then
   python3 -c "import pcbnew; b=pcbnew.LoadBoard('$B.kicad_pcb'); pcbnew.ExportSpecctraDSN(b, '$K/erw.dsn')"
 fi
 if [ "${STEP:-alle}" = alle ]; then
-  java -jar "${FREEROUTING:?Pfad zu freerouting-1.9.0.jar}" -de $K/erw.dsn -do $K/erw.ses -mp ${FR_PASSES:-100} -oit ${FR_OIT:-1} -da
+  java -jar "${FREEROUTING:?Pfad zu freerouting-1.9.0.jar}" -de $K/erw.dsn -do $K/erw.ses -mp ${FR_PASSES:-40} -oit ${FR_OIT:-1} -da
 fi
 if [ "${STEP:-alle}" != vor ]; then
   python3 ../../tools/import_ses.py $B.kicad_pcb $K/erw.ses $K/erw_routed.kicad_pcb
