@@ -7,7 +7,7 @@ gleichen Platine `kicad/sensorkopf.*`, nur anders bestückt.
 ![Zusammenbau, Schnitt und Detail der Kuppelbefestigung](lamellengehaeuse.png)
 
 Unten im Bild die Kuppel im Schnitt: Der Ring (blau) deckt die Krempe ab und drückt
-sie auf die Dichtung (schwarz). Die M3-Schrauben kommen von unten durch den Deckel
+sie auf die Dichtung (schwarz). Die Schrauben kommen von unten durch den Deckel
 in den Ring. Von oben ist keine Schraube zu sehen, und die Kuppel wird nicht gebohrt
 (Acryl reißt an Bohrungen leicht).
 
@@ -43,8 +43,9 @@ Kollisionen geprüft, noch nicht gedruckt.**
 |---|---|---|
 | Halbkugel Acryl oder Polycarbonat klar, Ø 76 mm, 38 mm hoch, Krempe 12,7 mm ringsum (außen 101,6 mm), 3 mm dick | 1 | vor dem Druck nachmessen: `kuppel_d`, `kuppel_wand`, `krempe_b`, `krempe_dicke` |
 | Dichtband EPDM, selbstklebend, 10 mm breit, 2 mm dick | ca. 32 cm | unter die Krempe |
-| Schraube M3 × 10 A2 mit Scheibe | 8 | von unten, 6 in den Ring, 2 in den Sockel |
-| Einschmelzmutter M3, Außen-Ø für 4,0-mm-Loch, höchstens 5,7 mm lang | 8 | in Ring und Sockel; ohne: `einsatz_d = 2.5`, Schrauben direkt in den Kunststoff |
+| **Entweder** Blechschraube 2,9 × 9,5 A2, Linsenkopf (ISO 7049 / DIN 7981) | 8 | ohne Scheibe, von unten: 6 in den Ring, 2 in den Sockel. Nicht länger, sonst stößt sie durch den Ring |
+| **oder** Schraube M3 × 10 A2 mit Scheibe | 8 | gleiche Stellen, mit Einschmelzmuttern |
+| Einschmelzmutter M3, Außen-Ø für 4,0-mm-Loch, höchstens 5,7 mm lang | 8 | in Ring und Sockel, nur für M3 |
 | Gewindestange M4, Edelstahl A2, 120 mm | 3 | aus einer 1-m-Stange absägen |
 | Mutter M4 A2 | 3 | in die Taschen im Deckel |
 | Stoppmutter und Scheibe M4 A2 | je 3 | unter dem Arm |
@@ -81,7 +82,9 @@ VEML7700 laut ESPHome ungenau.
 ## Zusammenbau
 
 1. Muttern von oben in den Deckel legen, Stangen von unten hineindrehen, bis sie
-   oben bündig sind.
+   oben bündig sind. Stangen in den Muttern mit Schraubenkleber oder Epoxid sichern, sonst
+   drehen sie sich beim Anziehen der Stoppmuttern mit. Später sind diese Muttern unter
+   der Kuppel nicht mehr erreichbar.
 2. Beide Kabel an die Klimaplatine löten, alles außer dem Sensor lackieren.
    Rückseite an die Lasche des Aufhängers legen und Platine und Kabel mit einem
    Kabelbinder durch die beiden Lochpaare festziehen.
@@ -89,8 +92,9 @@ VEML7700 laut ESPHome ungenau.
    Station) auf dem Aufhänger mit einem Kabelbinder durch das Schlitzpaar am Rand
    festziehen (**Zugentlastung**, zwei Paare zur Wahl), dann mit einer Tropfschlaufe nach
    außen und mit einem zweiten Kabelbinder am Schlitzpaar im Arm sichern.
-4. Einschmelzmuttern von unten in Sockel und Ring setzen. Sockel mit einer Raupe
-   Silikon rund um den Kabelschacht auf den Deckel setzen und mit zwei M3-Schrauben von
+4. Schraubenart wählen (siehe unten), bei M3 die Einschmelzmuttern von unten in Sockel und
+   Ring setzen. Sockel mit einer Raupe
+   Silikon rund um den Kabelschacht auf den Deckel setzen und mit zwei Schrauben von
    unten befestigen. Das kurze Kabel von unten durch den Schacht führen, an die
    Lichtplatine löten und mit einem Kabelbinder durch ihre beiden Löcher sichern.
    Platine lackieren (U2 abdecken) und mit etwas Silikon in den Sockel setzen. Erst mit
@@ -103,6 +107,19 @@ VEML7700 laut ESPHome ungenau.
    Kuppel und Ring mit Silikon füllen, damit dort kein Wasser steht. Die sechs Rinnen
    unten am Ring und die drei Abläufe im Deckel frei lassen.
 6. Teller, Boden und Arm auffädeln, Scheiben und Stoppmuttern handfest anziehen.
+
+### Blechschrauben oder M3
+
+Ring und Sockel haben Löcher für beides, größere (Ø 4,0) für M3-Einschmelzmuttern und
+kleinere (Ø 2,4) für Blechschrauben. Der Deckel passt zu beiden:
+
+- **Ring:** sechs große und sechs kleine Löcher, um 15° versetzt. Ring so drehen, dass
+  die gewünschte Sorte über den sechs Löchern im Deckel steht.
+- **Sockel:** zwei große und zwei kleine Löcher über Kreuz. Der Deckel hat dort vier Löcher,
+  die zwei unbenutzten mit Silikon verschließen.
+
+Blechschrauben von Hand und nur mäßig anziehen, beim Wiedereinschrauben in den alten
+Gewindegang setzen. Wer die Kuppel öfter abnimmt, nimmt besser Einschmelzmuttern.
 
 Zerlegt wird von unten: Stoppmuttern lösen, Teller abziehen, dann sind auch die
 Schrauben des Rings erreichbar. Zum Tausch der Kuppel nur die Silikonfuge aufschneiden.

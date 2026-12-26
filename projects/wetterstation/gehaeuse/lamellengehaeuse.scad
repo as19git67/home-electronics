@@ -48,9 +48,11 @@ deckel_dicke  = 5;
 ring_fuge     = 3.5;    // Abstand zur Kuppel: Platz für die Rundung am Übergang
 ring_auflage  = 3;      // Dicke über der Krempe
 ring_vorspann = 0.3;    // so weit drückt der Ring die Dichtung zusätzlich
-ring_schrauben = 6;     // M3 × 10 von unten
+ring_schrauben = 6;     // von unten, M3 × 10 oder Blechschraube 2,9 × 9,5
 schraube_loch = 3.4;
-einsatz_d     = 4.0;    // Loch für M3-Einschmelzmutter (2.5 = Schraube direkt in ASA)
+einsatz_d     = 4.0;    // Loch für M3-Einschmelzmutter
+blech_d       = 2.4;    // Kernloch für Blechschraube 2,9 × 9,5 (Alternative zu M3)
+blech_winkel  = 15;     // Ring so weit drehen, dann passen die Kernlöcher
 einsatz_t     = 6;
 ring_wand     = 1.5;    // Material neben den Schraubenlöchern
 
@@ -63,7 +65,8 @@ pl_trenn  = 25;         // Trennlinie zum Kürzen der Lichtplatine, ab der Spitz
 
 /* [Sockel der Lichtplatine] */
 sockel_h  = 8;          // Unterseite der Platine über dem Deckel
-sockel_schrauben = [-3, 21];    // M3 × 10 von unten, x-Lage
+sockel_schrauben = [-3, 21];    // x-Lage, von unten
+sockel_versatz = 4.5;   // y-Lage; über Kreuz je 2 Löcher für M3 und für Blechschrauben
 ablauf_r  = 33;
 
 /* [Zugentlastung: Schlitze für Kabelbinder] */
@@ -163,10 +166,13 @@ module deckel() difference() {
     // Kabel von unten durch den Sockel an die Lötaugen
     kabelschacht(-deckel_dicke - 1, deckel_dicke + 2);
     // Sockel, von unten verschraubt
-    for (x = sockel_schrauben) translate([x, 0, -deckel_dicke - 1]) cylinder(d = schraube_loch, h = deckel_dicke + 2, $fn = 32);
+    for (v = [1, -1]) sockelschrauben(v) translate([0, 0, -deckel_dicke - 1]) cylinder(d = schraube_loch, h = deckel_dicke + 2, $fn = 32);
     // Abläufe (und Belüftung) für Wasser unter der Kuppel, tropft auf den Aufhänger
     for (a = [60, 180, 300]) rotate(a) translate([ablauf_r, 0, -deckel_dicke - 1]) cylinder(d = 3, h = deckel_dicke + 2, $fn = 32);
 }
+// v = 1: Einschmelzmuttern M3, v = -1: Blechschrauben
+module sockelschrauben(v) for (i = [0, 1])
+    translate([sockel_schrauben[i], (i == 0 ? v : -v) * sockel_versatz, 0]) children();
 module kabelschacht(z, h) translate([36 - pl_veml, -5, z]) cube([48.3 - 36, 10, h]);
 
 // Sockel für die Lichtplatine, steht auf dem Deckel (Unterseite z = 0). Der Schacht
@@ -180,7 +186,8 @@ module sockel() difference() {
     translate([sockel_x0 - 1, -pl_b / 2 - pl_spiel, sockel_h])
         cube([pl_l - pl_veml + pl_spiel - sockel_x0 + 1, pl_b + 2 * pl_spiel, pl_d + 1]);
     kabelschacht(-1, sockel_h + 2);
-    for (x = sockel_schrauben) translate([x, 0, -1]) cylinder(d = einsatz_d, h = einsatz_t + 1, $fn = 32);
+    sockelschrauben(1) translate([0, 0, -1]) cylinder(d = einsatz_d, h = einsatz_t + 1, $fn = 32);
+    sockelschrauben(-1) translate([0, 0, -1]) cylinder(d = blech_d, h = einsatz_t + 1, $fn = 32);
 }
 // Dünne Haut über den Stangenlöchern: überbrückt beim Druck die Muttertasche,
 // danach mit dem 4,5-mm-Bohrer durchstoßen
@@ -199,6 +206,7 @@ module ring() difference() {
     rotate_extrude() polygon([[tasche_r, 0], [ring_r, 0], [ring_r, ring_h - 2], [ring_r - 2, ring_h],
                               [innen + 1.5, ring_h], [innen, ring_h - 1.5], [innen, th], [tasche_r, th]]);
     ringschrauben() translate([0, 0, -1]) cylinder(d = einsatz_d, h = einsatz_t + 1, $fn = 32);
+    rotate(blech_winkel) ringschrauben() translate([0, 0, -1]) cylinder(d = blech_d, h = einsatz_t + 1, $fn = 32);
     // Ablaufrinnen: Wasser, das doch unter den Ring kommt, läuft nach außen
     for (i = [0 : ring_schrauben - 1]) rotate(i * 360 / ring_schrauben)
         translate([tasche_r - 1, -1.5, -1]) cube([ring_r - tasche_r + 2, 3, 2]);
