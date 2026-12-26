@@ -35,15 +35,16 @@ mutter_sw     = 7.3;    // Schlüsselweite 7 + Spiel
 mutter_h      = 3.4;
 
 /* [Kuppel mit Krempe (Acryl/PC klar), alle Maße nachmessen!] */
-kuppel_d      = 80;     // Außendurchmesser der Halbkugel ohne Krempe
+kuppel_d      = 76.2;   // Außendurchmesser der Halbkugel ohne Krempe
 kuppel_wand   = 3;
-krempe_b      = 10;     // Breite der Krempe ringsum
+krempe_b      = 12.7;   // Breite der Krempe ringsum (gesamt 101,6 mm)
 krempe_dicke  = 3;
 krempe_spiel  = 1.0;    // je Seite
 dichtung      = 1.0;    // Dichtung unter der Krempe, zusammengedrückt (Band 2 mm)
 deckel_dicke  = 5;
 
 /* [Abdeckring] */
+ring_fuge     = 3.5;    // Abstand zur Kuppel: Platz für die Rundung am Übergang
 ring_auflage  = 3;      // Dicke über der Krempe
 ring_vorspann = 0.3;    // so weit drückt der Ring die Dichtung zusätzlich
 ring_schrauben = 6;     // M3 × 10 von unten
@@ -89,8 +90,8 @@ z_boden = z_tell(anzahl_teller);
 z_arm   = z_boden - wand - huelse_boden;
 stange  = -z_arm + arm_dicke + 1 + 5 + 2;   // Scheibe, Stoppmutter, Überstand
 
-assert(stangen_r + mutter_sw / sqrt(3) < kuppel_d / 2 - kuppel_wand - 1,
-       "Muttern liegen unter der Dichtung");
+assert(stangen_r + mutter_sw / sqrt(3) < kuppel_d / 2 - kuppel_wand - 0.5,
+       "Muttern liegen unter dem Kuppelrand");
 assert(norm([pl_veml + pl_spiel, pl_b / 2 + pl_spiel]) < kuppel_d / 2 - kuppel_wand - 1,
        "Lichtplatine passt nicht in die Kuppel");
 assert(einsatz_t < ring_h - 0.6, "Einschmelzmutter durchstößt den Ring");
@@ -160,7 +161,7 @@ module ringschrauben() for (i = [0 : ring_schrauben - 1])
 
 // Abdeckring, Unterseite (liegt auf dem Deckel) bei z = 0
 module ring() difference() {
-    innen = kuppel_d / 2 + 1.5;         // Fuge zur Kuppel, mit Silikon gefüllt
+    innen = kuppel_d / 2 + ring_fuge;         // Fuge zur Kuppel, mit Silikon gefüllt
     th = ring_h - ring_auflage;
     rotate_extrude() polygon([[tasche_r, 0], [ring_r, 0], [ring_r, ring_h - 2], [ring_r - 2, ring_h],
                               [innen + 1.5, ring_h], [innen, ring_h - 1.5], [innen, th], [tasche_r, th]]);
@@ -223,7 +224,7 @@ module zusammenbau() {
     f("lightsteelblue") ring();
     f("black") translate([0, 0, e]) difference() {
         cylinder(r = krempe_r, h = dichtung - 2 * e);
-        translate([0, 0, -1]) cylinder(r = kuppel_d / 2 - kuppel_wand, h = dichtung + 2);
+        translate([0, 0, -1]) cylinder(r = krempe_r - 10, h = dichtung + 2);
     }
     f("silver") ringschrauben() translate([0, 0, -deckel_dicke - 3]) {
         cylinder(d = 5.5, h = 3, $fn = 32); cylinder(d = 3, h = 13, $fn = 32); }

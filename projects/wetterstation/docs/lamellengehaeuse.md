@@ -20,8 +20,8 @@ Kollisionen geprüft, noch nicht gedruckt.**
 
 | Datei | Stück | Zweck |
 |---|---|---|
-| `deckel.stl` | 1 | Ø 145 mm, Tasche für die Lichtplatine, Muttertaschen, 6 Löcher für den Ring |
-| `ring.stl` | 1 | Ø 116 mm, deckt die Krempe der Kuppel ab und klemmt sie |
+| `deckel.stl` | 1 | Ø 147 mm, Tasche für die Lichtplatine, Muttertaschen, 6 Löcher für den Ring |
+| `ring.stl` | 1 | Ø 118 mm, deckt die Krempe der Kuppel ab und klemmt sie |
 | `aufhaenger.stl` | 1 | geschlossener Teller, daran hängt die Klimaplatine |
 | `teller.stl` | 5 | Ø 110 mm, Mittelloch 40 mm |
 | `boden.stl` | 1 | geschlossen mit Ablauflöchern, gegen Rückstrahlung vom Boden |
@@ -40,8 +40,8 @@ Kollisionen geprüft, noch nicht gedruckt.**
 
 | Teil | Stück | Hinweis |
 |---|---|---|
-| Halbkugel Acryl oder Polycarbonat klar, Ø 80 mm, Krempe 10 mm ringsum (außen 100 mm), 3 mm dick | 1 | vor dem Druck nachmessen: `kuppel_d`, `kuppel_wand`, `krempe_b`, `krempe_dicke` |
-| Dichtband EPDM, selbstklebend, 8–10 mm breit, 2 mm dick | ca. 30 cm | unter die Krempe |
+| Halbkugel Acryl oder Polycarbonat klar, Ø 76 mm, 38 mm hoch, Krempe 12,7 mm ringsum (außen 101,6 mm), 3 mm dick | 1 | vor dem Druck nachmessen: `kuppel_d`, `kuppel_wand`, `krempe_b`, `krempe_dicke` |
+| Dichtband EPDM, selbstklebend, 10 mm breit, 2 mm dick | ca. 32 cm | unter die Krempe |
 | Schraube M3 × 10 A2 mit Scheibe | 6 | von unten in den Ring |
 | Einschmelzmutter M3, Außen-Ø für 4,0-mm-Loch, höchstens 5,7 mm lang | 6 | in den Ring; ohne: `einsatz_d = 2.5`, Schrauben direkt in den Kunststoff |
 | Gewindestange M4, Edelstahl A2, 120 mm | 3 | aus einer 1-m-Stange absägen |
@@ -85,7 +85,8 @@ VEML7700 laut ESPHome ungenau.
    verlötet), in die Tasche legen und mit etwas Silikon fixieren.
    Erst mit der Hauptplatine testen.
 5. Einschmelzmuttern von unten in den Ring setzen. Dichtband auf den Deckel kleben, wo
-   die Krempe aufliegt, Stoß dicht an dicht. Silikon der Lichtplatine ganz
+   die Krempe aufliegt, bündig mit ihrem Außenrand, Stoß dicht an dicht. Vorgebohrte Löcher in
+   der Krempe werden nicht gebraucht: mit Silikon verschließen, der Ring deckt sie ab. Silikon der Lichtplatine ganz
    aushärten lassen, Kuppel auflegen, Ring darüber und die sechs Schrauben von unten
    über Kreuz anziehen, nur bis der Ring auf dem Deckel aufliegt.
    Die Fuge zwischen Kuppel und Ring mit Silikon füllen, damit dort kein Wasser
