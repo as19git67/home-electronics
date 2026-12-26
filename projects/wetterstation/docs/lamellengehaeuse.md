@@ -26,7 +26,9 @@ Kollisionen geprüft, noch nicht gedruckt.**
 | `aufhaenger.stl` | 1 | geschlossener Teller, daran hängt die Klimaplatine |
 | `teller.stl` | 5 | Ø 110 mm, Mittelloch 40 mm |
 | `boden.stl` | 1 | geschlossen mit Ablauflöchern, gegen Rückstrahlung vom Boden |
-| `arm.stl` | 1 | hält das Gehäuse am Mast (V-Nut, Mast ca. Ø 25–50 mm) |
+| `arm_latte.stl` | 1 | hält das Gehäuse an einer Dachlatte (flache Platte 44 × 60 mm) |
+| *oder* `arm.stl` | 1 | hält das Gehäuse an einem runden Mast (V-Nut, ca. Ø 25–50 mm) |
+| `regenhalter.stl` | 1 | trägt die Regenwippe an der Dachlatte, siehe unten |
 
 - Material weißes ASA (UV-fest); PLA verformt sich in der Sonne, PETG geht zur
   Not. Kein dunkles Filament für die Teller.
@@ -46,7 +48,7 @@ treffen. Nach dem Druck langsam und ohne Hitze auf Maß bohren:
 | Kernlöcher in Ring und Sockel | 2,0 mm | ca. 2,4 mm, höchstens **6 mm** tief (über dem Loch im Ring bleiben nur 0,7 mm) |
 | Durchgangslöcher in Tellern, Aufhänger, Boden, Deckel und Arm | 2,8 mm | 3,2 mm (für M3 im Deckel 3,4 mm) |
 
-Tiefe am Bohrer mit Klebeband markieren. Das Kernloch zuerst an einem Teller mit der
+Löcher für die Dachlatte sind 4,5 mm groß und werden auf 5 mm gebohrt. Tiefe am Bohrer mit Klebeband markieren. Das Kernloch zuerst an einem Teller mit der
 echten Schraube ausprobieren: Sie soll sich fest, aber ohne Aufplatzen eindrehen. Im Arm
 liegt über der Senkung eine 0,3 mm dünne Haut, die beim Bohren wegfällt.
 
@@ -59,7 +61,9 @@ liegt über der Senkung eine 0,3 mm dünne Haut, die beim Bohren wegfällt.
 | Blechschraube 2,9 × 9,5 A2, Linsenkopf (ISO 7049 / DIN 7981) | 32 | 24 für den Stapel, 6 Ring, 2 Sockel, ohne Scheiben. Nicht länger |
 | *Alternativ für Ring und Sockel:* Schraube M3 × 10 A2 mit Scheibe | 8 | mit Einschmelzmuttern, dann nur 24 Blechschrauben |
 | Einschmelzmutter M3, Außen-Ø für 4,0-mm-Loch, höchstens 5,7 mm lang | 8 | in Ring und Sockel, nur für M3 |
-| Schlauchschelle, Band höchstens 12 mm, passend zum Mast | 2 | |
+| Holzschraube 4,5 × 30 A2 mit Scheibe | 6 | nur Dachlatte: 3 je Halter, bei 24 mm dicker Latte nicht länger |
+| Schraube M4 A2 mit 2 Scheiben und Stoppmutter | 2 | Regenwippe; Länge = Höhe der Lasche an der Schraube + 16 mm |
+| Schlauchschelle, Band höchstens 12 mm, passend zum Mast | 2 | nur runder Mast |
 | Kabelbinder 2,5 mm, UV-beständig | 4 | Klimaplatine, Lichtplatine, Aufhänger, Arm |
 | Neutralvernetzendes Silikon | | kein essigvernetzendes: greift Elektronik an und stört den Feuchtesensor |
 
@@ -139,6 +143,34 @@ Gewindegang setzen. Wer die Kuppel öfter abnimmt, nimmt besser Einschmelzmutter
 Zerlegt wird von unten, Lage für Lage. Bis zur Klimaplatine sind es 21 Schrauben (Arm, Boden,
 fünf Teller), bis zum Ring 24. Platinen deshalb vor dem Zusammenbau testen.
 
+## Montage an der Dachlatte mit Regenwippe
+
+![Gehäuse und Regenwippe an der Dachlatte, rechts der Halter](regenhalter.png)
+
+Gehäuse und Regenwippe sitzen auf gegenüberliegenden Breitseiten der Latte. Diese müssen
+mindestens 44 mm breit sein. Der Halter passt zu einer Wippe mit 60 × 120 mm Grundfläche,
+90 mm Höhe und 135 mm Lochabstand (Löcher 4,3 mm). Der Rahmen trägt nur den Rand des
+Gehäuses, darunter ist er offen: Wasser und Kabel gehen frei nach unten weg.
+
+1. Latte senkrecht ausrichten und an mindestens zwei Stellen fest verschrauben. Das obere
+   Ende schräg absägen und gegen Nässe streichen.
+2. Beide Halter **ohne** Gehäuse und Wippe anschrauben, sonst kommt man nicht an die
+   Schrauben. In der Latte mit 3 mm vorbohren. Auflage der Regenwippe 13 mm höher als die
+   des Gehäusearms, dann sind beide Oberkanten gleich hoch und die Schrauben treffen
+   sich nicht.
+3. Die Latte endet 2 cm unter dem Deckel, damit nichts in die Wippe spritzt.
+4. Gehäuse ohne Arm fertig bauen, auf den Arm setzen und von unten mit drei
+   Blechschrauben befestigen.
+5. Wippe aufsetzen, mit der Wasserwaage in beide Richtungen ausrichten: Scheiben unter die
+   Laschen oder hinter die Platte legen. Kabel am Schlitzpaar mit einem Kabelbinder sichern.
+
+Am Giebel auf zwei Dinge achten:
+
+- **Abstand zum Dach:** Ein sonniges Dach erwärmt die Luft darüber. Gehäuse möglichst 1 m
+  über den First setzen. Je länger die Latte frei steht, desto dicker muss sie sein.
+- **Schwingen:** Schwankt die Latte im Wind, kann die Wippe ohne Regen zählen. Dann die
+  Latte abstreben oder eine dickere nehmen (zum Beispiel 40 × 60 mm).
+
 ## Wenn doch Wasser eindringt
 
 Silikonfuge und Dichtband halten Wasser ab. Kommt trotzdem etwas unter die
@@ -156,7 +188,7 @@ gelegentlich abwischen.
 
 ## Annahmen
 
-Kuppelmaße, Mastdurchmesser und Lage des Arms sind Vorschläge. Deckel und
+Kuppelmaße, Mastdurchmesser, Lattenmaße und Lage des Arms sind Vorschläge. Deckel und
 Ring wachsen mit Kuppel und Krempe mit. Reihenfolge beim Anpassen: Kuppel kaufen und messen, Parameter eintragen, `export.sh`, drucken.
 Passt etwas nicht zusammen (zum Beispiel Kuppel zu klein für die Lichtplatine), bricht das Modell
 mit einer Meldung ab.
