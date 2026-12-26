@@ -82,7 +82,9 @@ VEML7700 laut ESPHome ungenau.
 ## Zusammenbau
 
 1. Muttern von oben in den Deckel legen, Stangen von unten hineindrehen, bis sie
-   oben bündig sind.
+   oben bündig sind. Stangen in den Muttern mit Schraubenkleber oder Epoxid sichern, sonst
+   drehen sie sich beim Anziehen der Stoppmuttern mit. Später sind diese Muttern unter
+   der Kuppel nicht mehr erreichbar.
 2. Beide Kabel an die Klimaplatine löten, alles außer dem Sensor lackieren.
    Rückseite an die Lasche des Aufhängers legen und Platine und Kabel mit einem
    Kabelbinder durch die beiden Lochpaare festziehen.
