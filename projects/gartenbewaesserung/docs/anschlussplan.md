@@ -1,7 +1,7 @@
 # Anschlussplan Verteilergehäuse
 
 Zeichnung: [`anschlussplan.svg`](anschlussplan.svg) bzw.
-[`anschlussplan.pdf`](anschlussplan.pdf) (A3 quer, nicht maßstäblich). Sie
+[`anschlussplan.pdf`](anschlussplan.pdf) (A2 quer, nicht maßstäblich). Sie
 zeigt, wie die externen Komponenten an Platine, Geräte und Reihenklemmen
 angeschlossen werden, nicht die genaue Lage der Stecker auf der Platine
 (der Umbau auf das Camdenboss CNMB/6 kann sie noch verschieben).
@@ -24,7 +24,8 @@ Haus (L1, L2, L3, N, PE).
 | 1 | Q1 Schalter (1 TE) | schaltet L2 für G1 und K1/T1 |
 | 1 | X0 Schuko-Steckdose (Hutschiene) | an L3 |
 | 2 | A1 Platine Variante „Bewaesserung“ im CNMB/6 | siehe Stecker unten |
-| 2 | Reihenklemmen X3, X4, X1, X2 | Feldkabel |
+| 2 | A2 Ventilerweiterung im CNMB/2, neben A1 | Kabel an J9 der Platine A1 und 24 V von G1 |
+| 2 | Reihenklemmen X3, X4, X1, X2, X5, X6 | Feldkabel |
 
 L1 schaltet ein KNX-Aktor im Haus (nicht in diesem Gehäuse) und geht über
 X1.1 → X2.1 direkt zur Pumpe im Brunnenschacht.
@@ -48,25 +49,46 @@ X1.1 → X2.1 direkt zur Pumpe im Brunnenschacht.
 | X4.3 | J13 Pin 3 (GND) | 1-Wire-Kabel 1 und 2: GND (schwarz) |
 | X4.4 | J12 Pin 1 (Schleife +, 24 V) | 4–20-mA-Sensor + |
 | X4.5 | J12 Pin 2 (Schleife −, Signal) | 4–20-mA-Sensor − |
+| X5.1 | A2 J4 Pin 3 (+24 V) | Kugelhahn M12 Pin 1 (braun) |
+| X5.2 | A2 J4 Pin 5 (Steuersignal, +24 V = auf) | Kugelhahn M12 Pin 2 (weiß) |
+| X5.3 | A2 J4 Pin 4 (GND) | Kugelhahn M12 Pin 3 (blau) |
+| X5.4 | A2 J4 Pin 1 (Rückmeldung zu, 24 V) | Kugelhahn M12 Pin 4 (schwarz) |
+| X5.5 | A2 J4 Pin 2 (Rückmeldung auf, 24 V) | Kugelhahn M12 Pin 5 (grau) |
+| X6.1–4 | A2 J2 Pin 1–4 (Ventil 5–8, geschaltet) | Ventil 5–8 |
+| X6.5–8 | A2 J2 Pin 5–8 (Rückleiter 5–8) | Rückleiter Ventil 5–8 |
 
 Aderfarben der DS18B20 sind die übliche Belegung wasserdichter Fühler
 (rot/gelb/schwarz); beim gekauften Fühler prüfen.
 
-Platinenseitige Verdrahtung (Micro-Fit, 0,5 mm²):
+Platinenseitige Verdrahtung A1 (Micro-Fit, 0,5 mm²):
 
 | Stecker | Pin | Gegenstelle |
 |---|---|---|
 | J1 | 1 / 2 | G1 + / − |
 | J10 | 1 / 3 | K1 A1 / A2 (Relais 2 schaltet nach GND) |
-| J15 | 1 / 2 | T1 sekundär 24 V AC |
+| J15 | 1 / 3 | T1 sekundär 24 V AC (Pin 2 frei) |
+| J9 | 1 / 2 / 4 / 5 | A2 J1 Pin 1 / 2 / 4 / 5 (+5 V, SDA, GND, SCL) |
 | J12 | 1 / 2 | X4.4 / X4.5 |
 | J13 | 1 / 2 / 3 | X4.1 / X4.2 / X4.3 (Pin 4 GND frei) |
 | J14 | 1–8 | X3.1–8 |
-| J11, J16, J10 Pin 2/4/5/6 | – | frei |
+| J11, J16, J10 Pin 2/4/5/6, J9 Pin 3/6 | – | frei |
+
+Ventilerweiterung A2 (Micro-Fit, 0,5 mm²):
+
+| Stecker | Pin | Gegenstelle |
+|---|---|---|
+| J1 | 1 / 2 / 4 / 5 | A1 J9 Pin 1 / 2 / 4 / 5 |
+| J1 | 3 / 6 | G1 + / − (24 V für den Kugelhahn, direkt vom Netzteil) |
+| J3 | 1 / 3 | T1 sekundär 24 V AC, parallel zu A1 J15 (Pin 2 frei) |
+| J4 | 1–5 | X5 (siehe Klemmenplan), Pin 6 frei |
+| J2 | 1–8 | X6.1–8 |
+
+**Kabel J1 beschriften:** Steckt es in J10 der Platine A1, löst dort die
+Sicherung F1 aus. J3 so anschließen wie J15 (Pin 1 an dieselbe Trafoklemme).
 
 ## Annahmen und offene Punkte
 
-Diese Punkte sind nicht festgelegt und stehen auch in der Zeichnung (A1–A12):
+Diese Punkte sind nicht festgelegt und stehen auch in der Zeichnung (A1–A15):
 
 1. **A1 Absicherung im Haus:** L1, L2, L3 je eigener Leitungsschutzschalter,
    Werte offen. Steckdose X0 und Pumpe im Außenbereich: Fehlerstromschutz
@@ -85,13 +107,23 @@ Diese Punkte sind nicht festgelegt und stehen auch in der Zeichnung (A1–A12):
 7. **A7 1-Wire / Steckdose:** Beide 1-Wire-Kabel parallel auf X4.1–3
    (Klemmen mit zwei Klemmstellen außen oder Brücken). Lage von X0 in Reihe 1
    angenommen (in der Beschreibung ohne Platz).
-8. **A8 Pumpe:** Relais 1 heißt in `gartenbewaesserung.yaml` „Pumpe“ mit
-   Trockenlaufschutz. In diesem Aufbau schaltet der KNX-Aktor die Pumpe, der
-   Trockenlaufschutz der Platine wirkt dann nicht.
+8. **A8 Pumpe:** Der KNX-Aktor schaltet die Pumpe, sie hat einen eigenen
+   Trockenlaufschutz. Relais 1 der Platine (in `gartenbewaesserung.yaml`
+   „Pumpe“) bleibt frei.
 9. **A9 Reserve:** J11 und J16 (24-V-DC-Ausgänge, zusammen höchstens
-   2 A) und Relais 1, 3, 4 bleiben frei.
+   2 A) und Relais 1, 3, 4 bleiben frei. Der Kugelhahn gehört nicht an J11/J16
+   und nicht an die 3,3-V-Eingänge J4/J5 von A1.
 10. **A10 Q1** trennt nur L2. Zum Arbeiten im Verteiler L1–L3 im Haus
     abschalten. Arbeiten an 230 V nur durch eine Elektrofachkraft.
 11. **A11 Ventile:** Kabel und Lage der Ventile offen; die Platine führt je
     Ventil einen eigenen Rückleiter.
 12. **A12 Schirm** des 4–20-mA-Kabels (falls vorhanden): Anschluss offen.
+13. **A13 Ventile 5–8** nur, wenn gebraucht; sonst entfallen J2, J3 und X6.
+    Trafo-Leistung (A5) für alle gleichzeitig offenen Ventile bemessen.
+14. **A14 Kugelhahn** (FSA BM-1-24LM5FS-2W) so montieren, dass er ohne
+    Steuersignal geschlossen ist. Fallen die 24 V aus, bleibt er stehen. Den
+    Strom des Steuereingangs nennt das Datenblatt nicht (Annahme: höchstens
+    0,1 A).
+15. **A15 Kabel und Lage des Kugelhahns** offen. Feldkabel mit M12-Buchse
+    (5-polig, A-kodiert). Antrieb IP44: vor Strahlwasser und Überflutung
+    schützen.

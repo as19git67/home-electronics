@@ -8,19 +8,19 @@ docs/anschlussplan.svg und (falls cairosvg installiert ist) docs/anschlussplan.p
 Die Zeichnung ist nicht maßstäblich: Sie zeigt Geräte, Klemmen und Leitungen,
 nicht die genaue Lage der Stecker auf der Platine. Steckerbelegung aus
 README.md (Abschnitt „Stecker“), Annahmen in docs/anschlussplan.md.
-Blattformat A3 quer, Einheiten in mm.
+Blattformat A2 quer, Einheiten in mm.
 """
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-W, H = 420, 297
+W, H = 594, 420
 F = 'font-family="DejaVu Sans, Arial, sans-serif"'
 
 # Leiterfarben
 C = {
     "L1": "#8b4513", "L2": "#000000", "L3": "#7f7f7f", "N": "#1f5fbf", "PE": "#2e9d3a",
     "P24": "#d62728", "M24": "#3b3b98", "AC": "#e67e00", "AC2": "#9b59b6",
-    "CTL": "#c2185b", "SIG": "#138d75",
+    "CTL": "#c2185b", "P5": "#ff7f9f", "SIG": "#138d75",
 }
 SW = 0.4  # Strichstärke Leitungen
 
@@ -82,7 +82,7 @@ def hline(y, x0, x1, kind):
 o.append(f'<rect x="5" y="5" width="{W - 10}" height="{H - 10}" fill="none" stroke="black" stroke-width="0.5"/>')
 text(12, 15, "Gartenbewässerung – Anschlussplan Verteilergehäuse (zweireihig, Hutschiene)", 4.2, weight="bold")
 text(12, 20.5, "Nicht maßstäblich. Lage der Stecker auf der Platine schematisch, Pinfolge siehe Beschriftung. "
-     "(A1)…(A12) = Annahmen und offene Punkte, siehe unten.", 2.3)
+     "(A1)…(A15) = Annahmen und offene Punkte, siehe rechts.", 2.3)
 
 # ---------------------------------------------------------------- Reihe 1
 R1Y, R1H = 27, 43           # Gerätekästen, Klemmen bei y = 70
@@ -108,8 +108,9 @@ rect(LX, LY, 150, 43, fill="white", sw=0.25)
 text(LX + 3, LY + 5, "Legende", 2.6, weight="bold")
 leg = [("L1", "L1 230 V (im Haus per KNX geschaltet)"), ("L2", "L2 230 V (L2' = nach Q1)"),
        ("L3", "L3 230 V"), ("N", "N"), ("PE", "PE"),
-       ("P24", "+24 V DC"), ("M24", "0 V (GND) 24 V DC"), ("CTL", "Steuerleitung Koppelrelais (low-side)"),
-       ("AC", "24 V AC Ventil (geschaltet)"), ("AC2", "24 V AC Rückleiter"), ("SIG", "Sensorleitungen (1-Wire, 4–20 mA)")]
+       ("P24", "+24 V DC"), ("M24", "0 V (GND) 24 V DC"), ("CTL", "Steuerleitung (Koppelrelais, Kugelhahn)"),
+       ("AC", "24 V AC Ventil (geschaltet)"), ("AC2", "24 V AC Rückleiter"), ("SIG", "Signale (1-Wire, 4–20 mA, I²C, Endlagen)"),
+       ("P5", "+5 V DC (J9)")]
 for i, (k, s) in enumerate(leg):
     cx = LX + 3 + (i // 6) * 73
     cy = LY + 10 + (i % 6) * 5.4
@@ -120,24 +121,25 @@ for i, (k, s) in enumerate(leg):
 R2Y = 150
 text(12, R2Y + 2, "Reihe 2", 2.4, weight="bold", rot=-90, anchor="end")
 rect(18, R2Y, 204, 50, fill="#eef5ff", sw=0.35)
-text(120, R2Y + 30, "A1  Gartenbewässerung – Platine Variante „Bewaesserung“", 2.8, "middle", "bold")
-text(120, R2Y + 35, "im Hutschienengehäuse Camdenboss CNMB/6 (6 TE)", 2.2, "middle")
-text(120, R2Y + 39.5, "Stecker Molex Micro-Fit 3.0, Kabel 0,5 mm² (20 AWG) mit Crimpkontakten 43030", 2.0, "middle")
-text(120, R2Y + 44, "WLAN-Antenne extern über U.FL-Pigtail", 2.0, "middle", color="#555555")
+text(145, R2Y + 30, "A1  Gartenbewässerung – Platine Variante „Bewaesserung“", 2.8, "middle", "bold")
+text(145, R2Y + 35, "im Hutschienengehäuse Camdenboss CNMB/6 (6 TE)", 2.2, "middle")
+text(145, R2Y + 39.5, "Stecker Molex Micro-Fit 3.0, Kabel 0,5 mm² (20 AWG) mit Crimpkontakten 43030", 2.0, "middle")
+text(145, R2Y + 44, "WLAN-Antenne extern über U.FL-Pigtail", 2.0, "middle", color="#555555")
 
 
-def conn(name, pins, note=None):
-    """pins: Liste (x, Pinnummer, Signal). Stecker an der Oberkante der Platine."""
+def conn(name, pins, note=None, y=R2Y, below=False):
+    """pins: Liste (x, Pinnummer, Signal). Stecker an der Oberkante y des
+    Geräts, mit below=True an der Unterkante y."""
     xs = [p[0] for p in pins]
     x0, x1 = min(xs) - 3, max(xs) + 3
-    rect(x0, R2Y, x1 - x0, 13, fill="white", sw=0.25, rx=0.4)
-    text((x0 + x1) / 2, R2Y + 16.5, name, 2.2, "middle", "bold")
+    rect(x0, y - 13 if below else y, x1 - x0, 13, fill="white", sw=0.25, rx=0.4)
+    text((x0 + x1) / 2, y - 14.5 if below else y + 16.5, name, 2.2, "middle", "bold")
     if note:
-        text((x0 + x1) / 2, R2Y + 19.5, note, 1.7, "middle", color="#555555")
+        text((x0 + x1) / 2, y - 17.5 if below else y + 19.5, note, 1.7, "middle", color="#555555")
     for x, n, sig in pins:
-        term(x, R2Y, "")
-        text(x, R2Y + 3.4, str(n), 1.7, "middle", "bold")
-        text(x + 0.6, R2Y + 5, sig, 1.5, "start", rot=90)
+        term(x, y, "")
+        text(x, y - 2.2 if below else y + 3.4, str(n), 1.7, "middle", "bold")
+        text(x + 0.6, y - 12.2 if below else y + 5, sig, 1.5, "start", rot=90)
 
 
 conn("J1", [(24, 1, "+24 V"), (30, 2, "GND")])
@@ -151,12 +153,14 @@ conn("J13", [(138, 4, "GND"), (144, 3, "GND"), (150, 2, "DQ"), (156, 1, "+3,3 V"
 J14X = [210 - 6 * k for k in range(8)]          # Pin 1 rechts
 J14S = ["V1", "V2", "V3", "V4", "R1", "R2", "R3", "R4"]
 conn("J14", [(J14X[k], k + 1, J14S[k]) for k in range(8)], "Ventile 24 V AC")
+conn("J9", [(36, 1, "+5 V"), (42, 2, "SDA"), (48, 4, "GND"), (54, 5, "SCL"), (60, 3, "frei"), (66, 6, "frei")],
+     "Erweiterung (I²C)", y=R2Y + 50, below=True)
 
 # ---------------------------------------------------------------- Reihe 2: Klemmen
 XT, XB = 160, 196  # Klemmen oben (innen) / unten (außen)
 
 
-def strip(name, x0, labels, colors, title):
+def strip(name, x0, labels, colors, title, XT=XT, XB=XB):
     xs = []
     for i, lab in enumerate(labels):
         x = x0 + 6 * i
@@ -238,9 +242,9 @@ for k in range(8):
 FY = XB0
 
 
-def stubs(xs, kind, length=7):
+def stubs(xs, kind, length=7, y=FY):
     for x in xs:
-        wire([(x, FY), (x, FY + length)], kind)
+        wire([(x, y), (x, y + length)], kind)
 
 
 def bracket(x0, x1, y, rows, size=1.9):
@@ -275,8 +279,62 @@ stubs([X2[1]], "N")
 stubs([X2[2]], "PE")
 bracket(X2[0] - 1, X2[2] + 1, FY + 47, ["230-V-Leitung zur Pumpe", "im Brunnenschacht (3 Adern)"])
 
+# ---------------------------------------------------------------- Reihe 2: Ventilerweiterung
+R3Y = 285                   # Oberkante der Platine A2
+text(12, R3Y + 2, "Reihe 2 (weiter)", 2.4, weight="bold", rot=-90, anchor="end")
+rect(18, R3Y, 204, 50, fill="#eef5ff", sw=0.35)
+text(120, R3Y + 30, "A2  Ventilerweiterung – 4 × 24 V AC und Motorkugelhahn 24 V DC", 2.8, "middle", "bold")
+text(120, R3Y + 35, "im Hutschienengehäuse Camdenboss CNMB/2 (2 TE), neben A1", 2.2, "middle")
+text(120, R3Y + 39.5, "Stecker Molex Micro-Fit 3.0, Kabel 0,5 mm² (20 AWG) mit Crimpkontakten 43030", 2.0, "middle")
+text(120, R3Y + 44, "Kabel J1 beschriften: nicht in J10 der Platine A1 stecken (löst dort F1 aus)", 2.0, "middle",
+     color=C["P24"], weight="bold")
+conn("J1", [(24, 3, "+24 V"), (30, 6, "GND"), (36, 1, "+5 V"), (42, 2, "SDA"), (48, 4, "GND"), (54, 5, "SCL")],
+     "4 Adern zu A1 J9, 2 zu G1", y=R3Y)
+conn("J3", [(66, 1, "24 V~"), (72, 3, "Rückl.")], "1×3, Pin 2 frei", y=R3Y)
+J4X = [114, 108, 102, 96, 90]                   # zu X5.1 … X5.5
+conn("J4", [(114, 3, "+24 V"), (108, 5, "Steuer"), (102, 4, "GND"), (96, 1, "zu"), (90, 2, "auf"),
+            (120, 6, "frei")], "Motorkugelhahn", y=R3Y)
+conn("J2", [(J14X[k], k + 1, f"V{k + 5}" if k < 4 else f"R{k + 1}") for k in range(8)],
+     "Ventile 24 V AC", y=R3Y)
+
+X6 = strip("X6", 236, ["Ventil 5", "Ventil 6", "Ventil 7", "Ventil 8", "Rückl. 5", "Rückl. 6",
+                       "Rückl. 7", "Rückl. 8"], None, "Ventile 24 V AC", XT=R3Y + 10, XB=R3Y + 46)
+X5 = strip("X5", 292, ["+24 V", "Steuer", "GND", "zu", "auf"], None, "Motorkugelhahn",
+           XT=R3Y + 10, XB=R3Y + 46)
+YT = R3Y + 13
+# I²C und 5 V von J9
+for x, k in ((36, "P5"), (42, "SIG"), (48, "M24"), (54, "SIG")):
+    wire([(x, R2Y + 50), (x, R3Y)], k)
+# 24 V vom Netzteil, links an A1 vorbei
+wire([(24, 102), (16.4, 102), (16.4, 262), (24, 262), (24, R3Y)], "P24")
+dot(24, 102, "P24")
+wire([(30, 105), (14.6, 105), (14.6, 259), (30, 259), (30, R3Y)], "M24")
+dot(30, 105, "M24")
+# Trafo parallel zu J15, zwischen A1 und X3 nach unten
+wire([(156, 114), (229.5, 114), (229.5, 255), (66, 255), (66, R3Y)], "AC")
+dot(156, 114, "AC")
+wire([(163, 117), (226.5, 117), (226.5, 252), (72, 252), (72, R3Y)], "AC2")
+dot(163, 117, "AC2")
+# J4 -> X5, J2 -> X6 (verschachtelt)
+for k, kind in enumerate(("P24", "CTL", "M24", "SIG", "SIG")):
+    y = 266 - 1.7 * k
+    wire([(J4X[k], R3Y), (J4X[k], y), (X5[k], y), (X5[k], YT)], kind)
+for k in range(8):
+    y = 282 - 1.8 * k
+    wire([(J14X[k], R3Y), (J14X[k], y), (X6[k], y), (X6[k], YT)], "AC" if k < 4 else "AC2")
+FY2 = R3Y + 43
+stubs(X6[:4], "AC", y=FY2)
+stubs(X6[4:], "AC2", y=FY2)
+bracket(X6[0] - 1, X6[7] + 1, FY2 + 23, ["Ventilkabel zu den Magnetventilen 5–8 (24 V AC),",
+                                          "je Ventil X6.k und X6.k+4 (A11, A13)"])
+for x, k in zip(X5, ("P24", "CTL", "M24", "SIG", "SIG")):
+    stubs([x], k, y=FY2)
+bracket(X5[0] - 1, X5[4] + 1, FY2 + 31,
+        ["Kabel mit M12-Buchse (5-polig, A-kodiert) zum Kugelhahn FSA BM-1-24LM5FS-2W,",
+         "Klemme X5.k = M12 Pin k: 1 braun, 2 weiß, 3 blau, 4 schwarz, 5 grau (A14, A15)"])
+
 # ---------------------------------------------------------------- Annahmen
-NX, NY = 12, 217
+NX, NY = 424, 32
 text(NX, NY, "Annahmen und offene Punkte (nicht festgelegt, vor dem Aufbau klären)", 2.6, weight="bold")
 notes = [
     "A1  Absicherung im Haus: L1, L2, L3 je eigener Leitungsschutzschalter, Werte offen. Steckdose X0 und Pumpe",
@@ -287,21 +345,27 @@ notes = [
     "A5  Trafo-Leistung und Primärsicherung laut Trafo-Datenblatt offen. Kontakt K1 für den Einschaltstrom (Ringkern) bemessen.",
     "A6  0 V des Netzteils und die 24-V-AC-Seite sind nicht mit PE verbunden (SELV).",
     "A7  Beide 1-Wire-Kabel parallel auf X4.1–3 (Klemmen mit 2 Klemmstellen außen), J13 Pin 4 frei. Lage von X0 in Reihe 1 angenommen.",
-    "A8  Relais 1 heißt in ESPHome „Pumpe“ (Trockenlaufschutz). Hier schaltet der KNX-Aktor die Pumpe: Schutz wirkt so nicht.",
-    "A9  J11 und J16 (24-V-DC-Ausgänge, zusammen höchstens 2 A) und Relais 1, 3, 4 an J10 bleiben frei; +24 V für weitere Koppelrelais an J10 Pin 1/4.",
+    "A8  Relais 1 bleibt frei: Der KNX-Aktor schaltet die Pumpe, sie hat einen eigenen Trockenlaufschutz.",
+    "A9  J11 und J16 (24-V-DC-Ausgänge, zusammen höchstens 2 A) und Relais 1, 3, 4 an J10 bleiben frei;",
+    "      +24 V für weitere Koppelrelais an J10 Pin 1/4. Kugelhahn nicht an J11/J16 und nicht an J4/J5 von A1.",
     "A10 Q1 trennt nur L2 (einpolig). Zum Arbeiten im Verteiler L1–L3 im Haus abschalten; nur durch eine Elektrofachkraft.",
     "A11 Ventilkabel und Lage der Ventile offen. Die Platine führt je Ventil einen eigenen Rückleiter.",
     "A12 Kabelschirm des 4–20-mA-Sensors (falls vorhanden): Anschluss offen, z. B. einseitig im Verteiler.",
+    "A13 Ventile 5–8 nur, wenn gebraucht; sonst entfallen J2, J3 und X6. Trafo-Leistung (A5) für alle",
+    "      gleichzeitig offenen Ventile bemessen.",
+    "A14 Kugelhahn so montieren, dass er ohne Steuersignal geschlossen ist. Fallen die 24 V aus, bleibt er stehen.",
+    "      Strom des Steuereingangs nicht im Datenblatt, angenommen höchstens 0,1 A.",
+    "A15 Kabel und Lage des Kugelhahns offen. Antrieb IP44: vor Strahlwasser und Überflutung schützen.",
 ]
-lines(NX, NY + 5, notes, 1.95, dy=2.75)
+lines(NX, NY + 5, notes, 1.95, dy=3.1)
 
 # Schriftfeld
-rect(300, 262, 106, 26, fill="white", sw=0.3, rx=0)
-text(303, 268, "Gartenbewässerung – Anschlussplan", 2.6, weight="bold")
-text(303, 272.5, "Repo: projects/gartenbewaesserung/docs/anschlussplan.svg", 1.8)
-text(303, 276, "erzeugt mit tools/make_anschlussplan.py", 1.8)
-text(303, 279.5, "Platine: projects/wetterstation (Variante Bewaesserung)", 1.8)
-text(303, 283, "Blatt A3 quer, nicht maßstäblich", 1.8)
+rect(476, 382, 106, 26, fill="white", sw=0.3, rx=0)
+text(479, 388, "Gartenbewässerung – Anschlussplan", 2.6, weight="bold")
+text(479, 392.5, "Repo: projects/gartenbewaesserung/docs/anschlussplan.svg", 1.8)
+text(479, 396, "erzeugt mit tools/make_anschlussplan.py", 1.8)
+text(479, 399.5, "Platine: projects/wetterstation (Variante Bewaesserung)", 1.8)
+text(479, 403, "Blatt A2 quer (auf A3: 71 %), nicht maßstäblich", 1.8)
 
 svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}mm" height="{H}mm" viewBox="0 0 {W} {H}">\n'
        "<title>Gartenbewässerung – Anschlussplan Verteilergehäuse</title>\n"
