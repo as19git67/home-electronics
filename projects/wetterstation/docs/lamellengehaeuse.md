@@ -20,7 +20,7 @@ Kollisionen geprüft, noch nicht gedruckt.**
 
 | Datei | Stück | Zweck |
 |---|---|---|
-| `deckel.stl` | 1 | Ø 147 mm, Muttertaschen, Löcher für Ring und Sockel, drei Abläufe Ø 3 mm |
+| `deckel.stl` | 1 | Ø 147 mm, Löcher für Ring und Sockel, drei Abläufe Ø 3 mm |
 | `ring.stl` | 1 | Ø 118 mm, deckt die Krempe der Kuppel ab und klemmt sie |
 | `sockel.stl` | 1 | hebt die Lichtplatine 8 mm über den Deckel, geschlossener Kabelschacht |
 | `aufhaenger.stl` | 1 | geschlossener Teller, daran hängt die Klimaplatine |
@@ -33,9 +33,22 @@ Kollisionen geprüft, noch nicht gedruckt.**
 - Schichthöhe 0,2 mm, 4 Wände, 30 % Füllung, Arm 50 %.
 - Keine Stützen: Die STL-Dateien liegen schon richtig (Teller mit der Oberseite
   auf dem Druckbett, der Ring auch).
-- Über den drei Muttertaschen im Deckel ist eine 0,3 mm dünne Haut, damit sie sauber
-  drucken. Danach mit einem 4,5-mm-Bohrer durchstoßen.
-- Zuerst einen Teller als Probe drucken und mit M4-Stange prüfen.
+- Zuerst zwei Teller als Probe drucken, bohren und zusammenschrauben.
+
+### Löcher nachbohren
+
+Alle Schraubenlöcher sind mit Untermaß gedruckt, weil Drucker kleine Löcher ungenau
+treffen. Nach dem Druck langsam und ohne Hitze auf Maß bohren:
+
+| Löcher | gedruckt | bohren auf |
+|---|---|---|
+| Kernlöcher in den Hülsen von Deckel, Aufhänger, Tellern, Boden | 2,0 mm | ca. 2,4 mm, höchstens 8,5 mm tief |
+| Kernlöcher in Ring und Sockel | 2,0 mm | ca. 2,4 mm, höchstens **6 mm** tief (über dem Loch im Ring bleiben nur 0,7 mm) |
+| Durchgangslöcher in Tellern, Aufhänger, Boden, Deckel und Arm | 2,8 mm | 3,2 mm (für M3 im Deckel 3,4 mm) |
+
+Tiefe am Bohrer mit Klebeband markieren. Das Kernloch zuerst an einem Teller mit der
+echten Schraube ausprobieren: Sie soll sich fest, aber ohne Aufplatzen eindrehen. Im Arm
+liegt über der Senkung eine 0,3 mm dünne Haut, die beim Bohren wegfällt.
 
 ## Zukaufteile
 
@@ -43,12 +56,9 @@ Kollisionen geprüft, noch nicht gedruckt.**
 |---|---|---|
 | Halbkugel Acryl oder Polycarbonat klar, Ø 76 mm, 38 mm hoch, Krempe 12,7 mm ringsum (außen 101,6 mm), 3 mm dick | 1 | vor dem Druck nachmessen: `kuppel_d`, `kuppel_wand`, `krempe_b`, `krempe_dicke` |
 | Dichtband EPDM, selbstklebend, 10 mm breit, 2 mm dick | ca. 32 cm | unter die Krempe |
-| **Entweder** Blechschraube 2,9 × 9,5 A2, Linsenkopf (ISO 7049 / DIN 7981) | 8 | ohne Scheibe, von unten: 6 in den Ring, 2 in den Sockel. Nicht länger, sonst stößt sie durch den Ring |
-| **oder** Schraube M3 × 10 A2 mit Scheibe | 8 | gleiche Stellen, mit Einschmelzmuttern |
+| Blechschraube 2,9 × 9,5 A2, Linsenkopf (ISO 7049 / DIN 7981) | 32 | 24 für den Stapel, 6 Ring, 2 Sockel, ohne Scheiben. Nicht länger |
+| *Alternativ für Ring und Sockel:* Schraube M3 × 10 A2 mit Scheibe | 8 | mit Einschmelzmuttern, dann nur 24 Blechschrauben |
 | Einschmelzmutter M3, Außen-Ø für 4,0-mm-Loch, höchstens 5,7 mm lang | 8 | in Ring und Sockel, nur für M3 |
-| Gewindestange M4, Edelstahl A2, 120 mm | 3 | aus einer 1-m-Stange absägen |
-| Mutter M4 A2 | 3 | in die Taschen im Deckel |
-| Stoppmutter und Scheibe M4 A2 | je 3 | unter dem Arm |
 | Schlauchschelle, Band höchstens 12 mm, passend zum Mast | 2 | |
 | Kabelbinder 2,5 mm, UV-beständig | 4 | Klimaplatine, Lichtplatine, Aufhänger, Arm |
 | Neutralvernetzendes Silikon | | kein essigvernetzendes: greift Elektronik an und stört den Feuchtesensor |
@@ -81,10 +91,13 @@ VEML7700 laut ESPHome ungenau.
 
 ## Zusammenbau
 
-1. Muttern von oben in den Deckel legen, Stangen von unten hineindrehen, bis sie
-   oben bündig sind. Stangen in den Muttern mit Schraubenkleber oder Epoxid sichern, sonst
-   drehen sie sich beim Anziehen der Stoppmuttern mit. Später sind diese Muttern unter
-   der Kuppel nicht mehr erreichbar.
+Der Stapel wird von oben nach unten aufgebaut, der Deckel liegt dabei am besten kopfüber
+(mit Kuppel zum Beispiel in einer Schüssel).
+Jede Lage wird von unten mit drei Blechschrauben in die Hülsen der Lage darüber geschraubt.
+Dazu ist jede Lage gegen die vorige um 60° gedreht: Die drei freien Löcher müssen auf den
+Hülsen der Lage darüber liegen.
+
+1. Alle Löcher nachbohren (siehe oben).
 2. Beide Kabel an die Klimaplatine löten, alles außer dem Sensor lackieren.
    Rückseite an die Lasche des Aufhängers legen und Platine und Kabel mit einem
    Kabelbinder durch die beiden Lochpaare festziehen.
@@ -106,12 +119,14 @@ VEML7700 laut ESPHome ungenau.
    über Kreuz anziehen, nur bis der Ring auf dem Deckel aufliegt. Die Fuge zwischen
    Kuppel und Ring mit Silikon füllen, damit dort kein Wasser steht. Die sechs Rinnen
    unten am Ring und die drei Abläufe im Deckel frei lassen.
-6. Teller, Boden und Arm auffädeln, Scheiben und Stoppmuttern handfest anziehen.
+6. Aufhänger mit drei Schrauben an den Deckel schrauben, dann nacheinander die fünf
+   Teller, den Boden und zuletzt den Arm (Schraubenköpfe in den Senkungen). Schrauben
+   nur mäßig anziehen.
 
 ### Blechschrauben oder M3
 
-Ring und Sockel haben Löcher für beides, größere (Ø 4,0) für M3-Einschmelzmuttern und
-kleinere (Ø 2,4) für Blechschrauben. Der Deckel passt zu beiden:
+Gilt nur für Ring und Sockel. Sie haben Löcher für beides, größere (Ø 4,0) für
+M3-Einschmelzmuttern und kleinere für Blechschrauben. Der Deckel passt zu beiden:
 
 - **Ring:** sechs große und sechs kleine Löcher, um 15° versetzt. Ring so drehen, dass
   die gewünschte Sorte über den sechs Löchern im Deckel steht.
@@ -121,8 +136,8 @@ kleinere (Ø 2,4) für Blechschrauben. Der Deckel passt zu beiden:
 Blechschrauben von Hand und nur mäßig anziehen, beim Wiedereinschrauben in den alten
 Gewindegang setzen. Wer die Kuppel öfter abnimmt, nimmt besser Einschmelzmuttern.
 
-Zerlegt wird von unten: Stoppmuttern lösen, Teller abziehen, dann sind auch die
-Schrauben des Rings erreichbar. Zum Tausch der Kuppel nur die Silikonfuge aufschneiden.
+Zerlegt wird von unten, Lage für Lage. Bis zur Klimaplatine sind es 21 Schrauben (Arm, Boden,
+fünf Teller), bis zum Ring 24. Platinen deshalb vor dem Zusammenbau testen.
 
 ## Wenn doch Wasser eindringt
 
