@@ -76,6 +76,11 @@ TRACKS = [
 ]
 VIAS = [("GND", -0.635, 32.2), ("GND", 2.375, 35.4), ("/SDA", 0.5, 28.0), ("/SDA", -1.905, 32.2)]
 
+# Trennlinie: Für „Licht“ darf die Platine hier abgesägt werden (Rest 24,5 mm).
+# Sie liegt in den Schlitzen, zu trennen sind nur drei schmale Stege.
+CUT_Y = 25.0
+CUT_LINES = [(-5.4, -4.0), (-2.0, 2.0), (4.0, 5.4)]
+
 TEXTS = [  # (Text, x, y, Lage, Größe, Drehung)
     ("3V3", -3.81, 40.25, "F.SilkS", 0.8, 0),
     ("SDA", -1.27, 40.25, "F.SilkS", 0.8, 0),
@@ -83,6 +88,7 @@ TEXTS = [  # (Text, x, y, Lage, Größe, Drehung)
     ("SCL", 3.81, 40.25, "F.SilkS", 0.8, 0),
     ("10u", -1.9, 35.85, "F.SilkS", 0.8, 0),
     ("100n", 1.6, 35.85, "F.SilkS", 0.8, 0),
+    ("Licht: hier trennen", 0.0, 16.5, "F.SilkS", 0.8, 90),
     ("Wetterstation Sensorkopf", 0.0, 18.0, "B.SilkS", 0.8, 90),
 ]
 
@@ -207,6 +213,15 @@ def main():
         v.SetNet(nets[name])
         v.SetLocked(True)
         board.Add(v)
+
+    for x0, x1 in CUT_LINES:
+        s = pcbnew.PCB_SHAPE(board)
+        s.SetShape(pcbnew.SHAPE_T_SEGMENT)
+        s.SetLayer(pcbnew.F_SilkS)
+        s.SetWidth(mm(0.15))
+        s.SetStart(pt(x0, CUT_Y))
+        s.SetEnd(pt(x1, CUT_Y))
+        board.Add(s)
 
     for text, x, y, layer, size, rot in TEXTS:
         t = pcbnew.PCB_TEXT(board)

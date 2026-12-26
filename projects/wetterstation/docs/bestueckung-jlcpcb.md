@@ -79,7 +79,8 @@ Standard ist „Klima“ (U1, C1), die Variante „Licht“ bestückt stattdesse
 VEML7700 (C1850416), C2 100 nF (C14663) und C3 10 µF (C15850). Die CI legt beide
 Listen unter `sensorkopf/varianten/` ab. Für eine einzelne Lichtplatine lohnt keine
 eigene Bestellung: eine unbestückt gelieferte Platine nehmen und U2, C2, C3 von
-Hand löten (alle Pads liegen offen). Punkt neben U2 = Pin 1 (SCL).
+Hand löten (alle Pads liegen offen). Punkt neben U2 = Pin 1 (SCL). Vorher
+an der aufgedruckten Linie kürzen (docs/lamellengehaeuse.md).
 
 ## Basic/Preferred und Ersatzteile
 

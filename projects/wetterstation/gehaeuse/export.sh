@@ -4,7 +4,7 @@
 set -e
 cd "$(dirname "$0")"
 mkdir -p stl
-for t in deckel ring aufhaenger teller boden arm; do
+for t in deckel ring sockel aufhaenger teller boden arm; do
   openscad -q -D "teil=\"$t\"" --export-format binstl -o "stl/$t.stl" lamellengehaeuse.scad &
 done
 wait
