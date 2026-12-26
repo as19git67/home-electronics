@@ -1,6 +1,6 @@
 // Lamellengehäuse (Strahlungsschutz) für den Sensorkopf der Wetterstation.
 //
-// Aufbau von oben nach unten, zusammengehalten von 3 Gewindestangen M4:
+// Aufbau von oben nach unten, Lage für Lage verschraubt:
 //   Ring     deckt die Krempe der klaren Kuppel ab und klemmt sie fest; von unten
 //            durch den Deckel verschraubt, die Kuppel wird nicht gebohrt
 //   Sockel   hebt die Sensorplatine „Licht“ (VEML7700) unter der Kuppel aus dem Wasser
@@ -28,12 +28,14 @@ luft          = 10;     // lichter Abstand zwischen zwei Tellern
 anzahl_teller = 5;      // Teller mit Mittelloch (dazu Deckel, Aufhänger, Boden)
 mittelloch_d  = 40;
 
-/* [Verschraubung M4] */
-stangen_r     = 30;     // Lochkreisradius
-stange_loch   = 4.5;
+/* [Verschraubung: Blechschrauben 2,9 × 9,5 von unten in die Hülsen darüber] */
+huelse_r       = 30;     // Lochkreisradius
 huelse_d      = 10;     // angedruckte Abstandshülsen
-mutter_sw     = 7.3;    // Schlüsselweite 7 + Spiel
-mutter_h      = 3.4;
+// Löcher absichtlich mit Untermaß, nach dem Druck auf Maß bohren
+blech_d       = 2.0;    // Kernloch für Blechschraube 2,9: aufbohren auf ca. 2,4
+kern_t        = 8.5;    // Tiefe des Kernlochs in den Hülsen
+schraube_loch = 2.8;    // Durchgangsloch: aufbohren auf 3,2 (bei M3 auf 3,4)
+kopf_d        = 7;      // Senkung für den Schraubenkopf im Arm
 
 /* [Kuppel mit Krempe (Acryl/PC klar), alle Maße nachmessen!] */
 kuppel_d      = 76.2;   // Außendurchmesser der Halbkugel ohne Krempe
@@ -49,9 +51,7 @@ ring_fuge     = 3.5;    // Abstand zur Kuppel: Platz für die Rundung am Überga
 ring_auflage  = 3;      // Dicke über der Krempe
 ring_vorspann = 0.3;    // so weit drückt der Ring die Dichtung zusätzlich
 ring_schrauben = 6;     // von unten, M3 × 10 oder Blechschraube 2,9 × 9,5
-schraube_loch = 3.4;
 einsatz_d     = 4.0;    // Loch für M3-Einschmelzmutter
-blech_d       = 2.4;    // Kernloch für Blechschraube 2,9 × 9,5 (Alternative zu M3)
 blech_winkel  = 15;     // Ring so weit drehen, dann passen die Kernlöcher
 einsatz_t     = 6;
 ring_wand     = 1.5;    // Material neben den Schraubenlöchern
@@ -103,31 +103,34 @@ z_aufh  = -(deckel_dicke + luft);
 z_tell  = function(i) z_aufh - raster * (i + 1);
 z_boden = z_tell(anzahl_teller);
 z_arm   = z_boden - wand - huelse_boden;
-stange  = -z_arm + arm_dicke + 1 + 5 + 2;   // Scheibe, Stoppmutter, Überstand
+// Jede Lage ist gegen die darüber um 60° gedreht: Hülsen und Löcher wechseln sich ab.
+// Deckel 0°, Aufhänger 60°, Teller abwechselnd 0° und 60°, Boden zuletzt
+w_tell  = function(i) 60 * (i % 2);
 
-assert(stangen_r + mutter_sw / sqrt(3) < kuppel_d / 2 - kuppel_wand - 0.5,
-       "Muttern liegen unter dem Kuppelrand");
 assert(norm([pl_veml, pl_b / 2, sockel_h + pl_d - dichtung]) < kuppel_d / 2 - kuppel_wand - 0.5,
        "Lichtplatine passt nicht in die Kuppel");
 assert(einsatz_t < ring_h - 0.6, "Einschmelzmutter durchstößt den Ring");
-assert(stangen_r - huelse_d / 2 > mittelloch_d / 2, "Hülsen ragen ins Mittelloch");
+assert(huelse_r - huelse_d / 2 > mittelloch_d / 2, "Hülsen ragen ins Mittelloch");
+assert(kern_t < luft && kern_t >= 9.5 - wand, "Kernloch passt nicht zur Schraube 2,9 × 9,5");
 assert(rand > raster, "Rand kürzer als das Raster: seitlicher Lichteinfall");
 assert(4 + pl_l < (anzahl_teller + 1) * raster - wand - 5, "Platine stößt am Boden an");
 echo(deckel_d = deckel_d, ring_d = 2 * ring_r, ring_h = ring_h);
-echo(gewindestange_laenge = stange, hoehe_ohne_kuppel = -z_arm + arm_dicke);
+echo(schrauben_2_9x9_5 = 3 * (anzahl_teller + 3) + ring_schrauben + 2, hoehe_ohne_kuppel = -z_arm + arm_dicke);
 
-module stangen() for (a = lochwinkel) rotate(a) translate([stangen_r, 0, 0]) children();
+module huelsen(w = 0) for (a = lochwinkel) rotate(a + w) translate([huelse_r, 0, 0]) children();
 
-// Teller, Oberseite bei z = 0; ri = Radius Mittelloch, h = Höhe der Hülsen
-module lamelle(d, ri, dicke, h) {
+// Teller, Oberseite bei z = 0; ri = Radius Mittelloch, h = Höhe der Hülsen, w = Winkel
+// der Hülsen; die Löcher zum Anschrauben an die Lage darüber sitzen 60° daneben
+module lamelle(d, ri, dicke, h, w = 0, loecher = true) {
     ra = d / 2; rf = ra - rand;
     difference() {
         union() {
             rotate_extrude() polygon([[ri, 0], [rf, 0], [ra, -rand], [ra - wv, -rand],
                                       [rf + dicke - wv, -dicke], [ri, -dicke]]);
-            stangen() translate([0, 0, -dicke - h]) cylinder(d = huelse_d, h = h + e);
+            huelsen(w) translate([0, 0, -dicke - h]) cylinder(d = huelse_d, h = h + e);
         }
-        stangen() translate([0, 0, -dicke - h - 1]) cylinder(d = stange_loch, h = dicke + h + 2, $fn = 48);
+        huelsen(w) translate([0, 0, -dicke - h - 1]) cylinder(d = blech_d, h = kern_t + 1, $fn = 32);
+        if (loecher) huelsen(w + 60) translate([0, 0, -dicke - 1]) cylinder(d = schraube_loch, h = dicke + 2, $fn = 32);
     }
 }
 
@@ -143,13 +146,13 @@ module boden() difference() {
 lasche_ende = 4 + pl_l - 44.6;          // endet vor den Lötaugen
 module aufhaenger() difference() {
     union() {
-        lamelle(teller_d, 0, wand, luft);
+        lamelle(teller_d, 0, wand, luft, 60);
         translate([-pl_d / 2 - 4, -8, -wand - lasche_ende]) cube([4, 16, lasche_ende + e]);
     }
     for (y = [-3.5, 3.5]) translate([-10, y, -wand - 4 - (pl_l - pl_binder)])
         rotate([0, 90, 0]) cylinder(d = 2.6, h = 12, $fn = 32);
     // Zugentlastung: Kabel liegt oben auf, Binder durch beide Schlitze (zwei Abgänge)
-    for (a = [60, 300]) rotate(a) translate([34, 0, -wand - 1]) binderschlitze(wand + 2);
+    for (a = [30, 330]) rotate(a) translate([34, 0, -wand - 1]) binderschlitze(wand + 2);
     // Kabeldurchgang: Kabel zur Station und Kabel zur Lichtplatine
     hull() for (y = [-4, 4]) translate([9, y, -wand - 1]) cylinder(d = 10, h = wand + 2, $fn = 48);
 }
@@ -158,11 +161,9 @@ module binderschlitze(h) for (y = [-1, 1])
     translate([-binder_b / 2, y * (kabel_d / 2 + binder_d / 2) - binder_d / 2, 0]) cube([binder_b, binder_d, h]);
 
 module deckel() difference() {
-    lamelle(deckel_d, 0, deckel_dicke, luft);
+    lamelle(deckel_d, 0, deckel_dicke, luft, 0, false);
     // Schrauben für den Ring, Kopf unten im Trockenen
     ringschrauben() translate([0, 0, -deckel_dicke - 1]) cylinder(d = schraube_loch, h = deckel_dicke + 2, $fn = 32);
-    // Muttern von oben eingelegt (trocken unter der Kuppel)
-    stangen() translate([0, 0, -mutter_h]) cylinder(d = mutter_sw / cos(30), h = mutter_h + 1, $fn = 6);
     // Kabel von unten durch den Sockel an die Lötaugen
     kabelschacht(-deckel_dicke - 1, deckel_dicke + 2);
     // Sockel, von unten verschraubt
@@ -189,13 +190,6 @@ module sockel() difference() {
     sockelschrauben(1) translate([0, 0, -1]) cylinder(d = einsatz_d, h = einsatz_t + 1, $fn = 32);
     sockelschrauben(-1) translate([0, 0, -1]) cylinder(d = blech_d, h = einsatz_t + 1, $fn = 32);
 }
-// Dünne Haut über den Stangenlöchern: überbrückt beim Druck die Muttertasche,
-// danach mit dem 4,5-mm-Bohrer durchstoßen
-module deckel_druck() union() {
-    deckel();
-    stangen() translate([0, 0, -mutter_h - 0.3]) cylinder(d = stange_loch + 1, h = 0.3, $fn = 48);
-}
-
 module ringschrauben() for (i = [0 : ring_schrauben - 1])
     rotate((i + 0.5) * 360 / ring_schrauben) translate([schraube_r, 0, 0]) children();
 
@@ -219,7 +213,7 @@ module arm() difference() {
             union() {
                 for (a = lochwinkel) hull() {
                     circle(d = 16);
-                    rotate(a) translate([stangen_r, 0]) circle(d = 16);
+                    rotate(a + 60) translate([huelse_r, 0]) circle(d = 16);
                 }
                 translate([0, -arm_b / 2]) square([arm_l + mast_dicke, arm_b]);
                 translate([arm_l, -mast_b / 2]) square([mast_dicke, mast_b]);
@@ -232,7 +226,12 @@ module arm() difference() {
         for (y = [-arm_b / 2, arm_b / 2 - 6]) translate([arm_l, y + 6, -e]) rotate([90, 0, 0])
             linear_extrude(6) polygon([[-32, 0], [e, 0], [e, 32]]);
     }
-    translate([0, 0, -arm_dicke - 1]) stangen() cylinder(d = stange_loch, h = arm_dicke + 2, $fn = 48);
+    // Schrauben in den Boden, Kopf von unten versenkt. Eine 0,3-mm-Haut überbrückt
+    // beim Druck die Senkung, sie fällt beim Aufbohren weg
+    huelsen(60) {
+        translate([0, 0, -arm_dicke - 1]) cylinder(d = kopf_d, h = arm_dicke - wand + 1 - 0.3, $fn = 48);
+        translate([0, 0, -wand]) cylinder(d = schraube_loch, h = wand + 1, $fn = 32);
+    }
     // Zugentlastung für das Kabel auf dem Arm
     translate([68, 0, -arm_dicke - 1]) binderschlitze(arm_dicke + 2);
     // V-Nut 90° für den Mast
@@ -274,10 +273,9 @@ module zusammenbau() {
     f("silver") ringschrauben() translate([0, 0, -deckel_dicke - 3]) {
         cylinder(d = 5.5, h = 3, $fn = 32); cylinder(d = 3, h = 13, $fn = 32); }
     f("lightsteelblue") translate([0, 0, z_aufh]) aufhaenger();
-    for (i = [0 : anzahl_teller - 1]) f(i % 2 ? "gainsboro" : "white") translate([0, 0, z_tell(i)]) teller();
-    f("lightsteelblue") translate([0, 0, z_boden]) boden();
-    f("silver") stangen() translate([0, 0, -stange]) cylinder(d = 4, h = stange - 0.4, $fn = 32);
-    f("dimgray") translate([0, 0, z_arm]) arm();
+    for (i = [0 : anzahl_teller - 1]) f(i % 2 ? "gainsboro" : "white") translate([0, 0, z_tell(i)]) rotate(w_tell(i)) teller();
+    f("lightsteelblue") translate([0, 0, z_boden]) rotate(w_tell(anzahl_teller)) boden();
+    f("dimgray") translate([0, 0, z_arm]) rotate(w_tell(anzahl_teller) - 60) arm();
     // durchsichtig, daher zuletzt
     f("lightblue", 0.3) translate([0, 0, dichtung]) difference() {
         union() {
@@ -291,7 +289,7 @@ module zusammenbau() {
 
 module drucklage() rotate([180, 0, 0]) children();
 
-if (teil == "deckel") drucklage() deckel_druck();
+if (teil == "deckel") drucklage() deckel();
 else if (teil == "sockel") sockel();
 else if (teil == "ring") translate([0, 0, ring_h]) drucklage() ring();
 else if (teil == "aufhaenger") drucklage() aufhaenger();
