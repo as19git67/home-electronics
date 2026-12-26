@@ -77,19 +77,11 @@
       },
       {
         "netclass": "Versorgung",
-        "pattern": "+3V3"
+        "pattern": "/BUCK_SW"
       },
       {
         "netclass": "Versorgung",
-        "pattern": "/24V_IN"
-      },
-      {
-        "netclass": "Versorgung",
-        "pattern": "/24V_F"
-      },
-      {
-        "netclass": "Versorgung",
-        "pattern": "/+24V"
+        "pattern": "/24V_KH"
       },
       {
         "netclass": "Versorgung",
@@ -98,6 +90,10 @@
       {
         "netclass": "Versorgung",
         "pattern": "/KH_STEUER"
+      },
+      {
+        "netclass": "Versorgung",
+        "pattern": "/+5V_J9"
       },
       {
         "netclass": "Versorgung",
@@ -117,6 +113,38 @@
       },
       {
         "netclass": "Versorgung",
+        "pattern": "/VAC5"
+      },
+      {
+        "netclass": "Versorgung",
+        "pattern": "/VAC6"
+      },
+      {
+        "netclass": "Versorgung",
+        "pattern": "/VAC7"
+      },
+      {
+        "netclass": "Versorgung",
+        "pattern": "/VAC8"
+      },
+      {
+        "netclass": "Versorgung",
+        "pattern": "/VENTIL1"
+      },
+      {
+        "netclass": "Versorgung",
+        "pattern": "/VENTIL2"
+      },
+      {
+        "netclass": "Versorgung",
+        "pattern": "/VENTIL3"
+      },
+      {
+        "netclass": "Versorgung",
+        "pattern": "/VENTIL4"
+      },
+      {
+        "netclass": "Versorgung",
         "pattern": "/VENTIL5"
       },
       {
@@ -133,11 +161,35 @@
       },
       {
         "netclass": "Last",
+        "pattern": "Net-(J5-Pin_1)"
+      },
+      {
+        "netclass": "Last",
+        "pattern": "Net-(D1-A1)"
+      },
+      {
+        "netclass": "Last",
+        "pattern": "/+24V"
+      },
+      {
+        "netclass": "Last",
+        "pattern": "/AUSGANG1"
+      },
+      {
+        "netclass": "Last",
+        "pattern": "/AUSGANG2"
+      },
+      {
+        "netclass": "Last",
         "pattern": "/VAC_IN"
       },
       {
         "netclass": "Last",
-        "pattern": "/VAC"
+        "pattern": "/VAC_A"
+      },
+      {
+        "netclass": "Last",
+        "pattern": "/VAC_B"
       },
       {
         "netclass": "Last",

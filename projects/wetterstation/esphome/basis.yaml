@@ -39,7 +39,7 @@ i2c:
     frequency: 100kHz
     scan: true
 
-# ADS1115: AIN0/1 SMT50, AIN2 Versorgung, AIN3 4–20 mA (Bewässerung)
+# ADS1115: AIN0/1 SMT50, AIN2 Versorgung, AIN3 frei
 ads1115:
   - id: adc
     i2c_id: bus_a

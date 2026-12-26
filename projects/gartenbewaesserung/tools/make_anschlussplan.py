@@ -109,22 +109,23 @@ text(LX + 3, LY + 5, "Legende", 2.6, weight="bold")
 leg = [("L1", "L1 230 V (im Haus per KNX geschaltet)"), ("L2", "L2 230 V (L2' = nach Q1)"),
        ("L3", "L3 230 V"), ("N", "N"), ("PE", "PE"),
        ("P24", "+24 V DC"), ("M24", "0 V (GND) 24 V DC"), ("CTL", "Steuerleitung (Koppelrelais, Kugelhahn)"),
-       ("AC", "24 V AC Ventil (geschaltet)"), ("AC2", "24 V AC Rückleiter"), ("SIG", "Signale (1-Wire, 4–20 mA, I²C, Endlagen)"),
-       ("P5", "+5 V DC (J9)")]
+       ("AC", "24 V AC Ventil (geschaltet)"), ("AC2", "24 V AC Rückleiter"), ("SIG", "Signale (1-Wire, 4–20 mA, I²C, Takt, Endlagen)"),
+       ("P5", "+5 V DC (J1–J9)")]
 for i, (k, s) in enumerate(leg):
     cx = LX + 3 + (i // 6) * 73
     cy = LY + 10 + (i % 6) * 5.4
     wire([(cx, cy), (cx + 9, cy)], k)
     text(cx + 11, cy + 0.8, s, 2.1)
 
-# ---------------------------------------------------------------- Reihe 2: Platine
-R2Y = 150
+# ---------------------------------------------------------------- Reihe 2: Bewässerungsplatine A2
+R2Y, R2B = 150, 225         # Ober- und Unterkante der Platine A2
 text(12, R2Y + 2, "Reihe 2", 2.4, weight="bold", rot=-90, anchor="end")
-rect(18, R2Y, 204, 50, fill="#eef5ff", sw=0.35)
-text(145, R2Y + 30, "A1  Gartenbewässerung – Platine Variante „Bewaesserung“", 2.8, "middle", "bold")
-text(145, R2Y + 35, "im Hutschienengehäuse Camdenboss CNMB/6 (6 TE)", 2.2, "middle")
-text(145, R2Y + 39.5, "Stecker Molex Micro-Fit 3.0, Kabel 0,5 mm² (20 AWG) mit Crimpkontakten 43030", 2.0, "middle")
-text(145, R2Y + 44, "WLAN-Antenne extern über U.FL-Pigtail", 2.0, "middle", color="#555555")
+rect(18, R2Y, 204, R2B - R2Y, fill="#eef5ff", sw=0.35)
+text(120, R2Y + 30, "A2  Bewässerungsplatine", 2.8, "middle", "bold")
+lines(120, R2Y + 35, ["im Hutschienengehäuse Camdenboss CNMB/6 (6 TE), neben A1",
+                      "macht aus 24 V auch die 5 V für A1 (über J1 Pin 6)",
+                      "Stecker Molex Micro-Fit 3.0, Kabel 0,5 mm² (20 AWG) mit Crimpkontakten 43030"],
+      2.0, dy=4.2, anchor="middle")
 
 
 def conn(name, pins, note=None, y=R2Y, below=False):
@@ -142,19 +143,27 @@ def conn(name, pins, note=None, y=R2Y, below=False):
         text(x + 0.6, y - 12.2 if below else y + 5, sig, 1.5, "start", rot=90)
 
 
-conn("J1", [(24, 1, "+24 V"), (30, 2, "GND")])
-conn("J10", [(42, 1, "+24 V"), (48, 2, "Rel. 1"), (54, 3, "Rel. 2"), (60, 4, "+24 V"),
-             (66, 5, "Rel. 3"), (72, 6, "Rel. 4")], "Relais 1, 3, 4 frei (A8)")
-conn("J15", [(84, 1, "24 V~"), (90, 3, "Rückl.")], "1×3, Pin 2 frei")
-conn("J11", [(97, 1, "+24 V"), (102, 2, "Ausg. 1")], "frei (A9)")
-conn("J16", [(109, 1, "+24 V"), (113, 2, "Ausg. 2")], "frei (A9)")
-conn("J12", [(120, 2, "Schl. −"), (126, 1, "Schl. +")], "4–20 mA")
-conn("J13", [(138, 4, "GND"), (144, 3, "GND"), (150, 2, "DQ"), (156, 1, "+3,3 V")], "1-Wire")
-J14X = [210 - 6 * k for k in range(8)]          # Pin 1 rechts
-J14S = ["V1", "V2", "V3", "V4", "R1", "R2", "R3", "R4"]
-conn("J14", [(J14X[k], k + 1, J14S[k]) for k in range(8)], "Ventile 24 V AC")
-conn("J9", [(39, 1, "+5 V"), (45, 2, "SDA"), (51, 4, "GND"), (57, 5, "SCL"), (63, 3, "frei"), (69, 6, "frei")],
-     "Erweiterung (I²C)", y=R2Y + 50, below=True)
+conn("J5", [(24, 1, "+24 V"), (30, 2, "GND")], "1×2, von G1")
+conn("J8", [(42, 1, "+24 V"), (48, 2, "Rel. 1"), (54, 3, "Rel. 2"), (60, 4, "Rel. 3")], "Rel. 1, 3 frei (A8)")
+conn("J3", [(84, 1, "24 V~"), (90, 3, "Rückl.")], "1×3, Pin 2 frei")
+conn("J9", [(105, 1, "+24 V"), (110, 2, "Ausg. 1")], "frei (A9)")
+conn("J10", [(125, 1, "+24 V"), (130, 2, "Ausg. 2")], "frei (A9)")
+J2X = [210 - 6 * k for k in range(8)]           # Pin 1 rechts
+J2S = ["V1", "V2", "V3", "V4", "R1", "R2", "R3", "R4"]
+conn("J2", [(J2X[k], k + 1, J2S[k]) for k in range(8)], "Ventile 24 V AC")
+# Unterkante: Bus zur Hauptplatine, Füllstand, Kugelhahn, Ventile 5–8
+J9X = [39, 45, 51, 57, 63, 69]
+BUS = ["+5 V", "SDA", "Takt", "GND", "SCL", "+5 V"]
+conn("J1", [(x, i + 1, BUS[i]) for i, x in enumerate(J9X)], "1:1 zu A1 J9", y=R2B, below=True)
+conn("J6", [(81 + 5 * i, i + 1, (BUS[:5] + ["frei"])[i]) for i in range(6)], "Bus weiter, frei (A16)", y=R2B, below=True)
+J11X = [117, 123]
+conn("J11", [(117, 1, "Schl. +"), (123, 2, "Schl. −")], "4–20 mA", y=R2B, below=True)
+J4X = [134, 139, 144, 149, 154]                 # zu X5.1 … X5.5
+conn("J4", [(134, 3, "+24 V"), (139, 5, "Steuer"), (144, 4, "GND"), (149, 1, "zu"), (154, 2, "auf"),
+            (159, 6, "frei")], "Motorkugelhahn", y=R2B, below=True)
+J7X = [168 + 6 * k for k in range(8)]
+conn("J7", [(J7X[k], k + 1, f"V{k + 5}" if k < 4 else f"R{k + 1}") for k in range(8)], "Ventile 24 V AC",
+     y=R2B, below=True)
 
 # ---------------------------------------------------------------- Reihe 2: Klemmen
 XT, XB = 160, 196  # Klemmen oben (innen) / unten (außen)
@@ -181,7 +190,6 @@ def strip(name, x0, labels, colors, title, XT=XT, XB=XB):
 GY = "#d8f0d0"
 X3 = strip("X3", 236, ["Ventil 1", "Ventil 2", "Ventil 3", "Ventil 4", "Rückl. 1", "Rückl. 2",
                        "Rückl. 3", "Rückl. 4"], None, "Ventile 24 V AC")
-X4 = strip("X4", 292, ["+3,3 V", "DQ", "GND", "4–20 +", "4–20 −"], None, "Sensoren")
 X1 = strip("X1", 332, ["L1", "L2", "L3", "N", "PE"], ["#f0f0f0"] * 3 + ["#cfe0ff", GY],
            "Netz (Erdkabel)")
 X2 = strip("X2", 368, ["L1", "N", "PE"], ["#f0f0f0", "#cfe0ff", GY], "Pumpe")
@@ -222,21 +230,15 @@ dot(X1[4], 149, "PE")
 # ---------------------------------------------------------------- 24-V-Verdrahtung
 wire([(60, TY), (60, 102), (24, 102), (24, R2Y)], "P24")
 wire([(68, TY), (68, 105), (30, 105), (30, R2Y)], "M24")
-wire([(90, TY), (90, 108), (42, 108), (42, R2Y)], "P24")      # K1 A1 an J10.1 (+24 V)
-wire([(96, TY), (96, 111), (54, 111), (54, R2Y)], "CTL")      # K1 A2 an J10.3 (Relais 2)
-wire([(156, TY), (156, 114), (84, 114), (84, R2Y)], "AC")     # Trafo -> J15.1
-wire([(163, TY), (163, 117), (90, 117), (90, R2Y)], "AC2")    # Trafo -> J15.2
+wire([(90, TY), (90, 108), (42, 108), (42, R2Y)], "P24")      # K1 A1 an J8.1 (+24 V)
+wire([(96, TY), (96, 111), (54, 111), (54, R2Y)], "CTL")      # K1 A2 an J8.3 (Relais 2)
+wire([(156, TY), (156, 114), (84, 114), (84, R2Y)], "AC")     # Trafo -> J3.1
+wire([(163, TY), (163, 117), (90, 117), (90, R2Y)], "AC2")    # Trafo -> J3.3
 
-# J12 -> X4.4/5, J13 -> X4.1..3 (verschachtelt, ohne Kreuzung)
-wire([(120, R2Y), (120, 121), (X4[4], 121), (X4[4], XT0)], "SIG")
-wire([(126, R2Y), (126, 123), (X4[3], 123), (X4[3], XT0)], "SIG")
-wire([(144, R2Y), (144, 125), (X4[2], 125), (X4[2], XT0)], "SIG")
-wire([(150, R2Y), (150, 127), (X4[1], 127), (X4[1], XT0)], "SIG")
-wire([(156, R2Y), (156, 129), (X4[0], 129), (X4[0], XT0)], "SIG")
-# J14 Pin k -> X3.k
+# J2 Pin k -> X3.k (verschachtelt, ohne Kreuzung)
 for k in range(8):
     y = 146 - 2 * k
-    wire([(J14X[k], R2Y), (J14X[k], y), (X3[k], y), (X3[k], XT0)], "AC" if k < 4 else "AC2")
+    wire([(J2X[k], R2Y), (J2X[k], y), (X3[k], y), (X3[k], XT0)], "AC" if k < 4 else "AC2")
 
 # ---------------------------------------------------------------- Außenseite (Feldkabel)
 FY = XB0
@@ -257,15 +259,6 @@ stubs(X3[:4], "AC")
 stubs(X3[4:], "AC2")
 bracket(X3[0] - 1, X3[7] + 1, FY + 23, ["Ventilkabel zu den Magnetventilen 1–4 (24 V AC),",
                                          "je Ventil Hin- und Rückleiter (X3.k und X3.k+4) (A11)"])
-# zwei 1-Wire-Kabel auf X4.1–3
-for x in X4[:3]:
-    wire([(x, FY), (x - 1.3, FY + 7)], "SIG")
-    wire([(x, FY), (x + 1.3, FY + 7)], "SIG")
-stubs(X4[3:], "SIG")
-bracket(X4[0] - 2, X4[2] + 2, FY + 31, ["2 Kabel (je 3 Adern) zu 2 × DS18B20,",
-                                         "Brunnenschacht; je Klemme 2 Leiter (A7)"])
-bracket(X4[3] - 1, X4[4] + 1, FY + 39, ["Kabel zum hydrostatischen Sensor (4–20 mA, 2 Adern),",
-                                         "Brunnenschacht; Schirm? (A12)"])
 stubs([X1[0]], "L1")
 stubs([X1[1]], "L2")
 stubs([X1[2]], "L3")
@@ -279,61 +272,62 @@ stubs([X2[1]], "N")
 stubs([X2[2]], "PE")
 bracket(X2[0] - 1, X2[2] + 1, FY + 47, ["230-V-Leitung zur Pumpe", "im Brunnenschacht (3 Adern)"])
 
-# ---------------------------------------------------------------- Reihe 2: Ventilerweiterung
-R3Y = 285                   # Oberkante der Platine A2
+# ---------------------------------------------------------------- Reihe 2: Hauptplatine A1
+R3Y = 290                   # Oberkante der Platine A1
 text(12, R3Y + 2, "Reihe 2 (weiter)", 2.4, weight="bold", rot=-90, anchor="end")
-rect(18, R3Y, 204, 50, fill="#eef5ff", sw=0.35)
-text(145, R3Y + 30, "A2  Ventilerweiterung – 4 × 24 V AC und Motorkugelhahn 24 V DC", 2.8, "middle", "bold")
-text(145, R3Y + 35, "im Hutschienengehäuse Camdenboss CNMB/3 (3 TE), neben A1", 2.2, "middle")
-text(145, R3Y + 39.5, "Stecker Molex Micro-Fit 3.0, Kabel 0,5 mm² (20 AWG) mit Crimpkontakten 43030", 2.0, "middle")
-text(145, R3Y + 44, "Kabel J9–J1 beschriften: nicht in J10 der Platine A1 stecken (löst dort F1 aus)", 2.0, "middle",
+rect(18, R3Y, 182, 50, fill="#eef5ff", sw=0.35)
+text(109, R3Y + 28, "A1  Hauptplatine (ESP32), gleich wie bei der Wetterstation", 2.8, "middle", "bold")
+lines(109, R3Y + 33, ["im Hutschienengehäuse Camdenboss CNMB/3 (3 TE)",
+                      "WLAN-Antenne extern über U.FL-Pigtail",
+                      "J4 bis J7 frei (Wind, Regen, Sensorkopf, SMT50)"], 2.0, dy=4, anchor="middle")
+text(109, R3Y + 46, "J1 (5 V) nicht bestücken: gleiche Bauform wie J5 von A2 mit 24 V (A13)", 2.0, "middle",
      color=C["P24"], weight="bold")
-conn("J5", [(24, 1, "+24 V"), (30, 2, "GND")], "1×2, von G1", y=R3Y)
-conn("J1", [(39, 1, "+5 V"), (45, 2, "SDA"), (51, 4, "GND"), (57, 5, "SCL")], "1:1 zu A1 J9, 3/6 frei", y=R3Y)
-conn("J6", [(39, 1, "+5 V"), (45, 2, "SDA"), (51, 4, "GND"), (57, 5, "SCL"), (63, 3, "frei"), (69, 6, "frei")],
-     "Bus weiter, frei (A16)", y=R3Y + 50, below=True)
-conn("J3", [(66, 1, "24 V~"), (72, 3, "Rückl.")], "1×3, Pin 2 frei", y=R3Y)
-J4X = [114, 108, 102, 96, 90]                   # zu X5.1 … X5.5
-conn("J4", [(114, 3, "+24 V"), (108, 5, "Steuer"), (102, 4, "GND"), (96, 1, "zu"), (90, 2, "auf"),
-            (120, 6, "frei")], "Motorkugelhahn", y=R3Y)
-conn("J2", [(J14X[k], k + 1, f"V{k + 5}" if k < 4 else f"R{k + 1}") for k in range(8)],
-     "Ventile 24 V AC", y=R3Y)
+conn("J9", [(x, i + 1, BUS[i]) for i, x in enumerate(J9X)], "1:1 zu A2 J1", y=R3Y)
+J8X = [162, 156, 150]                           # zu X4.1 … X4.3
+conn("J8", [(162, 1, "+3,3 V"), (156, 2, "DQ"), (150, 3, "GND"), (144, 4, "frei")], "1-Wire", y=R3Y)
 
-X6 = strip("X6", 236, ["Ventil 5", "Ventil 6", "Ventil 7", "Ventil 8", "Rückl. 5", "Rückl. 6",
-                       "Rückl. 7", "Rückl. 8"], None, "Ventile 24 V AC", XT=R3Y + 10, XB=R3Y + 46)
-X5 = strip("X5", 292, ["+24 V", "Steuer", "GND", "zu", "auf"], None, "Motorkugelhahn",
+X4 = strip("X4", 236, ["+3,3 V", "DQ", "GND", "4–20 +", "4–20 −"], None, "Sensoren", XT=R3Y + 10, XB=R3Y + 46)
+X5 = strip("X5", 278, ["+24 V", "Steuer", "GND", "zu", "auf"], None, "Motorkugelhahn",
            XT=R3Y + 10, XB=R3Y + 46)
+X6 = strip("X6", 332, ["Ventil 5", "Ventil 6", "Ventil 7", "Ventil 8", "Rückl. 5", "Rückl. 6",
+                       "Rückl. 7", "Rückl. 8"], None, "Ventile 24 V AC", XT=R3Y + 10, XB=R3Y + 46)
 YT = R3Y + 13
-# I²C und 5 V von J9
-for x, k in ((39, "P5"), (45, "SIG"), (51, "M24"), (57, "SIG")):
-    wire([(x, R2Y + 50), (x, R3Y)], k)
-# 24 V vom Netzteil, links an A1 vorbei
-wire([(24, 102), (16.4, 102), (16.4, 262), (24, 262), (24, R3Y)], "P24")
-dot(24, 102, "P24")
-wire([(30, 105), (14.6, 105), (14.6, 259), (30, 259), (30, R3Y)], "M24")
-dot(30, 105, "M24")
-# Trafo parallel zu J15, zwischen A1 und X3 nach unten
-wire([(156, 114), (229.5, 114), (229.5, 255), (66, 255), (66, R3Y)], "AC")
-dot(156, 114, "AC")
-wire([(163, 117), (226.5, 117), (226.5, 252), (72, 252), (72, R3Y)], "AC2")
-dot(163, 117, "AC2")
-# J4 -> X5, J2 -> X6 (verschachtelt)
+# Bus A2 J1 -> A1 J9, 1:1
+for x, k in zip(J9X, ("P5", "SIG", "SIG", "M24", "SIG", "P5")):
+    wire([(x, R2B), (x, R3Y)], k)
+text(72, 258, "Kabel 2×3 1:1, 43025-0600 an beiden Enden", 1.8, color="#555555")
+# A1 J8 -> X4.1–3, A2 J11 -> X4.4/5, J4 -> X5, J7 -> X6 (verschachtelt, ohne Kreuzung)
+for k in range(3):
+    y = 286 - 2 * k
+    wire([(J8X[k], R3Y), (J8X[k], y), (X4[k], y), (X4[k], YT)], "SIG")
+for k in range(2):
+    y = 279 - 2 * k
+    wire([(J11X[k], R2B), (J11X[k], y), (X4[3 + k], y), (X4[3 + k], YT)], "SIG")
 for k, kind in enumerate(("P24", "CTL", "M24", "SIG", "SIG")):
-    y = 266 - 1.7 * k
-    wire([(J4X[k], R3Y), (J4X[k], y), (X5[k], y), (X5[k], YT)], kind)
+    y = 273 - 2 * k
+    wire([(J4X[k], R2B), (J4X[k], y), (X5[k], y), (X5[k], YT)], kind)
 for k in range(8):
-    y = 282 - 1.8 * k
-    wire([(J14X[k], R3Y), (J14X[k], y), (X6[k], y), (X6[k], YT)], "AC" if k < 4 else "AC2")
+    y = 261 - 2 * k
+    wire([(J7X[k], R2B), (J7X[k], y), (X6[k], y), (X6[k], YT)], "AC" if k < 4 else "AC2")
 FY2 = R3Y + 43
+# zwei 1-Wire-Kabel auf X4.1–3
+for x in X4[:3]:
+    wire([(x, FY2), (x - 1.3, FY2 + 7)], "SIG")
+    wire([(x, FY2), (x + 1.3, FY2 + 7)], "SIG")
+stubs(X4[3:], "SIG", y=FY2)
+bracket(X4[0] - 2, X4[2] + 2, FY2 + 23, ["2 Kabel (je 3 Adern)", "zu 2 × DS18B20,",
+                                          "Brunnenschacht; je", "Klemme 2 Leiter (A7)"])
+bracket(X4[3] - 1, X4[4] + 1, FY2 + 39, ["Kabel zum hydrostatischen Sensor (4–20 mA, 2 Adern),",
+                                          "Brunnenschacht; Schirm? (A12)"])
+for x, k in zip(X5, ("P24", "CTL", "M24", "SIG", "SIG")):
+    stubs([x], k, y=FY2)
+bracket(X5[0] - 1, X5[4] + 1, FY2 + 23,
+        ["Kabel mit M12-Buchse (5-polig,", "A-kodiert) zum Kugelhahn", "FSA BM-1-24LM5FS-2W,",
+         "X5.k = M12 Pin k (A14, A15)"])
 stubs(X6[:4], "AC", y=FY2)
 stubs(X6[4:], "AC2", y=FY2)
 bracket(X6[0] - 1, X6[7] + 1, FY2 + 23, ["Ventilkabel zu den Magnetventilen 5–8 (24 V AC),",
-                                          "je Ventil X6.k und X6.k+4 (A11, A13)"])
-for x, k in zip(X5, ("P24", "CTL", "M24", "SIG", "SIG")):
-    stubs([x], k, y=FY2)
-bracket(X5[0] - 1, X5[4] + 1, FY2 + 31,
-        ["Kabel mit M12-Buchse (5-polig, A-kodiert) zum Kugelhahn FSA BM-1-24LM5FS-2W,",
-         "Klemme X5.k = M12 Pin k: 1 braun, 2 weiß, 3 blau, 4 schwarz, 5 grau (A14, A15)"])
+                                          "je Ventil X6.k und X6.k+4 (A11)"])
 
 # ---------------------------------------------------------------- Annahmen
 NX, NY = 424, 32
@@ -346,20 +340,20 @@ notes = [
     "A4  Querschnitte offen: Erdkabel nach Länge und Absicherung im Haus; 230 V im Verteiler z. B. 1,5 mm² mit Aderendhülsen.",
     "A5  Trafo-Leistung und Primärsicherung laut Trafo-Datenblatt offen. Kontakt K1 für den Einschaltstrom (Ringkern) bemessen.",
     "A6  0 V des Netzteils und die 24-V-AC-Seite sind nicht mit PE verbunden (SELV).",
-    "A7  Beide 1-Wire-Kabel parallel auf X4.1–3 (Klemmen mit 2 Klemmstellen außen), J13 Pin 4 frei. Lage von X0 in Reihe 1 angenommen.",
+    "A7  Beide 1-Wire-Kabel parallel auf X4.1–3 (Klemmen mit 2 Klemmstellen außen), A1 J8 Pin 4 frei. Lage von X0 in Reihe 1 angenommen.",
     "A8  Relais 1 bleibt frei: Der KNX-Aktor schaltet die Pumpe, sie hat einen eigenen Trockenlaufschutz.",
-    "A9  J11 und J16 (24-V-DC-Ausgänge, zusammen höchstens 2 A) und Relais 1, 3, 4 an J10 bleiben frei;",
-    "      +24 V für weitere Koppelrelais an J10 Pin 1/4. Kugelhahn nicht an J11/J16 und nicht an J4/J5 von A1.",
+    "A9  J9 und J10 von A2 (24-V-DC-Ausgänge, zusammen höchstens 2 A) und Relais 1, 3 an J8 bleiben frei;",
+    "      +24 V für weitere Koppelrelais an J8 Pin 1. Kugelhahn nicht an J9/J10 und nicht an J4/J5 von A1.",
     "A10 Q1 trennt nur L2 (einpolig). Zum Arbeiten im Verteiler L1–L3 im Haus abschalten; nur durch eine Elektrofachkraft.",
     "A11 Ventilkabel und Lage der Ventile offen. Die Platine führt je Ventil einen eigenen Rückleiter.",
     "A12 Kabelschirm des 4–20-mA-Sensors (falls vorhanden): Anschluss offen, z. B. einseitig im Verteiler.",
-    "A13 Ventile 5–8 nur, wenn gebraucht; sonst entfallen J2, J3 und X6. Trafo-Leistung (A5) für alle",
-    "      gleichzeitig offenen Ventile bemessen.",
+    "A13 J1 der Hauptplatine A1 weglassen: Ein 24-V-Kabel von G1 würde dort über J9 Pin 6 die 5-V-Seite beider",
+    "      Platinen zerstören. Trafo-Leistung (A5) für alle gleichzeitig offenen Ventile bemessen.",
     "A14 Kugelhahn so montieren, dass er ohne Steuersignal geschlossen ist. Fallen die 24 V aus, bleibt er stehen.",
     "      Strom des Steuereingangs nicht im Datenblatt, angenommen höchstens 0,1 A.",
     "A15 Kabel und Lage des Kugelhahns offen. Antrieb IP44: vor Strahlwasser und Überflutung schützen.",
-    "A16 J6 der Ventilerweiterung schleift I²C und +5 V für eine weitere Platine durch (Kabel 2×3 1:1 an deren J1).",
-    "      Dort die Adresse mit JP1/JP2 umstellen. Alle zusammen höchstens 200 mA aus J9.",
+    "A16 J6 von A2 schleift I²C, Takt und +5 V (aus A1) für eine weitere Platine durch (Kabel 2×3 1:1 an deren J1).",
+    "      Dort die Adresse mit JP1/JP2 umstellen. Alle zusammen höchstens 200 mA aus J9 Pin 1.",
 ]
 lines(NX, NY + 5, notes, 1.95, dy=3.1)
 
@@ -368,7 +362,7 @@ rect(476, 382, 106, 26, fill="white", sw=0.3, rx=0)
 text(479, 388, "Gartenbewässerung – Anschlussplan", 2.6, weight="bold")
 text(479, 392.5, "Repo: projects/gartenbewaesserung/docs/anschlussplan.svg", 1.8)
 text(479, 396, "erzeugt mit tools/make_anschlussplan.py", 1.8)
-text(479, 399.5, "Platine: projects/wetterstation (Variante Bewaesserung)", 1.8)
+text(479, 399.5, "Platinen: projects/wetterstation (wetterstation, ventilerweiterung)", 1.8)
 text(479, 403, "Blatt A2 quer (auf A3: 71 %), nicht maßstäblich", 1.8)
 
 svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}mm" height="{H}mm" viewBox="0 0 {W} {H}">\n'

@@ -1,6 +1,9 @@
 # Hauptplatine und Sensorkopf: Abgleich mit den Datenblättern
 
-Stand 05.12.2026. Geprüft wurden Beschaltung, Bauteilwerte, Footprints und
+Stand 05.12.2026, geprüft an der damaligen gemeinsamen Platine. Seit dem
+26.12.2026 sitzen LMR16006, ULN2003A, CPC1019N, DMN6075S, 74AHCT1G125 und der
+4–20-mA-Eingang auf der Bewässerungsplatine (`kicad/ventilerweiterung.*`), mit
+unveränderter Beschaltung; neu ist dort der TCA9539. Geprüft wurden Beschaltung, Bauteilwerte, Footprints und
 Layoutregeln der Hauptplatine (`kicad/wetterstation.*`, beide
 Bestückungsvarianten Wetterstation und Gartenbewässerung) und des Sensorkopfs
 (`kicad/sensorkopf.*`) gegen die Herstellerunterlagen. Der Windkopf wird nicht
@@ -19,6 +22,7 @@ Die Datenblätter liegen nicht im Repo, nur die Links:
 | 74LVC2G17 | [Nexperia Rev. 12](https://assets.nexperia.com/documents/data-sheet/74LVC2G17.pdf) |
 | PRTR5V0U2X | [Nexperia v.4](https://assets.nexperia.com/documents/data-sheet/PRTR5V0U2X.pdf) |
 | 74AHCT1G125 | [TI SCLS378P](https://www.ti.com/lit/ds/symlink/sn74ahct1g125.pdf) |
+| TCA9539 | [TI SCPS202](https://www.ti.com/lit/ds/symlink/tca9539.pdf) |
 | ULN2003A | [TI SLRS027T](https://www.ti.com/lit/ds/symlink/uln2003a.pdf) |
 | CPC1019N | [Littelfuse/IXYS R07](https://www.mouser.com/datasheet/3/100/1/CPC1019N.pdf) |
 | DMN6075S | [Diodes](https://www.diodes.com/assets/Datasheets/DMN6075S.pdf) |
@@ -30,7 +34,7 @@ Die Datenblätter liegen nicht im Repo, nur die Links:
 | Stelle | vorher | jetzt | Grund (Datenblatt) |
 |---|---|---|---|
 | ESP32 3V3, Bulk-C | 10 µF | 22 µF (+ 100 nF) | Peripherieschaltung im Moduldatenblatt: 22 µF + 0,1 µF (S. 39) |
-| Leiterbreite +3V3 | 0,25 mm | 0,5 mm (Netzklasse Versorgung) | Espressif Design Guidelines: Versorgungsleitungen des Moduls mind. 20 mil |
+| +3V3 zum ESP32 | 0,25 mm | Kupferfläche vom Regler zum Modul (`KUEHLFLAECHEN`), Abzweige 0,25 mm | Espressif Design Guidelines: Versorgungsleitungen des Moduls mind. 20 mil |
 | Versorgung BMP390, ADS1115, 74LVC2G17 | direkt an +3V3 | eigenes Netz +3V3_S über Ferritperle (heute GZ1608D601TF, 600 Ω) + 1 µF | Pads mit 0,5/0,65 mm Raster vertragen keine 0,5-mm-Leitung; ruhigere Versorgung für Barometer und ADC |
 | LMR16006 SHDN | direkt an VIN | 100 kΩ an VIN | „SHDN pin may be tied to VIN via 100 kΩ resistor“ (S. 9) |
 | LMR16006 Spule | 22 µH / 1,5 A | 6,8 µH, Isat ≥ 1,6 A | Startwert laut Datenblatt (S. 11); 1,5 A lag unter der typischen Strombegrenzung von 1,7 A (S. 5) |
@@ -41,10 +45,8 @@ Die Datenblätter liegen nicht im Repo, nur die Links:
 
 - **ESP32-WROOM-32UE:** Pinbelegung des eigenen Symbols (GND 1/15/38, EPAD 39,
   NC 17–22 und 32), EN 10 kΩ / 1 µF (S. 39), Versorgung über AP7361C (Modul
-  braucht mind. 0,5 A, S. 28). Strapping: IO12 muss beim Einschalten low sein
-  (S. 39) – bei der Bewässerung hängt dort nur die LED des Photorelais mit
-  330 Ω, die erst ab gut 1 V leitet, der interne Pull-down hält den Pin low.
-  IO2 ebenso, IO0 mit 10 kΩ Pull-up, IO5/IO15 frei. **Keepout:** Der 32UE hat
+  braucht mind. 0,5 A, S. 28). Strapping: IO2, IO5, IO12 und IO15 sind frei,
+  IO0 mit 10 kΩ Pull-up. **Keepout:** Der 32UE hat
   laut Datenblatt keine Sperrzone (S. 10), Kupfer unter dem Modul ist erlaubt;
   die Antenne kommt extern über die U.FL-Buchse (max. 2,33 dBi Gewinn für die
   Zulassung, S. 42). Wärmevias im EPAD vorhanden.
@@ -61,7 +63,7 @@ Die Datenblätter liegen nicht im Repo, nur die Links:
   Spule abgewandten Seite zum Ausgang. Unter dem Wandler liegt auf der Unterseite
   durchgehend GND.
 - **ADS1115:** Pinbelegung VSSOP-10 (S. 3), Adresse 0x48 mit ADDR an GND
-  (S. 20), ALERT/RDY offen erlaubt (S. 29), 100 nF an VDD. Eingänge bleiben
+  (S. 20; auf der Bewässerungsplatine 0x49, ADDR an VDD), ALERT/RDY offen erlaubt (S. 29), 100 nF an VDD. Eingänge bleiben
   zwischen GND und VDD (SMT50 0–3 V, 5 V/2, 4–20 mA max. 2,4 V). Filter 1 kΩ
   (Datenblatt: unter 1 kΩ halten, S. 34) – Grenzwert, der Fehler durch 11 kΩ
   Quellwiderstand an 6 MΩ Eingangswiderstand liegt bei etwa 0,2 %.
@@ -113,8 +115,11 @@ Die Datenblätter liegen nicht im Repo, nur die Links:
   nicht.
 - **AP7361C Ausgangs-ESR:** Das Datenblatt nennt 10–300 mΩ (S. 10); reine
   Keramik-C liegen eher darunter. Läuft so beim Badheizkörper ohne Probleme.
-- **LMR16006 Ausgang:** Datenblatt rechnet mit 10 µF, hier liegen 22 µF plus
-  47 µF und 10 µF am 5-V-Netz – bei der Inbetriebnahme der Bewässerung die
-  5 V bei Lastsprüngen (WLAN) einmal mit dem Oszilloskop ansehen.
+- **LMR16006 Ausgang:** Datenblatt rechnet mit 10 µF, hier liegen 22 µF und
+  10 µF, über das Kabel zusätzlich 47 µF und 10 µF auf der Hauptplatine. Bei der
+  Inbetriebnahme die 5 V bei Lastsprüngen (WLAN) einmal mit dem Oszilloskop ansehen.
+- **TCA9539:** Das TI-Datenblatt war beim Entwurf nicht abrufbar. Pinbelegung
+  und Footprint stammen vom pinkompatiblen NXP PCA9539 (KiCad-Symbol
+  `PCA9539xPW`); vor der Bestellung mit dem TI-Datenblatt gegenprüfen.
 - **Schraubdome:** Welche Diagonale passt, am Gehäuse prüfen; die beiden
   anderen Löcher bleiben frei.

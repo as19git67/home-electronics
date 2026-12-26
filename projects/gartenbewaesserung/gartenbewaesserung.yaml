@@ -1,8 +1,9 @@
-# ESPHome-Konfiguration der Gartenbewässerung (Hauptplatine der Wetterstation,
-# Bestückungsvariante „Bewaesserung“, siehe README.md)
+# ESPHome-Konfiguration der Gartenbewässerung: Hauptplatine der Wetterstation
+# plus Bewässerungsplatine (siehe README.md)
 #
-# Gemeinsame Teile mit der Wetterstation liegen in ../wetterstation/esphome/
-# (Pakete) und müssen beim Kopieren in den ESPHome-Ordner mit.
+# Gemeinsame Teile mit der Wetterstation liegen in ../wetterstation/esphome/,
+# die Teile der Bewässerungsplatine neben dieser Datei (Pakete). Beides muss
+# beim Kopieren in den ESPHome-Ordner mit.
 #
 # Zugangsdaten stehen in secrets.yaml neben dieser Datei (nicht im Repo):
 #   wifi_ssid, wifi_password, api_key
@@ -10,11 +11,10 @@
 # Vor dem ersten Einsatz anpassen: level_range_cm (Messbereich des
 # Füllstandssensors), tank_height_cm, pump_min_level_cm, valve_max_minutes.
 #
-# GPIO (aus ../wetterstation/wetterstation.py, Variante „Bewaesserung“):
-#   Relais 1–4 GPIO 13/18/19/23, Ausgänge 24 V DC GPIO25/26, 1-Wire GPIO27,
-#   Ventile 24 V AC GPIO 2/12/32/33, I²C A 21/22, LED 4, Regen 35 (optional),
-#   Ventilerweiterung an J9: I²C GPIO17 (SDA) / GPIO16 (SCL), Paket erweiterung.yaml.
-#   4–20 mA an ADS1115 AIN3, Versorgung an AIN2.
+# GPIO der Hauptplatine (aus ../wetterstation/wetterstation.py): 1-Wire GPIO32
+#   (J8 Pin 2), I²C A 21/22, LED 4, Regen 35 (optional), Bewässerungsplatine an J9:
+#   I²C 17/16, Watchdog-Takt 25. Alle Ausgänge hängen am Portexpander der
+#   Bewässerungsplatine, Belegung in platine.yaml.
 
 substitutions:
   name: gartenbewaesserung
@@ -35,51 +35,35 @@ substitutions:
 
 packages:
   basis: !include ../wetterstation/esphome/basis.yaml   # ESP32, WLAN, API, OTA, LED, I²C A, ADS1115
-  # Optional, wenn bestückt bzw. angeschlossen (siehe README, Bestückungsvarianten):
+  # Optional, wenn bestückt bzw. angeschlossen (siehe README):
   # luft: !include ../wetterstation/esphome/luft.yaml   # Sensorkopf SHT45 an J6, BMP390
   # boden: !include ../wetterstation/esphome/boden.yaml # SMT50 an J7
   # regen: !include ../wetterstation/esphome/regen.yaml # Regenwippe an J5
-  # Ventilerweiterung an J9 (Ventil AC 5–8). Ohne Erweiterungsplatine auskommentieren;
-  # fehlt sie trotz Paket, bleiben die Ventile 5–8 aus (Erkennung beim Start).
-  erweiterung: !include erweiterung.yaml
-  # Motorkugelhahn an J4 der Ventilerweiterung (braucht das Paket erweiterung)
+  # Portexpander, Watchdog und Füllstand der Bewässerungsplatine
+  platine: !include platine.yaml
+  # Ventile 24 V AC (J2, J7) und 24 V DC (J9, J10); nicht angeschlossene auskommentieren
+  ventil_ac1: !include {file: ventil_ac.yaml, vars: {nr: 1, pin: 0}}
+  ventil_ac2: !include {file: ventil_ac.yaml, vars: {nr: 2, pin: 1}}
+  ventil_ac3: !include {file: ventil_ac.yaml, vars: {nr: 3, pin: 2}}
+  ventil_ac4: !include {file: ventil_ac.yaml, vars: {nr: 4, pin: 3}}
+  ventil_ac5: !include {file: ventil_ac.yaml, vars: {nr: 5, pin: 4}}
+  ventil_ac6: !include {file: ventil_ac.yaml, vars: {nr: 6, pin: 5}}
+  ventil_ac7: !include {file: ventil_ac.yaml, vars: {nr: 7, pin: 6}}
+  ventil_ac8: !include {file: ventil_ac.yaml, vars: {nr: 8, pin: 7}}
+  ventil_dc1: !include {file: ventil_dc.yaml, vars: {nr: 1, pin: 14}}
+  ventil_dc2: !include {file: ventil_dc.yaml, vars: {nr: 2, pin: 15}}
+  # Motorkugelhahn an J4
   kugelhahn: !include kugelhahn.yaml
 
-# Offenes Ventil auf der Erweiterung (setzt erweiterung.yaml, ohne Paket immer false)
-globals:
-  - id: erw_any_on
-    type: bool
-    restore_value: false
-    initial_value: "false"
-
 # ---------------------------------------------------------------------------
-# 1-Wire (J13): DS18B20
+# 1-Wire an J8 der Hauptplatine: DS18B20 (1 VDD, 2 DQ, 3 GND)
 # ---------------------------------------------------------------------------
 one_wire:
   - platform: gpio
     id: ow_bus
-    pin: GPIO27
+    pin: GPIO32
 
 sensor:
-  # -------------------------------------------------------------------------
-  # Füllstand: 4–20 mA über 120 Ω -> 0,48–2,4 V an AIN3
-  # -------------------------------------------------------------------------
-  - platform: ads1115
-    ads1115_id: adc
-    id: level_current
-    name: "Füllstand Sensorstrom"
-    multiplexer: A3_GND
-    gain: 4.096
-    unit_of_measurement: mA
-    accuracy_decimals: 2
-    entity_category: diagnostic
-    update_interval: 10s
-    filters:
-      - multiply: 8.3333        # U / 120 Ω in mA
-      - median:
-          window_size: 5
-          send_every: 3
-
   - platform: template
     id: level_cm
     name: "Füllstand"
@@ -121,13 +105,15 @@ sensor:
     update_interval: 60s
 
 # ---------------------------------------------------------------------------
-# Relais (J10, ULN2003A) und Ausgänge 24 V DC (J11, J16, MOSFET)
+# Koppelrelais an J8 der Bewässerungsplatine (ULN2003A)
 # ---------------------------------------------------------------------------
 switch:
   - platform: gpio
     id: relay_1
     name: "Pumpe (Relais 1)"
-    pin: GPIO13
+    pin:
+      pca9554: platine
+      number: 11
     restore_mode: ALWAYS_OFF
     on_turn_on:
       # nicht trocken laufen lassen
@@ -139,131 +125,21 @@ switch:
   - platform: gpio
     id: relay_2
     name: "Trafo 24 V AC (Relais 2)"
-    pin: GPIO18
+    pin:
+      pca9554: platine
+      number: 12
     restore_mode: ALWAYS_OFF
   - platform: gpio
     id: relay_3
     name: "Relais 3"
-    pin: GPIO19
-    restore_mode: ALWAYS_OFF
-  - platform: gpio
-    id: relay_4
-    name: "Relais 4"
-    pin: GPIO23
-    restore_mode: ALWAYS_OFF
-
-  - platform: gpio
-    id: valve_1
-    name: "Ventil DC 1"
-    pin: GPIO25
-    restore_mode: ALWAYS_OFF
-    on_turn_on:
-      - script.execute: valve_1_timeout
-    on_turn_off:
-      - script.stop: valve_1_timeout
-  # Beide DC-Ausgänge zusammen höchstens 2 A (Sicherung F1 3 A)
-  - platform: gpio
-    id: valve_2
-    name: "Ventil DC 2"
-    pin: GPIO26
-    restore_mode: ALWAYS_OFF
-    on_turn_on:
-      - script.execute: valve_2_timeout
-    on_turn_off:
-      - script.stop: valve_2_timeout
-
-  # -------------------------------------------------------------------------
-  # Ventile 24 V AC (J14, Photorelais CPC1019N). Der Trafo hängt über ein
-  # Koppelrelais an Relais 2 und läuft nur, solange ein AC-Ventil offen ist.
-  # -------------------------------------------------------------------------
-  - platform: gpio
-    id: ac_valve_1
-    name: "Ventil AC 1"
-    # Strapping-Pin: LED des Photorelais + 330 Ω ziehen ihn beim Booten auf
-    # low, das ist für GPIO2 der richtige Pegel.
     pin:
-      number: GPIO2
-      ignore_strapping_warning: true
+      pca9554: platine
+      number: 13
     restore_mode: ALWAYS_OFF
-    on_turn_on:
-      - script.stop: trafo_off
-      - switch.turn_on: relay_2
-      - script.execute: ac_valve_1_timeout
-    on_turn_off:
-      - script.stop: ac_valve_1_timeout
-      - script.execute: trafo_off
-  - platform: gpio
-    id: ac_valve_2
-    name: "Ventil AC 2"
-    # Strapping-Pin: LED des Photorelais + 330 Ω ziehen ihn beim Booten auf
-    # low, das ist für GPIO12 der richtige Pegel.
-    pin:
-      number: GPIO12
-      ignore_strapping_warning: true
-    restore_mode: ALWAYS_OFF
-    on_turn_on:
-      - script.stop: trafo_off
-      - switch.turn_on: relay_2
-      - script.execute: ac_valve_2_timeout
-    on_turn_off:
-      - script.stop: ac_valve_2_timeout
-      - script.execute: trafo_off
-  - platform: gpio
-    id: ac_valve_3
-    name: "Ventil AC 3"
-    pin: GPIO32
-    restore_mode: ALWAYS_OFF
-    on_turn_on:
-      - script.stop: trafo_off
-      - switch.turn_on: relay_2
-      - script.execute: ac_valve_3_timeout
-    on_turn_off:
-      - script.stop: ac_valve_3_timeout
-      - script.execute: trafo_off
-  - platform: gpio
-    id: ac_valve_4
-    name: "Ventil AC 4"
-    pin: GPIO33
-    restore_mode: ALWAYS_OFF
-    on_turn_on:
-      - script.stop: trafo_off
-      - switch.turn_on: relay_2
-      - script.execute: ac_valve_4_timeout
-    on_turn_off:
-      - script.stop: ac_valve_4_timeout
-      - script.execute: trafo_off
 
 script:
-  - id: valve_1_timeout
-    mode: restart
-    then:
-      - delay: ${valve_max_minutes}min
-      - switch.turn_off: valve_1
-  - id: valve_2_timeout
-    mode: restart
-    then:
-      - delay: ${valve_max_minutes}min
-      - switch.turn_off: valve_2
-  - id: ac_valve_1_timeout
-    mode: restart
-    then:
-      - delay: ${valve_max_minutes}min
-      - switch.turn_off: ac_valve_1
-  - id: ac_valve_2_timeout
-    mode: restart
-    then:
-      - delay: ${valve_max_minutes}min
-      - switch.turn_off: ac_valve_2
-  - id: ac_valve_3_timeout
-    mode: restart
-    then:
-      - delay: ${valve_max_minutes}min
-      - switch.turn_off: ac_valve_3
-  - id: ac_valve_4_timeout
-    mode: restart
-    then:
-      - delay: ${valve_max_minutes}min
-      - switch.turn_off: ac_valve_4
+  # Trafo aus, wenn nach der Wartezeit kein AC-Ventil offen ist (Ventile, deren
+  # Paket oben auskommentiert ist, auch hier streichen)
   - id: trafo_off
     mode: restart
     then:
@@ -275,6 +151,9 @@ script:
               - switch.is_off: ac_valve_2
               - switch.is_off: ac_valve_3
               - switch.is_off: ac_valve_4
-              - lambda: "return !id(erw_any_on);"
+              - switch.is_off: ac_valve_5
+              - switch.is_off: ac_valve_6
+              - switch.is_off: ac_valve_7
+              - switch.is_off: ac_valve_8
           then:
             - switch.turn_off: relay_2

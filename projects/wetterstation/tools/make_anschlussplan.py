@@ -93,18 +93,18 @@ DY0, DY1 = 58, 140   # Ober-/Unterkante der Hutschienengehäuse
 # ---------------------------------------------------------------- A2 Nav-Platine (links)
 NX0, NX1 = 38, 88
 rect(NX0, DY0, NX1 - NX0, DY1 - DY0, fill="#fff4e6", sw=0.35)
-text((NX0 + NX1) / 2, 74, "A2  Nav-Platine", 2.6, "middle", "bold")
-lines((NX0 + NX1) / 2, 78.5, ["u-blox ZED-F9P (RTK-Basis)", "Camdenboss CNMB/3 (3 TE)",
+text((NX0 + NX1) / 2, 106, "A2  Nav-Platine", 2.6, "middle", "bold")
+lines((NX0 + NX1) / 2, 110.5, ["u-blox ZED-F9P (RTK-Basis)", "Camdenboss CNMB/3 (3 TE)",
                               "Platine 74 × 38,5 mm", "aus projects/minimo", "Antenne über U.FL (A7)"],
       1.9, anchor="middle")
-# Antennenbuchse U.FL auf der Platine, Kabel nach oben heraus
+# Antennenbuchse U.FL unten, Kabel zur Unterseite
 SMA_X = 45
-rect(SMA_X - 3, DY0, 6, 5, fill="white", sw=0.25, rx=0.4)
-text(SMA_X, DY0 + 8, "U.FL", 1.7, "middle", "bold")
-# USB-C unten (ohne Leitung)
-rect(80, DY1 - 5, 7, 5, fill="white", sw=0.25, rx=0.4)
-text(83.5, DY1 - 6.5, "USB-C", 1.6, "middle", "bold")
-text(83.5, DY1 + 3, "u-center", 1.5, "middle", color="#555555")
+rect(SMA_X - 3, DY1 - 5, 6, 5, fill="white", sw=0.25, rx=0.4)
+text(SMA_X, DY1 - 6.5, "U.FL", 1.7, "middle", "bold")
+# USB-C (ohne Leitung)
+rect(76, DY1 - 5, 7, 5, fill="white", sw=0.25, rx=0.4)
+text(79.5, DY1 - 6.5, "USB-C", 1.6, "middle", "bold")
+text(79.5, DY1 + 3, "u-center", 1.5, "middle", color="#555555")
 
 
 def conn_bottom(name, pins, note=None, x_name=None):
@@ -135,40 +135,39 @@ def conn_top(name, pins, note=None):
         text(x + 0.6, DY0 + 5, sig, 1.5, "start", rot=90)
 
 
-NAV = {4: 60, 3: 65, 2: 70, 1: 75}   # Nav J1, Ader -> x (Pin 1 rechts, verschachtelt zu J9)
-conn_bottom("J1", [(NAV[4], 5, "TXD1"), (NAV[3], 4, "GND"), (NAV[2], 2, "RXD1"), (NAV[1], 1, "+5 V")],
-            "2×3, Pin 3/6 frei")
+NAV = {1: 60, 2: 65, 3: 70, 4: 75}   # Nav J1, Ader -> x
+conn_top("J1", [(NAV[1], 1, "+5 V"), (NAV[2], 2, "RXD1"), (NAV[3], 4, "GND"), (NAV[4], 5, "TXD1")],
+         "2×3, Pin 3/6 frei")
 
 # ---------------------------------------------------------------- A1 Hauptplatine (Mitte)
 AX0, AX1 = 95, 260
 rect(AX0, DY0, AX1 - AX0, DY1 - DY0, fill="#eef5ff", sw=0.35)
-text(170, 84, "A1  Wetterstation – Hauptplatine (Variante „Wetterstation“)", 2.6, "middle", "bold")
-lines(170, 88.5, ["im Hutschienengehäuse Camdenboss CNMB/6/2 (6 TE)",
-                  "um 180° gedreht eingebaut: Sensorstecker zeigen nach unten (A4)",
+text(170, 84, "A1  Wetterstation – Hauptplatine", 2.6, "middle", "bold")
+lines(170, 88.5, ["im Hutschienengehäuse Camdenboss CNMB/3 (3 TE)",
+                  "Stecker auf zwei Seiten: unten J8, J4, J5, J6, oben J7, J9, J1 (A4)",
                   "Stecker Molex Micro-Fit 3.0 liegend, Terminal Covers ausgeklinkt (A5)"],
       1.9, anchor="middle")
 text(170, 104, "ESP32-WROOM-32UE (U.FL), BMP388 misst den Luftdruck im Verteiler (A11)", 1.8,
      "middle", color="#555555")
 
-# Unterkante, von links nach rechts (Reihenfolge nach der 180°-Drehung: J9 J7 J6 J5 J4 J8)
-J9 = {1: 103, 2: 108, 3: 113, 4: 118}
-J7 = {1: 128, 2: 133, 3: 138, 4: 143}
-J6 = {1: 166, 2: 171, 3: 176, 4: 181}
-J5 = {1: 194, 2: 199}
-J4 = {1: 212, 2: 217}
-J8 = {3: 225, 1: 230, 2: 235, 4: 240}
-conn_bottom("J9", [(J9[1], 1, "+5 V PTC"), (J9[2], 2, "TX→F9P"), (J9[3], 4, "GND"), (J9[4], 5, "RX←F9P")],
-            "GNSS (2×3, Pin 3/6 frei)")
-conn_bottom("J7", [(J7[1], 1, "+5 V PTC"), (J7[2], 2, "Feuchte"), (J7[3], 3, "GND"),
-                   (J7[4], 4, "Temp.")], "SMT50 (1×4)")
+# Unterkante, von links nach rechts
+J8 = {4: 115, 2: 120, 1: 125, 3: 130}
+J4 = {2: 143, 1: 148}
+J5 = {1: 166, 2: 171}
+J6 = {1: 190, 2: 195, 3: 200, 4: 205}
+conn_bottom("J8", [(J8[4], 4, "SCL B"), (J8[2], 2, "SDA B"), (J8[1], 1, "+3,3 V PTC"), (J8[3], 3, "GND")],
+            "Windkopf")
+conn_bottom("J4", [(J4[2], 2, "GND"), (J4[1], 1, "Reed")], "Wind")
+conn_bottom("J5", [(J5[1], 1, "Reed"), (J5[2], 2, "GND")], "Regen")
 conn_bottom("J6", [(J6[1], 1, "+3,3 V"), (J6[2], 2, "SDA A"), (J6[3], 3, "GND"), (J6[4], 4, "SCL A")],
             "Sensorkopf")
-conn_bottom("J5", [(J5[1], 1, "Reed"), (J5[2], 2, "GND")], "Regen")
-conn_bottom("J4", [(J4[1], 1, "Reed"), (J4[2], 2, "GND")], "Wind")
-conn_bottom("J8", [(J8[3], 3, "GND"), (J8[1], 1, "+3,3 V PTC"), (J8[2], 2, "SDA B"), (J8[4], 4, "SCL B")],
-            "Windkopf")
-# Oberkante: J1 Versorgung (nach der Drehung oben rechts)
+# Oberkante
+J7 = {4: 113, 3: 118, 2: 123, 1: 128}
+J9 = {1: 152, 2: 157, 3: 162, 4: 167}
 J1 = {2: 240, 1: 247}
+conn_top("J7", [(J7[4], 4, "Temp."), (J7[3], 3, "GND"), (J7[2], 2, "Feuchte"), (J7[1], 1, "+5 V PTC")], "SMT50 (1×4)")
+conn_top("J9", [(J9[1], 1, "+5 V PTC"), (J9[2], 2, "TX→F9P"), (J9[3], 4, "GND"), (J9[4], 5, "RX←F9P")],
+         "GNSS (2×3, Pin 3/6 frei)")
 conn_top("J1", [(J1[2], 2, "GND"), (J1[1], 1, "+5 V")], "5 V DC")
 
 # WLAN-Antenne (U.FL am Modul, innen)
@@ -218,10 +217,10 @@ def socket(name, pins, sub, x0=None, x1=None, kind_fill="#ffffff"):
 o.append(f'<line x1="{RX0}" y1="{RY1}" x2="{RX1}" y2="{RY1}" stroke="black" stroke-width="0.7" '
          'stroke-dasharray="4 1"/>')
 text(RX1 - 2, RY1 - 1.2, "Unterseite", 1.7, "end", color="#555555")
-B2 = {1: J7[1], 2: J7[2], 3: J7[3], 4: J7[4], 5: 148, 6: 153}
+B2 = {4: 57, 3: 62, 2: 67, 1: 72, 5: 77, 6: 82}
 B4 = {1: J6[1], 2: J6[2], 3: J6[3], 4: J6[4]}
 B3 = {1: J5[1], 2: J5[2]}
-B1 = {5: J4[1], 3: J8[3], 1: J8[1], 2: J8[2], 4: J8[4]}
+B1 = {4: J8[4], 2: J8[2], 1: J8[1], 3: J8[3], 5: J4[1]}
 B5_X = 28
 s5 = socket("B5", [], "", 21, 35, "#eeeeee")
 o.append(f'<circle cx="{B5_X}" cy="{WY + 4:g}" r="1.4" fill="white" stroke="black" stroke-width="0.3"/>')
@@ -253,15 +252,15 @@ wire([(J1[1], DY0), (J1[1], 52), (G_P, 52), (G_P, DY0)], "P5")
 wire([(J1[2], DY0), (J1[2], 49), (G_M, 49), (G_M, DY0)], "GND")
 text(262, 47.5, "0,5 mm², Micro-Fit 43645-0200", 1.6, "middle", color="#555555")
 
-# Nav J1 <-> J9, 4 Adern 1:1 (Pin 1/2/4/5), verschachtelt ohne Kreuzung
+# Nav J1 <-> J9, 4 Adern 1:1 (Pin 1/2/4/5), über J7 hinweg
 kinds = {1: "P5", 2: "UART", 3: "GND", 4: "UART"}
-for k, y in ((1, 146), (2, 149), (3, 152), (4, 155)):
-    wire([(NAV[k], DY1), (NAV[k], y), (J9[k], y), (J9[k], DY1)], kinds[k])
-text(89, 159, "4 × 0,25–0,5 mm², 1:1, beide Enden 43025-0600 (A6)", 1.6, "middle", color="#555555")
+for k, y in ((1, 48), (2, 50), (3, 52), (4, 54)):
+    wire([(NAV[k], DY0), (NAV[k], y), (J9[k], y), (J9[k], DY0)], kinds[k])
+text(110, 46, "4 × 0,25–0,5 mm², 1:1, beide Enden 43025-0600 (A6)", 1.6, "middle", color="#555555")
 
-# Antennenkabel: Nav oben -> Durchführung B5 unten
-wire([(SMA_X, DY0), (SMA_X, 48), (B5_X, 48), (B5_X, WY + 4)], "HF", sw=0.9)
-text(B5_X + 2.8, 120, "U.FL auf SMA-Einbaubuchse, Delock 88418 (A7)", 1.6, rot=-90, anchor="middle")
+# Antennenkabel: Nav unten -> Durchführung B5
+wire([(SMA_X, DY1), (SMA_X, 158), (B5_X, 158), (B5_X, WY + 4)], "HF", sw=0.9)
+text(48, 156, "U.FL auf SMA-Einbaubuchse, Delock 88418 (A7)", 1.6)
 
 # Sensoren: Einbaubuchse (Litzen 0,25 mm², ca. 15 cm) -> Micro-Fit
 sig_kind = {
@@ -269,10 +268,11 @@ sig_kind = {
     "B4": {1: "P33", 2: "I2C", 3: "GND", 4: "I2C"},
     "B3": {1: "SIG", 2: "GND"},
 }
-for n, x in B2.items():
-    if n <= 4:
-        wire([(x, DY1), (x, WY)], sig_kind["B2"][n])
-text(150.5, WY - 2, "5, 6 frei", 1.5, "middle", color="#555555")
+# SMT50: J7 oben, Litzen zwischen Nav-Platine und Hauptplatine nach unten zu B2
+for i, n in enumerate((4, 3, 2, 1)):
+    xg, yo, yu = 89.2 + 1.4 * i, 55.2 + 0.6 * i, 163 + 1.5 * i
+    wire([(J7[n], DY0), (J7[n], yo), (xg, yo), (xg, yu), (B2[n], yu), (B2[n], WY)], sig_kind["B2"][n])
+text(79.5, WY - 2, "5, 6 frei", 1.5, "middle", color="#555555")
 for n, x in B4.items():
     wire([(x, DY1), (x, WY)], sig_kind["B4"][n])
 for n, x in B3.items():
@@ -285,8 +285,9 @@ dot(J8[3], 166, "GND")
 wire([(J8[1], DY1), (J8[1], WY)], "P33")
 wire([(J8[2], DY1), (J8[2], WY)], "I2C")
 wire([(J8[4], DY1), (J8[4], WY)], "I2C")
-lines(36, 166, ["innen: Litzen 0,25 mm², ca. 15 cm, an die Lötkelche",
-                "der Einbaubuchsen, Micro-Fit 43025 + Kontakte 43030 (A8)"], 1.6, color="#555555")
+lines(212, 158, ["innen: Litzen 0,25 mm², ca. 15 cm (B2 länger),",
+                 "an die Lötkelche der Einbaubuchsen,", "Micro-Fit 43025 bzw. 43645 + Kontakte 43030 (A8)"], 1.6,
+      color="#555555")
 
 # ---------------------------------------------------------------- Außenseite
 FY = WY + 12
@@ -298,18 +299,18 @@ def stub(x, kind, y1, sw=SW):
 
 stub(B5_X, "HF", 212, sw=0.9)
 bracket(20, 37, 212, ["SMA-Einbaubuchse", "GNSS-Antenne", "(z. B. u-blox", "ANN-MB-00)", "aktiv, 3,3 V"], 1.7)
-for x in (J7[1], J7[2], J7[3], J7[4]):
+for x in (B2[1], B2[2], B2[3], B2[4]):
     stub(x, "SIG", 212)
-bracket(124, 157, 212, ["Bodenfeuchte SMT50, Stecker SP1310/P6", "weiß = GND! (A9)"], 1.7)
+bracket(53, 86, 212, ["Bodenfeuchte SMT50, Stecker SP1310/P6", "weiß = GND! (A9)"], 1.7)
 for x in B4.values():
     stub(x, "I2C", 220)
-bracket(162, 185, 220, ["Lamellengehäuse: SHT45", "und VEML7700 (A13)", "Stecker SP1310/P4"], 1.7)
+bracket(186, 209, 220, ["Lamellengehäuse: SHT45", "und VEML7700 (A13)", "Stecker SP1310/P4"], 1.7)
 for x in B3.values():
     stub(x, "SIG", 212)
-bracket(190, 203, 212, ["Regenwippe", "SP1310/P2"], 1.7)
+bracket(162, 175, 212, ["Regenwippe", "SP1310/P2"], 1.7)
 for x in B1.values():
     stub(x, "I2C", 220)
-bracket(208, 244, 220, ["Windrad: Reed + VEML7700", "Stecker SP1310/P5, ≤ 2–3 m (A12)"], 1.7)
+bracket(111, 152, 220, ["Windrad: Reed + VEML7700", "Stecker SP1310/P5, ≤ 2–3 m (A12)"], 1.7)
 for x, k in ((G_L, "L"), (284, "PE"), (G_N, "N")):
     stub(x, k, 212)
 bracket(249, 298, 212, ["Druckausgleich (Pflicht, A11) ·", "Netzzuleitung 230 V, 3 Adern", "(L, N, PE), Absicherung im Haus (A3)"], 1.7)
@@ -354,21 +355,21 @@ lines(LX + 3, 172.5, ["Repo: projects/wetterstation/docs/anschlussplan.svg",
 NX, NY = 12, 233
 text(NX, NY, "Annahmen und offene Punkte (nicht festgelegt, vor dem Aufbau klären)", 2.6, weight="bold")
 notes = [
-    "A1  RK-Verteiler (ELS/Spelsberg, Kunststoff): Größe offen. Hutschiene mindestens 10 TE (3 + 6 + 1), dazu Platz für Kabelbögen "
+    "A1  RK-Verteiler (ELS/Spelsberg, Kunststoff): Größe offen. Hutschiene mindestens 7 TE (3 + 3 + 1), dazu Platz für Kabelbögen "
     "unter den Steckern; Tiefe für CNMB (58 mm) + Hutschiene.",
     "A2  Netzteil 5 V, 1 TE, Typ offen, z. B. Mean Well HDR-15-5 (5 V / 2,4 A, Schutzklasse II, kein PE). Bedarf unter 1 A "
     "(ESP32, F9P < 150 mA, Sensoren). Klemmenlage je nach Typ.",
     "A3  Netzzuleitung 230 V über Kabelverschraubung (Größe nach Kabel), abgesichert im Haus (LS + FI 30 mA, Außenbereich). "
     "PE der Zuleitung auf PE-Klemme X1. Arbeiten an 230 V nur durch eine Elektrofachkraft.",
-    "A4  Reihenfolge auf der Schiene: Nav – Hauptplatine – Netzteil. CNMB/6 um 180° gedreht (Sensorstecker unten zu den Buchsen, "
-    "J1 oben zum Netzteil). Lage der Nav-Platine im CNMB/3 frei wählbar.",
-    "A5  Terminal Covers des CNMB/6 an den Steckerstellen ausklinken (docs/gehaeuse-cnmb6.md); im CNMB/3 Öffnungen für Antennenkabel, "
+    "A4  Reihenfolge auf der Schiene: Nav – Hauptplatine – Netzteil. Hauptplatine mit J4, J5, J6, J8 nach unten einbauen, "
+    "J7, J9, J1 zeigen nach oben. Kabel zu B2 deshalb länger. Lage der Nav-Platine im CNMB/3 frei wählbar.",
+    "A5  Klemmenabdeckungen des CNMB/3 (A1) an den Steckerstellen ausklinken (docs/gehaeuse-cnmb.md); bei A2 Öffnungen für Antennenkabel, "
     "J1-Kabel und USB-C bohren/feilen.",
     "A6  Nav ↔ Hauptplatine: Kabel 2×3 1:1 J9 ↔ J1 (+5 V über PTC 200 mA, UART1 des F9P an UART2 des ESP32). J9-Ende Gold-, Nav-Ende "
     "Zinnkontakte. Was der ESP mit den RTK-Daten macht (Weiterleitung an den Mäher), ist offen.",
     "A7  Antennenkabel Delock 88418 (U.FL auf SMA-Einbaubuchse, 50 cm): Länge und Biegeradius vor dem Kauf prüfen. "
     "Spritzwasserschutz der Buchse ist nicht angegeben: mit Dichtring abdichten.",
-    "A8  Einbaubuchsen: Litzen 0,25 mm² an die Lötkelche, Schrumpfschlauch, Micro-Fit 43025-0200/-0400 mit Kontakten 43030-0008 (Gold).",
+    "A8  Einbaubuchsen: Litzen 0,25 mm² an die Lötkelche, Schrumpfschlauch, Micro-Fit 43025-0200/-0400 (B2: 43645-0400) mit Kontakten 43030-0008 (Gold).",
     "A9  SMT50-Aderfarben weichen von der Norm ab (weiß = GND): nach Pinnummer löten, nicht nach Farbe.",
     "A10 WLAN-Antenne innen (Verteiler aus Kunststoff), nicht hinter Metall und nicht neben der GNSS-Antenne; bei schlechtem Empfang "
     "Antenne außen nachrüsten.",
@@ -377,8 +378,7 @@ notes = [
     "ca. 25–30 mm Abstand für die Überwurfmuttern.",
     "A13 Lamellengehäuse: Klimaplatine (SHT45) und Lichtplatine (VEML7700) hintereinander an J6, 1:1, Kabel zusammen bis ca. 2 m "
     "(Bus A). Der VEML7700 im Windrad hat dieselbe Adresse, hängt aber an Bus B.",
-    "A14 J1 nur 5 V: Der gleiche 1×2-Stecker führt bei der Gartenbewässerung 24 V. Hauptplatine aus der Bestellung „Kombi“: vorher R1, D1, "
-    "R16, R17 und F1 nachlöten (docs/bestueckung-jlcpcb.md).",
+    "A14 J1 nur 5 V: Der gleiche 1×2-Stecker führt an der Bewässerungsplatine (J5) 24 V. F1 der Hauptplatine ist 1 A.",
 ]
 lines(NX, NY + 4.5, notes, 1.85, dy=3.9)
 

@@ -8,11 +8,10 @@ Luftdruck (BMP390). Optional hängt an J9 eine RTK-Basis mit u-blox ZED-F9P;
 der ESP32 reicht deren Korrekturdaten (RTCM) per WLAN weiter, z. B. für den
 Mähroboter ([`../minimo`](../minimo/README.md)).
 
-Die Hauptplatine ist zugleich die Platine der
-[Gartenbewässerung](../gartenbewaesserung/README.md): eine zweite
-Bestückungsvariante („Bewaesserung“, KiCad 10 Design Variants) mit 24-V-Eingang,
-Relaistreibern, 24-V-Ausgängen, 4–20-mA-Eingang und 1-Wire. Bei der
-Wetterstation bleiben diese Teile unbestückt; Details dort.
+Die Hauptplatine ist zugleich die Steuerung der
+[Gartenbewässerung](../gartenbewaesserung/README.md), gleich bestückt. Alles, was
+dort 24 V braucht (Ventile, Relais, 4–20 mA, Wandler), sitzt auf einer eigenen
+[Bewässerungsplatine](docs/ventilerweiterung.md) an J9.
 
 Wie beim Badheizkörper ist die Schaltung Code (`wetterstation.py`,
 [SKiDL](https://github.com/devbisme/skidl)), daraus entstehen die
@@ -20,21 +19,21 @@ KiCad-Schaltpläne. Gemeinsam genutzt (siehe [README im Wurzelverzeichnis](../..
 `../../tools/kicad_schematic.py`, `../../tools/esp_parts.py` (ESP32-Modul und
 3,3-V-Regler), Bibliothek `esp-hardware` in `../../lib/kicad/`.
 
-**Stand:** Schaltpläne aller drei Platinen (ERC und Gegenprobe mit KiCad ohne
+**Stand:** Schaltpläne aller Platinen (ERC und Gegenprobe mit KiCad ohne
 Fehler), ESPHome-Konfiguration und eine erste, vollständig geroutete
-Hauptplatine für das Hutschienengehäuse (siehe „Platine“) und das fertige
+Hauptplatine und Bewässerungsplatine für Hutschienengehäuse (siehe „Platine“) und das fertige
 Layout des Sensorkopfs. Der Windkopf bekommt kein Layout (der VEML7700 sitzt schon im Windrad); Schaltplan und Footprint bleiben als Referenz.
 
 ## Aufbau
 
-Drei Platinen:
+Platinen:
 
 | Platine | Ort | Inhalt |
 |---|---|---|
-| Hauptplatine `kicad/wetterstation.*` | Hutschienengehäuse im Verteiler (ELS RK) | ESP32, Versorgung, Reed-Eingänge, ADC für SMT50, Luftdruck, I²C-Bus zum Windkopf, UART zur GNSS-Basis |
+| Hauptplatine `kicad/wetterstation.*` | Hutschienengehäuse CNMB/3 im Verteiler (ELS RK) | ESP32, Versorgung, Reed-Eingänge, ADC für SMT50, Luftdruck, I²C-Bus zum Windkopf, UART zur GNSS-Basis |
 | Windkopf `kicad/windkopf.*` | im Gehäuse des Windmessers | VEML7700 (3,3 V und Pull-ups von der Hauptplatine) |
 | Sensorkopf `kicad/sensorkopf.*` | im bzw. auf dem Lamellengehäuse | SHT45 (Klima) oder VEML7700 (Licht), Lötaugen für ankommendes und weiterführendes Kabel |
-| Ventilerweiterung `kicad/ventilerweiterung.*` | nur Bewässerung: Hutschienengehäuse CNMB/3 neben der Hauptplatine | Ventil AC 5–8 und ein Motorkugelhahn 24 V DC über I²C-Portexpander an J9, siehe [`docs/ventilerweiterung.md`](docs/ventilerweiterung.md) |
+| Bewässerungsplatine `kicad/ventilerweiterung.*` | nur Bewässerung: Hutschienengehäuse CNMB/6 neben der Hauptplatine | 24 V: 8 Ventile AC, Kugelhahn, Relais, 2 DC-Ausgänge, 4–20 mA, Wandler 24 V → 5 V, Watchdog, siehe [`docs/ventilerweiterung.md`](docs/ventilerweiterung.md) |
 
 ```
 Hutschienen-Netzteil 5 V ── J1 Hauptplatine J8 ──Kabel ≤ 3 m── Windkopf (VEML7700)
@@ -49,73 +48,58 @@ Hutschienen-Netzteil 5 V ── J1 Hauptplatine J8 ──Kabel ≤ 3 m── Win
 
     uv run wetterstation.py
 
-erzeugt die drei Schaltpläne in `kicad/` (A3 bzw. A4), legt beim ersten Lauf
+erzeugt die Schaltpläne in `kicad/`, legt beim ersten Lauf
 die `.kicad_pro` und die Bibliothekstabellen an und ergänzt eigene Symbole in
 `../../lib/kicad/esp-hardware.kicad_sym`. Jede Platine wird doppelt geprüft:
 SKiDL-ERC und Gegenprobe mit `kicad-cli` (gleiche Verbindungen im Schaltplan
 wie im Code). Positionen der Symbole stehen in `MAIN_LAYOUT`,
-`WINDKOPF_LAYOUT`, `SENSORKOPF_LAYOUT`. Änderungen immer im Code, nicht in
+`WINDKOPF_LAYOUT`, `SENSORKOPF_LAYOUT`, `ERWEITERUNG_LAYOUT`. Änderungen immer im Code, nicht in
 KiCad.
 
 Die CI baut das Projekt wie alle anderen (`ci.conf`): Schaltplan-PDFs,
-ERC/DRC-Berichte, Gerber, Bilder und JLCPCB-Listen der Hauptplatine liegen
-als Artefakt am Workflow-Lauf. Für die Hauptplatine gibt es dazu je
-Bestückungsvariante (`wetterstation/varianten/Wetterstation/` und
-`…/Bewaesserung/`) ein eigenes Schaltplan-PDF, in dem die nicht bestückten
-Bauteile durchgestrichen sind, eine Stückliste und unter `fabrication-toolkit/`
-die JLCPCB-Fertigungsdaten der Variante (Gerber, `bom.csv`, `positions.csv` mit
-Drehkorrekturen). Der Ordner `wetterstation/fabrication-toolkit/` daneben
-entspricht der Variante Wetterstation.
+ERC/DRC-Berichte, Gerber, Bilder und JLCPCB-Listen liegen je Platine als
+Artefakt am Workflow-Lauf, die Fertigungsdaten für JLCPCB (Gerber, `bom.csv`,
+`positions.csv` mit Drehkorrekturen) unter `<Platine>/fabrication-toolkit/`.
+Bestückungsvarianten gibt es nur noch beim Sensorkopf.
 
 ## Platine (Hauptplatine)
 
-98 × 86 mm für das Hutschienengehäuse Camdenboss CNMB/6/2 (Platinenebene A,
-103 × 86,5 mm; Maße und Einbau in [docs/gehaeuse-cnmb6.md](docs/gehaeuse-cnmb6.md)),
-Ecken mit 2 mm Radius, 2 Lagen. Die erste Fassung wurde aus Code
-erzeugt und automatisch geroutet; sie ist ein **Startpunkt zum Prüfen und
+86,5 × 50 mm für das Hutschienengehäuse Camdenboss CNMB/3 (3 TE; Maße und
+Einbau in [docs/gehaeuse-cnmb.md](docs/gehaeuse-cnmb.md)), 2 Lagen. Aus Code
+erzeugt und automatisch geroutet; ein **Startpunkt zum Prüfen und
 Nacharbeiten** in KiCad.
 
-- Annahme zur Lage: Blick auf die Bestückungsseite, 99 mm waagerecht.
-  Oben die Sensorstecker, unten links die Einspeisung (5 V bzw. 24 V) und
-  daneben die Stecker der Gartenbewässerung (J13, J10, J16, J11, J15, J14), darüber
-  die Programmierleiste J2, unten rechts J3, rechts das
-  ESP32-Modul **ESP32-WROOM-32UE** mit U.FL-Buchse für eine externe
-  WLAN-Antenne (2,4 GHz, z. B. Stabantenne außen am Verteiler über ein
-  kurzes U.FL-auf-SMA/RP-SMA-Pigtail). Footprint
+- Lage (Blick auf die Bestückungsseite, 86,5 mm waagerecht): links J8, J4, J5,
+  J6 (3,3-V-Sensoren), rechts J7, J9, J1, oben Mitte das ESP32-Modul
+  **ESP32-WROOM-32UE** mit U.FL-Buchse zur Kante für eine externe WLAN-Antenne
+  (2,4 GHz, z. B. Stabantenne außen am Verteiler über ein kurzes
+  U.FL-auf-SMA/RP-SMA-Pigtail), unten die Leisten J2 und J3 zum Flashen. Footprint
   `esp-hardware:ESP32-WROOM-32UE_Via0.3` (KiCad-Footprint
-  `RF_Module:ESP32-WROOM-32UE`, Wärmevias auf 0,3 mm aufgebohrt); gleiche Pinbelegung wie der 32E, LCSC C701344.
-- Vier Löcher Ø 3,7 mm für die Schraubdome des CNMB/6 (No.6-Schraube) bei
-  ±42,5 / ±25 mm von der Mitte, für beide Diagonalen; benutzt werden zwei.
-- Die Micro-Fit-Buchsen stehen 1,3 mm über die Längskanten, damit sie in die
-  Klemmenkammern passen, und liegen mit ihren Gegenstücken vor den
-  Seitenfenstern, nicht vor dem Mittelsteg (Terminal Covers dort ausklinken).
-- `tools/make_board.py` – Kontur, Löcher, Sperrstreifen für Leiterbahnen am Rand (0,6 mm), Platzierung, Netzklassen
-  (+5 V und +3,3 V 0,5 mm, Lastpfad 24 V und gemeinsamer 24-V-AC-Pfad der Bewässerung 0,8 mm, sonst
-  0,25 mm; BMP390, ADS1115 und 74LVC2G17 hängen an +3V3_S hinter einer
-  Ferritperle, weil ihre feinen Pads keine 0,5-mm-Leitung vertragen). Läuft mit dem Python von KiCad 10
-  (Modul `pcbnew`) und überschreibt ein Board nur mit `--force`.
-- `tools/buck_block.py` – Abwärtswandler U1 (LMR16006Y-Q1) mit Beschaltung als
-  fester Baustein nach dem Datenblatt (Abschnitt 11, Abb. 15): Cin, Diode, Spule
-  und Cout direkt am IC, Kupferflächen für VIN, SW, VOUT und GND. Einzelheiten in
-  [docs/datenblatt-abgleich.md](docs/datenblatt-abgleich.md).
-- `tools/make_bohrschablone.py` – Bohrschablone 1:1 für die Lichtleiter der
-  Zustands-LEDs (`docs/bohrschablone-leds.svg`, Maße in `docs/bohrschablone-leds.md`).
-- `tools/route_board.sh` – alles neu erzeugen und mit Freerouting 1.9
-  routen (lokal, ohne Cloud-Dienst), Übernahme mit `../../tools/import_ses.py`, danach
-  `tools/finish_board.py` (GND-Flächen auf beiden Lagen, Inseln mit Vias
-  angebunden); was Freerouting offen lässt, verbindet der Rasterrouter aus
-  `../minimo/tools` (`tools/rest_prep.py` trägt ihm die Sperrflächen um U1 ein).
-  Überschreibt das Board.
-- Stand: alle Verbindungen geroutet (rund 30 Minuten), DRC ohne Fehler (nur
-  Hinweise zum Siebdruck am Platinenrand). Die Referenzen im Bestückungsdruck
-  setzt `../../tools/place_refs.py` am Ende des Routings überlappungsfrei neben
-  die Bauteile.
-- Bestückungsvarianten: Die Footprints tragen DNP und Variante
-  „Bewaesserung“ aus der Netzliste, z. B.
-  `kicad-cli pcb export pos --exclude-dnp --variant Bewaesserung`.
+  `RF_Module:ESP32-WROOM-32UE`, Wärmevias auf 0,3 mm aufgebohrt); gleiche
+  Pinbelegung wie der 32E, LCSC C701344.
+- Vier Löcher Ø 3,7 mm bei ±25 / ±16,2 mm von der Mitte für die Schraubdome des
+  CNMB/3, für beide Diagonalen; benutzt werden zwei.
+- Die Micro-Fit-Buchsen stehen 1,3 mm über die Schmalseiten, damit sie in die
+  Klemmenkammern passen.
+- `tools/make_board.py` – Kontur, Löcher, Sperrstreifen für Leiterbahnen am Rand
+  (0,6 mm), Platzierung, Netzklassen (Versorgung 0,5 mm, sonst 0,25 mm; vom
+  Regler zum ESP32 eine 3,3-V-Fläche). BMP390, ADS1115 und 74LVC2G17 hängen an
+  +3V3_S hinter einer Ferritperle. Läuft mit dem Python von KiCad 10 (Modul
+  `pcbnew`) und überschreibt ein Board nur mit `--force`.
+- `tools/make_erweiterung.py` – dasselbe für die Bewässerungsplatine, mit den
+  Funktionen aus `make_board.py`; dazu `tools/buck_block.py` für den
+  Abwärtswandler LMR16006Y-Q1 als fester Baustein nach dem Datenblatt
+  (Einzelheiten in [docs/datenblatt-abgleich.md](docs/datenblatt-abgleich.md)) und
+  `tools/make_bohrschablone.py` für die Lichtleiter der Zustands-LEDs.
+- `tools/route_board.sh [wetterstation|ventilerweiterung]` – alles neu erzeugen
+  und mit Freerouting 1.9 routen (lokal, ohne Cloud-Dienst), Übernahme mit
+  `../../tools/import_ses.py`, danach `tools/finish_board.py` (GND-Flächen auf
+  beiden Lagen, Inseln mit Vias angebunden) und `../../tools/place_refs.py`
+  (Referenzen im Bestückungsdruck). Überschreibt das Board, dauert 1 bis 3 Minuten.
+- Stand: beide Platinen vollständig geroutet, DRC ohne Fehler (nur Hinweise).
 
-Vor der Bestellung im PCB-Editor: Leitungen glätten, Lage der Stecker und Dome am echten Gehäuse nachmessen
-(Prüfliste in [docs/gehaeuse-cnmb6.md](docs/gehaeuse-cnmb6.md)).
+Vor der Bestellung am echten Gehäuse nachmessen
+(Prüfliste in [docs/gehaeuse-cnmb.md](docs/gehaeuse-cnmb.md)).
 
 ## Platine (Sensorkopf)
 
@@ -152,17 +136,17 @@ und Pin 3 (GND), rechts Pin 2 und Pin 4. Die beiden 5-V-Stecker für Sensoren
 
 | Stecker | Leiste | Pin 1 | Pin 2 | Pin 3 | Pin 4 | Pin 5 | Pin 6 |
 |---|---|---|---|---|---|---|---|
-| J1 5 V DC (unten) | 43650-0202 (1×2) | +5 V | GND | | |
+| J1 5 V DC (bei der Bewässerung **nicht bestücken**) | 43650-0202 (1×2) | +5 V | GND | | |
 | J4 Windmesser | 43045-0202 (2×1) | Reed | GND | | |
 | J5 Regenwippe | 43045-0202 (2×1) | Reed | GND | | |
 | J6 Sensorkopf (I²C A) | 43045-0402 (2×2) | +3,3 V | SDA | GND | SCL |
 | J7 SMT50 | 43650-0402 (1×4) | +5 V (PTC) | ADC1 Feuchte | GND | ADC2 Temperatur |
 | J8 Windkopf (I²C B) | 43045-0402 (2×2) | +3,3 V (PTC) | SDA | GND | SCL |
-| J9 GNSS-Basis (UART2) | 43045-0602 (2×3) | +5 V (PTC 200 mA) | TX (ESP → F9P RXD1) | frei | GND | RX (F9P TXD1 → ESP) | frei |
-| J9 bei der Bewässerung: Ventilerweiterung (I²C) | 43045-0602 (2×3) | +5 V (PTC 200 mA) | SDA (GPIO17) | frei | GND | SCL (GPIO16) | frei |
+| J8 bei der Bewässerung: 1-Wire (DS18B20) | 43045-0402 (2×2) | +3,3 V (PTC) | DQ (GPIO32) | GND | frei |
+| J9 GNSS-Basis (UART2) | 43045-0602 (2×3) | +5 V (PTC 200 mA) | TX (ESP → F9P RXD1) | nicht benutzt | GND | RX (F9P TXD1 → ESP) | nicht benutzt |
+| J9 bei der Bewässerung: Bewässerungsplatine | 43045-0602 (2×3) | +5 V (PTC 200 mA) | SDA (GPIO17) | Watchdog-Takt (GPIO25) | GND | SCL (GPIO16) | +5 V Eingang |
 
-J10–J16 gehören zur Gartenbewässerung (bei der Wetterstation unbestückt),
-Belegung im [README der Bewässerung](../gartenbewaesserung/README.md).
+Stecker der Bewässerungsplatine: [`docs/ventilerweiterung.md`](docs/ventilerweiterung.md).
 
 **Außen am Verteiler** kommen die Sensoren über wasserdichte
 Rundsteckverbinder an (empfohlen Weipu SP13 mit je eigener Polzahl,
@@ -184,17 +168,15 @@ Einkaufsliste mit allen Teilenummern: [`docs/steckverbinder-molex.md`](../../doc
 | Funktion | GPIO |
 |---|---|
 | I²C A SDA / SCL (BMP390, ADS1115, Sensorkopf) | 21 / 22 |
-| I²C B SDA / SCL (Windkopf, VEML7700) | 32 / 33 |
+| I²C B SDA / SCL (Windkopf, VEML7700); Bewässerung: 1-Wire an 32 | 32 / 33 |
 | Windmesser (Reed) | 34 |
 | Regenwippe (Reed) | 35 |
 | Status-LED | 4 |
-| UART2 GNSS-Basis TX / RX (Bewässerung: I²C zur Ventilerweiterung SDA / SCL) | 17 / 16 |
-| nur Bewässerung: Relais 1–4 / Ausgang 1–2 / 1-Wire / Ventile AC 1–4 | 13, 18, 19, 23 / 25, 26 / 27 / 2, 12, 32, 33 |
+| UART2 GNSS-Basis TX / RX (Bewässerung: I²C zur Bewässerungsplatine SDA / SCL) | 17 / 16 |
+| nur Bewässerung: Watchdog-Takt | 25 |
 | Flashen: TXD0 / RXD0 / IO0 / EN | 1 / 3 / 0 / – |
 
-Strapping-Pins IO5 und IO15 bleiben frei. IO2 und IO12 sind nur in der Variante
-Bewässerung belegt (Ventile AC 1/2): Die LED des Photorelais mit 330 Ω zieht sie beim
-Booten auf low, das ist für beide der richtige Pegel. ESPHome: [`wetterstation.yaml`](wetterstation.yaml)
+Die Strapping-Pins IO2, IO5, IO12 und IO15 bleiben frei. ESPHome: [`wetterstation.yaml`](wetterstation.yaml)
 mit den gemeinsamen Paketen in [`esphome/`](esphome/) (Basis, Luft, Boden,
 Regen; die Gartenbewässerung nutzt dieselben). Beim Kopieren in den
 ESPHome-Ordner von Home Assistant den Ordner `esphome/` mitnehmen. Die CI
@@ -206,12 +188,12 @@ ESPHome-Ordner von Home Assistant den Ordner `esphome/` mitnehmen. Die CI
 Platine.
 
 - J1 → Sicherung 1 A (1206) → TVS SMBJ5.0CA → Schottky SS34 (Verpolschutz,
-  ca. 0,35 V Abfall) → VIN → 0-Ω-Brücke R1 → +5 V → 47 µF → AP7361C-33E (3,3 V / 1 A, Dropout ca. 0,34 V
+  ca. 0,35 V Abfall) → +5 V → 47 µF → AP7361C-33E (3,3 V / 1 A, Dropout ca. 0,34 V
   bei 1 A, wie beim Badheizkörper). Am Modul 22 µF + 100 nF wie in der
   Peripherieschaltung von Espressif; Barometer, ADC und Schmitt-Trigger
   über Ferritperle (+3V3_S, 1 µF).
-- Bei der Gartenbewässerung kommen an J1 24 V; statt R1 ist dann der
-  Buck-Wandler LMR16006YQ5 bestückt (siehe dort).
+- Bei der Gartenbewässerung bleibt J1 unbestückt: Die 5 V kommen von der
+  Bewässerungsplatine über J9 Pin 6 (dasselbe Netz wie J1, vor F1).
 - **Kabel**: Die WLAN-Spitzen (bis ca. 0,5 A) dürfen die 5 V nicht unter
   etwa 4,2 V ziehen. Also Querschnitt mindestens 0,75 mm² (bei 10 m Kabel
   fallen dann ca. 0,25 V ab) und, falls das Netzteil einen Einstellregler
@@ -341,12 +323,13 @@ Hunderte Meter, damit ist die RTK-Lösung schnell und stabil.
 LCSC-Nummern stehen im Code (`LCSC = {...}`) für alle Teile außer
 Durchsteckteile und SHT45; Liste und Hinweise in
 [`docs/bestueckung-jlcpcb.md`](docs/bestueckung-jlcpcb.md).
-Bedrahtet bzw. von Hand: Micro-Fit-Leisten (Hauptplatine), Schraubklemmen
-(Windkopf), Stiftleisten. ADS1115-Eingang AIN3 und GPIO27 sind frei.
+Bedrahtet bzw. von Hand: Micro-Fit-Leisten, Schraubklemmen (Windkopf),
+Stiftleisten. ADS1115-Eingang AIN3 (an GND) und mehrere GPIOs sind frei.
 
 ## Offene Punkte
 
-- Welche Diagonale der Schraubdome passt und Bauhöhe am Gehäuse prüfen.
+- Fensterbreite des CNMB/3 (Annahme 42,7 mm, rechts 41,8 mm belegt), passende
+  Diagonale der Schraubdome und Bauhöhe am Gehäuse prüfen.
 - Abgleich mit den Datenblättern: [`docs/datenblatt-abgleich.md`](docs/datenblatt-abgleich.md)
   (Footprints BMP390 und VEML7700 geprüft).
 - Umrechnungsfaktoren von Windmesser und Regenwippe der konkreten Geber.

@@ -1,0 +1,37 @@
+# Ein Ventil 24 V AC an J2 (Ventil 1–4) oder J7 (Ventil 5–8) der
+# Bewässerungsplatine. Paket für gartenbewaesserung.yaml, Variablen: nr
+# (Ventilnummer) und pin (Pin am Portexpander). Der Trafo hängt über ein
+# Koppelrelais an Relais 2 und läuft nur, solange ein AC-Ventil offen ist.
+
+switch:
+  - platform: gpio
+    id: ac_valve_${nr}
+    name: "Ventil AC ${nr}"
+    pin:
+      pca9554: platine
+      number: ${pin}
+      inverted: true
+    restore_mode: ALWAYS_OFF
+    on_turn_on:
+      - if:
+          condition:
+            lambda: 'return id(platine).is_failed();'
+          then:
+            - logger.log:
+                level: WARN
+                format: "Bewässerungsplatine nicht erkannt: Ventil AC ${nr} bleibt zu"
+            - switch.turn_off: ac_valve_${nr}
+          else:
+            - script.stop: trafo_off
+            - switch.turn_on: relay_2
+            - script.execute: ac_valve_${nr}_timeout
+    on_turn_off:
+      - script.stop: ac_valve_${nr}_timeout
+      - script.execute: trafo_off
+
+script:
+  - id: ac_valve_${nr}_timeout
+    mode: restart
+    then:
+      - delay: ${valve_max_minutes}min
+      - switch.turn_off: ac_valve_${nr}

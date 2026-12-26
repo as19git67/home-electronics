@@ -337,71 +337,11 @@
       },
       {
         "netclass": "Versorgung",
-        "pattern": "+3V3"
+        "pattern": "/V_IN"
       },
       {
         "netclass": "Versorgung",
-        "pattern": "/BUCK_SW"
-      },
-      {
-        "netclass": "Versorgung",
-        "pattern": "/VAC1"
-      },
-      {
-        "netclass": "Versorgung",
-        "pattern": "/VAC2"
-      },
-      {
-        "netclass": "Versorgung",
-        "pattern": "/VAC3"
-      },
-      {
-        "netclass": "Versorgung",
-        "pattern": "/VAC4"
-      },
-      {
-        "netclass": "Versorgung",
-        "pattern": "/VENTIL1"
-      },
-      {
-        "netclass": "Versorgung",
-        "pattern": "/VENTIL2"
-      },
-      {
-        "netclass": "Versorgung",
-        "pattern": "/VENTIL3"
-      },
-      {
-        "netclass": "Versorgung",
-        "pattern": "/VENTIL4"
-      },
-      {
-        "netclass": "Last",
-        "pattern": "Net-(J1-Pin_1)"
-      },
-      {
-        "netclass": "Last",
         "pattern": "Net-(D1-A1)"
-      },
-      {
-        "netclass": "Last",
-        "pattern": "/VIN"
-      },
-      {
-        "netclass": "Last",
-        "pattern": "/AUSGANG1"
-      },
-      {
-        "netclass": "Last",
-        "pattern": "/VAC_IN"
-      },
-      {
-        "netclass": "Last",
-        "pattern": "/VAC"
-      },
-      {
-        "netclass": "Last",
-        "pattern": "/VAC_RET"
       }
     ]
   },

@@ -1,7 +1,7 @@
 """
 Fester Layout-Baustein: Abwärtswandler U1 LMR16006Y-Q1 (24 V -> 5 V,
-Bestückungsvariante Bewässerung) nach TI SNVSAC1, Abschnitt 11.1 und Abb. 15.
-make_board.py setzt ihn, Freerouting verbindet nur noch VIN und +5V nach außen.
+Bewässerungsplatine) nach TI SNVSAC1, Abschnitt 11.1 und Abb. 15.
+make_erweiterung.py setzt ihn, Freerouting verbindet nur noch VIN und +5V nach außen.
 
 Koordinaten in mm im Footprint-System (SOT-23-6, Drehung 0, y nach unten):
 Pins 1 CB, 2 GND, 3 FB links von oben nach unten, 4 SHDN, 5 VIN, 6 SW rechts von

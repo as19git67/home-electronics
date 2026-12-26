@@ -1,8 +1,8 @@
-# Motorkugelhahn 24 V DC an J4 der Ventilerweiterung (FSA BM-1-24LM5FS-2W),
+# Motorkugelhahn 24 V DC an J4 der Bewässerungsplatine (FSA BM-1-24LM5FS-2W),
 # Beschreibung ../wetterstation/docs/ventilerweiterung.md.
 #
-# Paket für gartenbewaesserung.yaml, braucht das Paket erweiterung.yaml
-# (Portexpander „erweiterung“). Ohne Kugelhahn die Zeile „kugelhahn:“ unter
+# Paket für gartenbewaesserung.yaml, braucht das Paket platine.yaml
+# (Portexpander „platine“). Ohne Kugelhahn die Zeile „kugelhahn:“ unter
 # packages auskommentieren.
 #
 # Steuersignal an = auf, aus = zu; der Antrieb fährt selbst in die Endlage und
@@ -19,8 +19,8 @@ switch:
     id: kugelhahn_signal
     internal: true
     pin:
-      pca9554: erweiterung
-      number: 4
+      pca9554: platine
+      number: 8
       inverted: true
     restore_mode: ALWAYS_OFF
 
@@ -30,8 +30,8 @@ binary_sensor:
     name: "Kugelhahn Endlage zu"
     entity_category: diagnostic
     pin:
-      pca9554: erweiterung
-      number: 5
+      pca9554: platine
+      number: 9
       mode:
         input: true
     filters:
@@ -41,19 +41,19 @@ binary_sensor:
     name: "Kugelhahn Endlage auf"
     entity_category: diagnostic
     pin:
-      pca9554: erweiterung
-      number: 6
+      pca9554: platine
+      number: 10
       mode:
         input: true
     filters:
       - delayed_on_off: 100ms
   # Endlage passt länger als die Laufzeit nicht zum Steuersignal: Hahn klemmt,
-  # Kabel ab, 24 V fehlen oder Erweiterung nicht erkannt
+  # Kabel ab, 24 V fehlen oder Platine nicht erkannt
   - platform: template
     name: "Kugelhahn Störung"
     device_class: problem
     lambda: |-
-      if (id(erweiterung).is_failed()) return true;
+      if (id(platine).is_failed()) return true;
       const bool soll = id(kugelhahn_signal).state;
       return id(kugelhahn_auf).state != soll || id(kugelhahn_zu).state == soll;
     filters:
@@ -72,11 +72,11 @@ valve:
     open_action:
       - if:
           condition:
-            lambda: 'return id(erweiterung).is_failed();'
+            lambda: 'return id(platine).is_failed();'
           then:
             - logger.log:
                 level: WARN
-                format: "Ventilerweiterung nicht erkannt: Kugelhahn bleibt zu"
+                format: "Bewässerungsplatine nicht erkannt: Kugelhahn bleibt zu"
           else:
             - switch.turn_on: kugelhahn_signal
             - script.execute: kugelhahn_timeout

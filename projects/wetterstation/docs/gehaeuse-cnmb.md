@@ -1,0 +1,78 @@
+# Gehäuse Camdenboss CNMB (Hauptplatine und Bewässerungsplatine)
+
+| Platine | Gehäuse | Platinenmaß | Bohrungen Ø 3,7 mm ab Mitte |
+|---|---|---|---|
+| Hauptplatine `wetterstation` | CNMB/3 (3 TE) | 86,5 × 50 mm | ±25 / ±16,2 mm |
+| Bewässerungsplatine `ventilerweiterung` | CNMB/6/2 (6 TE) | 98 × 86 mm | ±42,5 / ±25 mm |
+
+Schmaler als 3 TE geht die Hauptplatine nicht: Sieben Micro-Fit-Buchsen belegen
+an beiden Schmalseiten 39 bzw. 42 mm, in ein CNMB/2 passen nur 33 mm. Dafür
+müssten Buchsen entfallen.
+
+Quellen (nicht im Repo, nur verlinkt):
+
+- Maßzeichnung CNMB-6-2: <https://www.farnell.com/cad/2341023.pdf>
+- Maßzeichnung CNMB-3-2: <https://www.farnell.com/cad/2341020.pdf>
+- Katalog „DIN Rail modular enclosures CNMB“ (Camdenboss, Seiten 393–397,
+  Terminal Guards CNMB/x/TGS)
+- Buchsengehäuse Molex 43025 (Gegenstück zu 43045):
+  <https://www.farnell.com/cad/2673247.pdf>
+
+## CNMB/6: Maße aus der Zeichnung
+
+Draufsicht auf die Bestückungsseite, x entlang der Hutschiene, Ursprung in
+der Gehäusemitte. Werte mit „ca.“ sind aus der Zeichnung abgegriffen, nicht
+bemaßt.
+
+| Was | Maß |
+|---|---|
+| Gehäuse außen | 106,2 × 90 × 58 mm |
+| Platinenebene A (unten) | 103 × 86,5 mm, Unterseite 10 mm über dem Boden |
+| Schraubdome | 2 Stück diagonal, 5 mm hoch, Ø 3 mm, 85 × 50 mm auseinander → (±42,5 / ±25) |
+| Schraube | No.6 × 1/4" selbstschneidend (ca. 3,5 mm) |
+| Klemmenkammer | 26,4 mm hoch (ab Boden), Innenwand bei ±31 mm (62 mm breit), Außenwand ±43,5…45 mm |
+| Seitenfenster | je Seite zwei, ca. 3,8 … 46,5 mm von der Mitte |
+| Mittelsteg zwischen den Fenstern | ca. ±3,8 mm (dort rasten die Terminal Covers) |
+| Terminal Cover CNMB/3/TGS | A 52,8 / D 45,5 / E 13,8 mm, Außenschürze 20 mm hoch, geschlossen |
+| Buchse 43025 | 14,0 mm lang in Steckrichtung; Breite 2×1: 3,9 mm, 2×2: 6,9 mm, 2×3: 9,9 mm, 2×4: 12,9 mm |
+
+## CNMB/6: Umsetzung auf der Bewässerungsplatine
+
+- Platine 98 × 86 mm, mittig auf den Domen, Löcher H1–H4 für die No.6-Schraube.
+  Beide Diagonalen sind gebohrt, welche die Dome trifft, zeigt das Gehäuse.
+- Die Micro-Fit-Winkelbuchsen sind mit hinterer Pinreihe rund 13 mm tief, die
+  Klemmenkammer nur gut 12 mm. Die Buchsen stehen deshalb 1,3 mm über die
+  Platinenkante (Vorderkante bei ±44,3 mm, in der Ebene der Außenwand). Die
+  hintere Pinreihe (Padrand bei ±31,6 mm) bleibt so knapp 0,6 mm vor der
+  Innenwand.
+- Keine Buchse liegt vor dem Mittelsteg. Oben links J2 und J7, oben rechts J3
+  und J8, unten links J5, J1 und J6, unten rechts J4, J9, J10 und J11.
+- Die Terminal Covers CNMB/3/TGS (geschlossen, je Seite zwei) werden an den
+  Steckerstellen ausgeklinkt oder weggelassen. Das ist vertretbar, weil das
+  Gehäuse im geschlossenen Verteiler sitzt und nur Kleinspannung führt.
+- Die Zustands-LEDs liegen 8,4 mm über der Mittellinie und damit unter dem
+  45 mm breiten Deckelbereich.
+
+## CNMB/3: Hauptplatine
+
+- Platine A auf dem Gehäuseboden, 86,5 mm quer zur Schiene, 50 mm entlang der
+  Schiene. Zwei Dome auf einer Diagonale (50 × 32,4 mm); gebohrt sind beide
+  Diagonalen.
+- Links J8, J4, J5 und J6 (zusammen 39 mm), rechts J7, J9 und J1 (41,8 mm), mit
+  demselben Überstand von 1,3 mm. Die Zeichnung bemaßt das Fenster nicht;
+  angenommen sind 42,7 mm wie bei einem Fenster des CNMB/6. **Am Gehäuse
+  nachmessen, rechts ist nur gut 0,9 mm Reserve** (Buchsen samt Abstandsfläche;
+  die Kabelgehäuse selbst sind schmaler).
+- U.FL-Buchse des ESP32 zur Längskante, Programmierleisten J2 und J3 an der
+  gegenüberliegenden Kante; zum Flashen den Deckel abnehmen.
+
+## Vor der Fertigung am echten Gehäuse prüfen
+
+1. CNMB/3: Breite des Fensters an den Schmalseiten und Lage der Innenwand.
+2. Abstand Innenwand der Klemmenkammer zur Gehäusemitte (Annahme ±31 mm) und
+   ob die Wand bis auf die Platine reicht.
+3. Lage und Breite des Mittelstegs und der Fensterenden (J3, J4 und J7 sitzen am
+   dichtesten daran).
+4. Unterkante der Seitenfenster (Annahme: auf Höhe der Platinenoberseite,
+   ca. 11,6 mm über dem Boden), damit die überstehenden Buchsen aufliegen.
+5. Welche Dom-Diagonale benutzt wird.

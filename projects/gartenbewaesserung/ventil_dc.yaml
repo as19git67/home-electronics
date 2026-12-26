@@ -1,0 +1,32 @@
+# Ein Ventil 24 V DC an J9 (Ausgang 1) oder J10 (Ausgang 2) der
+# Bewässerungsplatine. Paket für gartenbewaesserung.yaml, Variablen: nr und pin
+# (Pin am Portexpander). Beide Ausgänge zusammen höchstens 2 A (Sicherung F1 3 A).
+
+switch:
+  - platform: gpio
+    id: valve_${nr}
+    name: "Ventil DC ${nr}"
+    pin:
+      pca9554: platine
+      number: ${pin}
+    restore_mode: ALWAYS_OFF
+    on_turn_on:
+      - if:
+          condition:
+            lambda: 'return id(platine).is_failed();'
+          then:
+            - logger.log:
+                level: WARN
+                format: "Bewässerungsplatine nicht erkannt: Ventil DC ${nr} bleibt zu"
+            - switch.turn_off: valve_${nr}
+          else:
+            - script.execute: valve_${nr}_timeout
+    on_turn_off:
+      - script.stop: valve_${nr}_timeout
+
+script:
+  - id: valve_${nr}_timeout
+    mode: restart
+    then:
+      - delay: ${valve_max_minutes}min
+      - switch.turn_off: valve_${nr}

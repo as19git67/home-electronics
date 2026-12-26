@@ -1,11 +1,34 @@
-# Verwechslungsschutz der Micro-Fit-Buchsen (Hauptplatine)
+# Verwechslungsschutz der Micro-Fit-Buchsen
 
 Die Micro-Fit-3.0-Buchsen sind nur gegen Verdrehen kodiert. Gleiche
 Bauformen (gleiche Reihen- und Polzahl) lassen sich untereinander
-vertauschen. Geprüft wurde für beide Bestückungsvarianten, was passiert, wenn
-ein Kabel in der falschen Buchse gleicher Bauform steckt.
+vertauschen. Die Tabelle nennt je Bauform alle Buchsen und was passiert, wenn
+ein Kabel in der falschen steckt.
 
-## Ergebnis vor der Änderung
+## Stand seit der Aufteilung (26.12.2026)
+
+Hauptplatine = H, Bewässerungsplatine = B (steht nur bei der Bewässerung daneben).
+
+| Bauform | Buchsen | vertauscht |
+|---|---|---|
+| 1×2 | H J1 (5 V), B J5 (24 V) | **gefährlich**, siehe unten |
+| 1×3 | B J3 (Trafo 24 V AC) | einzige |
+| 1×4 | H J7 (SMT50), B J8 (Relais) | harmlos: SMT50 verträgt 24 V an Pin 1; Relaisspulen an J7 bekommen 5 V über den PTC |
+| 2×1 | H J4, J5 (Reed), B J9, J10 (24 V DC), B J11 (4–20 mA) | Ventil oder 4–20-mA-Sensor an J4/J5: harmlos. Reed an J9/J10: bei eingeschaltetem Ausgang Kurzschluss, F1 löst aus. Reed an J11: PTC begrenzt |
+| 2×2 | H J6 (Sensorkopf), J8 (Windkopf bzw. 1-Wire) | harmlos, alle 3,3 V mit gleicher Lage von Versorgung und GND |
+| 2×3 | H J9, B J1, J6 (Bus), B J4 (Kugelhahn) | harmlos, siehe [`ventilerweiterung.md`](ventilerweiterung.md) |
+| 2×4 | B J2, J7 (Ventile) | nur falsche Ventilnummern |
+
+**1×2, 24 V an J1 der Hauptplatine:** Bei der Wetterstation begrenzen F1 (1 A)
+und die TVS den Schaden, dort gibt es aber keine 24 V. Bei der Bewässerung liegt
+J1 über J9 Pin 6 an der 5-V-Schiene der Bewässerungsplatine, 24 V zerstören dort
+Portexpander, ADC und Regler. Deshalb **J1 der Hauptplatine bei der Bewässerung
+nicht bestücken**; die Buchse wird ohnehin von Hand gelötet.
+
+Die folgenden Abschnitte halten fest, wie es zu den Bauformen kam. Die
+Bezeichnungen J10 bis J16 meinen die frühere gemeinsame Platine.
+
+## Ergebnis vor der Änderung (18.12.2026)
 
 | Kabel | falsche Buchse | Folge |
 |---|---|---|
@@ -31,23 +54,6 @@ H5VHD3BC direkt an der Schleife (Abschätzung, nicht gemessen).
 
 Das Kabel zur Nav-Platine geht 1:1 von J9 zu J1, seit die Nav-Platine
 (21.12.2026) ebenfalls 2×3 hat.
-
-Danach gibt es auf jeder Variante pro Bauform nur noch Kabel, deren
-Verwechslung harmlos ist:
-
-- 1×2: J1 (Netzteil) – einzige
-- 1×3: J15 (Trafo) – einzige
-- 1×4: J7 (SMT50) – einzige
-- 2×1: Wind, Regen, DC-Ausgang 1 und 2 (J11, J16), 4–20 mA – passive Kontakte bzw. Verbraucher, PTC begrenzt
-- 2×2: Sensorkopf, Windkopf, 1-Wire – alle 3,3 V, Pin 1 Versorgung, Pin 3 GND
-- 2×3: J9 (Wetterstation) – einzige. Bewässerung: J10 (Relais) und J9
-  (Ventilerweiterung); Kabel beschriften, siehe [`ventilerweiterung.md`](ventilerweiterung.md)
-- 2×4: J14 – einzige
-
-Der zweite 24-V-Ausgang (25.12.2026) hat deshalb eine eigene 2×1-Buchse J16
-statt einer gemeinsamen 2×2 mit J11: In eine 2×2 mit +24 V passten die Kabel
-von Sensorkopf, Windkopf und 1-Wire (3,3 V). J11 und J16 vertauscht schaltet
-nur das falsche Ventil.
 
 ## Offen (am echten Teil prüfen)
 
