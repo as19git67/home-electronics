@@ -1,7 +1,9 @@
 // Lamellengehäuse (Strahlungsschutz) für den Sensorkopf der Wetterstation.
 //
 // Aufbau von oben nach unten, zusammengehalten von 3 Gewindestangen M4:
-//   Deckel   mit klarer Kuppel, darunter die Sensorplatine „Licht“ (VEML7700)
+//   Ring     deckt die Krempe der klaren Kuppel ab und klemmt sie fest; von unten
+//            durch den Deckel verschraubt, die Kuppel wird nicht gebohrt
+//   Deckel   unter der Kuppel liegt die Sensorplatine „Licht“ (VEML7700)
 //   Aufhaenger  geschlossener Teller, trägt die hängende Platine „Klima“ (SHT45)
 //   Teller   mit Mittelloch (5 Stück)
 //   Boden    geschlossen mit Ablauflöchern (hält Rückstrahlung vom Boden ab)
@@ -15,11 +17,10 @@
 //
 // Maße in mm. Zusammenbau: Oberseite des Deckels bei z = 0, nach unten negativ.
 
-teil = "zusammenbau";   // deckel, aufhaenger, teller, boden, arm, zusammenbau, schnitt
+teil = "zusammenbau";   // deckel, ring, aufhaenger, teller, boden, arm, zusammenbau, schnitt
 
 /* [Lamellen] */
 teller_d      = 110;    // Außendurchmesser der Teller
-deckel_d      = 120;    // Deckel steht über
 rand          = 14;     // Breite und Höhe des 45°-Rands
 wand          = 2.0;    // Dicke der Teller
 luft          = 10;     // lichter Abstand zwischen zwei Tellern
@@ -33,12 +34,24 @@ huelse_d      = 10;     // angedruckte Abstandshülsen
 mutter_sw     = 7.3;    // Schlüsselweite 7 + Spiel
 mutter_h      = 3.4;
 
-/* [Kuppel (Halbkugel ohne Rand, Acryl/PC klar)] */
-kuppel_d      = 80;     // Außendurchmesser, nachmessen!
+/* [Kuppel mit Krempe (Acryl/PC klar), alle Maße nachmessen!] */
+kuppel_d      = 76.2;   // Außendurchmesser der Halbkugel ohne Krempe
 kuppel_wand   = 3;
-kuppel_spiel  = 0.5;    // je Seite, für Silikon
-nut_tiefe     = 2.5;
+krempe_b      = 12.7;   // Breite der Krempe ringsum (gesamt 101,6 mm)
+krempe_dicke  = 3;
+krempe_spiel  = 1.0;    // je Seite
+dichtung      = 1.0;    // Dichtung unter der Krempe, zusammengedrückt (Band 2 mm)
 deckel_dicke  = 5;
+
+/* [Abdeckring] */
+ring_fuge     = 3.5;    // Abstand zur Kuppel: Platz für die Rundung am Übergang
+ring_auflage  = 3;      // Dicke über der Krempe
+ring_vorspann = 0.3;    // so weit drückt der Ring die Dichtung zusätzlich
+ring_schrauben = 6;     // M3 × 10 von unten
+schraube_loch = 3.4;
+einsatz_d     = 4.0;    // Loch für M3-Einschmelzmutter (2.5 = Schraube direkt in ASA)
+einsatz_t     = 6;
+ring_wand     = 1.5;    // Material neben den Schraubenlöchern
 
 /* [Platine Sensorkopf (tools/make_sensorkopf.py)] */
 pl_b = 12; pl_l = 49.5; pl_d = 1.6;
@@ -63,6 +76,12 @@ wv = wand * sqrt(2);                    // senkrechte Dicke des 45°-Rands
 raster = wand + luft;
 huelse_boden = rand - wand + 2;         // Arm sitzt 2 mm unter dem Rand des Bodens
 lochwinkel = [0, 120, 240];
+krempe_r   = kuppel_d / 2 + krempe_b;
+tasche_r   = krempe_r + krempe_spiel;               // Aussparung im Ring
+schraube_r = tasche_r + ring_wand + einsatz_d / 2;
+ring_r     = schraube_r + einsatz_d / 2 + ring_wand;
+ring_h     = krempe_dicke + dichtung - ring_vorspann + ring_auflage;
+deckel_d   = 2 * (ring_r + 0.5 + rand);
 
 // Lage der Teile im Zusammenbau (Oberseite)
 z_aufh  = -(deckel_dicke + luft);
@@ -71,11 +90,15 @@ z_boden = z_tell(anzahl_teller);
 z_arm   = z_boden - wand - huelse_boden;
 stange  = -z_arm + arm_dicke + 1 + 5 + 2;   // Scheibe, Stoppmutter, Überstand
 
-assert(stangen_r + mutter_sw / sqrt(3) < kuppel_d / 2 - kuppel_wand - kuppel_spiel - 0.8,
-       "Muttern liegen in der Kuppelnut");
+assert(stangen_r + mutter_sw / sqrt(3) < kuppel_d / 2 - kuppel_wand - 0.5,
+       "Muttern liegen unter dem Kuppelrand");
+assert(norm([pl_veml + pl_spiel, pl_b / 2 + pl_spiel]) < kuppel_d / 2 - kuppel_wand - 1,
+       "Lichtplatine passt nicht in die Kuppel");
+assert(einsatz_t < ring_h - 0.6, "Einschmelzmutter durchstößt den Ring");
 assert(stangen_r - huelse_d / 2 > mittelloch_d / 2, "Hülsen ragen ins Mittelloch");
 assert(rand > raster, "Rand kürzer als das Raster: seitlicher Lichteinfall");
 assert(4 + pl_l < (anzahl_teller + 1) * raster - wand - 5, "Platine stößt am Boden an");
+echo(deckel_d = deckel_d, ring_d = 2 * ring_r, ring_h = ring_h);
 echo(gewindestange_laenge = stange, hoehe_ohne_kuppel = -z_arm + arm_dicke);
 
 module stangen() for (a = lochwinkel) rotate(a) translate([stangen_r, 0, 0]) children();
@@ -116,11 +139,8 @@ module aufhaenger() difference() {
 
 module deckel() difference() {
     lamelle(deckel_d, 0, deckel_dicke, luft);
-    // Nut für die Kuppel
-    translate([0, 0, -nut_tiefe]) difference() {
-        cylinder(d = kuppel_d + 2 * kuppel_spiel, h = nut_tiefe + 1);
-        translate([0, 0, -1]) cylinder(d = kuppel_d - 2 * kuppel_wand - 2 * kuppel_spiel, h = nut_tiefe + 3);
-    }
+    // Schrauben für den Ring, Kopf unten im Trockenen
+    ringschrauben() translate([0, 0, -deckel_dicke - 1]) cylinder(d = schraube_loch, h = deckel_dicke + 2, $fn = 32);
     // Muttern von oben eingelegt (trocken unter der Kuppel)
     stangen() translate([0, 0, -mutter_h]) cylinder(d = mutter_sw / cos(30), h = mutter_h + 1, $fn = 6);
     // Tasche für die Lichtplatine, VEML7700 genau in der Mitte
@@ -134,6 +154,21 @@ module deckel() difference() {
 module deckel_druck() union() {
     deckel();
     stangen() translate([0, 0, -mutter_h - 0.3]) cylinder(d = stange_loch + 1, h = 0.3, $fn = 48);
+}
+
+module ringschrauben() for (i = [0 : ring_schrauben - 1])
+    rotate((i + 0.5) * 360 / ring_schrauben) translate([schraube_r, 0, 0]) children();
+
+// Abdeckring, Unterseite (liegt auf dem Deckel) bei z = 0
+module ring() difference() {
+    innen = kuppel_d / 2 + ring_fuge;         // Fuge zur Kuppel, mit Silikon gefüllt
+    th = ring_h - ring_auflage;
+    rotate_extrude() polygon([[tasche_r, 0], [ring_r, 0], [ring_r, ring_h - 2], [ring_r - 2, ring_h],
+                              [innen + 1.5, ring_h], [innen, ring_h - 1.5], [innen, th], [tasche_r, th]]);
+    ringschrauben() translate([0, 0, -1]) cylinder(d = einsatz_d, h = einsatz_t + 1, $fn = 32);
+    // Ablaufrinnen: Wasser, das doch unter den Ring kommt, läuft nach außen
+    for (i = [0 : ring_schrauben - 1]) rotate(i * 360 / ring_schrauben)
+        translate([tasche_r - 1, -1.5, -1]) cube([ring_r - tasche_r + 2, 3, 2]);
 }
 
 // Arm: Oberseite bei z = 0, Mastplatte nach oben
@@ -186,22 +221,33 @@ module zusammenbau() {
     // hängend, Spitze unten, Bestückungsseite zum Kabeldurchgang (+x)
     translate([-pl_d / 2, 0, z_aufh - wand - 4 - pl_l]) rotate([90, 0, 90]) rotate([0, 0, 90]) platine(false);
     f("white") deckel();
+    f("lightsteelblue") ring();
+    f("black") translate([0, 0, e]) difference() {
+        cylinder(r = krempe_r, h = dichtung - 2 * e);
+        translate([0, 0, -1]) cylinder(r = krempe_r - 10, h = dichtung + 2);
+    }
+    f("silver") ringschrauben() translate([0, 0, -deckel_dicke - 3]) {
+        cylinder(d = 5.5, h = 3, $fn = 32); cylinder(d = 3, h = 13, $fn = 32); }
     f("lightsteelblue") translate([0, 0, z_aufh]) aufhaenger();
     for (i = [0 : anzahl_teller - 1]) f(i % 2 ? "gainsboro" : "white") translate([0, 0, z_tell(i)]) teller();
     f("lightsteelblue") translate([0, 0, z_boden]) boden();
     f("silver") stangen() translate([0, 0, -stange]) cylinder(d = 4, h = stange - 0.4, $fn = 32);
     f("dimgray") translate([0, 0, z_arm]) arm();
     // durchsichtig, daher zuletzt
-    f("lightblue", 0.3) difference() {
-        translate([0, 0, -nut_tiefe]) sphere(d = kuppel_d);
-        translate([0, 0, -nut_tiefe]) sphere(d = kuppel_d - 2 * kuppel_wand);
-        translate([-100, -100, -200 - nut_tiefe]) cube(200);
+    f("lightblue", 0.3) translate([0, 0, dichtung]) difference() {
+        union() {
+            sphere(d = kuppel_d);
+            cylinder(r = krempe_r, h = krempe_dicke);
+        }
+        sphere(d = kuppel_d - 2 * kuppel_wand);
+        translate([-100, -100, -200]) cube(200);
     }
 }
 
 module drucklage() rotate([180, 0, 0]) children();
 
 if (teil == "deckel") drucklage() deckel_druck();
+else if (teil == "ring") translate([0, 0, ring_h]) drucklage() ring();
 else if (teil == "aufhaenger") drucklage() aufhaenger();
 else if (teil == "teller") drucklage() teller();
 else if (teil == "boden") drucklage() boden();
