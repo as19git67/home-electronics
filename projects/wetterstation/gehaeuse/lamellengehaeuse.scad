@@ -8,7 +8,9 @@
 //   Aufhaenger  geschlossener Teller, trägt die hängende Platine „Klima“ (SHT45)
 //   Teller   mit Mittelloch (5 Stück)
 //   Boden    geschlossen mit Ablauflöchern (hält Rückstrahlung vom Boden ab)
-//   Arm      mit V-Nut zum Mast, zwei Schlauchschellen
+//   Arm      wahlweise mit flacher Platte für eine Dachlatte (arm_latte) oder mit
+//            V-Nut und zwei Schlauchschellen für einen runden Mast (arm)
+//   Regenhalter  trägt die Regenwippe auf der anderen Seite der Dachlatte
 //
 // Alle Teile drucken ohne Stützen in der exportierten Lage (Teller mit der
 // Oberseite auf dem Druckbett, der Rand steigt dabei mit 45° an).
@@ -18,7 +20,8 @@
 //
 // Maße in mm. Zusammenbau: Oberseite des Deckels bei z = 0, nach unten negativ.
 
-teil = "zusammenbau";   // deckel, ring, sockel, aufhaenger, teller, boden, arm, zusammenbau, schnitt
+teil = "zusammenbau";   // deckel, ring, sockel, aufhaenger, teller, boden, arm, arm_latte,
+                        // regenhalter, zusammenbau, schnitt, dachlatte (alles an der Latte)
 
 /* [Lamellen] */
 teller_d      = 110;    // Außendurchmesser der Teller
@@ -84,6 +87,20 @@ mast_dicke   = 22;
 nut_b        = 28;      // Öffnung der V-Nut (Mast ca. Ø 25–50 mm)
 schelle_b    = 14;      // Schlauchschelle, Bandbreite 12 mm
 schelle_d    = 3;
+
+/* [Dachlatte] */
+latte_b      = 48;      // nur zur Ansicht; Breitseite mindestens 44 mm (= mast_b)
+latte_d      = 24;      // nur zur Ansicht
+platte_d     = 10;      // Dicke der Platte an der Latte
+holz_loch    = 4.5;     // für Holzschrauben 4,5: aufbohren auf 5
+
+/* [Regenwippe] */
+regen_b       = 120;    // Grundfläche, lange Seite quer zum Arm
+regen_t       = 60;
+regen_h       = 90;
+regen_loch    = 135;    // Lochabstand der Laschen
+regen_abstand = 40;     // Platte bis Gehäusewand
+regen_auflage = 3;      // so weit steht die Gehäusewand auf dem Rahmen
 
 $fn = 128;
 e = 0.01;
@@ -206,8 +223,17 @@ module ring() difference() {
         translate([tasche_r - 1, -1.5, -1]) cube([ring_r - tasche_r + 2, 3, 2]);
 }
 
-// Arm: Oberseite bei z = 0, Mastplatte nach oben
-module arm() difference() {
+// Zwickel zwischen Arm und Platte, Platte beginnt bei x = 0
+module zwickel() for (y = [-arm_b / 2, arm_b / 2 - 6]) translate([0, y + 6, -e]) rotate([90, 0, 0])
+    linear_extrude(6) polygon([[-32, 0], [e, 0], [e, 32]]);
+
+// Drei Holzschrauben: oben zwei, unten eine zwischen den Zwickeln
+module holzloecher() for (p = [[-12, 42], [12, 42], [0, 16]])
+    translate([-1, p[0], p[1]]) rotate([0, 90, 0]) cylinder(d = holz_loch, h = platte_d + 2, $fn = 32);
+
+// Arm: Oberseite bei z = 0, Mastplatte nach oben; latte = flache Platte statt V-Nut
+module arm(latte = false) difference() {
+    mast_dicke = latte ? platte_d : mast_dicke;
     union() {
         translate([0, 0, -arm_dicke]) linear_extrude(arm_dicke) difference() {
             union() {
@@ -223,8 +249,7 @@ module arm() difference() {
         }
         translate([arm_l, -mast_b / 2, -arm_dicke]) cube([mast_dicke, mast_b, mast_h]);
         // Zwickel zwischen Arm und Mastplatte
-        for (y = [-arm_b / 2, arm_b / 2 - 6]) translate([arm_l, y + 6, -e]) rotate([90, 0, 0])
-            linear_extrude(6) polygon([[-32, 0], [e, 0], [e, 32]]);
+        translate([arm_l, 0, 0]) zwickel();
     }
     // Schrauben in den Boden, Kopf von unten versenkt. Eine 0,3-mm-Haut überbrückt
     // beim Druck die Senkung, sie fällt beim Aufbohren weg
@@ -234,6 +259,8 @@ module arm() difference() {
     }
     // Zugentlastung für das Kabel auf dem Arm
     translate([68, 0, -arm_dicke - 1]) binderschlitze(arm_dicke + 2);
+    if (latte) translate([arm_l, 0, 0]) holzloecher();
+    else {
     // V-Nut 90° für den Mast
     translate([0, 0, -arm_dicke - 1]) linear_extrude(mast_h + 2)
         polygon([[arm_l + mast_dicke - nut_b / 2, 0], [arm_l + mast_dicke + e, -nut_b / 2 - e],
@@ -241,6 +268,43 @@ module arm() difference() {
     // Schlitze für die Schlauchschellen, zwischen Vorderkante und V-Nut
     for (z = [4, mast_h - arm_dicke - schelle_b - 5]) translate([arm_l + 2.5, -mast_b / 2 - 1, z])
         cube([schelle_d, mast_b + 2, schelle_b]);
+    }
+}
+
+// Halter für die Regenwippe: Auflage bei z = 0, Platte zur Latte bei x = 0 … platte_d,
+// Wippe bei negativem x. Der Rahmen trägt nur den Rand, darunter ist alles offen
+// für Ablauf und Kabel.
+regen_x = -(regen_abstand + regen_t / 2);
+module regenhalter() difference() {
+    rx = regen_t + 12; ry = regen_loch + 26;
+    union() {
+        translate([0, 0, -arm_dicke]) linear_extrude(arm_dicke) difference() {
+            union() {
+                translate([regen_x - rx / 2, -ry / 2]) offset(6) offset(-6) square([rx, ry]);
+                translate([regen_x + regen_t / 2, -arm_b / 2]) square([regen_abstand + platte_d, arm_b]);
+            }
+            translate([regen_x, 0]) square([regen_t - 2 * regen_auflage, regen_b - 2 * regen_auflage], center = true);
+        }
+        translate([0, -mast_b / 2, -arm_dicke]) cube([platte_d, mast_b, mast_h]);
+        zwickel();
+    }
+    holzloecher();
+    // Langlöcher für M4, gleichen den Lochabstand um ±2 mm aus
+    for (y = [-1, 1]) hull() for (d = [-2, 2])
+        translate([regen_x, y * regen_loch / 2 + d, -arm_dicke - 1]) cylinder(d = 4.5, h = arm_dicke + 2, $fn = 32);
+    translate([-16, 0, -arm_dicke - 1]) binderschlitze(arm_dicke + 2);
+}
+
+// Ansicht: Gehäuse und Regenwippe an der Dachlatte, Oberkanten gleich hoch
+module dachlatte() {
+    x1 = arm_l + platte_d;
+    color("burlywood") translate([x1, -latte_b / 2, -420]) cube([latte_d, latte_b, 400]);
+    translate([x1 + latte_d, 0, -regen_h]) rotate(180) translate([-platte_d, 0, 0]) {
+        color("dimgray") regenhalter();
+        color("lightgray") translate([regen_x - regen_t / 2, -regen_b / 2, e]) cube([regen_t, regen_b, regen_h]);
+        color("lightgray") translate([regen_x - 12, -regen_loch / 2 - 10, e]) cube([24, regen_loch + 20, 14]);
+    }
+    zusammenbau();
 }
 
 // Farbe und beim Schnittbild (teil = "schnitt") vordere Hälfte weg
@@ -275,7 +339,7 @@ module zusammenbau() {
     f("lightsteelblue") translate([0, 0, z_aufh]) aufhaenger();
     for (i = [0 : anzahl_teller - 1]) f(i % 2 ? "gainsboro" : "white") translate([0, 0, z_tell(i)]) rotate(w_tell(i)) teller();
     f("lightsteelblue") translate([0, 0, z_boden]) rotate(w_tell(anzahl_teller)) boden();
-    f("dimgray") translate([0, 0, z_arm]) rotate(w_tell(anzahl_teller) - 60) arm();
+    f("dimgray") translate([0, 0, z_arm]) rotate(w_tell(anzahl_teller) - 60) arm(teil == "dachlatte");
     // durchsichtig, daher zuletzt
     f("lightblue", 0.3) translate([0, 0, dichtung]) difference() {
         union() {
@@ -296,4 +360,7 @@ else if (teil == "aufhaenger") drucklage() aufhaenger();
 else if (teil == "teller") drucklage() teller();
 else if (teil == "boden") drucklage() boden();
 else if (teil == "arm") translate([0, 0, arm_dicke]) arm();
+else if (teil == "arm_latte") translate([0, 0, arm_dicke]) arm(true);
+else if (teil == "regenhalter") translate([0, 0, arm_dicke]) regenhalter();
+else if (teil == "dachlatte") dachlatte();
 else zusammenbau();
