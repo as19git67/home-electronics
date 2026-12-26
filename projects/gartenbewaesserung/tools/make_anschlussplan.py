@@ -82,7 +82,7 @@ def hline(y, x0, x1, kind):
 o.append(f'<rect x="5" y="5" width="{W - 10}" height="{H - 10}" fill="none" stroke="black" stroke-width="0.5"/>')
 text(12, 15, "Gartenbewässerung – Anschlussplan Verteilergehäuse (zweireihig, Hutschiene)", 4.2, weight="bold")
 text(12, 20.5, "Nicht maßstäblich. Lage der Stecker auf der Platine schematisch, Pinfolge siehe Beschriftung. "
-     "(A1)…(A15) = Annahmen und offene Punkte, siehe rechts.", 2.3)
+     "(A1)…(A16) = Annahmen und offene Punkte, siehe rechts.", 2.3)
 
 # ---------------------------------------------------------------- Reihe 1
 R1Y, R1H = 27, 43           # Gerätekästen, Klemmen bei y = 70
@@ -153,7 +153,7 @@ conn("J13", [(138, 4, "GND"), (144, 3, "GND"), (150, 2, "DQ"), (156, 1, "+3,3 V"
 J14X = [210 - 6 * k for k in range(8)]          # Pin 1 rechts
 J14S = ["V1", "V2", "V3", "V4", "R1", "R2", "R3", "R4"]
 conn("J14", [(J14X[k], k + 1, J14S[k]) for k in range(8)], "Ventile 24 V AC")
-conn("J9", [(36, 1, "+5 V"), (42, 2, "SDA"), (48, 4, "GND"), (54, 5, "SCL"), (60, 3, "frei"), (66, 6, "frei")],
+conn("J9", [(39, 1, "+5 V"), (45, 2, "SDA"), (51, 4, "GND"), (57, 5, "SCL"), (63, 3, "frei"), (69, 6, "frei")],
      "Erweiterung (I²C)", y=R2Y + 50, below=True)
 
 # ---------------------------------------------------------------- Reihe 2: Klemmen
@@ -283,13 +283,15 @@ bracket(X2[0] - 1, X2[2] + 1, FY + 47, ["230-V-Leitung zur Pumpe", "im Brunnensc
 R3Y = 285                   # Oberkante der Platine A2
 text(12, R3Y + 2, "Reihe 2 (weiter)", 2.4, weight="bold", rot=-90, anchor="end")
 rect(18, R3Y, 204, 50, fill="#eef5ff", sw=0.35)
-text(120, R3Y + 30, "A2  Ventilerweiterung – 4 × 24 V AC und Motorkugelhahn 24 V DC", 2.8, "middle", "bold")
-text(120, R3Y + 35, "im Hutschienengehäuse Camdenboss CNMB/2 (2 TE), neben A1", 2.2, "middle")
-text(120, R3Y + 39.5, "Stecker Molex Micro-Fit 3.0, Kabel 0,5 mm² (20 AWG) mit Crimpkontakten 43030", 2.0, "middle")
-text(120, R3Y + 44, "Kabel J1 beschriften: nicht in J10 der Platine A1 stecken (löst dort F1 aus)", 2.0, "middle",
+text(145, R3Y + 30, "A2  Ventilerweiterung – 4 × 24 V AC und Motorkugelhahn 24 V DC", 2.8, "middle", "bold")
+text(145, R3Y + 35, "im Hutschienengehäuse Camdenboss CNMB/3 (3 TE), neben A1", 2.2, "middle")
+text(145, R3Y + 39.5, "Stecker Molex Micro-Fit 3.0, Kabel 0,5 mm² (20 AWG) mit Crimpkontakten 43030", 2.0, "middle")
+text(145, R3Y + 44, "Kabel J9–J1 beschriften: nicht in J10 der Platine A1 stecken (löst dort F1 aus)", 2.0, "middle",
      color=C["P24"], weight="bold")
-conn("J1", [(24, 3, "+24 V"), (30, 6, "GND"), (36, 1, "+5 V"), (42, 2, "SDA"), (48, 4, "GND"), (54, 5, "SCL")],
-     "4 Adern zu A1 J9, 2 zu G1", y=R3Y)
+conn("J5", [(24, 1, "+24 V"), (30, 2, "GND")], "1×2, von G1", y=R3Y)
+conn("J1", [(39, 1, "+5 V"), (45, 2, "SDA"), (51, 4, "GND"), (57, 5, "SCL")], "1:1 zu A1 J9, 3/6 frei", y=R3Y)
+conn("J6", [(39, 1, "+5 V"), (45, 2, "SDA"), (51, 4, "GND"), (57, 5, "SCL"), (63, 3, "frei"), (69, 6, "frei")],
+     "Bus weiter, frei (A16)", y=R3Y + 50, below=True)
 conn("J3", [(66, 1, "24 V~"), (72, 3, "Rückl.")], "1×3, Pin 2 frei", y=R3Y)
 J4X = [114, 108, 102, 96, 90]                   # zu X5.1 … X5.5
 conn("J4", [(114, 3, "+24 V"), (108, 5, "Steuer"), (102, 4, "GND"), (96, 1, "zu"), (90, 2, "auf"),
@@ -303,7 +305,7 @@ X5 = strip("X5", 292, ["+24 V", "Steuer", "GND", "zu", "auf"], None, "Motorkugel
            XT=R3Y + 10, XB=R3Y + 46)
 YT = R3Y + 13
 # I²C und 5 V von J9
-for x, k in ((36, "P5"), (42, "SIG"), (48, "M24"), (54, "SIG")):
+for x, k in ((39, "P5"), (45, "SIG"), (51, "M24"), (57, "SIG")):
     wire([(x, R2Y + 50), (x, R3Y)], k)
 # 24 V vom Netzteil, links an A1 vorbei
 wire([(24, 102), (16.4, 102), (16.4, 262), (24, 262), (24, R3Y)], "P24")
@@ -356,6 +358,8 @@ notes = [
     "A14 Kugelhahn so montieren, dass er ohne Steuersignal geschlossen ist. Fallen die 24 V aus, bleibt er stehen.",
     "      Strom des Steuereingangs nicht im Datenblatt, angenommen höchstens 0,1 A.",
     "A15 Kabel und Lage des Kugelhahns offen. Antrieb IP44: vor Strahlwasser und Überflutung schützen.",
+    "A16 J6 der Ventilerweiterung schleift I²C und +5 V für eine weitere Platine durch (Kabel 2×3 1:1 an deren J1).",
+    "      Dort die Adresse mit JP1/JP2 umstellen. Alle zusammen höchstens 200 mA aus J9.",
 ]
 lines(NX, NY + 5, notes, 1.95, dy=3.1)
 

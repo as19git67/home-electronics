@@ -1,20 +1,21 @@
 """
 Erzeugt die Platine der Ventilerweiterung (kicad/ventilerweiterung.kicad_pcb)
-als Startpunkt fürs Autorouting: Kontur 86,5 × 33 mm für das
-Hutschienengehäuse Camdenboss CNMB/2 (Platine A auf dem Boden, wie die
-Nav-Platine des Mähroboters), zwei Befestigungslöcher, alle Bauteile fest
+als Startpunkt fürs Autorouting: Kontur 86,5 × 50 mm für das
+Hutschienengehäuse Camdenboss CNMB/3 (Platine A auf dem Boden),
+vier Befestigungslöcher, alle Bauteile fest
 platziert. Danach routet Freerouting (route_erweiterung.sh) und
 finish_board.py legt die GND-Flächen an.
 
 Aufbau (Bestückungsseite von oben, x quer zur Hutschiene):
-- links (Klemmenkammer): unten J1 Erweiterung (Micro-Fit 2x3, zu J9 der Hauptplatine
-  und zum 24-V-Netzteil), oben J4 Motorkugelhahn (Micro-Fit 2x3)
+- links (Klemmenkammer): oben J4 Motorkugelhahn, Mitte J1 Bus (zu J9 der
+  Hauptplatine), unten J6 Bus weiter (alle Micro-Fit 2x3)
 - links oben bis Mitte: Beschaltung des Kugelhahns (24 V DC)
 - links unten: 3,3-V-Regler, ESD, Pull-ups, Portexpander TCA9554
 - Mitte: Zustands-LEDs in einer Reihe (Raster 4,5 mm, für Lichtleiter)
 - rechts: vier Kanäle (Photorelais, Sicherung, TVS) je eine Zeile
-- rechts (Klemmenkammer): J2 Ventile (2x4) und J3 Trafo (1x3)
-Gleichspannung links, Wechselspannung rechts.
+- rechts (Klemmenkammer): oben J2 Ventile (2x4), Mitte J3 Trafo (1x3), unten
+  J5 24 V DC (1x2)
+Wechselspannung rechts oben; 24 V DC läuft von J5 unten nach links.
 
 Läuft mit dem Python von KiCad 10 (Modul pcbnew):
     python3 tools/make_erweiterung.py kicad/ventilerweiterung.net [--force]
@@ -31,61 +32,67 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import make_board as mb  # noqa: E402
 
 PROJECT = "ventilerweiterung"
-# Camdenboss CNMB/2: Platine A 86,5 × 33 mm (Zeichnung CNMB-2-2, Link in
-# docs/ventilerweiterung.md). Schraubdome diagonal 50 mm längs × 21 mm quer.
-BOARD_W, BOARD_H, CORNER_R = 86.5, 33.0, 1.0
-HOLE_X, HOLE_Y = 25.0, 10.5
+# Camdenboss CNMB/3: Platine A 86,5 × 50 mm (Zeichnung CNMB-3-2, Link in
+# docs/ventilerweiterung.md). Zwei Schraubdome diagonal, 50 mm längs × 32,4 mm
+# quer; gebohrt sind beide Diagonalen (wie auf der Hauptplatine).
+BOARD_W, BOARD_H, CORNER_R = 86.5, 50.0, 1.0
+HOLE_X, HOLE_Y = 25.0, 16.2
 
 # Micro-Fit wie auf der Hauptplatine 1,3 mm über die Kante, damit die hintere
 # Pinreihe vor der Innenwand der Klemmenkammer bleibt.
 MF_X = BOARD_W / 2 + mb.MF_OVERHANG - 8.92   # Pin-1-Reihe (Abstand zur Mitte)
 
-ROWS = [-12.0, -6.5, -1.0, 4.5]          # Zeilen der vier Kanäle
+ROWS = [-9.6, -3.6, 2.4, 8.4]            # Zeilen der vier Kanäle
 SSR_X, FUSE_X, TVS_X, RSSR_X = 10.0, 18.5, 26.5, 3.5
-FUSE_DY = 1.6
-LED_X0, LED_PITCH, LED_Y = -20.0, 4.5, -13.5
+FUSE_DY = 1.9
+LED_X0, LED_PITCH, LED_Y = -20.0, 4.5, -21.8
 LEDS = ["led_auf", "led_zu", "zled1", "zled2", "zled3", "zled4"]   # Kugelhahn, AC 5–8
 
 PLACE = {
     # Stecker: Steckseite nach außen (90° = links, 270° = rechts)
-    "j_bus":   (-MF_X, 10.3, 90),         # Pins 1–3 nach oben, Pins 4–6 innen
-    "j_ac":    (MF_X, -12.12, 270),       # Pins 1–4 (Ventile) außen, 5–8 innen
-    "j_trafo": (MF_X, 5.09, 270),
-    "f_ac":    (17.0, 9.6, 0),           # gemeinsame Sicherung 2 A träge, neben H2
+    "j_kh":    (-MF_X, -11.2, 90),        # Pins 1–3 nach oben, Pins 4–6 innen
+    "j_bus":   (-MF_X, 3.0, 90),
+    "j_bus2":  (-MF_X, 17.2, 90),
+    "j_ac":    (MF_X, -17.1, 270),        # Pins 1–4 (Ventile) außen, 5–8 innen
+    "j_trafo": (MF_X, 0.2, 270),
+    "j_24":    (MF_X, 14.1, 270),
+    "f_ac":    (16.5, 13.6, 0),           # gemeinsame Sicherung 2 A träge
     # Versorgung und Bus
-    "r_scl_s": (-29.0, 7.0, 90),          # 1k in Reihe direkt am Stecker
-    "r_sda_s": (-27.2, 7.0, 90),
-    "c_5v":    (-28.0, 11.5, 90),
-    "ldo_3v3": (-20.0, 11.8, 0),
-    "c_3v3":   (-13.5, 11.8, 90),
-    "esd_bus": (-23.6, 5.9, 0),
-    "r_sda":   (-19.0, 4.7, 0),
-    "r_scl":   (-19.0, 6.6, 0),
+    "r_scl_s": (-28.6, -0.4, 90),         # 330R in Reihe zum Expander
+    "r_sda_s": (-26.8, -0.4, 90),
+    "c_5v":    (-28.0, 5.2, 90),
+    "ldo_3v3": (-20.0, 6.8, 0),
+    "c_3v3":   (-13.5, 6.8, 90),
+    "esd_bus": (-23.2, -0.4, 0),
+    "r_sda":   (-18.6, -1.4, 0),
+    "r_scl":   (-18.6, 0.5, 0),
     # Motorkugelhahn
-    "j_kh":    (-MF_X, -4.3, 90),         # Pins 1–3 nach oben, Pins 4–6 innen
-    "f_dc":    (-28.0, 3.0, 0),
-    "tvs_dc":  (-20.6, 1.0, 0),
-    "d_dc":    (-12.6, 1.0, 180),
-    "c_dc":    (-20.0, -3.6, 0),
-    "f_ctl":   (-14.0, -2.9, 0),
-    "tvs_ctl": (-13.2, -6.4, 0),
-    "ssr5":    (-4.5, -4.6, 180),         # LED-Seite rechts, 24-V-Seite links
-    "r_ssr5":  (-3.0, -0.8, 0),
-    "r_pd_ctl": (-19.0, -7.0, 0),
-    "r_zu_hi":   (-29.3, 0.6, 0), "r_zu_lo":   (-25.9, 0.6, 0),
-    "c_zu":      (-29.3, -1.15, 0), "tvs_zu":    (-25.9, -1.15, 0),
-    "r_auf_hi":  (-29.3, -4.85, 0), "r_auf_lo":  (-25.9, -4.85, 0),
-    "c_auf":     (-29.3, -3.1, 0), "tvs_auf":   (-25.9, -3.1, 0),
+    "f_dc":    (17.5, 20.5, 0),
+    "tvs_dc":  (9.0, 19.5, 180),
+    "d_dc":    (0.5, 19.5, 180),
+    "c_dc":    (-7.0, 19.5, 180),
+    "f_ctl":   (-14.0, -9.4, 0),
+    "tvs_ctl": (-13.2, -12.9, 0),
+    "ssr5":    (-4.5, -11.1, 180),        # LED-Seite rechts, 24-V-Seite links
+    "r_ssr5":  (-3.0, -7.3, 0),
+    "r_pd_ctl": (-19.0, -13.9, 0),
+    "r_auf_hi": (-29.3, -10.4, 0), "r_auf_lo": (-25.9, -10.4, 0),
+    "c_auf":    (-29.3, -8.65, 0), "tvs_auf":  (-25.9, -8.65, 0),
+    "c_zu":     (-29.3, -6.7, 0),  "tvs_zu":   (-25.9, -6.7, 0),
+    "r_zu_hi":  (-29.3, -4.95, 0), "r_zu_lo":  (-25.9, -4.95, 0),
     "exp":     (-4.0, 4.5, 180),          # P0–P3 rechts (zu den Kanälen)
-    "c_exp":   (-4.0, 10.0, 0),
+    "c_exp":   (-9.6, 9.5, 0),
+    "jp_a0":   (3.4, 10.6, 0),            # I²C-Adresse
+    "jp_a1":   (-3.2, 10.6, 0),
     "hole1":   (-HOLE_X, -HOLE_Y, 0),
     "hole2":   (HOLE_X, HOLE_Y, 0),
+    "hole3":   (HOLE_X, -HOLE_Y, 0),
+    "hole4":   (-HOLE_X, HOLE_Y, 0),
     **{f"ssr{i}": (SSR_X, y, 0) for i, y in enumerate(ROWS, 1)},
     # Pin 2 (zum Photorelais) links, Pin 1 (gemeinsame Phase) rechts
     **{f"f_ac{i}": (FUSE_X, y + FUSE_DY, 180) for i, y in enumerate(ROWS, 1)},
     **{f"tvs_ac{i}": (TVS_X, y, 0) for i, y in enumerate(ROWS, 1)},
-    "r_ssr1": (4.5, -11.4, 90),           # neben der LED-Reihe
-    **{f"r_ssr{i}": (RSSR_X, y - 1.27, 0) for i, y in enumerate(ROWS, 1) if i > 1},
+    **{f"r_ssr{i}": (RSSR_X, y - 1.27, 0) for i, y in enumerate(ROWS, 1)},
     **{t: (LED_X0 + LED_PITCH * i, LED_Y, 90) for i, t in enumerate(LEDS)},
     **{f"r_{t}": (LED_X0 + LED_PITCH * i, LED_Y + 3.4, 90) for i, t in enumerate(LEDS)},
 }

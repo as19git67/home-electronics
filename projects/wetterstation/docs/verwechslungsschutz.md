@@ -29,8 +29,8 @@ H5VHD3BC direkt an der Schleife (Abschätzung, nicht gemessen).
 | J15 Trafo 24 V AC (nur Bewässerung) | 2×1 43045-0202 | 1×3 einreihig 43650-0302, Pin 1 Phase, 2 frei, 3 Rückleiter | einzige Bauform mit Wechselspannung; ein 1×2-Stecker (J1) erreicht nie beide Kontakte |
 | 4–20-mA-Eingang | H5VHD3BC an der Schleife, 1k zum ADC | H5VHD3BC am ADC-Eingang hinter 4,7k | Kurzschluss/Fehlstecken belastet nur noch Shunt und PTC; Strom in den ADS1115 < 5 mA |
 
-Das Kabel zur Nav-Platine (2×2) wird damit ein Adapterkabel:
-J9 Pin 1/2/4/5 → Nav J1 Pin 1/2/3/4.
+Das Kabel zur Nav-Platine geht 1:1 von J9 zu J1, seit die Nav-Platine
+(21.12.2026) ebenfalls 2×3 hat.
 
 Danach gibt es auf jeder Variante pro Bauform nur noch Kabel, deren
 Verwechslung harmlos ist:
@@ -40,7 +40,8 @@ Verwechslung harmlos ist:
 - 1×4: J7 (SMT50) – einzige
 - 2×1: Wind, Regen, DC-Ausgang 1 und 2 (J11, J16), 4–20 mA – passive Kontakte bzw. Verbraucher, PTC begrenzt
 - 2×2: Sensorkopf, Windkopf, 1-Wire – alle 3,3 V, Pin 1 Versorgung, Pin 3 GND
-- 2×3: J9 (Wetterstation) bzw. J10 (Bewässerung) – je Variante nur einer
+- 2×3: J9 (Wetterstation) – einzige. Bewässerung: J10 (Relais) und J9
+  (Ventilerweiterung); Kabel beschriften, siehe [`ventilerweiterung.md`](ventilerweiterung.md)
 - 2×4: J14 – einzige
 
 Der zweite 24-V-Ausgang (25.12.2026) hat deshalb eine eigene 2×1-Buchse J16

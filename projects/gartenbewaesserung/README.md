@@ -73,8 +73,8 @@ LOGO!Power 24 V ── J1 ── F1 3 A ── TVS ── SS34 ── VIN (24 V)
                                                                ├── J16 Ausgang 2 (MOSFET low-side) ── Magnetventil 24 V DC
                                                                └── PTC 50 mA ── J12 4–20 mA ── Füllstandssensor ── Shunt 120 Ω
 Trafo 24 V AC ── J15 ── F 2 A träge ── je Ventil F 0,5 A flink ── 4 × Photorelais CPC1019N ── J14 Ventil 1–4 ── Ventile ── J14 Rückleiter ── J15
-J9 ── Kabel 2×3 ── Ventilerweiterung (CNMB/2): TCA9554 ── 4 × CPC1019N ── J2 Ventil 5–8 (Trafo parallel an J3)
-                                                          └─ CPC1019N, 2 Endlagen ── J4 Motorkugelhahn 24 V DC (24 V direkt vom Netzteil)
+J9 ── Kabel 2×3 ── Ventilerweiterung (CNMB/3): TCA9554 ── 4 × CPC1019N ── J2 Ventil 5–8 (Trafo parallel an J3)
+                                                          └─ CPC1019N, 2 Endlagen ── J4 Motorkugelhahn 24 V DC (24 V direkt vom Netzteil an J5)
 230 V ── Koppelrelais (Hutschiene, gesteuert von Relais 2 an J10) ── Trafo
                                                     +3,3 V ── PTC ── J13 1-Wire ── DS18B20
 ```
@@ -82,7 +82,8 @@ J9 ── Kabel 2×3 ── Ventilerweiterung (CNMB/2): TCA9554 ── 4 × CPC1
 ## Ventilerweiterung (Ventil AC 5–8, Motorkugelhahn)
 
 Vier weitere AC-Ventile und ein Motorkugelhahn 24 V DC auf einer eigenen Platine im Hutschienengehäuse
-CNMB/2, per Kabel an J9 (I²C über GPIO17/16, Portexpander TCA9554). Schaltung,
+CNMB/3, per Kabel 1:1 an J9 (I²C über GPIO17/16, Portexpander TCA9554), 24 V DC
+über eine eigene 1×2-Buchse. Eine zweite 2×3-Buchse schleift den Bus weiter. Schaltung,
 Platine und offene Prüfpunkte:
 [`../wetterstation/docs/ventilerweiterung.md`](../wetterstation/docs/ventilerweiterung.md).
 ESPHome: Paket [`erweiterung.yaml`](erweiterung.yaml), in

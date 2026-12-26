@@ -24,7 +24,7 @@ Vier Platinen, alle aus diesem Skript:
 3. Sensorkopf (kicad/sensorkopf.*) im Strahlungsschutz (SHT45) bzw. darauf (VEML7700)
    - SHT45 (Temperatur/Feuchte), abgesetzt vom Gehäuse; Variante „Licht“: VEML7700
 4. Ventilerweiterung (kicad/ventilerweiterung.*, nur Bewässerung) im eigenen
-   Hutschienengehäuse CNMB/2: vier weitere Ventile 24 V AC und ein
+   Hutschienengehäuse CNMB/3: vier weitere Ventile 24 V AC und ein
    Motorkugelhahn 24 V DC über einen I²C-Portexpander TCA9554 an J9
    (docs/ventilerweiterung.md)
 
@@ -861,17 +861,19 @@ def build_ventilerweiterung():
     """
     Vier weitere Ventile 24 V AC und ein Motorkugelhahn 24 V DC für die
     Bewässerung auf einer eigenen Platine im Hutschienengehäuse Camdenboss
-    CNMB/2 neben der Hauptplatine. Kugelhahn: siehe ball_valve().
+    CNMB/3 neben der Hauptplatine. Kugelhahn: siehe ball_valve().
 
     Verbindung: J1 (Micro-Fit 2x3) 1:1 an J9 der Hauptplatine. J9 ist bei der
     Wetterstation der GNSS-Anschluss, bei der Bewässerung der
     Erweiterungsanschluss: 1 +5 V (über PTC 200 mA auf der Hauptplatine),
-    2 SDA (GPIO17), 4 GND, 5 SCL (GPIO16). Pin 3 (+24 V) und 6 (GND) kommen
-    direkt vom Netzteil (an J9 sind sie frei), nur für den Kugelhahn.
+    2 SDA (GPIO17), 4 GND, 5 SCL (GPIO16), 3 und 6 frei. J6 schleift dieselben
+    Leitungen für eine weitere Platine durch. J5 (Micro-Fit 1x2 wie J1 der
+    Hauptplatine) bringt 24 V DC vom Netzteil für den Kugelhahn.
     - Eigener 3,3-V-Regler AP7361C: J9 führt nur +5 V. Der Portexpander läuft an
       3,3 V, damit die 3,3-V-Pegel des ESP32 sicher als High gelten (bei 5 V
       bräuchte er 3,5 V).
-    - Portexpander TCA9554 (I²C 0x20, A0–A2 an GND), ESPHome-Komponente pca9554.
+    - Portexpander TCA9554, ESPHome-Komponente pca9554. I²C-Adresse 0x20, über
+      die Lötbrücken JP1 (A0) und JP2 (A1) auch 0x21–0x23 (A2 an GND).
       Pull-ups 4,7k hier (auf der Hauptplatine nur 10k an SCL), ESD am Stecker.
     - Je Kanal Photorelais CPC1019N wie auf der Hauptplatine. Die LED des
       Photorelais (330 Ω) und die Zustands-LED (680 Ω) hängen an +3,3 V und
@@ -880,7 +882,9 @@ def build_ventilerweiterung():
       I²C sind alle Pins Eingänge mit Pull-up: Ventile aus.
     - AC-Seite wie auf der Hauptplatine: 2 A träge gemeinsam, je Ventil 0,5 A
       flink, TVS SMAJ40CA über dem Photorelais.
-    - 1k in Reihe zu SDA/SCL am Stecker (Schutz bei Verwechslung mit J10).
+    - 330R in Reihe zu SDA/SCL zwischen Bus und Expander: Mit den Pull-ups
+      mehrerer Platinen am Bus bliebe bei 1k der Low-Pegel der Quittung über
+      den 0,8 V des ESP32 (vier Platinen mit 330R: ca. 0,6 V).
     Stecker J3 Trafo (Micro-Fit 1x3 wie J15): 1 Phase, 2 frei, 3 Rückleiter.
     Stecker J2 Ventile (Micro-Fit 2x4 wie J14): Ventil 5–8 an Pin 1–4,
     Rückleiter an Pin 5–8.
@@ -895,16 +899,10 @@ def build_ventilerweiterung():
     j = microfit("j_bus", "2x3", "Erweiterung")
     sda_j, scl_j = Net("SDA_J1"), Net("SCL_J1")
     j[1, 2, 4, 5] += v5, sda_j, gnd, scl_j
-    # 1k in Reihe: Steckt das Kabel versehentlich in J10 (Relais, 2x3, Pin 1/4
-    # +24 V), liegt GND der Erweiterung auf +24 V und SDA/SCL an Relaisausgängen.
-    # Schaltet dann ein Relais, begrenzt der 1k den Strom durch die Schutzdioden
-    # auf gut 20 mA. Bei 100 kHz und 4,7k Pull-up unkritisch (Low-Pegel < 0,6 V).
     for tag, a, b in (("r_sda_s", sda_j, sda), ("r_scl_s", scl_j, scl)):
-        r = resistor(tag, "1k")
+        r = resistor(tag, "330R")
         r[1, 2] += a, b
-    v24_in = Net("24V_IN")
-    v24_in.drive = POWER
-    j[3, 6] += v24_in, gnd
+    j[3, 6] += NC, NC  # noqa: F821
     c_in = cap("c_5v", "10uF", FP_C0805)
     c_in[1, 2] += v5, gnd
     ldo = AP7361C(tag="ldo_3v3", value="AP7361C-33E")
@@ -925,7 +923,8 @@ def build_ventilerweiterung():
     exp["SCL"] += scl
     # Pinnummern statt Namen (TSSOP-16: 1–3 A0–A2, 4–7 P0–P3, 9–12 P4–P7,
     # 13 INT): SKiDL ordnet „P1“ sonst auch Pin 1 (A0) zu
-    exp[1, 2, 3] += gnd, gnd, gnd
+    a0, a1 = Net("A0"), Net("A1")
+    exp[1, 2, 3] += a0, a1, gnd
     exp[13] += NC  # noqa: F821
     p_ctl, p_zu, p_auf = Net("P4_KUGELHAHN"), Net("P5_ZU"), Net("P6_AUF")
     exp[9, 10, 11] += p_ctl, p_zu, p_auf
@@ -969,7 +968,22 @@ def build_ventilerweiterung():
         Part("Mechanical", "MountingHole", tag=f"hole{i}", value="Befestigung",
              footprint="MountingHole:MountingHole_3.7mm")
     # zuletzt, damit die Referenzen der AC-Kanäle bleiben
+    v24_in = Net("24V_IN")
+    v24_in.drive = POWER
     ball_valve(v24_in, v3v3, gnd, p_ctl, p_zu, p_auf)
+    j24 = microfit("j_24", "1x2", "24V DC")
+    j24[1, 2] += v24_in, gnd
+    j2 = microfit("j_bus2", "2x3", "Bus weiter")
+    j2[1, 2, 4, 5] += v5, sda_j, gnd, scl_j
+    j2[3, 6] += NC, NC  # noqa: F821
+    # Adresse: Brücke 1-2 (Auslieferung) = GND, 2-3 = +3,3 V
+    for i, net in enumerate((a0, a1)):
+        jp = Part("Jumper", "SolderJumper_3_Bridged12", tag=f"jp_a{i}", value=f"A{i}",
+                  footprint="Jumper:SolderJumper-3_P1.3mm_Bridged12_RoundedPad1.0x1.5mm")
+        jp[1, 2, 3] += gnd, net, v3v3
+    for i in (3, 4):          # zweite Diagonale, siehe docs/ventilerweiterung.md
+        Part("Mechanical", "MountingHole", tag=f"hole{i}", value="Befestigung",
+             footprint="MountingHole:MountingHole_3.7mm")
     assign_lcsc()
 
 
@@ -978,7 +992,7 @@ def ball_valve(v24_in, v3v3, gnd, p_ctl, p_zu, p_auf):
     Motorkugelhahn 24 V DC mit Steuereingang und Endlagenmeldung, ausgelegt für
     FSA BM-1-24LM5FS-2W (2 W, M12 5-polig): dauernd +24 V und GND, Steuersignal
     +24 V = auf, ohne Signal = zu, je Endlage ein Ausgang mit 24 V.
-    - 24 V vom Netzteil: 1 A flink, TVS SMBJ28CA, SS34 gegen Verpolung
+    - 24 V vom Netzteil an J5: 1 A flink, TVS SMBJ28CA, SS34 gegen Verpolung
     - Steuersignal: Photorelais CPC1019N (wie die AC-Kanäle, low-aktiv am
       Expander), davor 0,5 A flink, darüber SMAJ40CA; 10k nach GND, damit das
       Signal ausgeschaltet sicher 0 V hat
@@ -988,8 +1002,8 @@ def ball_valve(v24_in, v3v3, gnd, p_ctl, p_zu, p_auf):
       gegen 1,8k ergibt 0,06 V).
     - LEDs Auf/Zu direkt am 24-V-Signal der Endlage (10k, ca. 2 mA)
     Stecker J4 (Micro-Fit 2x3): 1 Meldung zu, 2 Meldung auf, 3 +24 V, 4 GND,
-    5 Steuersignal, 6 frei. Belegung so gewählt, dass die Kabel von J1 und J4
-    vertauscht nichts zerstören (docs/ventilerweiterung.md).
+    5 Steuersignal, 6 frei. Belegung so gewählt, dass die Kabel von J1/J6 und
+    J4 vertauscht nichts zerstören (docs/ventilerweiterung.md).
     """
     v_f, v24 = Net("24V_F"), Net("+24V")
     v24.drive = POWER
@@ -1106,7 +1120,8 @@ LCSC = {
 # Durchsteckteile und Befestigungslöcher: bestückt JLCPCB nicht. Sie haben keine
 # LCSC-Nummer und sind im Schaltplan „nicht in Stückliste“ (auf der Platine auch
 # „nicht in Positionsdateien“); gelötet wird von Hand.
-HANDLOETEN = ("Connector_Molex:", "Connector_PinHeader", "TerminalBlock", "MountingHole:")
+HANDLOETEN = ("Connector_Molex:", "Connector_PinHeader", "TerminalBlock", "MountingHole:",
+              "Jumper:")
 
 
 # SMD-Teile der Hauptplatine, die je Platine nur einmal vorkommen, bei JLCPCB
@@ -1462,17 +1477,24 @@ ERWEITERUNG_LAYOUT = {
         (f"led_{n}", g(132, 103 + 20 * i, 90)),
     )},
     "j_kh":      g(152, 106, 0, False, "R"),
+    "j_24":      g(6, 100, 0, True, "A"),
+    "j_bus2":    g(8, 46, 0, True, "A"),
+    "jp_a0":     g(60, 26, 0, "A"),
+    "jp_a1":     g(60, 34, 0, "A"),
+    "hole3":     g(162, 80, 0, "R"),
+    "hole4":     g(168, 80, 0, "R"),
 }
 ERWEITERUNG_NOTES = [
     (g(4, 8)[0], g(4, 8)[1], "Ventilerweiterung: 4 Ventile 24 V AC und 1 Motorkugelhahn 24 V DC über I²C (Bewässerung)", 2),
     (g(4, 70)[0], g(4, 70)[1],
-     "J1 1:1 an J9 der Hauptplatine (Micro-Fit 2x3): 1 +5 V, 2 SDA (GPIO17), 4 GND, 5 SCL (GPIO16);\n"
-     "3 +24 V und 6 GND direkt vom Netzteil (nur Kugelhahn).\n"
-     "Eigener 3,3-V-Regler: J9 führt nur +5 V. TCA9554 an 0x20 (ESPHome pca9554),\n"
+     "J1 1:1 an J9 der Hauptplatine (Micro-Fit 2x3): 1 +5 V, 2 SDA (GPIO17), 4 GND, 5 SCL (GPIO16), 3/6 frei.\n"
+     "J6 schleift den Bus durch. JP1/JP2: Adresse 0x20 (Auslieferung) bis 0x23 für weitere Platinen.\n"
+     "Eigener 3,3-V-Regler: J9 führt nur +5 V. TCA9554 (ESPHome pca9554),\n"
      "Ausgang low = Ventil an; ohne I²C oder nach dem Einschalten alle Ventile aus.\n"
      "J3 Trafo 1x3 (1 Phase, 3 Rückleiter), J2 Ventile 2x4 (Ventil 5-8 an 1-4, Rückleiter 5-8).", 1.27),
     (g(4, 90)[0], g(4, 90)[1], "Motorkugelhahn 24 V DC (FSA BM-1-24LM5FS-2W)", 2),
     (g(4, 126)[0], g(4, 126)[1],
+     "J5: 24 V DC vom Netzteil (1 +24 V, 2 GND) wie J1 der Hauptplatine.\n"
      "J4: 1 Meldung zu (M12 Pin 4), 2 Meldung auf (Pin 5), 3 +24 V (Pin 1), 4 GND (Pin 3),\n"
      "5 Steuersignal (Pin 2), 6 frei. P4 low = Steuersignal +24 V = auf.\n"
      "Endlagen 24 V über 10k/1,8k an P5 (zu) und P6 (auf), high = Endlage erreicht.", 1.27),

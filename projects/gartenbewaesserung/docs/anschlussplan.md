@@ -24,7 +24,7 @@ Haus (L1, L2, L3, N, PE).
 | 1 | Q1 Schalter (1 TE) | schaltet L2 für G1 und K1/T1 |
 | 1 | X0 Schuko-Steckdose (Hutschiene) | an L3 |
 | 2 | A1 Platine Variante „Bewaesserung“ im CNMB/6 | siehe Stecker unten |
-| 2 | A2 Ventilerweiterung im CNMB/2, neben A1 | Kabel an J9 der Platine A1 und 24 V von G1 |
+| 2 | A2 Ventilerweiterung im CNMB/3 (3 TE), neben A1 | J1 an J9 der Platine A1, J5 an 24 V von G1 |
 | 2 | Reihenklemmen X3, X4, X1, X2, X5, X6 | Feldkabel |
 
 L1 schaltet ein KNX-Aktor im Haus (nicht in diesem Gehäuse) und geht über
@@ -77,18 +77,19 @@ Ventilerweiterung A2 (Micro-Fit, 0,5 mm²):
 
 | Stecker | Pin | Gegenstelle |
 |---|---|---|
-| J1 | 1 / 2 / 4 / 5 | A1 J9 Pin 1 / 2 / 4 / 5 |
-| J1 | 3 / 6 | G1 + / − (24 V für den Kugelhahn, direkt vom Netzteil) |
+| J1 | 1 / 2 / 4 / 5 | A1 J9 Pin 1 / 2 / 4 / 5 (Kabel 1:1, Pin 3/6 frei) |
+| J5 | 1 / 2 | G1 + / − (24 V für den Kugelhahn, direkt vom Netzteil) |
+| J6 | 1–6 | frei, schleift den Bus für eine weitere Platine durch |
 | J3 | 1 / 3 | T1 sekundär 24 V AC, parallel zu A1 J15 (Pin 2 frei) |
 | J4 | 1–5 | X5 (siehe Klemmenplan), Pin 6 frei |
 | J2 | 1–8 | X6.1–8 |
 
-**Kabel J1 beschriften:** Steckt es in J10 der Platine A1, löst dort die
+**Kabel J9–J1 beschriften:** Steckt es in J10 der Platine A1, löst dort die
 Sicherung F1 aus. J3 so anschließen wie J15 (Pin 1 an dieselbe Trafoklemme).
 
 ## Annahmen und offene Punkte
 
-Diese Punkte sind nicht festgelegt und stehen auch in der Zeichnung (A1–A15):
+Diese Punkte sind nicht festgelegt und stehen auch in der Zeichnung (A1–A16):
 
 1. **A1 Absicherung im Haus:** L1, L2, L3 je eigener Leitungsschutzschalter,
    Werte offen. Steckdose X0 und Pumpe im Außenbereich: Fehlerstromschutz
@@ -127,3 +128,6 @@ Diese Punkte sind nicht festgelegt und stehen auch in der Zeichnung (A1–A15):
 15. **A15 Kabel und Lage des Kugelhahns** offen. Feldkabel mit M12-Buchse
     (5-polig, A-kodiert). Antrieb IP44: vor Strahlwasser und Überflutung
     schützen.
+16. **A16 Weitere Platine:** J6 der Ventilerweiterung schleift I²C und +5 V
+    durch (Kabel 2×3 1:1 an J1 der nächsten Platine). Dort die Adresse mit
+    JP1/JP2 umstellen; alle zusammen höchstens 200 mA aus J9.

@@ -9,6 +9,164 @@
 		(comment 1 "Erzeugt aus wetterstation.py - Änderungen im Code machen, nicht hier")
 	)
 	(lib_symbols
+		(symbol "Connector_Generic:Conn_01x02"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Conn_01x02"
+				(at 0 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "connector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Connector*:*_1x??_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Conn_01x02_1_1"
+				(rectangle
+					(start -1.27 1.27)
+					(end 1.27 -3.81)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(rectangle
+					(start -1.27 0.127)
+					(end 0 -0.127)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -2.413)
+					(end 0 -2.667)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name "Pin_1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -2.54 0)
+					(length 3.81)
+					(name "Pin_2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Connector_Generic:Conn_01x03"
 			(pin_names
 				(offset 1.016)
@@ -2170,6 +2328,257 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Jumper:SolderJumper_3_Bridged12"
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom no)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "JP"
+				(at -2.54 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "SolderJumper_3_Bridged12"
+				(at 0 2.794 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 -15.24 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "3-pole Solder Jumper, pins 1+2 closed/bridged"
+				(at 0 -12.7 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "Solder Jumper SPDT"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "SolderJumper*Bridged12*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "SolderJumper_3_Bridged12_0_1"
+				(polyline
+					(pts
+						(xy -2.54 0) (xy -2.032 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.016 1.016) (xy -1.016 -1.016)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.016 0.508)
+					(end -0.508 -0.508)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(arc
+					(start -1.016 -1.016)
+					(mid -2.0276 0)
+					(end -1.016 1.016)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(rectangle
+					(start -0.508 1.016)
+					(end 0.508 -1.016)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -1.27) (xy 0 -1.016)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start 1.016 1.016)
+					(mid 2.0276 0)
+					(end 1.016 -1.016)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.016 1.016) (xy 1.016 -1.016)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 0) (xy 2.032 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "SolderJumper_3_Bridged12_1_1"
+				(pin passive line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 2.54)
+					(name "C"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 0 180)
+					(length 2.54)
+					(name "B"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Mechanical:MountingHole"
 			(pin_names
 				(offset 1.016)
@@ -3740,6 +4149,17 @@
 			(embedded_fonts no)
 		)
 	)
+	(text "J1 1:1 an J9 der Hauptplatine (Micro-Fit 2x3): 1 +5 V, 2 SDA (GPIO17), 4 GND, 5 SCL (GPIO16), 3/6 frei.\nJ6 schleift den Bus durch. JP1/JP2: Adresse 0x20 (Auslieferung) bis 0x23 für weitere Platinen.\nEigener 3,3-V-Regler: J9 führt nur +5 V. TCA9554 (ESPHome pca9554),\nAusgang low = Ventil an; ohne I²C oder nach dem Einschalten alle Ventile aus.\nJ3 Trafo 1x3 (1 Phase, 3 Rückleiter), J2 Ventile 2x4 (Ventil 5-8 an 1-4, Rückleiter 5-8)."
+		(exclude_from_sim no)
+		(at 10.16 177.8 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "3825433b-0489-5b40-9f47-7e5cbb744791")
+	)
 	(text "Motorkugelhahn 24 V DC (FSA BM-1-24LM5FS-2W)"
 		(exclude_from_sim no)
 		(at 10.16 228.6 0)
@@ -3751,17 +4171,6 @@
 			(justify left bottom)
 		)
 		(uuid "4669d641-71bb-5b0b-98ee-022a5829286e")
-	)
-	(text "J4: 1 Meldung zu (M12 Pin 4), 2 Meldung auf (Pin 5), 3 +24 V (Pin 1), 4 GND (Pin 3),\n5 Steuersignal (Pin 2), 6 frei. P4 low = Steuersignal +24 V = auf.\nEndlagen 24 V über 10k/1,8k an P5 (zu) und P6 (auf), high = Endlage erreicht."
-		(exclude_from_sim no)
-		(at 10.16 320.04 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "508600a7-39fd-5b8d-a585-41cca41816a4")
 	)
 	(text "Ventilerweiterung: 4 Ventile 24 V AC und 1 Motorkugelhahn 24 V DC über I²C (Bewässerung)"
 		(exclude_from_sim no)
@@ -3775,16 +4184,16 @@
 		)
 		(uuid "bc89755d-30ff-529b-bef6-b146c2c1d3d0")
 	)
-	(text "J1 1:1 an J9 der Hauptplatine (Micro-Fit 2x3): 1 +5 V, 2 SDA (GPIO17), 4 GND, 5 SCL (GPIO16);\n3 +24 V und 6 GND direkt vom Netzteil (nur Kugelhahn).\nEigener 3,3-V-Regler: J9 führt nur +5 V. TCA9554 an 0x20 (ESPHome pca9554),\nAusgang low = Ventil an; ohne I²C oder nach dem Einschalten alle Ventile aus.\nJ3 Trafo 1x3 (1 Phase, 3 Rückleiter), J2 Ventile 2x4 (Ventil 5-8 an 1-4, Rückleiter 5-8)."
+	(text "J5: 24 V DC vom Netzteil (1 +24 V, 2 GND) wie J1 der Hauptplatine.\nJ4: 1 Meldung zu (M12 Pin 4), 2 Meldung auf (Pin 5), 3 +24 V (Pin 1), 4 GND (Pin 3),\n5 Steuersignal (Pin 2), 6 frei. P4 low = Steuersignal +24 V = auf.\nEndlagen 24 V über 10k/1,8k an P5 (zu) und P6 (auf), high = Endlage erreicht."
 		(exclude_from_sim no)
-		(at 10.16 177.8 0)
+		(at 10.16 320.04 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "c6b37a51-5281-5752-afdf-83fc7e091726")
+		(uuid "d219e47e-64c1-50a2-8ddf-746a268506cf")
 	)
 	(no_connect
 		(at 381 276.86)
@@ -3795,12 +4204,28 @@
 		(uuid "3b786cf0-85d0-5767-9929-8571f2023643")
 	)
 	(no_connect
+		(at 25.4 124.46)
+		(uuid "6a1d24e7-6eff-50d0-994c-df5c0600eee2")
+	)
+	(no_connect
 		(at 142.24 129.54)
 		(uuid "90f24ae0-f54e-5838-a6e3-b9dc794bd935")
 	)
 	(no_connect
+		(at 25.4 116.84)
+		(uuid "bda4710c-7d50-5e21-8672-9e646816e056")
+	)
+	(no_connect
 		(at 401.32 35.56)
 		(uuid "c9e29f5c-cbe0-5a49-b42b-9069ce5da1aa")
+	)
+	(no_connect
+		(at 25.4 58.42)
+		(uuid "de384a20-b763-5111-a21e-5c18cfcaefcd")
+	)
+	(no_connect
+		(at 25.4 50.8)
+		(uuid "f35a65f6-fd77-59ec-8526-81785d0cad18")
 	)
 	(wire
 		(pts
@@ -3851,6 +4276,16 @@
 			(type default)
 		)
 		(uuid "090f9504-50fd-5045-81b4-8121150a817e")
+	)
+	(wire
+		(pts
+			(xy 20.32 254) (xy 31.75 254)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "09699e56-6095-561a-a1cf-86f90c1016f3")
 	)
 	(wire
 		(pts
@@ -4034,6 +4469,16 @@
 	)
 	(wire
 		(pts
+			(xy 25.4 121.92) (xy 27.94 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "230df59b-bf07-538d-9228-ed129f8011e5")
+	)
+	(wire
+		(pts
 			(xy 234.95 248.92) (xy 232.41 248.92)
 		)
 		(stroke
@@ -4074,13 +4519,13 @@
 	)
 	(wire
 		(pts
-			(xy 25.4 50.8) (xy 27.94 50.8)
+			(xy 157.48 66.04) (xy 160.02 66.04)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "260f07f8-e6a4-54b3-9d58-398843a3cad7")
+		(uuid "265bb5f0-5af5-57a8-9dae-e455ae0eb953")
 	)
 	(wire
 		(pts
@@ -4161,16 +4606,6 @@
 			(type default)
 		)
 		(uuid "358d06ed-4861-553d-8f47-3df3e9e32514")
-	)
-	(wire
-		(pts
-			(xy 139.7 137.16) (xy 139.7 139.7)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "35b781da-563e-5446-9417-b8be86928655")
 	)
 	(wire
 		(pts
@@ -4494,16 +4929,6 @@
 	)
 	(wire
 		(pts
-			(xy 25.4 58.42) (xy 27.94 58.42)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "78c3c0a7-ebc5-512b-a1f9-367d6e3a588c")
-	)
-	(wire
-		(pts
 			(xy 251.46 180.34) (xy 254 180.34)
 		)
 		(stroke
@@ -4511,6 +4936,16 @@
 			(type default)
 		)
 		(uuid "79674a95-95d3-5f26-be94-4c209949fff6")
+	)
+	(wire
+		(pts
+			(xy 152.4 90.17) (xy 152.4 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7f877ff1-581d-5e34-b241-0ec3bcc84b3e")
 	)
 	(wire
 		(pts
@@ -4541,6 +4976,16 @@
 			(type default)
 		)
 		(uuid "85eaee4b-890f-51e8-bd07-744d2df376ab")
+	)
+	(wire
+		(pts
+			(xy 25.4 119.38) (xy 27.94 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "89238f7b-e9a4-5192-8498-bfd72df78295")
 	)
 	(wire
 		(pts
@@ -4584,6 +5029,16 @@
 	)
 	(wire
 		(pts
+			(xy 25.4 114.3) (xy 27.94 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9346e5d8-1fb9-52fb-a5de-453effb95b68")
+	)
+	(wire
+		(pts
 			(xy 209.55 132.08) (xy 207.01 132.08)
 		)
 		(stroke
@@ -4594,13 +5049,13 @@
 	)
 	(wire
 		(pts
-			(xy 139.7 139.7) (xy 139.7 142.24)
+			(xy 152.4 69.85) (xy 152.4 72.39)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "98ee5b42-f7a1-507d-a4e5-36262bf0fac6")
+		(uuid "9748bb9d-4a70-5b86-9289-8ae57087c331")
 	)
 	(wire
 		(pts
@@ -4741,6 +5196,16 @@
 			(type default)
 		)
 		(uuid "b7fc8262-f153-5774-bcc5-186038a827de")
+	)
+	(wire
+		(pts
+			(xy 25.4 111.76) (xy 27.94 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b83437dc-539c-53dc-9d5f-31e2ac81903f")
 	)
 	(wire
 		(pts
@@ -4891,16 +5356,6 @@
 			(type default)
 		)
 		(uuid "c88de609-b876-56c7-b359-cc5fe8916dd4")
-	)
-	(wire
-		(pts
-			(xy 31.75 254) (xy 29.21 254)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c8dcc694-9e89-5260-bf50-37543b0d2911")
 	)
 	(wire
 		(pts
@@ -5114,6 +5569,16 @@
 	)
 	(wire
 		(pts
+			(xy 157.48 86.36) (xy 160.02 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "da7574cf-7250-585b-a81f-a3f89bd95f3c")
+	)
+	(wire
+		(pts
 			(xy 209.55 177.8) (xy 207.01 177.8)
 		)
 		(stroke
@@ -5164,6 +5629,16 @@
 	)
 	(wire
 		(pts
+			(xy 20.32 256.54) (xy 22.86 256.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e09241c9-2c99-5236-bcfb-57f742686537")
+	)
+	(wire
+		(pts
 			(xy 401.32 38.1) (xy 398.78 38.1)
 		)
 		(stroke
@@ -5181,6 +5656,26 @@
 			(type default)
 		)
 		(uuid "e62424fe-eeb9-5e40-9fd9-73bff6521853")
+	)
+	(wire
+		(pts
+			(xy 147.32 66.04) (xy 144.78 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e6a8aaaf-2085-5df5-80dc-5338a0d3b6ae")
+	)
+	(wire
+		(pts
+			(xy 147.32 86.36) (xy 144.78 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e8d292b2-0181-5286-b0c8-18e27a80f377")
 	)
 	(wire
 		(pts
@@ -5522,6 +6017,16 @@
 		)
 		(uuid "1b80d3e2-0e7b-5ee4-9298-bad9809e30ce")
 	)
+	(label "A0"
+		(at 139.7 137.16 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "1ca8af4c-4361-583c-b288-dc819c084b05")
+	)
 	(label "N$2"
 		(at 345.44 95.25 90)
 		(effects
@@ -5542,6 +6047,16 @@
 		)
 		(uuid "1e121c27-d8a5-5df1-97be-6250682f41c3")
 	)
+	(label "A1"
+		(at 139.7 139.7 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "20613e68-faef-5b91-9a20-d4c6e7259424")
+	)
 	(label "VENTIL7"
 		(at 306.07 137.16 0)
 		(effects
@@ -5561,6 +6076,16 @@
 			(justify right bottom)
 		)
 		(uuid "23e6e770-269e-5928-8d6b-992ae4313a4d")
+	)
+	(label "A0"
+		(at 152.4 72.39 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "283e1fac-aa37-5cee-993e-d1ce1da7b380")
 	)
 	(label "N$1"
 		(at 336.55 40.64 0)
@@ -5692,6 +6217,16 @@
 		)
 		(uuid "4375e2eb-11ca-5452-8af7-1f1545bc887b")
 	)
+	(label "SCL_J1"
+		(at 27.94 121.92 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "43dae50d-feef-5da5-bf37-17375406f7b4")
+	)
 	(label "P1_VENTIL6"
 		(at 233.68 93.98 180)
 		(effects
@@ -5741,16 +6276,6 @@
 			(justify right bottom)
 		)
 		(uuid "49c3bc10-e2b3-5b29-9eec-26ae08a149a9")
-	)
-	(label "24V_IN"
-		(at 29.21 254 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "5008ff52-b5b5-59a8-8f96-5a395859b386")
 	)
 	(label "KH_ZU"
 		(at 313.69 248.92 180)
@@ -6272,16 +6797,6 @@
 		)
 		(uuid "b9590bbe-54eb-5e34-a60d-deff2a1c0b5d")
 	)
-	(label "24V_IN"
-		(at 27.94 50.8 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "bcbda7ba-0b65-5de2-85ee-6469982a91b0")
-	)
 	(label "KH_STEUER"
 		(at 162.56 271.78 0)
 		(effects
@@ -6542,6 +7057,16 @@
 		)
 		(uuid "f35aafc0-4b1d-5dea-b2d4-20960ebbbc56")
 	)
+	(label "SDA_J1"
+		(at 27.94 114.3 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f6990fce-4c64-51aa-9da4-a9f818caeeb5")
+	)
 	(label "24V_F"
 		(at 41.91 254 0)
 		(effects
@@ -6561,6 +7086,16 @@
 			(justify right bottom)
 		)
 		(uuid "fb2f498e-f8fb-5fa6-9018-47603f6e224b")
+	)
+	(label "A1"
+		(at 152.4 92.71 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "fc870d13-3dae-554b-b7e1-69183cdc1d83")
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -6649,7 +7184,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "042d150f-26c6-55c5-ab69-e127fe2a56ab")
-		(property "Reference" "#PWR10"
+		(property "Reference" "#PWR12"
 			(at 207.01 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -6709,7 +7244,7 @@
 		(instances
 			(project "ventilerweiterung"
 				(path "/6801c6cb-907b-5cb5-9f2e-15d42709548c"
-					(reference "#PWR10")
+					(reference "#PWR12")
 					(unit 1)
 				)
 			)
@@ -6894,7 +7429,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "06b52eec-a574-56e2-9b19-3f6d2c28eafd")
-		(property "Reference" "#PWR37"
+		(property "Reference" "#PWR43"
 			(at 295.91 309.88 0)
 			(hide yes)
 			(show_name no)
@@ -6955,7 +7490,7 @@
 		(instances
 			(project "ventilerweiterung"
 				(path "/6801c6cb-907b-5cb5-9f2e-15d42709548c"
-					(reference "#PWR37")
+					(reference "#PWR43")
 					(unit 1)
 				)
 			)
@@ -6972,7 +7507,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0b8024c7-c1f2-50f0-8a7a-cc3f998a7372")
-		(property "Reference" "#PWR34"
+		(property "Reference" "#PWR40"
 			(at 274.32 265.43 0)
 			(hide yes)
 			(show_name no)
@@ -7027,6 +7562,84 @@
 		)
 		(pin "1"
 			(uuid "6fba3205-8d76-51eb-9ac0-fe678cf55a4c")
+		)
+		(instances
+			(project "ventilerweiterung"
+				(path "/6801c6cb-907b-5cb5-9f2e-15d42709548c"
+					(reference "#PWR40")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 144.78 66.04 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "0d156173-9388-5448-8d20-223c44c03327")
+		(property "Reference" "#PWR34"
+			(at 144.78 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 140.97 66.04 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 144.78 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 144.78 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 144.78 66.04 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ee1532a5-839e-5401-8d1e-c827779fe665")
 		)
 		(instances
 			(project "ventilerweiterung"
@@ -7137,7 +7750,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "14ea0e1d-365d-515d-b249-2321b39fd4f6")
-		(property "Reference" "#PWR19"
+		(property "Reference" "#PWR22"
 			(at 68.58 48.26 0)
 			(hide yes)
 			(show_name no)
@@ -7197,7 +7810,7 @@
 		(instances
 			(project "ventilerweiterung"
 				(path "/6801c6cb-907b-5cb5-9f2e-15d42709548c"
-					(reference "#PWR19")
+					(reference "#PWR22")
 					(unit 1)
 				)
 			)
@@ -7303,7 +7916,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "16e41a16-728e-5d65-b777-141d97a1c44b")
-		(property "Reference" "#PWR35"
+		(property "Reference" "#PWR41"
 			(at 274.32 316.23 0)
 			(hide yes)
 			(show_name no)
@@ -7362,7 +7975,7 @@
 		(instances
 			(project "ventilerweiterung"
 				(path "/6801c6cb-907b-5cb5-9f2e-15d42709548c"
-					(reference "#PWR35")
+					(reference "#PWR41")
 					(unit 1)
 				)
 			)
@@ -7468,7 +8081,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "18f05631-f7f6-5c99-b9bf-f8eab70e25aa")
-		(property "Reference" "#PWR28"
+		(property "Reference" "#PWR32"
 			(at 142.24 97.79 0)
 			(hide yes)
 			(show_name no)
@@ -7527,7 +8140,7 @@
 		(instances
 			(project "ventilerweiterung"
 				(path "/6801c6cb-907b-5cb5-9f2e-15d42709548c"
-					(reference "#PWR28")
+					(reference "#PWR32")
 					(unit 1)
 				)
 			)
@@ -7693,6 +8306,87 @@
 			(project "ventilerweiterung"
 				(path "/6801c6cb-907b-5cb5-9f2e-15d42709548c"
 					(reference "R18")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Jumper:SolderJumper_3_Bridged12")
+		(at 152.4 86.36 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1d4ec49a-a2b2-5437-9c3d-cdcb53357281")
+		(property "Reference" "JP2"
+			(at 152.4 81.534 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "A1"
+			(at 152.4 84.074 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Jumper:SolderJumper-3_P1.3mm_Bridged12_RoundedPad1.0x1.5mm"
+			(at 152.4 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 152.4 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 152.4 86.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c2484433-d6fb-5c14-9fba-d8b12f7d9a8c")
+		)
+		(pin "2"
+			(uuid "6b093508-c8ee-5589-8fc1-8fb598b0c973")
+		)
+		(pin "3"
+			(uuid "6fa7a711-3454-55e5-aa02-e995c6c8fa2c")
+		)
+		(instances
+			(project "ventilerweiterung"
+				(path "/6801c6cb-907b-5cb5-9f2e-15d42709548c"
+					(reference "JP2")
 					(unit 1)
 				)
 			)
@@ -7956,84 +8650,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 139.7 139.7 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "2ade6db1-527c-5924-8b02-8317c6dfcd7b")
-		(property "Reference" "#PWR29"
-			(at 139.7 139.7 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 135.89 139.7 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" ""
-			(at 139.7 139.7 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 139.7 139.7 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 139.7 139.7 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "0772d718-36f5-5081-84ca-6edd3f617d7f")
-		)
-		(instances
-			(project "ventilerweiterung"
-				(path "/6801c6cb-907b-5cb5-9f2e-15d42709548c"
-					(reference "#PWR29")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:+3V3")
 		(at 207.01 177.8 90)
 		(unit 1)
@@ -8044,7 +8660,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "2bf207fd-5ca6-50cf-87f8-f6c159a245fb")
-		(property "Reference" "#PWR12"
+		(property "Reference" "#PWR14"
 			(at 207.01 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -8104,7 +8720,98 @@
 		(instances
 			(project "ventilerweiterung"
 				(path "/6801c6cb-907b-5cb5-9f2e-15d42709548c"
-					(reference "#PWR12")
+					(reference "#PWR14")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x06")
+		(at 20.32 116.84 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "32218402-df5b-500c-99c2-c19387d1e3fb")
+		(property "Reference" "J6"
+			(at 22.225 106.68 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Bus weiter"
+			(at 22.225 109.22 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_Molex:Molex_Micro-Fit_3.0_43045-0600_2x03_P3.00mm_Horizontal"
+			(at 20.32 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 20.32 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 20.32 116.84 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "33140145-4079-5d15-8e4f-9294e93d51c0")
+		)
+		(pin "2"
+			(uuid "87595f4c-afb1-51d1-ac8b-9e4a5889a945")
+		)
+		(pin "3"
+			(uuid "0e147a84-d799-5120-b070-4c63c0089b19")
+		)
+		(pin "4"
+			(uuid "2aa70814-41c9-5200-b4f4-388cfee7d622")
+		)
+		(pin "5"
+			(uuid "c0054003-0160-5b00-a2c7-a8b730e77739")
+		)
+		(pin "6"
+			(uuid "df16e7e4-ccc2-5612-a83c-9da6929430cd")
+		)
+		(instances
+			(project "ventilerweiterung"
+				(path "/6801c6cb-907b-5cb5-9f2e-15d42709548c"
+					(reference "J6")
 					(unit 1)
 				)
 			)
@@ -8869,6 +9576,80 @@
 		)
 	)
 	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 426.72 203.2 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4474fae9-5b86-5e48-8bf4-3aaf4a1fa27d")
+		(property "Reference" "H4"
+			(at 427.99 201.93 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Befestigung"
+			(at 427.99 204.47 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_3.7mm"
+			(at 426.72 203.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 426.72 203.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 426.72 203.2 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "ventilerweiterung"
+				(path "/6801c6cb-907b-5cb5-9f2e-15d42709548c"
+					(reference "H4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "esp-hardware:AP7361C-33E")
 		(at 81.28 50.8 0)
 		(unit 1)
@@ -9598,7 +10379,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "5502a914-39f4-55ee-be82-7eddf3eee909")
-		(property "Reference" "#PWR20"
+		(property "Reference" "#PWR24"
 			(at 27.94 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -9659,7 +10440,85 @@
 		(instances
 			(project "ventilerweiterung"
 				(path "/6801c6cb-907b-5cb5-9f2e-15d42709548c"
-					(reference "#PWR20")
+					(reference "#PWR24")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 27.94 119.38 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5764ed35-73e0-5ff1-91a5-95ff0eecd7cf")
+		(property "Reference" "#PWR25"
+			(at 27.94 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 31.75 119.38 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 27.94 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 27.94 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 27.94 119.38 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "59bfacf7-54d4-5249-bf5e-81fadcf6eabf")
+		)
+		(instances
+			(project "ventilerweiterung"
+				(path "/6801c6cb-907b-5cb5-9f2e-15d42709548c"
+					(reference "#PWR25")
 					(unit 1)
 				)
 			)
@@ -9844,6 +10703,83 @@
 		)
 	)
 	(symbol
+		(lib_id "power:+3V3")
+		(at 160.02 66.04 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "61fb27ff-6bfc-5388-a212-f1bbced27dcb")
+		(property "Reference" "#PWR09"
+			(at 160.02 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 163.83 66.04 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 160.02 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 160.02 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 160.02 66.04 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d93293af-6422-51cf-9313-8cf3c537bc91")
+		)
+		(instances
+			(project "ventilerweiterung"
+				(path "/6801c6cb-907b-5cb5-9f2e-15d42709548c"
+					(reference "#PWR09")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Relay_SolidState:CPC1019N")
 		(at 243.84 45.72 0)
 		(unit 1)
@@ -9949,7 +10885,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "6485d31c-84f8-5bd6-ba92-5cea3086bcb9")
-		(property "Reference" "#PWR18"
+		(property "Reference" "#PWR21"
 			(at 55.88 54.61 0)
 			(hide yes)
 			(show_name no)
@@ -10008,7 +10944,84 @@
 		(instances
 			(project "ventilerweiterung"
 				(path "/6801c6cb-907b-5cb5-9f2e-15d42709548c"
-					(reference "#PWR18")
+					(reference "#PWR21")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 27.94 111.76 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "68d75213-64c3-5542-bde4-83313b3f645a")
+		(property "Reference" "#PWR20"
+			(at 27.94 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 31.75 111.76 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 27.94 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 27.94 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 27.94 111.76 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b7ce7918-7365-5529-9aab-a9c3bd6e651d")
+		)
+		(instances
+			(project "ventilerweiterung"
+				(path "/6801c6cb-907b-5cb5-9f2e-15d42709548c"
+					(reference "#PWR20")
 					(unit 1)
 				)
 			)
@@ -10114,7 +11127,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "6969010e-a123-5214-9db5-99342aba8bf7")
-		(property "Reference" "#PWR13"
+		(property "Reference" "#PWR15"
 			(at 323.85 40.64 0)
 			(hide yes)
 			(show_name no)
@@ -10174,7 +11187,7 @@
 		(instances
 			(project "ventilerweiterung"
 				(path "/6801c6cb-907b-5cb5-9f2e-15d42709548c"
-					(reference "#PWR13")
+					(reference "#PWR15")
 					(unit 1)
 				)
 			)
@@ -10264,6 +11277,80 @@
 		)
 	)
 	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 411.48 203.2 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "6c66529f-7a69-571f-8434-c52aefa810dd")
+		(property "Reference" "H3"
+			(at 412.75 201.93 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Befestigung"
+			(at 412.75 204.47 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_3.7mm"
+			(at 411.48 203.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 411.48 203.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 411.48 203.2 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "ventilerweiterung"
+				(path "/6801c6cb-907b-5cb5-9f2e-15d42709548c"
+					(reference "H3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 62.23 264.16 90)
 		(unit 1)
@@ -10274,7 +11361,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "6ca6ec41-a0b6-5b92-9017-059032109f21")
-		(property "Reference" "#PWR24"
+		(property "Reference" "#PWR28"
 			(at 62.23 264.16 0)
 			(hide yes)
 			(show_name no)
@@ -10335,7 +11422,7 @@
 		(instances
 			(project "ventilerweiterung"
 				(path "/6801c6cb-907b-5cb5-9f2e-15d42709548c"
-					(reference "#PWR24")
+					(reference "#PWR28")
 					(unit 1)
 				)
 			)
@@ -10714,7 +11801,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "72cd26fc-321e-50a5-9aba-e9f45166fd1b")
-		(property "Reference" "#PWR40"
+		(property "Reference" "#PWR46"
 			(at 378.46 271.78 0)
 			(hide yes)
 			(show_name no)
@@ -10775,7 +11862,7 @@
 		(instances
 			(project "ventilerweiterung"
 				(path "/6801c6cb-907b-5cb5-9f2e-15d42709548c"
-					(reference "#PWR40")
+					(reference "#PWR46")
 					(unit 1)
 				)
 			)
@@ -10792,7 +11879,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "735e5d7a-270e-5296-9e93-61cd448a4d92")
-		(property "Reference" "#PWR26"
+		(property "Reference" "#PWR30"
 			(at 96.52 270.51 0)
 			(hide yes)
 			(show_name no)
@@ -10851,7 +11938,86 @@
 		(instances
 			(project "ventilerweiterung"
 				(path "/6801c6cb-907b-5cb5-9f2e-15d42709548c"
-					(reference "#PWR26")
+					(reference "#PWR30")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x02")
+		(at 15.24 254 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "75b7f671-90d0-582e-9c62-a8ae339fde1a")
+		(property "Reference" "J5"
+			(at 17.145 248.92 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "24V DC"
+			(at 17.145 251.46 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_Molex:Molex_Micro-Fit_3.0_43650-0200_1x02_P3.00mm_Horizontal"
+			(at 15.24 254 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 15.24 254 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 15.24 254 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b434c7c1-a2a0-504c-ab9d-cac60fecb51f")
+		)
+		(pin "2"
+			(uuid "cb984a03-5bf7-56c9-87eb-2bd58068160a")
+		)
+		(instances
+			(project "ventilerweiterung"
+				(path "/6801c6cb-907b-5cb5-9f2e-15d42709548c"
+					(reference "J5")
 					(unit 1)
 				)
 			)
@@ -10879,7 +12045,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "330R"
 			(at 32.766 77.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10922,7 +12088,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C21190"
+		(property "LCSC" "C23138"
 			(at 30.48 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -10959,7 +12125,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "7a5be6a7-a7da-52d8-8e14-80727bb4a51e")
-		(property "Reference" "#PWR36"
+		(property "Reference" "#PWR42"
 			(at 295.91 259.08 0)
 			(hide yes)
 			(show_name no)
@@ -11020,7 +12186,7 @@
 		(instances
 			(project "ventilerweiterung"
 				(path "/6801c6cb-907b-5cb5-9f2e-15d42709548c"
-					(reference "#PWR36")
+					(reference "#PWR42")
 					(unit 1)
 				)
 			)
@@ -11037,7 +12203,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "7e0187a1-fc98-59c9-8bc9-504a39cc5bd9")
-		(property "Reference" "#PWR31"
+		(property "Reference" "#PWR37"
 			(at 208.28 295.91 0)
 			(hide yes)
 			(show_name no)
@@ -11096,7 +12262,7 @@
 		(instances
 			(project "ventilerweiterung"
 				(path "/6801c6cb-907b-5cb5-9f2e-15d42709548c"
-					(reference "#PWR31")
+					(reference "#PWR37")
 					(unit 1)
 				)
 			)
@@ -11456,7 +12622,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "81bee2c8-b2b4-53db-8122-2a01bcead28a")
-		(property "Reference" "#PWR22"
+		(property "Reference" "#PWR26"
 			(at 55.88 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -11515,7 +12681,7 @@
 		(instances
 			(project "ventilerweiterung"
 				(path "/6801c6cb-907b-5cb5-9f2e-15d42709548c"
-					(reference "#PWR22")
+					(reference "#PWR26")
 					(unit 1)
 				)
 			)
@@ -11890,7 +13056,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "8da9fdb2-41c7-53ac-9897-7dac9392269b")
-		(property "Reference" "#PWR30"
+		(property "Reference" "#PWR36"
 			(at 152.4 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -11949,7 +13115,7 @@
 		(instances
 			(project "ventilerweiterung"
 				(path "/6801c6cb-907b-5cb5-9f2e-15d42709548c"
-					(reference "#PWR30")
+					(reference "#PWR36")
 					(unit 1)
 				)
 			)
@@ -11966,7 +13132,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "8f6df051-5a6c-57a6-8baa-00a3011fcf58")
-		(property "Reference" "#PWR11"
+		(property "Reference" "#PWR13"
 			(at 207.01 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -12026,7 +13192,7 @@
 		(instances
 			(project "ventilerweiterung"
 				(path "/6801c6cb-907b-5cb5-9f2e-15d42709548c"
-					(reference "#PWR11")
+					(reference "#PWR13")
 					(unit 1)
 				)
 			)
@@ -12043,7 +13209,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "9200af86-0bea-530b-800e-406a1cf49924")
-		(property "Reference" "#PWR39"
+		(property "Reference" "#PWR45"
 			(at 335.28 318.77 0)
 			(hide yes)
 			(show_name no)
@@ -12102,7 +13268,7 @@
 		(instances
 			(project "ventilerweiterung"
 				(path "/6801c6cb-907b-5cb5-9f2e-15d42709548c"
-					(reference "#PWR39")
+					(reference "#PWR45")
 					(unit 1)
 				)
 			)
@@ -12185,6 +13351,87 @@
 		)
 	)
 	(symbol
+		(lib_id "Jumper:SolderJumper_3_Bridged12")
+		(at 152.4 66.04 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "95259db8-4faa-52ca-8091-acabbabcb69f")
+		(property "Reference" "JP1"
+			(at 152.4 61.214 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "A0"
+			(at 152.4 63.754 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Jumper:SolderJumper-3_P1.3mm_Bridged12_RoundedPad1.0x1.5mm"
+			(at 152.4 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 152.4 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 152.4 66.04 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f36ca276-b042-5e38-82d5-bb61fa1a8ee1")
+		)
+		(pin "2"
+			(uuid "5fa3701d-24b1-5cea-8a1b-0b5a36353e61")
+		)
+		(pin "3"
+			(uuid "91f56fff-7e3e-584c-847c-bc7b0b9ef9c0")
+		)
+		(instances
+			(project "ventilerweiterung"
+				(path "/6801c6cb-907b-5cb5-9f2e-15d42709548c"
+					(reference "JP1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 76.2 60.96 0)
 		(unit 1)
@@ -12195,7 +13442,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "984e6e06-2f4a-5204-a9cc-a7d7b1908a0a")
-		(property "Reference" "#PWR25"
+		(property "Reference" "#PWR29"
 			(at 76.2 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -12254,7 +13501,7 @@
 		(instances
 			(project "ventilerweiterung"
 				(path "/6801c6cb-907b-5cb5-9f2e-15d42709548c"
-					(reference "#PWR25")
+					(reference "#PWR29")
 					(unit 1)
 				)
 			)
@@ -12542,7 +13789,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a032024b-1dd2-56e6-8c83-774986891964")
-		(property "Reference" "#PWR15"
+		(property "Reference" "#PWR17"
 			(at 323.85 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -12602,7 +13849,7 @@
 		(instances
 			(project "ventilerweiterung"
 				(path "/6801c6cb-907b-5cb5-9f2e-15d42709548c"
-					(reference "#PWR15")
+					(reference "#PWR17")
 					(unit 1)
 				)
 			)
@@ -12619,7 +13866,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a0d05a5d-ad14-534c-ba13-9886332a2006")
-		(property "Reference" "#PWR09"
+		(property "Reference" "#PWR11"
 			(at 207.01 40.64 0)
 			(hide yes)
 			(show_name no)
@@ -12679,7 +13926,7 @@
 		(instances
 			(project "ventilerweiterung"
 				(path "/6801c6cb-907b-5cb5-9f2e-15d42709548c"
-					(reference "#PWR09")
+					(reference "#PWR11")
 					(unit 1)
 				)
 			)
@@ -12696,7 +13943,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a24a1d27-22fb-5f4f-b4af-bc05d1e08016")
-		(property "Reference" "#PWR33"
+		(property "Reference" "#PWR39"
 			(at 259.08 316.23 0)
 			(hide yes)
 			(show_name no)
@@ -12755,7 +14002,7 @@
 		(instances
 			(project "ventilerweiterung"
 				(path "/6801c6cb-907b-5cb5-9f2e-15d42709548c"
-					(reference "#PWR33")
+					(reference "#PWR39")
 					(unit 1)
 				)
 			)
@@ -13031,7 +14278,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b2fd45ff-8490-519d-b49c-ee5ce849bec2")
-		(property "Reference" "#PWR38"
+		(property "Reference" "#PWR44"
 			(at 335.28 267.97 0)
 			(hide yes)
 			(show_name no)
@@ -13090,7 +14337,7 @@
 		(instances
 			(project "ventilerweiterung"
 				(path "/6801c6cb-907b-5cb5-9f2e-15d42709548c"
-					(reference "#PWR38")
+					(reference "#PWR44")
 					(unit 1)
 				)
 			)
@@ -13359,7 +14606,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c35ff139-026e-5470-9c19-db48725b6cd4")
-		(property "Reference" "#PWR17"
+		(property "Reference" "#PWR19"
 			(at 27.94 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -13419,7 +14666,7 @@
 		(instances
 			(project "ventilerweiterung"
 				(path "/6801c6cb-907b-5cb5-9f2e-15d42709548c"
-					(reference "#PWR17")
+					(reference "#PWR19")
 					(unit 1)
 				)
 			)
@@ -13436,7 +14683,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c99fe9e3-c82c-5612-a388-695a7628c124")
-		(property "Reference" "#PWR16"
+		(property "Reference" "#PWR18"
 			(at 323.85 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -13496,7 +14743,7 @@
 		(instances
 			(project "ventilerweiterung"
 				(path "/6801c6cb-907b-5cb5-9f2e-15d42709548c"
-					(reference "#PWR16")
+					(reference "#PWR18")
 					(unit 1)
 				)
 			)
@@ -14037,7 +15284,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "dbf262c1-5f95-5bb8-95e8-e5e57dd511f7")
-		(property "Reference" "#PWR32"
+		(property "Reference" "#PWR38"
 			(at 259.08 265.43 0)
 			(hide yes)
 			(show_name no)
@@ -14096,7 +15343,7 @@
 		(instances
 			(project "ventilerweiterung"
 				(path "/6801c6cb-907b-5cb5-9f2e-15d42709548c"
-					(reference "#PWR32")
+					(reference "#PWR38")
 					(unit 1)
 				)
 			)
@@ -14195,7 +15442,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 27.94 58.42 90)
+		(at 144.78 86.36 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14203,9 +15450,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "e114dbb0-9862-54bc-8aa8-2dfc04f65080")
-		(property "Reference" "#PWR21"
-			(at 27.94 58.42 0)
+		(uuid "de1bc436-8ef3-5bcc-9a2b-0d21b9a05bf0")
+		(property "Reference" "#PWR35"
+			(at 144.78 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14216,7 +15463,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 31.75 58.42 90)
+			(at 140.97 86.36 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14224,11 +15471,11 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Footprint" ""
-			(at 27.94 58.42 0)
+			(at 144.78 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14239,7 +15486,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 27.94 58.42 0)
+			(at 144.78 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14250,7 +15497,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 27.94 58.42 0)
+			(at 144.78 86.36 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14260,12 +15507,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "13ddebcc-75b1-57a0-979a-73671b5d9251")
+			(uuid "6052f49d-b177-58f9-88be-649e2cd80842")
 		)
 		(instances
 			(project "ventilerweiterung"
 				(path "/6801c6cb-907b-5cb5-9f2e-15d42709548c"
-					(reference "#PWR21")
+					(reference "#PWR35")
 					(unit 1)
 				)
 			)
@@ -14373,7 +15620,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e73f98b6-86aa-5f85-8a0a-4af827652811")
-		(property "Reference" "#PWR23"
+		(property "Reference" "#PWR27"
 			(at 55.88 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -14432,7 +15679,7 @@
 		(instances
 			(project "ventilerweiterung"
 				(path "/6801c6cb-907b-5cb5-9f2e-15d42709548c"
-					(reference "#PWR23")
+					(reference "#PWR27")
 					(unit 1)
 				)
 			)
@@ -14528,6 +15775,83 @@
 			(project "ventilerweiterung"
 				(path "/6801c6cb-907b-5cb5-9f2e-15d42709548c"
 					(reference "U5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 160.02 86.36 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "efe35229-25e2-53a9-b39c-941709447964")
+		(property "Reference" "#PWR10"
+			(at 160.02 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 163.83 86.36 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 160.02 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 160.02 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 160.02 86.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "75588a69-da45-5b2e-ab0a-53b61471a181")
+		)
+		(instances
+			(project "ventilerweiterung"
+				(path "/6801c6cb-907b-5cb5-9f2e-15d42709548c"
+					(reference "#PWR10")
 					(unit 1)
 				)
 			)
@@ -14742,7 +16066,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "330R"
 			(at 42.926 77.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14785,7 +16109,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C21190"
+		(property "LCSC" "C23138"
 			(at 40.64 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -14822,7 +16146,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f44865dd-5ca6-51ec-bdf3-c4c1b749ace3")
-		(property "Reference" "#PWR14"
+		(property "Reference" "#PWR16"
 			(at 323.85 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -14882,7 +16206,85 @@
 		(instances
 			(project "ventilerweiterung"
 				(path "/6801c6cb-907b-5cb5-9f2e-15d42709548c"
-					(reference "#PWR14")
+					(reference "#PWR16")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 22.86 256.54 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f536d278-204f-52ba-85c5-24fd8ab80de6")
+		(property "Reference" "#PWR23"
+			(at 22.86 256.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 26.67 256.54 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 22.86 256.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 22.86 256.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 22.86 256.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f6824298-6b3b-588b-be4b-3574c30365d0")
+		)
+		(instances
+			(project "ventilerweiterung"
+				(path "/6801c6cb-907b-5cb5-9f2e-15d42709548c"
+					(reference "#PWR23")
 					(unit 1)
 				)
 			)
@@ -14899,7 +16301,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f5f50a6f-2604-54df-a5ef-e7b3af7a0547")
-		(property "Reference" "#PWR27"
+		(property "Reference" "#PWR31"
 			(at 106.68 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -14958,7 +16360,7 @@
 		(instances
 			(project "ventilerweiterung"
 				(path "/6801c6cb-907b-5cb5-9f2e-15d42709548c"
-					(reference "#PWR27")
+					(reference "#PWR31")
 					(unit 1)
 				)
 			)
@@ -15238,6 +16640,84 @@
 			(project "ventilerweiterung"
 				(path "/6801c6cb-907b-5cb5-9f2e-15d42709548c"
 					(reference "U7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 139.7 142.24 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ffa136ed-c884-59ee-82cd-b993fa2c612b")
+		(property "Reference" "#PWR33"
+			(at 139.7 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 135.89 142.24 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 139.7 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 139.7 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 139.7 142.24 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "106f43ab-9b91-51b1-9787-389bea4727a5")
+		)
+		(instances
+			(project "ventilerweiterung"
+				(path "/6801c6cb-907b-5cb5-9f2e-15d42709548c"
+					(reference "#PWR33")
 					(unit 1)
 				)
 			)
