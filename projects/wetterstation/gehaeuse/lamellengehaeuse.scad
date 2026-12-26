@@ -3,7 +3,8 @@
 // Aufbau von oben nach unten, zusammengehalten von 3 Gewindestangen M4:
 //   Ring     deckt die Krempe der klaren Kuppel ab und klemmt sie fest; von unten
 //            durch den Deckel verschraubt, die Kuppel wird nicht gebohrt
-//   Deckel   unter der Kuppel liegt die Sensorplatine „Licht“ (VEML7700)
+//   Sockel   hebt die Sensorplatine „Licht“ (VEML7700) unter der Kuppel aus dem Wasser
+//   Deckel   mit Abläufen
 //   Aufhaenger  geschlossener Teller, trägt die hängende Platine „Klima“ (SHT45)
 //   Teller   mit Mittelloch (5 Stück)
 //   Boden    geschlossen mit Ablauflöchern (hält Rückstrahlung vom Boden ab)
@@ -17,7 +18,7 @@
 //
 // Maße in mm. Zusammenbau: Oberseite des Deckels bei z = 0, nach unten negativ.
 
-teil = "zusammenbau";   // deckel, ring, aufhaenger, teller, boden, arm, zusammenbau, schnitt
+teil = "zusammenbau";   // deckel, ring, sockel, aufhaenger, teller, boden, arm, zusammenbau, schnitt
 
 /* [Lamellen] */
 teller_d      = 110;    // Außendurchmesser der Teller
@@ -58,6 +59,17 @@ pl_b = 12; pl_l = 49.5; pl_d = 1.6;
 pl_veml   = 31.5;       // Lage des VEML7700 ab der Spitze
 pl_binder = 47;         // Kabelbinderlöcher ab der Spitze, bei ±3,5 mm
 pl_spiel  = 0.4;
+pl_trenn  = 25;         // Trennlinie zum Kürzen der Lichtplatine, ab der Spitze
+
+/* [Sockel der Lichtplatine] */
+sockel_h  = 8;          // Unterseite der Platine über dem Deckel
+sockel_schrauben = [-3, 21];    // M3 × 10 von unten, x-Lage
+ablauf_r  = 33;
+
+/* [Zugentlastung: Schlitze für Kabelbinder] */
+binder_b  = 4;
+binder_d  = 2;
+kabel_d   = 6;
 
 /* [Arm und Mast] */
 arm_l        = 105;     // Gehäusemitte bis Vorderkante Mastplatte
@@ -92,7 +104,7 @@ stange  = -z_arm + arm_dicke + 1 + 5 + 2;   // Scheibe, Stoppmutter, Überstand
 
 assert(stangen_r + mutter_sw / sqrt(3) < kuppel_d / 2 - kuppel_wand - 0.5,
        "Muttern liegen unter dem Kuppelrand");
-assert(norm([pl_veml + pl_spiel, pl_b / 2 + pl_spiel]) < kuppel_d / 2 - kuppel_wand - 1,
+assert(norm([pl_veml, pl_b / 2, sockel_h + pl_d - dichtung]) < kuppel_d / 2 - kuppel_wand - 0.5,
        "Lichtplatine passt nicht in die Kuppel");
 assert(einsatz_t < ring_h - 0.6, "Einschmelzmutter durchstößt den Ring");
 assert(stangen_r - huelse_d / 2 > mittelloch_d / 2, "Hülsen ragen ins Mittelloch");
@@ -133,9 +145,14 @@ module aufhaenger() difference() {
     }
     for (y = [-3.5, 3.5]) translate([-10, y, -wand - 4 - (pl_l - pl_binder)])
         rotate([0, 90, 0]) cylinder(d = 2.6, h = 12, $fn = 32);
+    // Zugentlastung: Kabel liegt oben auf, Binder durch beide Schlitze (zwei Abgänge)
+    for (a = [60, 300]) rotate(a) translate([34, 0, -wand - 1]) binderschlitze(wand + 2);
     // Kabeldurchgang: Kabel zur Station und Kabel zur Lichtplatine
     hull() for (y = [-4, 4]) translate([9, y, -wand - 1]) cylinder(d = 10, h = wand + 2, $fn = 48);
 }
+
+module binderschlitze(h) for (y = [-1, 1])
+    translate([-binder_b / 2, y * (kabel_d / 2 + binder_d / 2) - binder_d / 2, 0]) cube([binder_b, binder_d, h]);
 
 module deckel() difference() {
     lamelle(deckel_d, 0, deckel_dicke, luft);
@@ -143,11 +160,27 @@ module deckel() difference() {
     ringschrauben() translate([0, 0, -deckel_dicke - 1]) cylinder(d = schraube_loch, h = deckel_dicke + 2, $fn = 32);
     // Muttern von oben eingelegt (trocken unter der Kuppel)
     stangen() translate([0, 0, -mutter_h]) cylinder(d = mutter_sw / cos(30), h = mutter_h + 1, $fn = 6);
-    // Tasche für die Lichtplatine, VEML7700 genau in der Mitte
-    translate([-pl_veml - pl_spiel, -pl_b / 2 - pl_spiel, -pl_d - 0.2])
-        cube([pl_l + 2 * pl_spiel, pl_b + 2 * pl_spiel, pl_d + 1.2]);
-    // Kabel von unten an die Lötaugen
-    translate([36 - pl_veml, -5, -deckel_dicke - 1]) cube([48.3 - 36, 10, deckel_dicke + 2]);
+    // Kabel von unten durch den Sockel an die Lötaugen
+    kabelschacht(-deckel_dicke - 1, deckel_dicke + 2);
+    // Sockel, von unten verschraubt
+    for (x = sockel_schrauben) translate([x, 0, -deckel_dicke - 1]) cylinder(d = schraube_loch, h = deckel_dicke + 2, $fn = 32);
+    // Abläufe (und Belüftung) für Wasser unter der Kuppel, tropft auf den Aufhänger
+    for (a = [60, 180, 300]) rotate(a) translate([ablauf_r, 0, -deckel_dicke - 1]) cylinder(d = 3, h = deckel_dicke + 2, $fn = 32);
+}
+module kabelschacht(z, h) translate([36 - pl_veml, -5, z]) cube([48.3 - 36, 10, h]);
+
+// Sockel für die Lichtplatine, steht auf dem Deckel (Unterseite z = 0). Der Schacht
+// ist ringsum geschlossen: Wasser auf dem Deckel kommt nicht an Platine und Kabel.
+// Zur Spitze hin offen, die ungekürzte Platine steht dort einfach über.
+sockel_x0 = pl_trenn - pl_veml - 1;
+sockel_x1 = 25;
+module sockel() difference() {
+    b = pl_b + 2 * pl_spiel + 4;
+    translate([sockel_x0, -b / 2, 0]) cube([sockel_x1 - sockel_x0, b, sockel_h + pl_d]);
+    translate([sockel_x0 - 1, -pl_b / 2 - pl_spiel, sockel_h])
+        cube([pl_l - pl_veml + pl_spiel - sockel_x0 + 1, pl_b + 2 * pl_spiel, pl_d + 1]);
+    kabelschacht(-1, sockel_h + 2);
+    for (x = sockel_schrauben) translate([x, 0, -1]) cylinder(d = einsatz_d, h = einsatz_t + 1, $fn = 32);
 }
 // Dünne Haut über den Stangenlöchern: überbrückt beim Druck die Muttertasche,
 // danach mit dem 4,5-mm-Bohrer durchstoßen
@@ -192,6 +225,8 @@ module arm() difference() {
             linear_extrude(6) polygon([[-32, 0], [e, 0], [e, 32]]);
     }
     translate([0, 0, -arm_dicke - 1]) stangen() cylinder(d = stange_loch, h = arm_dicke + 2, $fn = 48);
+    // Zugentlastung für das Kabel auf dem Arm
+    translate([68, 0, -arm_dicke - 1]) binderschlitze(arm_dicke + 2);
     // V-Nut 90° für den Mast
     translate([0, 0, -arm_dicke - 1]) linear_extrude(mast_h + 2)
         polygon([[arm_l + mast_dicke - nut_b / 2, 0], [arm_l + mast_dicke + e, -nut_b / 2 - e],
@@ -208,8 +243,9 @@ module f(farbe, alpha = 1) color(farbe, alpha) render() difference() {
 }
 
 module platine(licht) {                 // nur zur Ansicht, Spitze bei x = 0
+    x0 = licht ? pl_trenn : 0;          // Lichtplatine gekürzt
     color("green") difference() {
-        translate([0, -pl_b / 2, 0]) cube([pl_l, pl_b, pl_d]);
+        translate([x0, -pl_b / 2, 0]) cube([pl_l - x0, pl_b, pl_d]);
         for (y = [-3, 3]) translate([9, y - 0.6, -1]) cube([18, 1.2, 4]);
     }
     color("black") if (licht) translate([pl_veml - 1.2, -3.4, pl_d]) cube([2.4, 6.8, 3]);
@@ -217,7 +253,8 @@ module platine(licht) {                 // nur zur Ansicht, Spitze bei x = 0
 }
 
 module zusammenbau() {
-    translate([-pl_veml, 0, -pl_d - 0.2]) platine(true);
+    translate([-pl_veml, 0, sockel_h]) platine(true);
+    f("orange") sockel();
     // hängend, Spitze unten, Bestückungsseite zum Kabeldurchgang (+x)
     translate([-pl_d / 2, 0, z_aufh - wand - 4 - pl_l]) rotate([90, 0, 90]) rotate([0, 0, 90]) platine(false);
     f("white") deckel();
@@ -247,6 +284,7 @@ module zusammenbau() {
 module drucklage() rotate([180, 0, 0]) children();
 
 if (teil == "deckel") drucklage() deckel_druck();
+else if (teil == "sockel") sockel();
 else if (teil == "ring") translate([0, 0, ring_h]) drucklage() ring();
 else if (teil == "aufhaenger") drucklage() aufhaenger();
 else if (teil == "teller") drucklage() teller();

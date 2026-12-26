@@ -6,7 +6,7 @@ gleichen Platine `kicad/sensorkopf.*`, nur anders bestückt.
 
 ![Zusammenbau, Schnitt und Detail der Kuppelbefestigung](lamellengehaeuse.png)
 
-Unten im Bild der Rand der Kuppel: Der Ring (blau) deckt die Krempe ab und drückt
+Unten im Bild die Kuppel im Schnitt: Der Ring (blau) deckt die Krempe ab und drückt
 sie auf die Dichtung (schwarz). Die M3-Schrauben kommen von unten durch den Deckel
 in den Ring. Von oben ist keine Schraube zu sehen, und die Kuppel wird nicht gebohrt
 (Acryl reißt an Bohrungen leicht).
@@ -20,8 +20,9 @@ Kollisionen geprüft, noch nicht gedruckt.**
 
 | Datei | Stück | Zweck |
 |---|---|---|
-| `deckel.stl` | 1 | Ø 147 mm, Tasche für die Lichtplatine, Muttertaschen, 6 Löcher für den Ring |
+| `deckel.stl` | 1 | Ø 147 mm, Muttertaschen, Löcher für Ring und Sockel, drei Abläufe Ø 3 mm |
 | `ring.stl` | 1 | Ø 118 mm, deckt die Krempe der Kuppel ab und klemmt sie |
+| `sockel.stl` | 1 | hebt die Lichtplatine 8 mm über den Deckel, geschlossener Kabelschacht |
 | `aufhaenger.stl` | 1 | geschlossener Teller, daran hängt die Klimaplatine |
 | `teller.stl` | 5 | Ø 110 mm, Mittelloch 40 mm |
 | `boden.stl` | 1 | geschlossen mit Ablauflöchern, gegen Rückstrahlung vom Boden |
@@ -31,7 +32,7 @@ Kollisionen geprüft, noch nicht gedruckt.**
   Not. Kein dunkles Filament für die Teller.
 - Schichthöhe 0,2 mm, 4 Wände, 30 % Füllung, Arm 50 %.
 - Keine Stützen: Die STL-Dateien liegen schon richtig (Teller mit der Oberseite
-  auf dem Druckbett, der Ring auch). Der Deckel überbrückt die 13 mm breite Platinentasche.
+  auf dem Druckbett, der Ring auch).
 - Über den drei Muttertaschen im Deckel ist eine 0,3 mm dünne Haut, damit sie sauber
   drucken. Danach mit einem 4,5-mm-Bohrer durchstoßen.
 - Zuerst einen Teller als Probe drucken und mit M4-Stange prüfen.
@@ -42,13 +43,13 @@ Kollisionen geprüft, noch nicht gedruckt.**
 |---|---|---|
 | Halbkugel Acryl oder Polycarbonat klar, Ø 76 mm, 38 mm hoch, Krempe 12,7 mm ringsum (außen 101,6 mm), 3 mm dick | 1 | vor dem Druck nachmessen: `kuppel_d`, `kuppel_wand`, `krempe_b`, `krempe_dicke` |
 | Dichtband EPDM, selbstklebend, 10 mm breit, 2 mm dick | ca. 32 cm | unter die Krempe |
-| Schraube M3 × 10 A2 mit Scheibe | 6 | von unten in den Ring |
-| Einschmelzmutter M3, Außen-Ø für 4,0-mm-Loch, höchstens 5,7 mm lang | 6 | in den Ring; ohne: `einsatz_d = 2.5`, Schrauben direkt in den Kunststoff |
+| Schraube M3 × 10 A2 mit Scheibe | 8 | von unten, 6 in den Ring, 2 in den Sockel |
+| Einschmelzmutter M3, Außen-Ø für 4,0-mm-Loch, höchstens 5,7 mm lang | 8 | in Ring und Sockel; ohne: `einsatz_d = 2.5`, Schrauben direkt in den Kunststoff |
 | Gewindestange M4, Edelstahl A2, 120 mm | 3 | aus einer 1-m-Stange absägen |
 | Mutter M4 A2 | 3 | in die Taschen im Deckel |
 | Stoppmutter und Scheibe M4 A2 | je 3 | unter dem Arm |
 | Schlauchschelle, Band höchstens 12 mm, passend zum Mast | 2 | |
-| Kabelbinder 2,5 mm, UV-beständig | 2 | |
+| Kabelbinder 2,5 mm, UV-beständig | 4 | Klimaplatine, Lichtplatine, Aufhänger, Arm |
 | Neutralvernetzendes Silikon | | kein essigvernetzendes: greift Elektronik an und stört den Feuchtesensor |
 
 ## Platinen und Kabel
@@ -56,7 +57,13 @@ Kollisionen geprüft, noch nicht gedruckt.**
 | Platine | Bestückung | Lage |
 |---|---|---|
 | Klima | U1 SHT45, C1 100 nF | hängt senkrecht in der Mitte, Sensor unten |
-| Licht | U2 VEML7700, C2 100 nF, C3 10 µF | flach unter der Kuppel, U2 genau in der Mitte |
+| Licht | U2 VEML7700, C2 100 nF, C3 10 µF | gekürzt auf dem Sockel unter der Kuppel, U2 genau in der Mitte |
+
+Die lange Form mit den Schlitzen braucht nur die Klimaplatine: Sie hält den SHT45 vom
+Kabel fern. Die Lichtplatine an der Linie „Licht: hier trennen“ mit einer feinen Säge
+kürzen (drei schmale Stege, Rest 24,5 mm), **vor** dem Bestücken. Schnittkante
+glatt feilen, damit sich die vier Leiterbahnen dort nicht berühren, und lackieren.
+Ungekürzt passt sie auch auf den Sockel.
 
 Verdrahtung hintereinander, immer 1:1 (1 +3,3 V, 2 SDA, 3 GND, 4 SCL):
 
@@ -78,25 +85,35 @@ VEML7700 laut ESPHome ungenau.
 2. Beide Kabel an die Klimaplatine löten, alles außer dem Sensor lackieren.
    Rückseite an die Lasche des Aufhängers legen und Platine und Kabel mit einem
    Kabelbinder durch die beiden Lochpaare festziehen.
-3. Beide Kabel durch das Langloch im Aufhänger nach oben führen: das kurze durch die
-   Öffnung im Deckel, das lange zwischen Deckel und Aufhänger nach außen, dann mit
-   einer Tropfschlaufe zum Mast.
-4. Lichtplatine von unten verdrahten (Adern durch die Öffnung im Deckel, oben
-   verlötet), in die Tasche legen und mit etwas Silikon fixieren.
-   Erst mit der Hauptplatine testen.
-5. Einschmelzmuttern von unten in den Ring setzen. Dichtband auf den Deckel kleben, wo
-   die Krempe aufliegt, bündig mit ihrem Außenrand, Stoß dicht an dicht. Vorgebohrte Löcher in
-   der Krempe werden nicht gebraucht: mit Silikon verschließen, der Ring deckt sie ab. Silikon der Lichtplatine ganz
+3. Beide Kabel durch das Langloch im Aufhänger nach oben führen. Das lange Kabel (zur
+   Station) auf dem Aufhänger mit einem Kabelbinder durch das Schlitzpaar am Rand
+   festziehen (**Zugentlastung**, zwei Paare zur Wahl), dann mit einer Tropfschlaufe nach
+   außen und mit einem zweiten Kabelbinder am Schlitzpaar im Arm sichern.
+4. Einschmelzmuttern von unten in Sockel und Ring setzen. Sockel mit einer Raupe
+   Silikon rund um den Kabelschacht auf den Deckel setzen und mit zwei M3-Schrauben von
+   unten befestigen. Das kurze Kabel von unten durch den Schacht führen, an die
+   Lichtplatine löten und mit einem Kabelbinder durch ihre beiden Löcher sichern.
+   Platine lackieren (U2 abdecken) und mit etwas Silikon in den Sockel setzen. Erst mit
+   der Hauptplatine testen, dann den Schacht von unten mit Silikon verschließen.
+5. Dichtband auf den Deckel kleben, wo die Krempe aufliegt, bündig mit ihrem Außenrand,
+   Stoß dicht an dicht. Vorgebohrte Löcher in der Krempe werden nicht gebraucht: mit
+   Silikon verschließen, der Ring deckt sie ab. Silikon der Lichtplatine ganz
    aushärten lassen, Kuppel auflegen, Ring darüber und die sechs Schrauben von unten
-   über Kreuz anziehen, nur bis der Ring auf dem Deckel aufliegt.
-   Die Fuge zwischen Kuppel und Ring mit Silikon füllen, damit dort kein Wasser
-   steht. Die sechs Rinnen unten am Ring frei lassen. Die Kabelöffnung nach unten nicht
-   luftdicht verschließen, sondern mit etwas Schaumstoff gegen Insekten füllen, sonst
-   beschlägt die Kuppel.
+   über Kreuz anziehen, nur bis der Ring auf dem Deckel aufliegt. Die Fuge zwischen
+   Kuppel und Ring mit Silikon füllen, damit dort kein Wasser steht. Die sechs Rinnen
+   unten am Ring und die drei Abläufe im Deckel frei lassen.
 6. Teller, Boden und Arm auffädeln, Scheiben und Stoppmuttern handfest anziehen.
 
 Zerlegt wird von unten: Stoppmuttern lösen, Teller abziehen, dann sind auch die
 Schrauben des Rings erreichbar. Zum Tausch der Kuppel nur die Silikonfuge aufschneiden.
+
+## Wenn doch Wasser eindringt
+
+Silikonfuge und Dichtband halten Wasser ab. Kommt trotzdem etwas unter die
+Krempe, läuft es über den Deckel zu den drei Abläufen, tropft auf den
+geschlossenen Aufhänger und dort über den Rand nach außen. Die Lichtplatine steht
+8 mm höher, ihr Kabelschacht ist ringsum geschlossen. Durch die Abläufe trocknet auch
+Kondenswasser unter der Kuppel ab.
 
 ## Standort
 

@@ -126,7 +126,7 @@ Vor der Bestellung im PCB-Editor: Leitungen glätten, Lage der Stecker und Dome 
 | Variante | Bestückt | Einbau |
 |---|---|---|
 | Klima (Standard) | U1 SHT45, C1 100 nF | senkrecht in der Mitte des Lamellengehäuses, Sensor unten |
-| Licht | U2 VEML7700, C2 100 nF, C3 10 µF | flach unter der klaren Kuppel auf dem Deckel |
+| Licht | U2 VEML7700, C2 100 nF, C3 10 µF | auf 24,5 mm gekürzt (Trennlinie) auf dem Sockel unter der klaren Kuppel |
 
 - SHT45 an der Spitze, 100 nF daneben, keine Kupferflächen.
 - Zwei gefräste Längsschlitze (1,2 × 18 mm) hinter dem SHT45: Die vier
