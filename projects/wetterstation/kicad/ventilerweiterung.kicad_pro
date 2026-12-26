@@ -81,6 +81,26 @@
       },
       {
         "netclass": "Versorgung",
+        "pattern": "/24V_IN"
+      },
+      {
+        "netclass": "Versorgung",
+        "pattern": "/24V_F"
+      },
+      {
+        "netclass": "Versorgung",
+        "pattern": "/+24V"
+      },
+      {
+        "netclass": "Versorgung",
+        "pattern": "/24V_STEUER"
+      },
+      {
+        "netclass": "Versorgung",
+        "pattern": "/KH_STEUER"
+      },
+      {
+        "netclass": "Versorgung",
         "pattern": "/VAC1"
       },
       {

@@ -7,11 +7,13 @@ platziert. Danach routet Freerouting (route_erweiterung.sh) und
 finish_board.py legt die GND-Flächen an.
 
 Aufbau (Bestückungsseite von oben, x quer zur Hutschiene):
-- links (Klemmenkammer): J1 Erweiterung (Micro-Fit 2x3, zu J9 der Hauptplatine)
-- Mitte links: 3,3-V-Regler, ESD, Pull-ups, Portexpander TCA9554
+- links (Klemmenkammer): unten J1 Erweiterung (Micro-Fit 2x3, zu J9 der Hauptplatine
+  und zum 24-V-Netzteil), oben J4 Motorkugelhahn (Micro-Fit 2x3)
+- links oben bis Mitte: Beschaltung des Kugelhahns (24 V DC)
+- links unten: 3,3-V-Regler, ESD, Pull-ups, Portexpander TCA9554
 - Mitte: Zustands-LEDs in einer Reihe (Raster 4,5 mm, für Lichtleiter)
 - rechts: vier Kanäle (Photorelais, Sicherung, TVS) je eine Zeile
-- rechts (Klemmenkammer): J3 Ventile (2x4) und J2 Trafo (1x3)
+- rechts (Klemmenkammer): J2 Ventile (2x4) und J3 Trafo (1x3)
 Gleichspannung links, Wechselspannung rechts.
 
 Läuft mit dem Python von KiCad 10 (Modul pcbnew):
@@ -40,37 +42,55 @@ MF_X = BOARD_W / 2 + mb.MF_OVERHANG - 8.92   # Pin-1-Reihe (Abstand zur Mitte)
 
 ROWS = [-12.0, -6.5, -1.0, 4.5]          # Zeilen der vier Kanäle
 SSR_X, FUSE_X, TVS_X, RSSR_X = 10.0, 18.5, 26.5, 3.5
-LED_X0, LED_PITCH, LED_Y = -13.5, 4.5, -13.5
+FUSE_DY = 1.6
+LED_X0, LED_PITCH, LED_Y = -20.0, 4.5, -13.5
+LEDS = ["led_auf", "led_zu", "zled1", "zled2", "zled3", "zled4"]   # Kugelhahn, AC 5–8
 
 PLACE = {
     # Stecker: Steckseite nach außen (90° = links, 270° = rechts)
-    "j_bus":   (-MF_X, 3.0, 90),          # Pins 1–3 nach oben, Pins 4–6 innen
+    "j_bus":   (-MF_X, 10.3, 90),         # Pins 1–3 nach oben, Pins 4–6 innen
     "j_ac":    (MF_X, -12.12, 270),       # Pins 1–4 (Ventile) außen, 5–8 innen
     "j_trafo": (MF_X, 5.09, 270),
     "f_ac":    (17.0, 9.6, 0),           # gemeinsame Sicherung 2 A träge, neben H2
     # Versorgung und Bus
-    "c_5v":    (-27.0, 11.0, 90),
-    "ldo_3v3": (-20.0, 10.0, 0),
-    "c_3v3":   (-13.5, 10.0, 90),
-    "r_sda_s": (-29.0, -2.5, 90),         # 1k in Reihe direkt am Stecker
-    "r_scl_s": (-29.0, 2.5, 90),
-    "esd_bus": (-25.5, 0.0, 0),
-    "r_sda":   (-21.0, -1.5, 0),
-    "r_scl":   (-21.0, 1.0, 0),
+    "r_scl_s": (-29.0, 7.0, 90),          # 1k in Reihe direkt am Stecker
+    "r_sda_s": (-27.2, 7.0, 90),
+    "c_5v":    (-28.0, 11.5, 90),
+    "ldo_3v3": (-20.0, 11.8, 0),
+    "c_3v3":   (-13.5, 11.8, 90),
+    "esd_bus": (-23.6, 5.9, 0),
+    "r_sda":   (-19.0, 4.7, 0),
+    "r_scl":   (-19.0, 6.6, 0),
+    # Motorkugelhahn
+    "j_kh":    (-MF_X, -4.3, 90),         # Pins 1–3 nach oben, Pins 4–6 innen
+    "f_dc":    (-28.0, 3.0, 0),
+    "tvs_dc":  (-20.6, 1.0, 0),
+    "d_dc":    (-12.6, 1.0, 180),
+    "c_dc":    (-20.0, -3.6, 0),
+    "f_ctl":   (-14.0, -2.9, 0),
+    "tvs_ctl": (-13.2, -6.4, 0),
+    "ssr5":    (-4.5, -4.6, 180),         # LED-Seite rechts, 24-V-Seite links
+    "r_ssr5":  (-3.0, -0.8, 0),
+    "r_pd_ctl": (-19.0, -7.0, 0),
+    "r_zu_hi":   (-29.3, 0.6, 0), "r_zu_lo":   (-25.9, 0.6, 0),
+    "c_zu":      (-29.3, -1.15, 0), "tvs_zu":    (-25.9, -1.15, 0),
+    "r_auf_hi":  (-29.3, -4.85, 0), "r_auf_lo":  (-25.9, -4.85, 0),
+    "c_auf":     (-29.3, -3.1, 0), "tvs_auf":   (-25.9, -3.1, 0),
     "exp":     (-4.0, 4.5, 180),          # P0–P3 rechts (zu den Kanälen)
     "c_exp":   (-4.0, 10.0, 0),
     "hole1":   (-HOLE_X, -HOLE_Y, 0),
     "hole2":   (HOLE_X, HOLE_Y, 0),
     **{f"ssr{i}": (SSR_X, y, 0) for i, y in enumerate(ROWS, 1)},
     # Pin 2 (zum Photorelais) links, Pin 1 (gemeinsame Phase) rechts
-    **{f"f_ac{i}": (FUSE_X, y + 1.27, 180) for i, y in enumerate(ROWS, 1)},
+    **{f"f_ac{i}": (FUSE_X, y + FUSE_DY, 180) for i, y in enumerate(ROWS, 1)},
     **{f"tvs_ac{i}": (TVS_X, y, 0) for i, y in enumerate(ROWS, 1)},
-    **{f"r_ssr{i}": (RSSR_X, y - 1.27, 0) for i, y in enumerate(ROWS, 1)},
-    **{f"zled{i}": (LED_X0 + LED_PITCH * (i - 1), LED_Y, 90) for i in range(1, 5)},
-    **{f"r_zled{i}": (LED_X0 + LED_PITCH * (i - 1), LED_Y + 3.6, 90) for i in range(1, 5)},
+    "r_ssr1": (4.5, -11.4, 90),           # neben der LED-Reihe
+    **{f"r_ssr{i}": (RSSR_X, y - 1.27, 0) for i, y in enumerate(ROWS, 1) if i > 1},
+    **{t: (LED_X0 + LED_PITCH * i, LED_Y, 90) for i, t in enumerate(LEDS)},
+    **{f"r_{t}": (LED_X0 + LED_PITCH * i, LED_Y + 3.4, 90) for i, t in enumerate(LEDS)},
 }
 
-POWER_NETS = ["+5V", "+3V3", "/VAC1", "/VAC2", "/VAC3", "/VAC4",
+POWER_NETS = ["+5V", "+3V3", "/24V_IN", "/24V_F", "/+24V", "/24V_STEUER", "/KH_STEUER", "/VAC1", "/VAC2", "/VAC3", "/VAC4",
               "/VENTIL5", "/VENTIL6", "/VENTIL7", "/VENTIL8"]
 LOAD_NETS = ["/VAC_IN", "/VAC", "/VAC_RET"]
 
@@ -112,7 +132,7 @@ def main():
         for fname, fval in c["fields"].items():
             fp.SetField(fname, fval)
             fp.GetField(fname).SetVisible(False)
-        fp.SetAttributes(fp.GetAttributes() & ~pcbnew.FP_EXCLUDE_FROM_BOM)
+        mb.set_hand(fp, c["hand"])
         fp.SetPath(pcbnew.KIID_PATH(f"/{c['tstamp'].strip('/')}"))
         board.Add(fp)
         for pad in fp.Pads():

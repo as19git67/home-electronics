@@ -24,8 +24,9 @@ Vier Platinen, alle aus diesem Skript:
 3. Sensorkopf (kicad/sensorkopf.*) im Strahlungsschutz (SHT45) bzw. darauf (VEML7700)
    - SHT45 (Temperatur/Feuchte), abgesetzt vom Gehäuse; Variante „Licht“: VEML7700
 4. Ventilerweiterung (kicad/ventilerweiterung.*, nur Bewässerung) im eigenen
-   Hutschienengehäuse CNMB/2: vier weitere Ventile 24 V AC über einen
-   I²C-Portexpander TCA9554 an J9 (docs/ventilerweiterung.md)
+   Hutschienengehäuse CNMB/2: vier weitere Ventile 24 V AC und ein
+   Motorkugelhahn 24 V DC über einen I²C-Portexpander TCA9554 an J9
+   (docs/ventilerweiterung.md)
 
 Die Hauptplatine ist zugleich die Platine der Gartenbewässerung
 (../gartenbewaesserung): Bestückungsvariante „Bewaesserung“ (KiCad 10,
@@ -858,13 +859,15 @@ def build_sensorkopf():
 # ---------------------------------------------------------------------------
 def build_ventilerweiterung():
     """
-    Vier weitere Ventile 24 V AC für die Bewässerung auf einer eigenen Platine
-    im Hutschienengehäuse Camdenboss CNMB/2 neben der Hauptplatine.
+    Vier weitere Ventile 24 V AC und ein Motorkugelhahn 24 V DC für die
+    Bewässerung auf einer eigenen Platine im Hutschienengehäuse Camdenboss
+    CNMB/2 neben der Hauptplatine. Kugelhahn: siehe ball_valve().
 
     Verbindung: J1 (Micro-Fit 2x3) 1:1 an J9 der Hauptplatine. J9 ist bei der
     Wetterstation der GNSS-Anschluss, bei der Bewässerung der
     Erweiterungsanschluss: 1 +5 V (über PTC 200 mA auf der Hauptplatine),
-    2 SDA (GPIO17), 4 GND, 5 SCL (GPIO16), 3 und 6 frei.
+    2 SDA (GPIO17), 4 GND, 5 SCL (GPIO16). Pin 3 (+24 V) und 6 (GND) kommen
+    direkt vom Netzteil (an J9 sind sie frei), nur für den Kugelhahn.
     - Eigener 3,3-V-Regler AP7361C: J9 führt nur +5 V. Der Portexpander läuft an
       3,3 V, damit die 3,3-V-Pegel des ESP32 sicher als High gelten (bei 5 V
       bräuchte er 3,5 V).
@@ -878,8 +881,8 @@ def build_ventilerweiterung():
     - AC-Seite wie auf der Hauptplatine: 2 A träge gemeinsam, je Ventil 0,5 A
       flink, TVS SMAJ40CA über dem Photorelais.
     - 1k in Reihe zu SDA/SCL am Stecker (Schutz bei Verwechslung mit J10).
-    Stecker J2 Trafo (Micro-Fit 1x3 wie J15): 1 Phase, 2 frei, 3 Rückleiter.
-    Stecker J3 Ventile (Micro-Fit 2x4 wie J14): Ventil 5–8 an Pin 1–4,
+    Stecker J3 Trafo (Micro-Fit 1x3 wie J15): 1 Phase, 2 frei, 3 Rückleiter.
+    Stecker J2 Ventile (Micro-Fit 2x4 wie J14): Ventil 5–8 an Pin 1–4,
     Rückleiter an Pin 5–8.
     """
     gnd = Net("GND")
@@ -899,7 +902,9 @@ def build_ventilerweiterung():
     for tag, a, b in (("r_sda_s", sda_j, sda), ("r_scl_s", scl_j, scl)):
         r = resistor(tag, "1k")
         r[1, 2] += a, b
-    j[3, 6] += NC, NC  # noqa: F821
+    v24_in = Net("24V_IN")
+    v24_in.drive = POWER
+    j[3, 6] += v24_in, gnd
     c_in = cap("c_5v", "10uF", FP_C0805)
     c_in[1, 2] += v5, gnd
     ldo = AP7361C(tag="ldo_3v3", value="AP7361C-33E")
@@ -922,8 +927,9 @@ def build_ventilerweiterung():
     # 13 INT): SKiDL ordnet „P1“ sonst auch Pin 1 (A0) zu
     exp[1, 2, 3] += gnd, gnd, gnd
     exp[13] += NC  # noqa: F821
-    for n in (9, 10, 11, 12):
-        exp[n] += NC  # noqa: F821
+    p_ctl, p_zu, p_auf = Net("P4_KUGELHAHN"), Net("P5_ZU"), Net("P6_AUF")
+    exp[9, 10, 11] += p_ctl, p_zu, p_auf
+    exp[12] += NC  # noqa: F821
     c_exp = cap("c_exp", "100nF")
     c_exp[1, 2] += v3v3, gnd
 
@@ -962,7 +968,76 @@ def build_ventilerweiterung():
     for i in (1, 2):
         Part("Mechanical", "MountingHole", tag=f"hole{i}", value="Befestigung",
              footprint="MountingHole:MountingHole_3.7mm")
+    # zuletzt, damit die Referenzen der AC-Kanäle bleiben
+    ball_valve(v24_in, v3v3, gnd, p_ctl, p_zu, p_auf)
     assign_lcsc()
+
+
+def ball_valve(v24_in, v3v3, gnd, p_ctl, p_zu, p_auf):
+    """
+    Motorkugelhahn 24 V DC mit Steuereingang und Endlagenmeldung, ausgelegt für
+    FSA BM-1-24LM5FS-2W (2 W, M12 5-polig): dauernd +24 V und GND, Steuersignal
+    +24 V = auf, ohne Signal = zu, je Endlage ein Ausgang mit 24 V.
+    - 24 V vom Netzteil: 1 A flink, TVS SMBJ28CA, SS34 gegen Verpolung
+    - Steuersignal: Photorelais CPC1019N (wie die AC-Kanäle, low-aktiv am
+      Expander), davor 0,5 A flink, darüber SMAJ40CA; 10k nach GND, damit das
+      Signal ausgeschaltet sicher 0 V hat
+    - Endlagen: Teiler 10k/1,8k (24 V -> 3,7 V, 28,8 V -> 4,4 V; der TCA9554
+      verträgt 5,5 V und erkennt High ab 2,31 V = 15 V am Kabel), 100 nF und
+      H5VHD3BC gegen Störungen. Kabel ab: beide low (Pull-up 100k im Expander
+      gegen 1,8k ergibt 0,06 V).
+    - LEDs Auf/Zu direkt am 24-V-Signal der Endlage (10k, ca. 2 mA)
+    Stecker J4 (Micro-Fit 2x3): 1 Meldung zu, 2 Meldung auf, 3 +24 V, 4 GND,
+    5 Steuersignal, 6 frei. Belegung so gewählt, dass die Kabel von J1 und J4
+    vertauscht nichts zerstören (docs/ventilerweiterung.md).
+    """
+    v_f, v24 = Net("24V_F"), Net("+24V")
+    v24.drive = POWER
+    f = Part("Device", "Fuse", tag="f_dc", value="1A", footprint=FP_1206_FUSE)
+    f[1, 2] += v24_in, v_f
+    tvs = Part("Device", "D_TVS", tag="tvs_dc", value="SMBJ28CA", footprint="Diode_SMD:D_SMB")
+    tvs[1, 2] += v_f, gnd
+    d = Part("Diode", "SS34", tag="d_dc", value="SS34", footprint="Diode_SMD:D_SMA")
+    d["A"] += v_f
+    d["K"] += v24
+    c = cap("c_dc", "10uF 50V", FP_C1210)
+    c[1, 2] += v24, gnd
+
+    ctl, v_sw, led_a = Net("KH_STEUER"), Net("24V_STEUER"), Net("SSR5_LED")
+    f_c = Part("Device", "Fuse", tag="f_ctl", value="0,5A flink", footprint=FP_1206_FUSE)
+    f_c[1, 2] += v24, v_sw
+    r = resistor("r_ssr5", "330R")
+    r[1, 2] += v3v3, led_a
+    k = Part("Relay_SolidState", "CPC1019N", tag="ssr5", value="CPC1019N")
+    k[1] += led_a
+    k[2] += p_ctl
+    k[3] += v_sw
+    k[4] += ctl
+    tvs = Part("Device", "D_TVS", tag="tvs_ctl", value="SMAJ40CA", footprint="Diode_SMD:D_SMA")
+    tvs[1, 2] += v_sw, ctl
+    r_pd = resistor("r_pd_ctl", "10k")
+    r_pd[1, 2] += ctl, gnd
+
+    fbs = []
+    for name, pin in (("zu", p_zu), ("auf", p_auf)):
+        fb = Net(f"KH_{name.upper()}")
+        fbs.append(fb)
+        r_hi = resistor(f"r_{name}_hi", "10k")
+        r_hi[1, 2] += fb, pin
+        r_lo = resistor(f"r_{name}_lo", "1k8")
+        r_lo[1, 2] += pin, gnd
+        c_fb = cap(f"c_{name}", "100nF")
+        c_fb[1, 2] += pin, gnd
+        d_fb = Part("Device", "D_TVS", tag=f"tvs_{name}", value="H5VHD3BC",
+                    footprint="Diode_SMD:D_SOD-323")
+        d_fb[1, 2] += pin, gnd
+        rl = resistor(f"r_led_{name}", "10k")
+        led = Part("Device", "LED", tag=f"led_{name}", value=f"grün {name.capitalize()}",
+                   footprint="LED_SMD:LED_0805_2012Metric")
+        fb & rl & led["A K"] & gnd
+    j = microfit("j_kh", "2x3", "Kugelhahn 24VDC")
+    j[1, 2, 3, 4, 5] += fbs[0], fbs[1], v24, gnd, ctl
+    j[6] += NC  # noqa: F821
 
 
 # ---------------------------------------------------------------------------
@@ -978,6 +1053,7 @@ LCSC = {
     ("330R", FP_R0603): "C23138",
     ("680R", FP_R0603): "C23228",
     ("1k", FP_R0603): "C21190",
+    ("1k8", FP_R0603): "C4177",
     ("2k2", FP_R0603): "C4190",
     ("4k7", FP_R0603): "C23162",
     ("10k", FP_R0603): "C25804",
@@ -1010,9 +1086,10 @@ LCSC = {
     ("B360", "Diode_SMD:D_SMA"): "C94193",                     # B360A-13-F
     ("SMAJ40CA", "Diode_SMD:D_SMA"): "C223989",
     ("SMBJ5.0CA", "Diode_SMD:D_SMB"): "C19077559",    # Preferred
+    ("SMBJ28CA", "Diode_SMD:D_SMB"): "C19077583",     # Preferred
     ("grün", "LED_SMD:LED_0805_2012Metric"): "C2297",      # KT-0805G, Basic
     **{(f"grün {n}", "LED_SMD:LED_0805_2012Metric"): "C2297"   # KT-0805G
-       for n in ("DC", "DC2", "AC1", "AC2", "AC3", "AC4", "AC5", "AC6", "AC7", "AC8", "Trafo")},
+       for n in ("DC", "DC2", "AC1", "AC2", "AC3", "AC4", "AC5", "AC6", "AC7", "AC8", "Trafo", "Auf", "Zu")},
     ("VEML7700-TT", "esp-hardware:Vishay_VEML7700-TT"): "C1850416",
     # Induktivitäten, Sicherungen
     ("GZ1608D601TF", "Inductor_SMD:L_0603_1608Metric"): "C1002",   # Basic, 600 Ohm
@@ -1366,14 +1443,39 @@ ERWEITERUNG_LAYOUT = {
     "j_ac":      g(160, 44, 0, False, "R"),
     "hole1":     g(150, 80, 0, "R"),
     "hole2":     g(156, 80, 0, "R"),
+    # Motorkugelhahn (unten)
+    "f_dc":      g(14, 100, 90, "A"),
+    "tvs_dc":    g(22, 104, 0),
+    "d_dc":      g(30, 100, 180, "A"),
+    "c_dc":      g(38, 104, 0),
+    "f_ctl":     g(50, 96, 90, "A"),
+    "r_ssr5":    g(48, 106, 90, "A"),
+    "ssr5":      g(60, 108, 0, "A"),
+    "tvs_ctl":   g(74, 104, 0),
+    "r_pd_ctl":  g(82, 114, 0),
+    **{k: v for i, n in enumerate(("zu", "auf")) for k, v in (
+        (f"r_{n}_hi", g(94, 98 + 20 * i, 90, "A")),
+        (f"r_{n}_lo", g(102, 102 + 20 * i, 0)),
+        (f"c_{n}", g(108, 102 + 20 * i, 0)),
+        (f"tvs_{n}", g(114, 102 + 20 * i, 0)),
+        (f"r_led_{n}", g(126, 98 + 20 * i, 90, "A")),
+        (f"led_{n}", g(132, 103 + 20 * i, 90)),
+    )},
+    "j_kh":      g(152, 106, 0, False, "R"),
 }
 ERWEITERUNG_NOTES = [
-    (g(4, 8)[0], g(4, 8)[1], "Ventilerweiterung: 4 Ventile 24 V AC über I²C (Bewässerung)", 2),
+    (g(4, 8)[0], g(4, 8)[1], "Ventilerweiterung: 4 Ventile 24 V AC und 1 Motorkugelhahn 24 V DC über I²C (Bewässerung)", 2),
     (g(4, 70)[0], g(4, 70)[1],
-     "J1 1:1 an J9 der Hauptplatine (Micro-Fit 2x3): 1 +5 V, 2 SDA (GPIO17), 4 GND, 5 SCL (GPIO16), 3/6 frei.\n"
+     "J1 1:1 an J9 der Hauptplatine (Micro-Fit 2x3): 1 +5 V, 2 SDA (GPIO17), 4 GND, 5 SCL (GPIO16);\n"
+     "3 +24 V und 6 GND direkt vom Netzteil (nur Kugelhahn).\n"
      "Eigener 3,3-V-Regler: J9 führt nur +5 V. TCA9554 an 0x20 (ESPHome pca9554),\n"
      "Ausgang low = Ventil an; ohne I²C oder nach dem Einschalten alle Ventile aus.\n"
-     "J2 Trafo 1x3 (1 Phase, 3 Rückleiter), J3 Ventile 2x4 (Ventil 5-8 an 1-4, Rückleiter 5-8).", 1.27),
+     "J3 Trafo 1x3 (1 Phase, 3 Rückleiter), J2 Ventile 2x4 (Ventil 5-8 an 1-4, Rückleiter 5-8).", 1.27),
+    (g(4, 90)[0], g(4, 90)[1], "Motorkugelhahn 24 V DC (FSA BM-1-24LM5FS-2W)", 2),
+    (g(4, 126)[0], g(4, 126)[1],
+     "J4: 1 Meldung zu (M12 Pin 4), 2 Meldung auf (Pin 5), 3 +24 V (Pin 1), 4 GND (Pin 3),\n"
+     "5 Steuersignal (Pin 2), 6 frei. P4 low = Steuersignal +24 V = auf.\n"
+     "Endlagen 24 V über 10k/1,8k an P5 (zu) und P6 (auf), high = Endlage erreicht.", 1.27),
 ]
 
 BOARDS = [
@@ -1384,7 +1486,7 @@ BOARDS = [
     ("sensorkopf", build_sensorkopf, SENSORKOPF_LAYOUT, SENSORKOPF_NOTES,
      "Wetterstation – Sensorkopf", "A4"),
     ("ventilerweiterung", build_ventilerweiterung, ERWEITERUNG_LAYOUT, ERWEITERUNG_NOTES,
-     "Gartenbewässerung – Ventilerweiterung (4 × 24 V AC)", "A3"),
+     "Gartenbewässerung – Ventilerweiterung (4 × 24 V AC, Kugelhahn)", "A2"),
 ]
 
 # Platinen mit Bestückungsvarianten (KiCad 10)

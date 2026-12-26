@@ -8,7 +8,7 @@
 # „Ventilerweiterung erkannt“ aus, Ventil AC 5–8 lassen sich nicht einschalten
 # und das Log warnt. Erkannt wird nur beim Start: Nach dem Anstecken neu starten.
 #
-# Verbindung: J9 der Hauptplatine (Variante Bewaesserung) 1:1 an J1 der
+# Verbindung: J9 der Hauptplatine (Variante Bewaesserung) an J1 der
 # Erweiterung, I²C auf GPIO17 (SDA) und GPIO16 (SCL), Portexpander TCA9554
 # an 0x20 (registergleich mit PCA9554). Ausgang low = Ventil an (inverted).
 #

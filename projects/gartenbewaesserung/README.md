@@ -73,14 +73,15 @@ LOGO!Power 24 V ── J1 ── F1 3 A ── TVS ── SS34 ── VIN (24 V)
                                                                ├── J16 Ausgang 2 (MOSFET low-side) ── Magnetventil 24 V DC
                                                                └── PTC 50 mA ── J12 4–20 mA ── Füllstandssensor ── Shunt 120 Ω
 Trafo 24 V AC ── J15 ── F 2 A träge ── je Ventil F 0,5 A flink ── 4 × Photorelais CPC1019N ── J14 Ventil 1–4 ── Ventile ── J14 Rückleiter ── J15
-J9 ── Kabel 2×3 ── Ventilerweiterung (CNMB/2): TCA9554 ── 4 × CPC1019N ── J3 Ventil 5–8 (Trafo parallel an J2)
+J9 ── Kabel 2×3 ── Ventilerweiterung (CNMB/2): TCA9554 ── 4 × CPC1019N ── J2 Ventil 5–8 (Trafo parallel an J3)
+                                                          └─ CPC1019N, 2 Endlagen ── J4 Motorkugelhahn 24 V DC (24 V direkt vom Netzteil)
 230 V ── Koppelrelais (Hutschiene, gesteuert von Relais 2 an J10) ── Trafo
                                                     +3,3 V ── PTC ── J13 1-Wire ── DS18B20
 ```
 
-## Ventilerweiterung (Ventil AC 5–8)
+## Ventilerweiterung (Ventil AC 5–8, Motorkugelhahn)
 
-Vier weitere AC-Ventile auf einer eigenen Platine im Hutschienengehäuse
+Vier weitere AC-Ventile und ein Motorkugelhahn 24 V DC auf einer eigenen Platine im Hutschienengehäuse
 CNMB/2, per Kabel an J9 (I²C über GPIO17/16, Portexpander TCA9554). Schaltung,
 Platine und offene Prüfpunkte:
 [`../wetterstation/docs/ventilerweiterung.md`](../wetterstation/docs/ventilerweiterung.md).
@@ -88,6 +89,8 @@ ESPHome: Paket [`erweiterung.yaml`](erweiterung.yaml), in
 `gartenbewaesserung.yaml` unter `packages:` eingebunden. Ohne Erweiterung die
 Zeile auskommentieren. Fehlt die Platine trotz Paket, zeigt „Ventilerweiterung
 erkannt“ aus und Ventil AC 5–8 bleiben zu (erkannt wird beim Start).
+Der Kugelhahn hat ein eigenes Paket [`kugelhahn.yaml`](kugelhahn.yaml); ohne
+Kugelhahn auskommentieren, sonst meldet „Kugelhahn Störung“ dauernd an.
 
 ## Anschlussplan Verteilergehäuse
 
@@ -187,17 +190,10 @@ also etwa 30–40 K über der Umgebung; bei 2 A wären es bis 0,48 W (über 50 K
 das ist im geschlossenen Verteiler im Sommer zu knapp. Die Lastleitungen
 (J1, VIN, Ausgänge) sind 0,8 mm breit.
 
-**Motorkugelhahn statt Magnetventil (Möglichkeit, nicht erprobt).** Ein
-Kugelhahn 24 V DC mit getrennten Leitungen für Auf und Zu und **gemeinsamem
-Plus** passt an die beiden Ausgänge: Plus an J11 Pin 1, Auf an J11 Pin 2, Zu an
-J16 Pin 2; nie beide gleichzeitig einschalten (in ESPHome mit `interlock`). Hat er
-Plus und eine Steuerleitung (Rückstellung selbsttätig), reicht ein Ausgang. Braucht er
-einen gemeinsamen Minus oder eine Umpolung, geht es nur über Koppelrelais an
-J10. Potentialfreie Endlagenkontakte (nach GND schaltend) passen an die beiden
-Reed-Eingänge J5 (GPIO35) und J4 (GPIO34): Die Eingangsschaltung ist in der
-Variante Bewässerung bestückt, nur die Buchse J4 muss nachgelötet werden; J5
-ist dann nicht mehr für die Regenwippe frei. Vor dem Kauf Anschlussbild und
-Anlaufstrom prüfen.
+**Motorkugelhahn.** Nicht an J11/J16 (die schalten nach GND) und nicht an den
+3,3-V-Eingängen J4/J5: Der vorgesehene Kugelhahn FSA BM-1-24LM5FS-2W braucht ein
+Steuersignal +24 V und meldet die Endlagen mit 24 V. Er kommt an J4 der
+[Ventilerweiterung](../wetterstation/docs/ventilerweiterung.md).
 
 **Füllstand 4–20 mA.** Zweileiter-Sensor, versorgt aus den 24 V über PTC
 50 mA. Der Strom fließt durch einen 120-Ω-Shunt (0,1 %, Bauform 1206) nach
