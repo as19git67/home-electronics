@@ -29,7 +29,8 @@ Wanne ist am CNMB/6 nachgemessen.
 | Was | Maß |
 |---|---|
 | Wanne des Unterteils, licht / außen | 83,5 / 86,5 mm, Rand also 1,5 mm dick |
-| Oberkante des Rands | 10 mm über dem Boden, gleich hoch wie die Dome |
+| Oberkante des Rands | 10 mm über dem Boden |
+| Oberkante der Dome und des erhöhten Wannenbodens | ca. 6,5 mm über dem Boden, also **ca. 3,5 mm tiefer als der Rand** (Dome 5 mm hoch, stehen in den tieferen Ecktaschen; aus der Katalogansicht errechnet, am Gehäuse nachmessen) |
 | Freiraum unter der Platine | ca. 3,4 mm |
 | Haube, Innenseite / Außenseite der Wand | ca. ±43,66 / ±45 mm |
 | Unterkante des Fensters in der Haube | ca. 11,6 mm über dem Boden |
@@ -43,9 +44,15 @@ Wanne ist am CNMB/6 nachgemessen.
 - Die Innenwand bei ±31 mm endet bei der Standardhaube 26,4 mm über dem Boden.
   Nur die Ausführung „W“ (extended walls) reicht bis zur Platine und passt
   deshalb nicht.
-- Schrauben: No.6 × 1/4" selbstschneidend (Katalog), metrisch Blechschraube
-  3,5 × 6,5 mm (DIN 7981 / ISO 7049), zwei Stück je Platine. Nicht länger, die
-  Dome sind nur 5 mm hoch.
+- Zwischen Dom und Platine bleiben rund 3,5 mm Luft. Dort gehört je Schraube
+  eine **Distanzhülse** hin (Höhe = gemessener Abstand, innen mindestens 3,6 mm,
+  außen etwa 7 mm). Ohne Hülse biegt die Schraube die Platine durch.
+- Schrauben mit Hülse: Blechschraube **3,5 × 9,5 mm** (DIN 7981 / ISO 7049), zwei
+  Stück je Platine. Davon stecken ca. 4,4 mm im 5 mm hohen Dom. Der Katalog nennt
+  No.6 × 1/4" (6,4 mm); die griffe bei einer Platine auf dem Rand nur gut 1 mm.
+- Bei der Hauptplatine halten zusätzlich die Rippen der Haube (bei ±31 mm an den
+  Fensterenden) die Platine von oben, laut Zeichnung in einem Spalt von 1,9 mm.
+  Die Bewässerungsplatine ist mit 98 mm dafür zu kurz und braucht die Schrauben.
 
 ## CNMB/6: Maße aus der Zeichnung
 
@@ -56,9 +63,9 @@ bemaßt.
 | Was | Maß |
 |---|---|
 | Gehäuse außen | 106,2 × 90 × 58 mm |
-| Platinenebene A (unten) | 103 × 86,5 mm, Unterseite 10 mm über dem Boden |
+| Platinenebene A (unten) | 103 × 86,5 mm, Unterseite 10 mm über dem Boden, liegt auf dem Wannenrand |
 | Schraubdome | 2 Stück diagonal, 5 mm hoch, Ø 3 mm, 85 × 50 mm auseinander → (±42,5 / ±25) |
-| Schraube | No.6 × 1/4" selbstschneidend (ca. 3,5 mm) |
+| Schraube | selbstschneidend 3,5 mm (No.6), Länge und Hülse siehe oben |
 | Klemmenkammer | 26,4 mm hoch (ab Boden), Innenwand bei ±31 mm (62 mm breit, endet auf dieser Höhe), Außenwand ca. ±43,66…45 mm |
 | Seitenfenster | je Seite zwei, ca. 3,8 … 46,5 mm von der Mitte |
 | Mittelsteg zwischen den Fenstern | ca. ±3,8 mm (dort rasten die Terminal Covers) |
@@ -67,7 +74,7 @@ bemaßt.
 
 ## CNMB/6: Umsetzung auf der Bewässerungsplatine
 
-- Platine 98 × 86 mm, mittig auf den Domen, Löcher H1–H4 für die No.6-Schraube.
+- Platine 98 × 86 mm, mittig über den Domen, Löcher H1–H4 für die No.6-Schraube.
   Beide Diagonalen sind gebohrt, welche die Dome trifft, zeigt das Gehäuse.
 - Die Vorderkante der Micro-Fit-Winkelbuchsen ist bündig mit der Platinenkante
   (±43 mm), damit die Haube daran vorbeigeht.
@@ -81,7 +88,7 @@ bemaßt.
 
 ## CNMB/3: Hauptplatine
 
-- Platine A auf dem Gehäuseboden, 86,5 mm quer zur Schiene, 50 mm entlang der
+- Platine A auf dem Rand der Wanne, 86,5 mm quer zur Schiene, 50 mm entlang der
   Schiene. Zwei Dome auf einer Diagonale (50 × 32,4 mm); gebohrt sind beide
   Diagonalen.
 - Links J8, J4, J5 und J6 (zusammen 39 mm), rechts J7, J9 und J1 (41,8 mm),
@@ -100,3 +107,5 @@ bemaßt.
    sitzen am dichtesten daran).
 3. Haube geht ohne Druck an den Buchsen vorbei.
 4. Welche Dom-Diagonale benutzt wird.
+5. Höhenunterschied zwischen Wannenrand und Domen (erwartet ca. 3,5 mm) und
+   Tiefe der Bohrung in den Domen (gebraucht ca. 4,5 mm).
