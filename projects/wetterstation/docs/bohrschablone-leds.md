@@ -6,7 +6,7 @@ Trafo und DC-Ausgänge zeigen den Soll-Zustand am Portexpander, „zu“ und „
 die echte Endlage des Kugelhahns. Die Länge der Lichtleiter wird beim Einbau
 gekürzt (Ende 0,5–1 mm über der LED).
 
-Alle LEDs liegen **8,4 mm über der Mitte** (34,6 mm von oben), Raster 5,2 mm:
+Alle LEDs liegen **7,1 mm über der Mitte** (35,9 mm von oben), Raster 5,2 mm:
 
 | LED | Bauteil | Signal | ab Mitte | von links |
 |---|---|---|---|---|

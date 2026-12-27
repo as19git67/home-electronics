@@ -44,12 +44,12 @@ HOLE_X, HOLE_Y = 25.0, 16.2
 # --------------------------------------------------------------------------
 # Feste Positionen: tag -> (x, y, Drehung in Grad)  (Footprint-Ursprung = Pin 1)
 # Molex Micro-Fit 3.0 rechtwinklig: bei 90° zeigt die Steckseite nach links, bei
-# 270° nach rechts. Die Vorderkante des Steckers steht 1,3 mm über die
-# Platinenkante: Nur so bleibt die hintere Pinreihe vor der Innenwand der
-# Klemmenkammer. Alle Buchsen einer Seite liegen in einem Fenster von
-# 42,7 mm (|y| < 21,35 mm, angenommen wie beim CNMB/6, am Gehäuse nachmessen).
+# 270° nach rechts. Die Vorderkante der Buchse ist bündig mit der Platinenkante:
+# Die Haube wird von oben aufgesetzt, ihre Wand (Innenseite ±43,66 mm) muss an
+# den Buchsen vorbei. Alle Buchsen einer Seite liegen in einem Fenster von
+# etwa 45,8 mm (|y| < 22,9 mm, siehe docs/gehaeuse-cnmb.md).
 # --------------------------------------------------------------------------
-MF_OVERHANG = 1.3
+MF_OVERHANG = 0.0
 MF_X = BOARD_W / 2 + MF_OVERHANG - 8.92      # Pin-1-Reihe
 PLACE = {
     # links: 3,3-V-Sensoren
@@ -85,13 +85,13 @@ PLACE = {
 # einmal. Die Texte stehen auf Höhe der Buchse direkt hinter ihr, zwischen
 # Buchse und Kleinteilen, damit die Zuordnung klar ist.
 BUCHSEN = {
-    "j_wk":   ("\nWindkopf I²C\noder 1-Wire", -31.4, -11.0, "links"),
-    "j_wind": (" Wind\nReed 3,3 V", -31.4, -4.16, "links"),
-    "j_rain": (" Regen\nReed 3,3 V", -31.4, 4.13, "links"),
-    "j_th":   (" Klima\nI²C 3,3 V", -31.4, 11.6, "links"),
-    "j_smt":  (" SMT50\nBodenfeuchte\nanalog", 34.0, -10.2, "rechts"),
-    "j_gnss": (" 5 V\nGNSS oder\nBewässerung", 31.0, 6.4, "rechts"),
-    "j_dc":   ("\n5 V DC\nnie 24 V", 34.0, 17.0, "rechts"),
+    "j_wk":   ("\nWindkopf I²C\noder 1-Wire", -30.1, -11.0, "links"),
+    "j_wind": (" Wind\nReed 3,3 V", -30.1, -4.16, "links"),
+    "j_rain": (" Regen\nReed 3,3 V", -30.1, 4.13, "links"),
+    "j_th":   (" Klima\nI²C 3,3 V", -30.1, 11.6, "links"),
+    "j_smt":  (" SMT50\nBodenfeuchte\nanalog", 32.7, -10.2, "rechts"),
+    "j_gnss": (" 5 V\nGNSS oder\nBewässerung", 29.7, 6.4, "rechts"),
+    "j_dc":   ("\n5 V DC\nnie 24 V", 32.7, 17.0, "rechts"),
     "j_prog": (" Programmieren (UART)", -7.65, 23.0, "mitte"),
     "j_boot": (" Boot / 5 V", 8.4, 23.0, "mitte"),
 }
@@ -108,15 +108,15 @@ GROUPS = [
     (["esd_th", "r_sda_a", "r_scl_a", "fb_3v3s", "c_3v3s"], [(-20.5, 5.0, -6.0, 13.0)]),
     (["c_bmp", "c_bmp_io"], [(-25.0, 20.55, -21.0, 24.6)]),
     # SMT50, ADS1115 (neben J7)
-    (["esd_smt"], [(29.5, -19.0, 33.95, -5.0)]),
+    (["esd_smt"], [(29.05, -19.0, 32.65, -5.0)]),
     (["ads", "c_ads", "r_ain0", "c_ain0", "r_ain1", "c_ain1",
       "r_vmon_hi", "r_vmon_lo", "c_vmon", "ptc_smt"], [(11.0, -23.5, 21.0, -5.0)]),
     # GNSS-Basis / Bewässerungsplatine (neben J9)
-    (["ptc_gnss", "esd_gnss", "r_gnss_rx", "r_wd"], [(20.5, -4.0, 31.0, 3.6)]),
+    (["ptc_gnss", "esd_gnss", "r_gnss_rx", "r_wd"], [(20.5, -4.0, 29.7, 3.6)]),
     # ESP32: VDD/EN-Pins liegen oben links am Modul
     (["r_io0", "led", "r_led"], [(5.0, -2.8, 19.0, 1.0)]),
     # Einspeisung und 3,3-V-Regler
-    (["f_in"], [(29.15, 11.0, 33.95, 13.6)]),
+    (["f_in"], [(27.85, 11.0, 32.65, 13.6)]),
     (["d_rev", "tvs_in"], [(4.0, 5.0, 21.8, 10.2)]),
     (["c_5v_bulk", "c_5v_hf"], [(5.0, 11.0, 18.0, 16.0)]),
 ]

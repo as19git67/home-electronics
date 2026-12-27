@@ -40,7 +40,7 @@ MF_Y = BOARD_H / 2 + mb.MF_OVERHANG - 8.92   # Pin-1-Reihe der Stecker
 
 # Acht Kanäle 24 V AC: Spalten im Raster der Zustands-LEDs
 AC_X0, PITCH = -35.9, 5.2
-TVS_Y, FUSE_Y, SSR_Y, R_Y, LED_Y = -27.35, -22.4, -17.3, -11.8, -8.4
+TVS_Y, FUSE_Y, SSR_Y, R_Y, LED_Y = -26.05, -21.1, -16.0, -10.5, -7.1
 LEDS = [*(f"zled{i}" for i in range(1, 9)), "led_trafo", "led_dc1", "led_dc2", "led_zu", "led_auf"]
 AC = {i: AC_X0 + PITCH * (i - 1) for i in range(1, 9)}
 
@@ -65,9 +65,9 @@ PLACE = {
     # Zustands-LEDs in einer Reihe (Bohrschablone: docs/bohrschablone-leds.md)
     **{t: (AC_X0 + PITCH * i, LED_Y, 90) for i, t in enumerate(LEDS)},
     **{f"r_{t}": (AC_X0 + PITCH * i + (0.9 if i < 8 else 0), R_Y, 90) for i, t in enumerate(LEDS)},
-    "f_grp1":  (6.5, -28.5, 90),
-    "f_grp2":  (10.0, -28.5, 90),
-    "uln":     (28.5, -24.5, 90),
+    "f_grp1":  (6.5, -27.2, 90),
+    "f_grp2":  (10.0, -27.2, 90),
+    "uln":     (28.5, -23.2, 90),
     # Beschaltung als fester Baustein nach Datenblatt Abb. 15 (buck_block.py);
     # bei 180° zeigt VOUT nach unten zum Regler
     "buck":    (-39.2, 6.3, 180),
@@ -82,36 +82,36 @@ PLACE = {
 }
 GROUPS = [
     # Einspeisung 24 V über J5, Regler 3,3 V rechts neben dem Wandler
-    (["f_in", "tvs_in", "c_vin", "d_rev"], [(-37.8, 19.8, -18.0, 30.8)]),
+    (["f_in", "tvs_in", "c_vin", "d_rev"], [(-37.8, 19.8, -18.0, 29.5)]),
     (["c_ldo_in", "c_ldo_out", "ldo_3v3"], [(-29.6, 3.0, -19.0, 18.0)]),
     # Bus, Expander, Watchdog
-    (["esd_bus", "r_sda_s", "r_scl_s", "r_sda", "r_scl"], [(-17.0, 21.0, -5.0, 30.8)]),
+    (["esd_bus", "r_sda_s", "r_scl_s", "r_sda", "r_scl"], [(-17.0, 21.0, -5.0, 29.5)]),
     (["c_exp", "jp_a0", "jp_a1"], [(-17.0, 8.0, -2.5, 14.0)]),
     (["c_wd1", "d_wd", "c_wd2", "r_wd_entl", "q_wd1", "r_wd_stop", "q_wd2", "r_wd_reset"],
      [(-1.5, -4.0, 11.5, 12.0)]),
     # Motorkugelhahn über J4
     (["ssr9", "r_ssr9", "f_ctl", "tvs_ctl", "r_pd_ctl", "f_dc",
       "r_zu_hi", "r_zu_lo", "c_zu", "tvs_zu", "r_auf_hi", "r_auf_lo", "c_auf", "tvs_auf"],
-     [(0.0, 13.0, 19.0, 30.8)]),
+     [(0.0, 13.0, 19.0, 29.5)]),
     # Ausgänge 24 V DC über J9 und J10
     *((["drv_out%d" % i, "c_drv_out%d" % i, "r_pd_out%d" % i, "r_g_out%d" % i, "r_gs_out%d" % i,
-        "q_out%d" % i, "d_out%d" % i], [(x, 13.0, x + 8.6, 30.8)]) for i, x in ((1, 19.8), (2, 29.2))),
+        "q_out%d" % i, "d_out%d" % i], [(x, 13.0, x + 8.6, 29.5)]) for i, x in ((1, 19.8), (2, 29.2))),
     # 4–20 mA rechts
     (["ptc_420", "r_shunt", "r_ain", "c_ain", "tvs_420", "ads", "c_ads"], [(31.0, -4.0, 47.5, 10.0)]),
 ]
 # Beschriftung der Buchsen (siehe make_board.py)
 BUCHSEN = {
-    "j_ac1":   (" Ventile\nAC 1-4", -39.0, -38.0, "rechts"),
-    "j_ac2":   (" Ventile\nAC 5-8", -3.8, -38.0, "links"),
-    "j_trafo": (" Trafo\n24 V AC", 14.0, -31.2, "mitte"),
-    "j_rel":   ("\nRelais\n24 V DC", 36.2, -38.0, "links"),
-    "j_24":    (" 24 V DC", -40.8, 29.9, "mitte"),
-    "j_bus":   (" Hauptplatine", -27.9, 29.9, "mitte"),
-    "j_bus2":  (" Bus weiter", -13.6, 29.9, "mitte"),
-    "j_kh":    (" Kugelhahn", 11.2, 29.9, "mitte"),
-    "j_out1":  ("\n24V DC 1", 22.5, 29.2, "mitte"),
-    "j_out2":  ("\n24V DC 2", 30.8, 29.2, "mitte"),
-    "j_420":   ("\n4-20 mA", 39.1, 29.2, "mitte"),
+    "j_ac1":   (" Ventile\nAC 1-4", -39.0, -36.7, "rechts"),
+    "j_ac2":   (" Ventile\nAC 5-8", -3.8, -36.7, "links"),
+    "j_trafo": (" Trafo\n24 V AC", 14.0, -29.9, "mitte"),
+    "j_rel":   ("\nRelais\n24 V DC", 36.2, -36.7, "links"),
+    "j_24":    (" 24 V DC", -40.8, 29.55, "mitte"),
+    "j_bus":   (" Hauptplatine", -27.9, 29.55, "mitte"),
+    "j_bus2":  (" Bus weiter", -13.6, 29.55, "mitte"),
+    "j_kh":    (" Kugelhahn", 11.2, 29.35, "mitte"),
+    "j_out1":  ("\n24V DC 1", 22.5, 28.88, "mitte"),
+    "j_out2":  ("\n24V DC 2", 30.8, 28.88, "mitte"),
+    "j_420":   ("\n4-20 mA", 39.1, 28.88, "mitte"),
 }
 POWER_NETS = ["+5V", "/BUCK_SW", "/24V_KH", "/24V_STEUER", "/KH_STEUER", "/+5V_J9",
               *(f"/VAC{i}" for i in AC), *(f"/VENTIL{i}" for i in AC)]

@@ -11,7 +11,7 @@ set -e
 cd "$(dirname "$0")/.."
 N=${1:-wetterstation}
 case $N in
-  wetterstation) MAKE=make_board PASSES=${FR_PASSES:-40} ;;
+  wetterstation) MAKE=make_board PASSES=${FR_PASSES:-25} ;;
   ventilerweiterung) MAKE=make_erweiterung PASSES=${FR_PASSES:-12} ;;
   *) echo "Unbekanntes Board: $N" >&2; exit 1 ;;
 esac

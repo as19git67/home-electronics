@@ -149,7 +149,12 @@ ebenfalls, startet dann aber kalt. Die kleine Zelle überbrückt nur einige Tage
   2 mm; weiter geht nicht, die Schirmbeine brauchen Randabstand).
 - Zwei Bohrungen **Ø3,7** (H1, H2) im Domraster des **CNMB/3**: 50 mm in
   Längsrichtung, 32,4 mm quer, diagonal (Zeichnung CNMB-3-KIT, Domen Ø3 für
-  selbstschneidende Schrauben, Pfeilerhöhe 5 mm). Sie liegen auf ±16,2 mm im
+  selbstschneidende Schrauben 3,5 mm, Pfeilerhöhe 5 mm). Die Platine ist zu
+  schmal für den Rand der Gehäusewanne (innen 83,5 mm). Die Domen enden auf Höhe
+  des Wannenbodens, deshalb **zwei Distanzhülsen von 3,8 mm** unterlegen
+  (Druckteil `projects/wetterstation/gehaeuse/stl/cnmb_distanzhuelse.stl`),
+  sonst drücken die Lötstellen von J1 und der USB-Buchse auf den Boden; dazu
+  Blechschrauben 3,5 × 9,5 mm. Die Bohrungen liegen auf ±16,2 mm im
   Randstreifen der Führung (dort keine Bauteile) und stören im Mäher nicht, die
   Führung hält die Platine. Die Platine (74 × 38,5 mm) liegt im erlaubten
   Bereich 86,5 × 50 mm des CNMB/3 ([Datenblatt](https://static.rapidonline.com/pdf/cnmb_series_v1.pdf)).
