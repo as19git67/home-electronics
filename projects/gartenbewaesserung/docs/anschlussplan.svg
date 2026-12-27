@@ -3,7 +3,7 @@
 <rect x="0" y="0" width="594" height="420" fill="white"/>
 <rect x="5" y="5" width="584" height="410" fill="none" stroke="black" stroke-width="0.5"/>
 <text x="12" y="15" font-size="4.2" text-anchor="start" font-weight="bold" fill="black" font-family="DejaVu Sans, Arial, sans-serif">Gartenbewässerung – Anschlussplan Verteilergehäuse (zweireihig, Hutschiene)</text>
-<text x="12" y="20.5" font-size="2.3" text-anchor="start" font-weight="normal" fill="black" font-family="DejaVu Sans, Arial, sans-serif">Nicht maßstäblich. Lage der Stecker auf der Platine schematisch, Pinfolge siehe Beschriftung. (A1)…(A16) = Annahmen und offene Punkte, siehe rechts.</text>
+<text x="12" y="20.5" font-size="2.3" text-anchor="start" font-weight="normal" fill="black" font-family="DejaVu Sans, Arial, sans-serif">Nicht maßstäblich. Lage der Stecker auf der Platine schematisch, Pinfolge siehe Beschriftung. (A1)…(A17) = Annahmen und offene Punkte, siehe rechts.</text>
 <text x="12" y="29" font-size="2.4" text-anchor="end" font-weight="bold" fill="black" transform="rotate(-90 12 29)" font-family="DejaVu Sans, Arial, sans-serif">Reihe 1</text>
 <rect x="14" y="45" width="232" height="7.5" fill="#dddddd" stroke="none"/>
 <rect x="18" y="27" width="62" height="43" rx="0.8" fill="#f4f4f4" stroke="black" stroke-width="0.3"/>
@@ -90,7 +90,7 @@
 <path d="M332 37 L341 37" fill="none" stroke="#3b3b98" stroke-width="0.4" stroke-linejoin="round"/>
 <text x="343" y="37.8" font-size="2.1" text-anchor="start" font-weight="normal" fill="black" font-family="DejaVu Sans, Arial, sans-serif">0 V (GND) 24 V DC</text>
 <path d="M332 42.4 L341 42.4" fill="none" stroke="#c2185b" stroke-width="0.4" stroke-linejoin="round"/>
-<text x="343" y="43.2" font-size="2.1" text-anchor="start" font-weight="normal" fill="black" font-family="DejaVu Sans, Arial, sans-serif">Steuerleitung (Koppelrelais, Kugelhahn)</text>
+<text x="343" y="43.2" font-size="2.1" text-anchor="start" font-weight="normal" fill="black" font-family="DejaVu Sans, Arial, sans-serif">Steuerleitung, geschaltet (24 V DC)</text>
 <path d="M332 47.8 L341 47.8" fill="none" stroke="#e67e00" stroke-width="0.4" stroke-linejoin="round"/>
 <text x="343" y="48.6" font-size="2.1" text-anchor="start" font-weight="normal" fill="black" font-family="DejaVu Sans, Arial, sans-serif">24 V AC Ventil (geschaltet)</text>
 <path d="M332 53.2 L341 53.2" fill="none" stroke="#9b59b6" stroke-width="0.4" stroke-linejoin="round"/>
@@ -152,7 +152,7 @@
 <text x="90.6" y="155" font-size="1.5" text-anchor="start" font-weight="normal" fill="black" transform="rotate(90 90.6 155)" font-family="DejaVu Sans, Arial, sans-serif">Rückl.</text>
 <rect x="102" y="150" width="11" height="13" rx="0.4" fill="white" stroke="black" stroke-width="0.25"/>
 <text x="107.5" y="166.5" font-size="2.2" text-anchor="middle" font-weight="bold" fill="black" font-family="DejaVu Sans, Arial, sans-serif">J9</text>
-<text x="107.5" y="169.5" font-size="1.7" text-anchor="middle" font-weight="normal" fill="#555555" font-family="DejaVu Sans, Arial, sans-serif">24 V DC, frei (A9)</text>
+<text x="107.5" y="169.5" font-size="1.7" text-anchor="middle" font-weight="normal" fill="#555555" font-family="DejaVu Sans, Arial, sans-serif">Entwässerung</text>
 <circle cx="105" cy="150" r="0.9" fill="white" stroke="black" stroke-width="0.2"/>
 <text x="105" y="148.2" font-size="1.7" text-anchor="middle" font-weight="normal" fill="black" font-family="DejaVu Sans, Arial, sans-serif"></text>
 <text x="105" y="153.4" font-size="1.7" text-anchor="middle" font-weight="bold" fill="black" font-family="DejaVu Sans, Arial, sans-serif">1</text>
@@ -378,6 +378,20 @@
 <text x="260" y="212.5" font-size="1.7" text-anchor="middle" font-weight="normal" fill="black" font-family="DejaVu Sans, Arial, sans-serif">Ventile 24 V AC</text>
 <rect x="235.2" y="160" width="0.8" height="36" fill="#888"/>
 <rect x="284" y="160" width="0.8" height="36" fill="#888"/>
+<rect x="298" y="160" width="6" height="36" rx="0.3" fill="#f0f0f0" stroke="black" stroke-width="0.25"/>
+<circle cx="301" cy="163" r="1.1" fill="white" stroke="black" stroke-width="0.2"/>
+<circle cx="301" cy="193" r="1.1" fill="white" stroke="black" stroke-width="0.2"/>
+<text x="301" y="169" font-size="1.8" text-anchor="middle" font-weight="bold" fill="black" font-family="DejaVu Sans, Arial, sans-serif">1</text>
+<text x="301.7" y="171.5" font-size="1.8" text-anchor="start" font-weight="normal" fill="black" transform="rotate(90 301.7 171.5)" font-family="DejaVu Sans, Arial, sans-serif">− (geschaltet)</text>
+<rect x="304" y="160" width="6" height="36" rx="0.3" fill="#f0f0f0" stroke="black" stroke-width="0.25"/>
+<circle cx="307" cy="163" r="1.1" fill="white" stroke="black" stroke-width="0.2"/>
+<circle cx="307" cy="193" r="1.1" fill="white" stroke="black" stroke-width="0.2"/>
+<text x="307" y="169" font-size="1.8" text-anchor="middle" font-weight="bold" fill="black" font-family="DejaVu Sans, Arial, sans-serif">2</text>
+<text x="307.7" y="171.5" font-size="1.8" text-anchor="start" font-weight="normal" fill="black" transform="rotate(90 307.7 171.5)" font-family="DejaVu Sans, Arial, sans-serif">+24 V</text>
+<text x="304" y="209.5" font-size="2.4" text-anchor="middle" font-weight="bold" fill="black" font-family="DejaVu Sans, Arial, sans-serif">X7</text>
+<text x="304" y="212.5" font-size="1.7" text-anchor="middle" font-weight="normal" fill="black" font-family="DejaVu Sans, Arial, sans-serif">Entwässerung 24 V DC</text>
+<rect x="297.2" y="160" width="0.8" height="36" fill="#888"/>
+<rect x="310" y="160" width="0.8" height="36" fill="#888"/>
 <rect x="332" y="160" width="6" height="36" rx="0.3" fill="#f0f0f0" stroke="black" stroke-width="0.25"/>
 <circle cx="335" cy="163" r="1.1" fill="white" stroke="black" stroke-width="0.2"/>
 <circle cx="335" cy="193" r="1.1" fill="white" stroke="black" stroke-width="0.2"/>
@@ -459,6 +473,8 @@
 <path d="M96 70 L96 111 L54 111 L54 150" fill="none" stroke="#c2185b" stroke-width="0.4" stroke-linejoin="round"/>
 <path d="M156 70 L156 114 L84 114 L84 150" fill="none" stroke="#e67e00" stroke-width="0.4" stroke-linejoin="round"/>
 <path d="M163 70 L163 117 L90 117 L90 150" fill="none" stroke="#9b59b6" stroke-width="0.4" stroke-linejoin="round"/>
+<path d="M110 150 L110 129 L301 129 L301 163" fill="none" stroke="#c2185b" stroke-width="0.4" stroke-linejoin="round"/>
+<path d="M105 150 L105 126 L307 126 L307 163" fill="none" stroke="#d62728" stroke-width="0.4" stroke-linejoin="round"/>
 <path d="M210 150 L210 146 L239 146 L239 163" fill="none" stroke="#e67e00" stroke-width="0.4" stroke-linejoin="round"/>
 <path d="M204 150 L204 144 L245 144 L245 163" fill="none" stroke="#e67e00" stroke-width="0.4" stroke-linejoin="round"/>
 <path d="M198 150 L198 142 L251 142 L251 163" fill="none" stroke="#e67e00" stroke-width="0.4" stroke-linejoin="round"/>
@@ -478,6 +494,11 @@
 <path d="M238 214.8V216H282V214.8" fill="none" stroke="black" stroke-width="0.25"/>
 <text x="238" y="219.2" font-size="1.9" text-anchor="start" font-weight="normal" fill="black" font-family="DejaVu Sans, Arial, sans-serif">Ventilkabel zu den Magnetventilen 1–4 (24 V AC),</text>
 <text x="238" y="221.67" font-size="1.9" text-anchor="start" font-weight="normal" fill="black" font-family="DejaVu Sans, Arial, sans-serif">je Ventil Hin- und Rückleiter (X3.k und X3.k+4) (A11)</text>
+<path d="M301 193 L301 200" fill="none" stroke="#c2185b" stroke-width="0.4" stroke-linejoin="round"/>
+<path d="M307 193 L307 200" fill="none" stroke="#d62728" stroke-width="0.4" stroke-linejoin="round"/>
+<path d="M300 214.8V216H308V214.8" fill="none" stroke="black" stroke-width="0.25"/>
+<text x="300" y="219.2" font-size="1.9" text-anchor="start" font-weight="normal" fill="black" font-family="DejaVu Sans, Arial, sans-serif">Kabel zum Entwässerungs-</text>
+<text x="300" y="221.67" font-size="1.9" text-anchor="start" font-weight="normal" fill="black" font-family="DejaVu Sans, Arial, sans-serif">ventil 24 V DC (A17)</text>
 <path d="M335 193 L335 200" fill="none" stroke="#8b4513" stroke-width="0.4" stroke-linejoin="round"/>
 <path d="M341 193 L341 200" fill="none" stroke="#000000" stroke-width="0.4" stroke-linejoin="round"/>
 <path d="M347 193 L347 200" fill="none" stroke="#7f7f7f" stroke-width="0.4" stroke-linejoin="round"/>
@@ -722,7 +743,7 @@
 <text x="424" y="55.6" font-size="1.95" text-anchor="start" font-weight="normal" fill="black" font-family="DejaVu Sans, Arial, sans-serif">A6  0 V des Netzteils und die 24-V-AC-Seite sind nicht mit PE verbunden (SELV).</text>
 <text x="424" y="58.7" font-size="1.95" text-anchor="start" font-weight="normal" fill="black" font-family="DejaVu Sans, Arial, sans-serif">A7  Beide 1-Wire-Kabel parallel auf X4.1–3 (Klemmen mit 2 Klemmstellen außen), A1 J8 Pin 4 frei. Lage von X0 in Reihe 1 angenommen.</text>
 <text x="424" y="61.8" font-size="1.95" text-anchor="start" font-weight="normal" fill="black" font-family="DejaVu Sans, Arial, sans-serif">A8  Relais 1 bleibt frei: Der KNX-Aktor schaltet die Pumpe, sie hat einen eigenen Trockenlaufschutz.</text>
-<text x="424" y="64.9" font-size="1.95" text-anchor="start" font-weight="normal" fill="black" font-family="DejaVu Sans, Arial, sans-serif">A9  J9 und J10 von A2 (24-V-DC-Ausgänge, zusammen höchstens 2 A) und Relais 1, 3 an J8 bleiben frei;</text>
+<text x="424" y="64.9" font-size="1.95" text-anchor="start" font-weight="normal" fill="black" font-family="DejaVu Sans, Arial, sans-serif">A9  J10 von A2 (24-V-DC-Ausgang 2, mit J9 zusammen höchstens 2 A) und Relais 1, 3 an J8 bleiben frei;</text>
 <text x="424" y="68" font-size="1.95" text-anchor="start" font-weight="normal" fill="black" font-family="DejaVu Sans, Arial, sans-serif">      +24 V für weitere Koppelrelais an J8 Pin 1. Kugelhahn nicht an J9/J10 und nicht an J4/J5 von A1.</text>
 <text x="424" y="71.1" font-size="1.95" text-anchor="start" font-weight="normal" fill="black" font-family="DejaVu Sans, Arial, sans-serif">A10 Q1 trennt nur L2 (einpolig). Zum Arbeiten im Verteiler L1–L3 im Haus abschalten; nur durch eine Elektrofachkraft.</text>
 <text x="424" y="74.2" font-size="1.95" text-anchor="start" font-weight="normal" fill="black" font-family="DejaVu Sans, Arial, sans-serif">A11 Ventilkabel und Lage der Ventile offen. Die Platine führt je Ventil einen eigenen Rückleiter.</text>
@@ -733,7 +754,9 @@
 <text x="424" y="89.7" font-size="1.95" text-anchor="start" font-weight="normal" fill="black" font-family="DejaVu Sans, Arial, sans-serif">      Strom des Steuereingangs nicht im Datenblatt, angenommen höchstens 0,1 A.</text>
 <text x="424" y="92.8" font-size="1.95" text-anchor="start" font-weight="normal" fill="black" font-family="DejaVu Sans, Arial, sans-serif">A15 Kabel und Lage des Kugelhahns offen. Antrieb IP44: vor Strahlwasser und Überflutung schützen.</text>
 <text x="424" y="95.9" font-size="1.95" text-anchor="start" font-weight="normal" fill="black" font-family="DejaVu Sans, Arial, sans-serif">A16 J6 von A2 schleift I²C, Takt und +5 V (aus A1) für eine weitere Platine durch (Kabel 2×3 1:1 an deren J1).</text>
-<text x="424" y="99" font-size="1.95" text-anchor="start" font-weight="normal" fill="black" font-family="DejaVu Sans, Arial, sans-serif">      Dort die Adresse mit JP1/JP2 umstellen. Alle zusammen höchstens 200 mA aus J9 Pin 1.</text>
+<text x="424" y="99" font-size="1.95" text-anchor="start" font-weight="normal" fill="black" font-family="DejaVu Sans, Arial, sans-serif">      Dort die Adresse mit JP1/JP2 umstellen. Alle zusammen höchstens 200 mA aus J9 Pin 1 von A1.</text>
+<text x="424" y="102.1" font-size="1.95" text-anchor="start" font-weight="normal" fill="black" font-family="DejaVu Sans, Arial, sans-serif">A17 Entwässerungsventil: Typ, Strom (höchstens 1,5 A) und Ruhestellung (stromlos zu oder auf) offen. Der Ausgang schaltet</text>
+<text x="424" y="105.2" font-size="1.95" text-anchor="start" font-weight="normal" fill="black" font-family="DejaVu Sans, Arial, sans-serif">      nach GND; die Freilaufdiode sitzt auf der Platine. Bei Ventilen mit eigener Diode oder LED auf + und − achten.</text>
 <rect x="476" y="382" width="106" height="26" rx="0" fill="white" stroke="black" stroke-width="0.3"/>
 <text x="479" y="388" font-size="2.6" text-anchor="start" font-weight="bold" fill="black" font-family="DejaVu Sans, Arial, sans-serif">Gartenbewässerung – Anschlussplan</text>
 <text x="479" y="392.5" font-size="1.8" text-anchor="start" font-weight="normal" fill="black" font-family="DejaVu Sans, Arial, sans-serif">Repo: projects/gartenbewaesserung/docs/anschlussplan.svg</text>

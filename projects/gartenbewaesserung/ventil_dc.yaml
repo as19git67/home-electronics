@@ -1,11 +1,11 @@
 # Ein Ventil 24 V DC an J9 (Ausgang 1) oder J10 (Ausgang 2) der
-# Bewässerungsplatine. Paket für gartenbewaesserung.yaml, Variablen: nr und pin
-# (Pin am Portexpander). Beide Ausgänge zusammen höchstens 2 A (Sicherung F1 3 A).
+# Bewässerungsplatine. Paket für gartenbewaesserung.yaml, Variablen: nr, pin
+# (am Portexpander) und name. Beide Ausgänge zusammen höchstens 2 A (Sicherung F1 3 A).
 
 switch:
   - platform: gpio
     id: valve_${nr}
-    name: "Ventil DC ${nr}"
+    name: "${name}"
     pin:
       pca9554: platine
       number: ${pin}
@@ -17,7 +17,7 @@ switch:
           then:
             - logger.log:
                 level: WARN
-                format: "Bewässerungsplatine nicht erkannt: Ventil DC ${nr} bleibt zu"
+                format: "Bewässerungsplatine nicht erkannt: ${name} bleibt aus"
             - switch.turn_off: valve_${nr}
           else:
             - script.execute: valve_${nr}_timeout

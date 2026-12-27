@@ -50,8 +50,8 @@ packages:
   ventil_ac6: !include {file: ventil_ac.yaml, vars: {nr: 6, pin: 5}}
   ventil_ac7: !include {file: ventil_ac.yaml, vars: {nr: 7, pin: 6}}
   ventil_ac8: !include {file: ventil_ac.yaml, vars: {nr: 8, pin: 7}}
-  ventil_dc1: !include {file: ventil_dc.yaml, vars: {nr: 1, pin: 14}}
-  ventil_dc2: !include {file: ventil_dc.yaml, vars: {nr: 2, pin: 15}}
+  ventil_dc1: !include {file: ventil_dc.yaml, vars: {nr: 1, pin: 14, name: "Entwässerungsventil"}}
+  ventil_dc2: !include {file: ventil_dc.yaml, vars: {nr: 2, pin: 15, name: "Ventil DC 2"}}
   # Motorkugelhahn an J4
   kugelhahn: !include kugelhahn.yaml
 

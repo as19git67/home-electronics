@@ -24,7 +24,7 @@ Haus (L1, L2, L3, N, PE).
 | 1 | X0 Schuko-Steckdose (Hutschiene) | an L3 |
 | 2 | A1 Hauptplatine im CNMB/3 (3 TE) | nur J9 (zu A2) und J8 (1-Wire) |
 | 2 | A2 Bewässerungsplatine im CNMB/6 (6 TE), neben A1 | siehe Stecker unten |
-| 2 | Reihenklemmen X3, X4, X1, X2, X5, X6 | Feldkabel |
+| 2 | Reihenklemmen X3, X7, X1, X2, X4, X5, X6 | Feldkabel |
 
 L1 schaltet ein KNX-Aktor im Haus (nicht in diesem Gehäuse) und geht über
 X1.1 → X2.1 direkt zur Pumpe im Brunnenschacht.
@@ -43,6 +43,8 @@ X1.1 → X2.1 direkt zur Pumpe im Brunnenschacht.
 | X2.3 PE | von X1.5 | Pumpe PE |
 | X3.1–4 | A2 J2 Pin 1–4 (Ventil 1–4, geschaltet) | Ventil 1–4 |
 | X3.5–8 | A2 J2 Pin 5–8 (Rückleiter 1–4) | Rückleiter Ventil 1–4 |
+| X7.1 | A2 J9 Pin 2 (Ausgang 1, schaltet nach GND) | Entwässerungsventil − |
+| X7.2 | A2 J9 Pin 1 (+24 V) | Entwässerungsventil + |
 | X4.1 | A1 J8 Pin 1 (+3,3 V) | 1-Wire-Kabel 1 und 2: VDD (rot) |
 | X4.2 | A1 J8 Pin 2 (DQ) | 1-Wire-Kabel 1 und 2: DQ (gelb) |
 | X4.3 | A1 J8 Pin 3 (GND) | 1-Wire-Kabel 1 und 2: GND (schwarz) |
@@ -80,11 +82,12 @@ Bewässerungsplatine A2 (Micro-Fit, 0,5 mm²):
 | J7 | 1–8 | X6.1–8 |
 | J4 | 1–5 | X5 (siehe Klemmenplan), Pin 6 frei |
 | J11 | 1 / 2 | X4.4 / X4.5 |
-| J9, J10, J8 Pin 2/4, J6 | – | frei |
+| J9 | 1 / 2 | X7.2 / X7.1 (Entwässerungsventil 24 V DC) |
+| J10, J8 Pin 2/4, J6 | – | frei |
 
 ## Annahmen und offene Punkte
 
-Diese Punkte sind nicht festgelegt und stehen auch in der Zeichnung (A1–A16):
+Diese Punkte sind nicht festgelegt und stehen auch in der Zeichnung (A1–A17):
 
 1. **A1 Absicherung im Haus:** L1, L2, L3 je eigener Leitungsschutzschalter,
    Werte offen. Steckdose X0 und Pumpe im Außenbereich: Fehlerstromschutz
@@ -106,7 +109,7 @@ Diese Punkte sind nicht festgelegt und stehen auch in der Zeichnung (A1–A16):
 8. **A8 Pumpe:** Der KNX-Aktor schaltet die Pumpe, sie hat einen eigenen
    Trockenlaufschutz. Relais 1 der Platine (in `gartenbewaesserung.yaml`
    „Pumpe“) bleibt frei.
-9. **A9 Reserve:** J9 und J10 von A2 (24-V-DC-Ausgänge, zusammen höchstens
+9. **A9 Reserve:** J10 von A2 (24-V-DC-Ausgang 2, mit J9 zusammen höchstens
    2 A) und Relais 1 und 3 bleiben frei. Der Kugelhahn gehört nicht an J9/J10
    und nicht an die 3,3-V-Eingänge J4/J5 von A1.
 10. **A10 Q1** trennt nur L2. Zum Arbeiten im Verteiler L1–L3 im Haus
@@ -128,3 +131,7 @@ Diese Punkte sind nicht festgelegt und stehen auch in der Zeichnung (A1–A16):
 16. **A16 Weitere Platine:** J6 von A2 schleift I²C, Takt und +5 V (aus A1)
     durch (Kabel 2×3 1:1 an J1 der nächsten Platine). Dort die Adresse mit
     JP1/JP2 umstellen; alle zusammen höchstens 200 mA aus J9 Pin 1.
+17. **A17 Entwässerungsventil** (24 V DC) an J9: Typ, Strom und Ruhestellung
+    (stromlos zu oder auf) offen; der Ausgang verträgt dauerhaft 1,5 A. Er schaltet
+    nach GND, die Freilaufdiode sitzt auf der Platine. Bei Ventilen mit
+    eigener Diode oder LED auf + und − achten.

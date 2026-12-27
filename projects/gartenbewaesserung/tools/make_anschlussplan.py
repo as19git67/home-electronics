@@ -82,7 +82,7 @@ def hline(y, x0, x1, kind):
 o.append(f'<rect x="5" y="5" width="{W - 10}" height="{H - 10}" fill="none" stroke="black" stroke-width="0.5"/>')
 text(12, 15, "Gartenbewässerung – Anschlussplan Verteilergehäuse (zweireihig, Hutschiene)", 4.2, weight="bold")
 text(12, 20.5, "Nicht maßstäblich. Lage der Stecker auf der Platine schematisch, Pinfolge siehe Beschriftung. "
-     "(A1)…(A16) = Annahmen und offene Punkte, siehe rechts.", 2.3)
+     "(A1)…(A17) = Annahmen und offene Punkte, siehe rechts.", 2.3)
 
 # ---------------------------------------------------------------- Reihe 1
 R1Y, R1H = 27, 43           # Gerätekästen, Klemmen bei y = 70
@@ -108,7 +108,7 @@ rect(LX, LY, 150, 43, fill="white", sw=0.25)
 text(LX + 3, LY + 5, "Legende", 2.6, weight="bold")
 leg = [("L1", "L1 230 V (im Haus per KNX geschaltet)"), ("L2", "L2 230 V (L2' = nach Q1)"),
        ("L3", "L3 230 V"), ("N", "N"), ("PE", "PE"),
-       ("P24", "+24 V DC"), ("M24", "0 V (GND) 24 V DC"), ("CTL", "Steuerleitung (Koppelrelais, Kugelhahn)"),
+       ("P24", "+24 V DC"), ("M24", "0 V (GND) 24 V DC"), ("CTL", "Steuerleitung, geschaltet (24 V DC)"),
        ("AC", "24 V AC Ventil (geschaltet)"), ("AC2", "24 V AC Rückleiter"), ("SIG", "Signale (1-Wire, 4–20 mA, I²C, Takt, Endlagen)"),
        ("P5", "+5 V DC (J1–J9)")]
 for i, (k, s) in enumerate(leg):
@@ -146,7 +146,7 @@ def conn(name, pins, note=None, y=R2Y, below=False):
 conn("J5", [(24, 1, "+24 V"), (30, 2, "GND")], "24 V DC von G1")
 conn("J8", [(42, 1, "+24 V"), (48, 2, "Rel. 1"), (54, 3, "Rel. 2"), (60, 4, "Rel. 3")], "Relais 24 V DC, 1 und 3 frei (A8)")
 conn("J3", [(84, 1, "Phase"), (87, 2, "frei"), (90, 3, "Rückl.")], "Trafo 24 V AC")
-conn("J9", [(105, 1, "+24 V"), (110, 2, "Ausg. 1")], "24 V DC, frei (A9)")
+conn("J9", [(105, 1, "+24 V"), (110, 2, "Ausg. 1")], "Entwässerung")
 conn("J10", [(125, 1, "+24 V"), (130, 2, "Ausg. 2")], "24 V DC, frei (A9)")
 J2X = [210 - 6 * k for k in range(8)]           # Pin 1 rechts
 J2S = ["V1", "V2", "V3", "V4", "R1", "R2", "R3", "R4"]
@@ -190,6 +190,7 @@ def strip(name, x0, labels, colors, title, XT=XT, XB=XB):
 GY = "#d8f0d0"
 X3 = strip("X3", 236, ["Ventil 1", "Ventil 2", "Ventil 3", "Ventil 4", "Rückl. 1", "Rückl. 2",
                        "Rückl. 3", "Rückl. 4"], None, "Ventile 24 V AC")
+X7 = strip("X7", 298, ["− (geschaltet)", "+24 V"], None, "Entwässerung 24 V DC")
 X1 = strip("X1", 332, ["L1", "L2", "L3", "N", "PE"], ["#f0f0f0"] * 3 + ["#cfe0ff", GY],
            "Netz (Erdkabel)")
 X2 = strip("X2", 368, ["L1", "N", "PE"], ["#f0f0f0", "#cfe0ff", GY], "Pumpe")
@@ -235,6 +236,10 @@ wire([(96, TY), (96, 111), (54, 111), (54, R2Y)], "CTL")      # K1 A2 an J8.3 (R
 wire([(156, TY), (156, 114), (84, 114), (84, R2Y)], "AC")     # Trafo -> J3.1
 wire([(163, TY), (163, 117), (90, 117), (90, R2Y)], "AC2")    # Trafo -> J3.3
 
+# J9 (Ausgang 1) -> X7, Entwässerungsventil
+wire([(110, R2Y), (110, 129), (X7[0], 129), (X7[0], XT0)], "CTL")
+wire([(105, R2Y), (105, 126), (X7[1], 126), (X7[1], XT0)], "P24")
+
 # J2 Pin k -> X3.k (verschachtelt, ohne Kreuzung)
 for k in range(8):
     y = 146 - 2 * k
@@ -259,6 +264,9 @@ stubs(X3[:4], "AC")
 stubs(X3[4:], "AC2")
 bracket(X3[0] - 1, X3[7] + 1, FY + 23, ["Ventilkabel zu den Magnetventilen 1–4 (24 V AC),",
                                          "je Ventil Hin- und Rückleiter (X3.k und X3.k+4) (A11)"])
+stubs([X7[0]], "CTL")
+stubs([X7[1]], "P24")
+bracket(X7[0] - 1, X7[1] + 1, FY + 23, ["Kabel zum Entwässerungs-", "ventil 24 V DC (A17)"])
 stubs([X1[0]], "L1")
 stubs([X1[1]], "L2")
 stubs([X1[2]], "L3")
@@ -342,7 +350,7 @@ notes = [
     "A6  0 V des Netzteils und die 24-V-AC-Seite sind nicht mit PE verbunden (SELV).",
     "A7  Beide 1-Wire-Kabel parallel auf X4.1–3 (Klemmen mit 2 Klemmstellen außen), A1 J8 Pin 4 frei. Lage von X0 in Reihe 1 angenommen.",
     "A8  Relais 1 bleibt frei: Der KNX-Aktor schaltet die Pumpe, sie hat einen eigenen Trockenlaufschutz.",
-    "A9  J9 und J10 von A2 (24-V-DC-Ausgänge, zusammen höchstens 2 A) und Relais 1, 3 an J8 bleiben frei;",
+    "A9  J10 von A2 (24-V-DC-Ausgang 2, mit J9 zusammen höchstens 2 A) und Relais 1, 3 an J8 bleiben frei;",
     "      +24 V für weitere Koppelrelais an J8 Pin 1. Kugelhahn nicht an J9/J10 und nicht an J4/J5 von A1.",
     "A10 Q1 trennt nur L2 (einpolig). Zum Arbeiten im Verteiler L1–L3 im Haus abschalten; nur durch eine Elektrofachkraft.",
     "A11 Ventilkabel und Lage der Ventile offen. Die Platine führt je Ventil einen eigenen Rückleiter.",
@@ -353,7 +361,9 @@ notes = [
     "      Strom des Steuereingangs nicht im Datenblatt, angenommen höchstens 0,1 A.",
     "A15 Kabel und Lage des Kugelhahns offen. Antrieb IP44: vor Strahlwasser und Überflutung schützen.",
     "A16 J6 von A2 schleift I²C, Takt und +5 V (aus A1) für eine weitere Platine durch (Kabel 2×3 1:1 an deren J1).",
-    "      Dort die Adresse mit JP1/JP2 umstellen. Alle zusammen höchstens 200 mA aus J9 Pin 1.",
+    "      Dort die Adresse mit JP1/JP2 umstellen. Alle zusammen höchstens 200 mA aus J9 Pin 1 von A1.",
+    "A17 Entwässerungsventil: Typ, Strom (höchstens 1,5 A) und Ruhestellung (stromlos zu oder auf) offen. Der Ausgang schaltet",
+    "      nach GND; die Freilaufdiode sitzt auf der Platine. Bei Ventilen mit eigener Diode oder LED auf + und − achten.",
 ]
 lines(NX, NY + 5, notes, 1.95, dy=3.1)
 
