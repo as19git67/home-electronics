@@ -48,7 +48,7 @@ Wanne ist am CNMB/6 nachgemessen.
   eine **Distanzhülse** hin (3,8 mm hoch, innen 4 mm, außen 6 mm; Druckteil
   `gehaeuse/stl/cnmb_distanzhuelse.stl`). Ohne Hülse biegt die Schraube die Platine durch.
 - Schrauben mit Hülse: Blechschraube **3,5 × 9,5 mm** (DIN 7981 / ISO 7049), zwei
-  Stück je Platine. Davon stecken ca. 4,1 mm im 5 mm hohen Dom. Der Katalog nennt
+  Stück je Platine. Davon stecken ca. 4,1 mm in der 5 mm tiefen Bohrung (gemessen). Der Katalog nennt
   No.6 × 1/4" (6,4 mm); die griffe bei einer Platine auf dem Rand nur 1 mm.
 - Bei der Hauptplatine halten zusätzlich die Rippen der Haube (bei ±31 mm an den
   Fensterenden) die Platine von oben, laut Zeichnung in einem Spalt von 1,9 mm.
@@ -107,5 +107,5 @@ bemaßt.
    sitzen am dichtesten daran).
 3. Haube geht ohne Druck an den Buchsen vorbei.
 4. Welche Dom-Diagonale benutzt wird.
-5. Tiefe der Bohrung in den Domen (gebraucht mindestens 4,5 mm) und beim CNMB/3
-   der Höhenunterschied zwischen Rand und Domen (3,8 mm wie beim CNMB/6 erwartet).
+5. CNMB/3: Höhenunterschied zwischen Rand und Domen (3,8 mm) und Bohrtiefe
+   (5 mm) wie beim CNMB/6 erwartet, aber nur dort gemessen.
