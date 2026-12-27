@@ -6,13 +6,28 @@
 # packages auskommentieren.
 #
 # Steuersignal an = auf, aus = zu; der Antrieb fährt selbst in die Endlage und
-# schaltet dort ab. Beim Start des ESP ist das Signal aus, der Hahn schließt also.
+# schaltet dort ab. Der Hahn bleibt die ganze Saison offen (im Frühjahr auf, im
+# Herbst zu), ohne Höchstzeit. Bei einem Neustart des ESP ist das Signal kurz aus,
+# danach gilt wieder die letzte Stellung.
 # Zustand in Home Assistant kommt von den Endlagen, nicht vom Schaltbefehl.
-# Schließt spätestens nach valve_max_minutes.
+# Damit die Kugel nicht festsitzt, fährt er in der Saison einmal im Monat kurz zu
+# und wieder auf, wenn kein AC-Ventil offen ist. Im Winter bleibt er zu.
 
 substitutions:
   # Laufzeit laut Datenblatt 7 s; danach gilt eine fehlende Endlage als Störung
   kugelhahn_laufzeit: "15s"
+
+# Uhrzeit für die monatliche Bewegung
+time:
+  - platform: homeassistant
+    id: kugelhahn_uhr
+    on_time:
+      - seconds: 0
+        minutes: 0
+        hours: 12
+        days_of_month: 1
+        then:
+          - script.execute: kugelhahn_bewegen
 
 switch:
   - platform: gpio
@@ -22,7 +37,7 @@ switch:
       pca9554: platine
       number: 8
       inverted: true
-    restore_mode: ALWAYS_OFF
+    restore_mode: RESTORE_DEFAULT_OFF
 
 binary_sensor:
   - platform: gpio
@@ -78,15 +93,32 @@ valve:
                 level: WARN
                 format: "Bewässerungsplatine nicht erkannt: Kugelhahn bleibt zu"
           else:
+            - script.stop: kugelhahn_bewegen
             - switch.turn_on: kugelhahn_signal
-            - script.execute: kugelhahn_timeout
     close_action:
-      - script.stop: kugelhahn_timeout
+      - script.stop: kugelhahn_bewegen
       - switch.turn_off: kugelhahn_signal
 
 script:
-  - id: kugelhahn_timeout
-    mode: restart
+  - id: kugelhahn_bewegen
+    mode: single
     then:
-      - delay: ${valve_max_minutes}min
-      - valve.close: kugelhahn
+      # Trafo aus = kein AC-Ventil offen; läuft die Bewässerung, bis zu 6 h warten
+      - wait_until:
+          condition:
+            switch.is_off: relay_2
+          timeout: 6h
+      - if:
+          condition:
+            and:
+              - switch.is_off: relay_2
+              - switch.is_on: kugelhahn_signal
+              - binary_sensor.is_on: kugelhahn_auf
+          then:
+            - switch.turn_off: kugelhahn_signal
+            - wait_until:
+                condition:
+                  binary_sensor.is_on: kugelhahn_zu
+                timeout: ${kugelhahn_laufzeit}
+            - delay: 1s
+            - switch.turn_on: kugelhahn_signal

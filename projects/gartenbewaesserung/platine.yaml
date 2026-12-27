@@ -43,7 +43,8 @@ interval:
           id(watchdog_takt).set_state(an);
   # Hat der Watchdog den Expander im Betrieb zurückgesetzt, stehen alle Pins auf
   # Eingang (Konfigurationsregister 0xFFFF) und nichts schaltet mehr. Neu starten,
-  # damit Anzeige und Ausgänge wieder zusammenpassen (alles aus).
+  # damit Anzeige und Ausgänge wieder zusammenpassen (alles aus,
+  # nur der Kugelhahn geht zurück in seine letzte Stellung).
   - interval: 2s
     then:
       - lambda: |-

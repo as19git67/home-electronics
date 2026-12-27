@@ -127,13 +127,19 @@ externes Relais, keine Umpolung.
   zeigen die echte Endlage, auch ohne ESP.
 - **Ruhestellung:** Den Antrieb so aufsetzen, dass der Hahn ohne Steuersignal
   **geschlossen** ist (Montageanleitung des Herstellers).
-- **Ausfall:** Nach einem Neustart des ESP und nach dem Watchdog ist das
-  Steuersignal aus, der Hahn schließt. Fallen die 24 V aus, bleibt er stehen,
+- **Ausfall:** Bei einem Neustart des ESP und nach dem Watchdog ist das
+  Steuersignal aus, der Hahn fährt zu. Läuft der ESP wieder, stellt ESPHome die letzte
+  Stellung wieder her. Fallen die 24 V aus, bleibt er stehen,
   auch offen (dafür gäbe es Antriebe mit Fail-Safe).
 - **Nicht** an J4/J5 der Hauptplatine anschließen: Das sind 3,3-V-Eingänge.
 - ESPHome (`kugelhahn.yaml`): Entity „Kugelhahn“ (auf/zu nach Endlagen),
-  „Kugelhahn Störung“, wenn die Endlage nach 15 s nicht stimmt, automatisch zu
-  nach `valve_max_minutes`.
+  „Kugelhahn Störung“, wenn die Endlage nach 15 s nicht stimmt. Der Hahn
+  bleibt die Saison über offen, ohne Höchstzeit, und fährt am 1. jedes Monats um
+  12 Uhr einmal zu und auf, damit die Kugel nicht festsitzt (nur wenn er offen ist
+  und kein AC-Ventil läuft).
+- **Winter:** Der Antrieb ist laut Datenblatt nur bis −10 °C zugelassen, und in der
+  Kugel kann Wasser stehen bleiben und gefrieren. Frostfrei einbauen oder
+  ausbauen.
 
 ## Stecker
 
