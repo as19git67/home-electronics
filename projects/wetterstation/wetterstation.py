@@ -1040,8 +1040,8 @@ def ball_valve(v24, v3v3, gnd, p_ctl, p_zu, p_auf, j):
 
 # ---------------------------------------------------------------------------
 # LCSC-Teilenummern (JLCPCB-Bestückung), gesucht 2026-12-14 über lcsc.com.
-# Schlüssel: (Wert, Footprint). Ohne Eintrag: Durchsteckteile und Löcher (HANDLOETEN),
-# SHT45-AD1F (bei LCSC nicht geführt) – siehe docs/bestueckung-jlcpcb.md.
+# Schlüssel: (Wert, Footprint). Ohne Eintrag: Durchsteckteile und Löcher (HANDLOETEN)
+# – siehe docs/bestueckung-jlcpcb.md.
 # ---------------------------------------------------------------------------
 _SOT23_5 = "Package_TO_SOT_SMD:SOT-23-5"
 LCSC = {
@@ -1091,6 +1091,8 @@ LCSC = {
     **{(f"grün {n}", "LED_SMD:LED_0805_2012Metric"): "C2297"   # KT-0805G
        for n in ("DC1", "DC2", "AC1", "AC2", "AC3", "AC4", "AC5", "AC6", "AC7", "AC8", "Trafo", "Auf", "Zu")},
     ("VEML7700-TT", "esp-hardware:Vishay_VEML7700-TT"): "C1850416",
+    # SHT45-AD1F-R2 (R2 = Rollengröße)
+    ("SHT45-AD1F", "Sensor_Humidity:Sensirion_DFN-4_1.5x1.5mm_P0.8mm_SHT4x_NoCentralPad"): "C5360602",
     # Induktivitäten, Sicherungen
     ("GZ1608D601TF", "Inductor_SMD:L_0603_1608Metric"): "C1002",   # Basic, 600 Ohm
     ("6.8uH Isat>=1.6A", "Inductor_SMD:L_Changjiang_FNR5040S"): "C167965",  # FNR5040S6R8MT

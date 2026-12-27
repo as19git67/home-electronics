@@ -47,21 +47,19 @@ lassen, bestückt JLCPCB nicht (`HAND_SMD` und `HAND_SMD_ERW` in
 | Bewässerung | R42 | 120 Ω 0,1 % | 1206 | Yageo RT1206BRD07120RL |
 | Bewässerung | U2 | LDO 3,3 V | SOT-223 | Diodes AP7361C-33E-13 |
 
-## SMD ohne LCSC-Nummer
-
-| Platine | Ref | Teil | Grund |
-| --- | --- | --- | --- |
-| Sensorkopf | U1 | SHT45-AD1F | bei LCSC nicht geführt (Sensirion-Distributor) |
-
 ## Sensorkopf: Klima, Licht und Komplett
 
-Standard ist „Klima“ (U1, C1), die Variante „Licht“ bestückt stattdessen U2
+Standard ist „Klima“ (U1 SHT45, C1), die Variante „Licht“ bestückt stattdessen U2
 VEML7700 (C1850416), C2 100 nF (C14663) und C3 10 µF (C15850), „Komplett“ bestückt
-alle fünf Teile. Den SHT45 kann JLCPCB nicht aus dem LCSC-Lager bestücken, er bleibt
-auch dort zum Selbstlöten. Die CI legt alle Listen unter `sensorkopf/varianten/` ab. Für eine einzelne Lichtplatine lohnt keine
-eigene Bestellung: eine unbestückt gelieferte Platine nehmen und U2, C2, C3 von
-Hand löten (alle Pads liegen offen). Punkt neben U2 = Pin 1 (SCL). Vorher
-an der aufgedruckten Linie kürzen (docs/lamellengehaeuse.md).
+alle fünf Teile. Die CI legt alle Listen unter `sensorkopf/varianten/` ab.
+
+U1 ist der SHT45-AD1F-R2 (C5360602, DFN-4), Extended, bestückbar in Economic und Standard.
+Am 2026-12-27 war der Lagerbestand 0: vor der Platinenbestellung ins eigene
+JLCPCB-Teilelager vorbestellen.
+
+Für eine einzelne Lichtplatine lohnt keine eigene Bestellung: eine unbestückt gelieferte
+Platine nehmen und U2, C2, C3 von Hand löten (alle Pads liegen offen). Punkt neben
+U2 = Pin 1 (SCL). Vorher an der aufgedruckten Linie kürzen (docs/lamellengehaeuse.md).
 
 ## Basic/Preferred und Ersatzteile
 
