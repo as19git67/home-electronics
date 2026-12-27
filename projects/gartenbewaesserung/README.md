@@ -112,7 +112,8 @@ also etwa 30–40 K über der Umgebung; bei 2 A wären es bis 0,48 W (über 50 K
 das ist im geschlossenen Verteiler im Sommer zu knapp. Die Lastleitungen
 (J5, +24 V, Ausgänge) sind 0,8 mm breit.
 
-An J9 hängt das Entwässerungsventil (24 V DC), J10 ist frei.
+An J9 hängt das Entwässerungsventil [FSA M-1_2-24-C](https://fsa-valve.com/media/bf/d7/e1/1798281692/DB_M-1_2-24-C_DE.pdf)
+(24 V DC, 20 W, stromlos geschlossen), J10 ist frei.
 
 **Motorkugelhahn.** FSA BM-1-24LM5FS-2W an J4. Nicht an J9/J10 (die schalten nach
 GND) und nicht an die 3,3-V-Eingänge J4/J5 der Hauptplatine: Er braucht ein

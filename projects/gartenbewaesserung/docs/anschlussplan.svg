@@ -498,7 +498,8 @@
 <path d="M307 193 L307 200" fill="none" stroke="#d62728" stroke-width="0.4" stroke-linejoin="round"/>
 <path d="M300 214.8V216H308V214.8" fill="none" stroke="black" stroke-width="0.25"/>
 <text x="300" y="219.2" font-size="1.9" text-anchor="start" font-weight="normal" fill="black" font-family="DejaVu Sans, Arial, sans-serif">Kabel zum Entwässerungs-</text>
-<text x="300" y="221.67" font-size="1.9" text-anchor="start" font-weight="normal" fill="black" font-family="DejaVu Sans, Arial, sans-serif">ventil 24 V DC (A17)</text>
+<text x="300" y="221.67" font-size="1.9" text-anchor="start" font-weight="normal" fill="black" font-family="DejaVu Sans, Arial, sans-serif">ventil FSA M-1_2-24-C,</text>
+<text x="300" y="224.14" font-size="1.9" text-anchor="start" font-weight="normal" fill="black" font-family="DejaVu Sans, Arial, sans-serif">stromlos zu (A17)</text>
 <path d="M335 193 L335 200" fill="none" stroke="#8b4513" stroke-width="0.4" stroke-linejoin="round"/>
 <path d="M341 193 L341 200" fill="none" stroke="#000000" stroke-width="0.4" stroke-linejoin="round"/>
 <path d="M347 193 L347 200" fill="none" stroke="#7f7f7f" stroke-width="0.4" stroke-linejoin="round"/>
@@ -755,8 +756,8 @@
 <text x="424" y="92.8" font-size="1.95" text-anchor="start" font-weight="normal" fill="black" font-family="DejaVu Sans, Arial, sans-serif">A15 Kabel und Lage des Kugelhahns offen. Antrieb IP44: vor Strahlwasser und Überflutung schützen.</text>
 <text x="424" y="95.9" font-size="1.95" text-anchor="start" font-weight="normal" fill="black" font-family="DejaVu Sans, Arial, sans-serif">A16 J6 von A2 schleift I²C, Takt und +5 V (aus A1) für eine weitere Platine durch (Kabel 2×3 1:1 an deren J1).</text>
 <text x="424" y="99" font-size="1.95" text-anchor="start" font-weight="normal" fill="black" font-family="DejaVu Sans, Arial, sans-serif">      Dort die Adresse mit JP1/JP2 umstellen. Alle zusammen höchstens 200 mA aus J9 Pin 1 von A1.</text>
-<text x="424" y="102.1" font-size="1.95" text-anchor="start" font-weight="normal" fill="black" font-family="DejaVu Sans, Arial, sans-serif">A17 Entwässerungsventil: Typ, Strom (höchstens 1,5 A) und Ruhestellung (stromlos zu oder auf) offen. Der Ausgang schaltet</text>
-<text x="424" y="105.2" font-size="1.95" text-anchor="start" font-weight="normal" fill="black" font-family="DejaVu Sans, Arial, sans-serif">      nach GND; die Freilaufdiode sitzt auf der Platine. Bei Ventilen mit eigener Diode oder LED auf + und − achten.</text>
+<text x="424" y="102.1" font-size="1.95" text-anchor="start" font-weight="normal" fill="black" font-family="DejaVu Sans, Arial, sans-serif">A17 Entwässerungsventil FSA M-1_2-24-C: 24 V DC, 20 W (0,83 A), stromlos zu, Polung egal. Stecker Typ A: Pin 1 = −, 2 = +,</text>
+<text x="424" y="105.2" font-size="1.95" text-anchor="start" font-weight="normal" fill="black" font-family="DejaVu Sans, Arial, sans-serif">      Mitte (Masse) frei lassen, 24 V ist nicht geerdet (A6). Dichtet nur in Pfeilrichtung; Magnetkopf bis ca. 80 °C.</text>
 <rect x="476" y="382" width="106" height="26" rx="0" fill="white" stroke="black" stroke-width="0.3"/>
 <text x="479" y="388" font-size="2.6" text-anchor="start" font-weight="bold" fill="black" font-family="DejaVu Sans, Arial, sans-serif">Gartenbewässerung – Anschlussplan</text>
 <text x="479" y="392.5" font-size="1.8" text-anchor="start" font-weight="normal" fill="black" font-family="DejaVu Sans, Arial, sans-serif">Repo: projects/gartenbewaesserung/docs/anschlussplan.svg</text>

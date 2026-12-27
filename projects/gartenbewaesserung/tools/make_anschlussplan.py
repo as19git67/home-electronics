@@ -266,7 +266,7 @@ bracket(X3[0] - 1, X3[7] + 1, FY + 23, ["Ventilkabel zu den Magnetventilen 1–4
                                          "je Ventil Hin- und Rückleiter (X3.k und X3.k+4) (A11)"])
 stubs([X7[0]], "CTL")
 stubs([X7[1]], "P24")
-bracket(X7[0] - 1, X7[1] + 1, FY + 23, ["Kabel zum Entwässerungs-", "ventil 24 V DC (A17)"])
+bracket(X7[0] - 1, X7[1] + 1, FY + 23, ["Kabel zum Entwässerungs-", "ventil FSA M-1_2-24-C,", "stromlos zu (A17)"])
 stubs([X1[0]], "L1")
 stubs([X1[1]], "L2")
 stubs([X1[2]], "L3")
@@ -362,8 +362,8 @@ notes = [
     "A15 Kabel und Lage des Kugelhahns offen. Antrieb IP44: vor Strahlwasser und Überflutung schützen.",
     "A16 J6 von A2 schleift I²C, Takt und +5 V (aus A1) für eine weitere Platine durch (Kabel 2×3 1:1 an deren J1).",
     "      Dort die Adresse mit JP1/JP2 umstellen. Alle zusammen höchstens 200 mA aus J9 Pin 1 von A1.",
-    "A17 Entwässerungsventil: Typ, Strom (höchstens 1,5 A) und Ruhestellung (stromlos zu oder auf) offen. Der Ausgang schaltet",
-    "      nach GND; die Freilaufdiode sitzt auf der Platine. Bei Ventilen mit eigener Diode oder LED auf + und − achten.",
+    "A17 Entwässerungsventil FSA M-1_2-24-C: 24 V DC, 20 W (0,83 A), stromlos zu, Polung egal. Stecker Typ A: Pin 1 = −, 2 = +,",
+    "      Mitte (Masse) frei lassen, 24 V ist nicht geerdet (A6). Dichtet nur in Pfeilrichtung; Magnetkopf bis ca. 80 °C.",
 ]
 lines(NX, NY + 5, notes, 1.95, dy=3.1)
 

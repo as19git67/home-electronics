@@ -43,8 +43,8 @@ X1.1 → X2.1 direkt zur Pumpe im Brunnenschacht.
 | X2.3 PE | von X1.5 | Pumpe PE |
 | X3.1–4 | A2 J2 Pin 1–4 (Ventil 1–4, geschaltet) | Ventil 1–4 |
 | X3.5–8 | A2 J2 Pin 5–8 (Rückleiter 1–4) | Rückleiter Ventil 1–4 |
-| X7.1 | A2 J9 Pin 2 (Ausgang 1, schaltet nach GND) | Entwässerungsventil − |
-| X7.2 | A2 J9 Pin 1 (+24 V) | Entwässerungsventil + |
+| X7.1 | A2 J9 Pin 2 (Ausgang 1, schaltet nach GND) | Entwässerungsventil Stecker Pin 1 (−) |
+| X7.2 | A2 J9 Pin 1 (+24 V) | Entwässerungsventil Stecker Pin 2 (+) |
 | X4.1 | A1 J8 Pin 1 (+3,3 V) | 1-Wire-Kabel 1 und 2: VDD (rot) |
 | X4.2 | A1 J8 Pin 2 (DQ) | 1-Wire-Kabel 1 und 2: DQ (gelb) |
 | X4.3 | A1 J8 Pin 3 (GND) | 1-Wire-Kabel 1 und 2: GND (schwarz) |
@@ -131,7 +131,9 @@ Diese Punkte sind nicht festgelegt und stehen auch in der Zeichnung (A1–A17):
 16. **A16 Weitere Platine:** J6 von A2 schleift I²C, Takt und +5 V (aus A1)
     durch (Kabel 2×3 1:1 an J1 der nächsten Platine). Dort die Adresse mit
     JP1/JP2 umstellen; alle zusammen höchstens 200 mA aus J9 Pin 1.
-17. **A17 Entwässerungsventil** (24 V DC) an J9: Typ, Strom und Ruhestellung
-    (stromlos zu oder auf) offen; der Ausgang verträgt dauerhaft 1,5 A. Er schaltet
-    nach GND, die Freilaufdiode sitzt auf der Platine. Bei Ventilen mit
-    eigener Diode oder LED auf + und − achten.
+17. **A17 Entwässerungsventil** FSA M-1_2-24-C
+    ([Datenblatt](https://fsa-valve.com/media/bf/d7/e1/1798281692/DB_M-1_2-24-C_DE.pdf)):
+    24 V DC, 20 W (0,83 A), stromlos geschlossen, schaltet ab 0 bar, Polung egal. Kabel mind.
+    0,5 mm², Außendurchmesser 7–9 mm. Der mittlere Kontakt (Masse) bleibt frei, weil die
+    24-V-Seite nicht geerdet ist (A6). Das Ventil dichtet nur in Pfeilrichtung. Der
+    Magnetkopf wird im Dauerbetrieb bis ca. 80 °C heiß: frei belüftet einbauen.
