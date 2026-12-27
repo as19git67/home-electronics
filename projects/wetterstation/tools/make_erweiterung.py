@@ -99,6 +99,20 @@ GROUPS = [
     # 4–20 mA rechts
     (["ptc_420", "r_shunt", "r_ain", "c_ain", "tvs_420", "ads", "c_ads"], [(31.0, -4.0, 47.5, 10.0)]),
 ]
+# Beschriftung der Buchsen (siehe make_board.py)
+BUCHSEN = {
+    "j_ac1":   (" Ventile\nAC 1-4", -39.0, -38.0, "rechts"),
+    "j_ac2":   (" Ventile\nAC 5-8", -3.8, -38.0, "links"),
+    "j_trafo": (" Trafo\n24 V AC", 14.0, -31.2, "mitte"),
+    "j_rel":   ("\nRelais\n24 V DC", 36.2, -38.0, "links"),
+    "j_24":    (" 24 V DC", -40.8, 29.9, "mitte"),
+    "j_bus":   (" Hauptplatine", -27.9, 29.9, "mitte"),
+    "j_bus2":  (" Bus weiter", -13.6, 29.9, "mitte"),
+    "j_kh":    (" Kugelhahn", 11.2, 29.9, "mitte"),
+    "j_out1":  ("\n24V DC 1", 22.5, 29.2, "mitte"),
+    "j_out2":  ("\n24V DC 2", 30.8, 29.2, "mitte"),
+    "j_420":   ("\n4-20 mA", 39.1, 29.2, "mitte"),
+}
 POWER_NETS = ["+5V", "/BUCK_SW", "/24V_KH", "/24V_STEUER", "/KH_STEUER", "/+5V_J9",
               *(f"/VAC{i}" for i in AC), *(f"/VENTIL{i}" for i in AC)]
 # Lastpfad 24 V (bis 3 A an J5, je Ausgang bis 1,5 A) und gemeinsamer Pfad der
@@ -119,7 +133,7 @@ TEXTE = [("Bewässerungsplatine 24 V", 12.0, -2.0, 1.5), ("J1 an J9 der Hauptpla
 def configure():
     """Die Tabellen in make_board.py auf diese Platine umstellen."""
     for name in ("PROJECT", "BOARD_W", "BOARD_H", "CORNER_R", "PLACE", "GROUPS", "POWER_NETS",
-                 "LOAD_NETS", "KUEHLFLAECHEN", "LEITUNGEN", "TEXTE"):
+                 "LOAD_NETS", "KUEHLFLAECHEN", "LEITUNGEN", "TEXTE", "BUCHSEN"):
         setattr(mb, name, globals()[name])
     mb.GND_VIAS, mb.BUCK = [], True
 

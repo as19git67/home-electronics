@@ -1399,7 +1399,7 @@
 		(property "Reference" "J9"
 			(at 0 4.69825 0)
 			(unlocked yes)
-			(layer "F.SilkS")
+			(layer "F.Fab")
 			(uuid "66f4d68a-8af1-4a8e-ae05-351db3caa4da")
 			(effects
 				(font
@@ -2375,7 +2375,7 @@
 		(property "Reference" "J7"
 			(at 14.027143 -2.67 0)
 			(unlocked yes)
-			(layer "F.SilkS")
+			(layer "F.Fab")
 			(uuid "5a4b526e-b088-4790-85de-cbbd6d1adec1")
 			(effects
 				(font
@@ -6298,7 +6298,7 @@
 		(property "Reference" "J6"
 			(at 3 4.69825 0)
 			(unlocked yes)
-			(layer "F.SilkS")
+			(layer "F.Fab")
 			(uuid "ce1c9cb9-4d6c-42ce-a6c0-476361813103")
 			(effects
 				(font
@@ -7392,7 +7392,7 @@
 		(descr "Diode SMA (DO-214AC)")
 		(tags "Diode SMA (DO-214AC)")
 		(property "Reference" "D28"
-			(at -0.16 2.85825 0)
+			(at 4.19825 0 90)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "8c1e572b-f491-4b82-a1e2-7a1f6a3d51f2")
@@ -14871,7 +14871,7 @@
 		(property "Reference" "J5"
 			(at 1.5 2.29825 0)
 			(unlocked yes)
-			(layer "F.SilkS")
+			(layer "F.Fab")
 			(uuid "85fc3170-ce04-4061-b455-6dc90576071c")
 			(effects
 				(font
@@ -15511,7 +15511,7 @@
 		(descr "Diode SMA (DO-214AC)")
 		(tags "Diode SMA (DO-214AC)")
 		(property "Reference" "D27"
-			(at -0.16 2.85825 0)
+			(at -5.447381 0 0)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "77877b01-b6a5-4175-91e3-a5e29c90350d")
@@ -17248,7 +17248,7 @@
 		(property "Reference" "J8"
 			(at 13.777143 -3.97 0)
 			(unlocked yes)
-			(layer "F.SilkS")
+			(layer "F.Fab")
 			(uuid "053001cc-fd0e-4aec-87f6-d1cd767eab52")
 			(effects
 				(font
@@ -18144,7 +18144,7 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C11"
-			(at 0 3.61825 0)
+			(at -1.25 3.61825 0)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "2e67e91e-7319-4125-a9b6-857ae1e3d590")
@@ -20978,7 +20978,7 @@
 		(property "Reference" "J11"
 			(at 0 4.69825 0)
 			(unlocked yes)
-			(layer "F.SilkS")
+			(layer "F.Fab")
 			(uuid "435f4164-1ce0-4fbe-aba1-c743c82eab52")
 			(effects
 				(font
@@ -23132,7 +23132,7 @@
 		(property "Reference" "J3"
 			(at -4.777143 -3.97 0)
 			(unlocked yes)
-			(layer "F.SilkS")
+			(layer "F.Fab")
 			(uuid "181ebd16-ddd4-43ab-8a31-eab385101832")
 			(effects
 				(font
@@ -24457,7 +24457,7 @@
 		(property "Reference" "J2"
 			(at -5.027143 -2.67 0)
 			(unlocked yes)
-			(layer "F.SilkS")
+			(layer "F.Fab")
 			(uuid "28d16513-ed76-4a5a-83e9-c5dc7ec67858")
 			(effects
 				(font
@@ -24854,7 +24854,7 @@
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R28"
-			(at 0 4.43075 0)
+			(at -1.25 4.43075 0)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "3aa886d4-1665-4ce9-85a3-992fd3045acc")
@@ -27773,13 +27773,13 @@
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R30"
-			(at 0 1.73075 0)
+			(at 2.631905 -0.75 0)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "583e4d9a-1727-4ca1-a72d-ae285d862078")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.8 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -27937,7 +27937,7 @@
 		(property "Reference" "J10"
 			(at 0 4.69825 0)
 			(unlocked yes)
-			(layer "F.SilkS")
+			(layer "F.Fab")
 			(uuid "0bf700b5-d2b6-4213-99e1-28d342daa6ba")
 			(effects
 				(font
@@ -31420,7 +31420,7 @@
 		(property "Reference" "J4"
 			(at 3 4.69825 0)
 			(unlocked yes)
-			(layer "F.SilkS")
+			(layer "F.Fab")
 			(uuid "8c31a9c4-ff47-4a36-884c-4870bfdca3e7")
 			(effects
 				(font
@@ -31954,7 +31954,7 @@
 		(descr "Fuse SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "fuse")
 		(property "Reference" "F7"
-			(at 2.97325 0 0)
+			(at -2.97325 0 0)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "9e93ea2f-74b1-496f-a16d-b3f418b3d306")
@@ -32118,7 +32118,7 @@
 		(property "Reference" "J1"
 			(at 3 4.69825 0)
 			(unlocked yes)
-			(layer "F.SilkS")
+			(layer "F.Fab")
 			(uuid "0ca1b7a7-f817-4374-ad28-961be266a64e")
 			(effects
 				(font
@@ -32566,6 +32566,130 @@
 		)
 		(layer "Edge.Cuts")
 		(uuid "2d0ba612-53b1-42e0-9dad-f4aad8d2f176")
+	)
+	(gr_text "J7 Ventile\nAC 5-8"
+		(at 96.2 62 0)
+		(layer "F.SilkS")
+		(uuid "6ebe84a3-3a1c-4134-84b7-1f169e11d6b4")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify left)
+		)
+	)
+	(gr_text "J8\nRelais\n24 V DC"
+		(at 136.2 62 0)
+		(layer "F.SilkS")
+		(uuid "d77820f4-cd7e-4432-9727-f48a98f5c329")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify left)
+		)
+	)
+	(gr_text "J5 24 V DC"
+		(at 59.2 129.9 0)
+		(layer "F.SilkS")
+		(uuid "f9c253ae-09b5-4f02-a969-e5d257d8b358")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "J1 Hauptplatine"
+		(at 72.1 129.9 0)
+		(layer "F.SilkS")
+		(uuid "7121e645-4fbf-4390-823f-867237fb9ae9")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "J6 Bus weiter"
+		(at 86.4 129.9 0)
+		(layer "F.SilkS")
+		(uuid "7778abec-8e4d-4efc-8c75-ad2d6cc8adf9")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "J4 Kugelhahn"
+		(at 111.2 129.9 0)
+		(layer "F.SilkS")
+		(uuid "768b6def-c5a4-4de9-b60a-e5499595c1a7")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "J3 Trafo\n24 V AC"
+		(at 114 68.8 0)
+		(layer "F.SilkS")
+		(uuid "465968d8-2e10-406c-9181-b1cde05c7ef8")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "J9\n24V DC 1"
+		(at 122.5 129.199999 0)
+		(layer "F.SilkS")
+		(uuid "63ff7b47-e040-4367-8039-cf9827cb98cc")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "J10\n24V DC 2"
+		(at 130.8 129.199999 0)
+		(layer "F.SilkS")
+		(uuid "9804c818-4676-4f24-88bb-532351586719")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "J11\n4-20 mA"
+		(at 139.1 129.199999 0)
+		(layer "F.SilkS")
+		(uuid "9bc8eeaa-3e2b-4beb-b66d-a03355d144be")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "J2 Ventile\nAC 1-4"
+		(at 61 62 0)
+		(layer "F.SilkS")
+		(uuid "625e5b13-ce4f-4040-8977-613378e1c8ba")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify right)
+		)
 	)
 	(gr_text "J1 an J9 der Hauptplatine"
 		(at 112 101 0)

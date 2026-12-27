@@ -198,7 +198,7 @@ BMP390.sym_sides = {"left": ["4", "2", "5", "6"], "right": ["10", "1", "7"],
 
 
 # TI TCA9539 (16-bit-Portexpander mit RESET, I²C 0x74–0x77): kein KiCad-Symbol.
-# Pins wie PCA9539PW (KiCad-Symbol, pinkompatibel): 1 /INT, 2 A1, 3 /RESET, 4–11 P00–P07, 12 GND,
+# Pins laut Datenblatt SCPS202C (TSSOP-24): 1 /INT, 2 A1, 3 /RESET, 4–11 P00–P07, 12 GND,
 # 13–20 P10–P17, 21 A0, 22 SCL, 23 SDA, 24 VCC. Registergleich mit TCA9555.
 TCA9539 = Part(
     name="TCA9539PWR", tool=SKIDL, dest=TEMPLATE, ref_prefix="U",

@@ -62,8 +62,8 @@ PLACE = {
     "j_gnss": (MF_X, -0.05, 270),     # GNSS-Basis bzw. Bewässerungsplatine (2x3)
     "j_dc":   (MF_X, 14.0, 270),      # 5 V vom Hutschienen-Netzteil (1x2)
     "esp":    (0.0, -14.4, 0),        # WROOM-32UE, U.FL-Buchse nach oben
-    "j_prog": (-14.0, 22.9, 90),      # Programmierleiste (FT232 1:1)
-    "j_boot": (4.6, 22.9, 90),        # 5V / frei / GND / IO0
+    "j_prog": (-14.0, 20.0, 90),      # Programmierleiste (FT232 1:1)
+    "j_boot": (4.6, 20.0, 90),        # 5V / frei / GND / IO0
     # Regler links neben Pin 2 (3V3) des Moduls, dazwischen der 22-µF-Kondensator
     "ldo_3v3": (-16.4, -18.6, 180),
     "c_esp_bulk": (-10.85, -22.45, 90),
@@ -80,28 +80,44 @@ PLACE = {
     "hole4":  (-HOLE_X, HOLE_Y, 0),
 }
 
+# Beschriftung der Buchsen im Bestückungsdruck: tag -> (Bedeutung, x, y,
+# Ausrichtung). Davor kommt die Referenz; place_refs.py setzt sie dann nicht noch
+# einmal. Die Texte stehen auf Höhe der Buchse direkt hinter ihr, zwischen
+# Buchse und Kleinteilen, damit die Zuordnung klar ist.
+BUCHSEN = {
+    "j_wk":   ("\nWindkopf I²C\noder 1-Wire", -31.4, -11.0, "links"),
+    "j_wind": (" Wind\nReed 3,3 V", -31.4, -4.16, "links"),
+    "j_rain": (" Regen\nReed 3,3 V", -31.4, 4.13, "links"),
+    "j_th":   (" Klima\nI²C 3,3 V", -31.4, 11.6, "links"),
+    "j_smt":  (" SMT50\nBodenfeuchte\nanalog", 34.0, -10.2, "rechts"),
+    "j_gnss": (" 5 V\nGNSS oder\nBewässerung", 31.0, 6.4, "rechts"),
+    "j_dc":   ("\n5 V DC\nnie 24 V", 34.0, 17.0, "rechts"),
+    "j_prog": (" Programmieren (UART)", -7.65, 23.0, "mitte"),
+    "j_boot": (" Boot / 5 V", 8.4, 23.0, "mitte"),
+}
+
 # Kleinteile werden in diese Bereiche gepackt (x0, y0, x1, y1), der Reihe nach
 GROUPS = [
     # Windkopf-Bus B (rechts neben J8)
-    (["ptc_wk", "esd_wk", "r_sda_b", "r_scl_b"], [(-30.8, -11.8, -20.5, -5.5)]),
+    (["ptc_wk", "esd_wk", "r_sda_b", "r_scl_b"], [(-20.5, -12.0, -10.2, -5.5)]),
     # Reed-Eingänge (neben Windmesser/Regenwippe)
     (["esd_reed", "schmitt", "c_schmitt", "r_pu_wind", "r_s_wind", "c_wind",
       "r_pu_rain", "r_s_rain", "c_rain"],
-     [(-30.8, -4.8, -11.0, 3.0)]),
+     [(-20.5, -4.0, -0.7, 3.8)]),
     # Bus A und Sensorkopf, BMP388
-    (["esd_th", "r_sda_a", "r_scl_a", "fb_3v3s", "c_3v3s"], [(-30.8, 3.5, -17.0, 11.8)]),
+    (["esd_th", "r_sda_a", "r_scl_a", "fb_3v3s", "c_3v3s"], [(-20.5, 5.0, -6.0, 13.0)]),
     (["c_bmp", "c_bmp_io"], [(-25.0, 20.55, -21.0, 24.6)]),
     # SMT50, ADS1115 (neben J7)
     (["esd_smt"], [(29.5, -19.0, 33.95, -5.0)]),
     (["ads", "c_ads", "r_ain0", "c_ain0", "r_ain1", "c_ain1",
       "r_vmon_hi", "r_vmon_lo", "c_vmon", "ptc_smt"], [(11.0, -23.5, 21.0, -5.0)]),
     # GNSS-Basis / Bewässerungsplatine (neben J9)
-    (["ptc_gnss", "esd_gnss", "r_gnss_rx", "r_wd"], [(20.5, -4.0, 31.0, 4.0)]),
+    (["ptc_gnss", "esd_gnss", "r_gnss_rx", "r_wd"], [(20.5, -4.0, 31.0, 3.6)]),
     # ESP32: VDD/EN-Pins liegen oben links am Modul
     (["r_io0", "led", "r_led"], [(5.0, -2.8, 19.0, 1.0)]),
     # Einspeisung und 3,3-V-Regler
     (["f_in"], [(29.15, 11.0, 33.95, 13.6)]),
-    (["d_rev", "tvs_in"], [(13.0, 5.8, 31.0, 11.0)]),
+    (["d_rev", "tvs_in"], [(4.0, 5.0, 21.8, 10.2)]),
     (["c_5v_bulk", "c_5v_hf"], [(5.0, 11.0, 18.0, 16.0)]),
 ]
 
@@ -310,6 +326,22 @@ def write_netclasses():
     pro.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
 
 
+def add_buchsen(board, refs):
+    """Referenz und Bedeutung der Buchsen auf F.SilkS (refs: tag -> Referenz)."""
+    align = {"links": pcbnew.GR_TEXT_H_ALIGN_LEFT, "mitte": pcbnew.GR_TEXT_H_ALIGN_CENTER,
+             "rechts": pcbnew.GR_TEXT_H_ALIGN_RIGHT}
+    for tag, (text, x, y, wo) in BUCHSEN.items():
+        t = pcbnew.PCB_TEXT(board)
+        t.SetText(refs[tag] + text)
+        t.SetLayer(pcbnew.F_SilkS)
+        t.SetHorizJustify(align[wo])
+        t.SetVertJustify(pcbnew.GR_TEXT_V_ALIGN_CENTER)
+        t.SetPosition(pt(x, y))
+        t.SetTextSize(pcbnew.VECTOR2I(mm(1.0), mm(1.0)))
+        t.SetTextThickness(mm(0.15))
+        board.Add(t)
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     force = "--force" in sys.argv
@@ -403,6 +435,8 @@ def main():
             t.SetNet(nets[name])
             t.SetLocked(True)
             board.Add(t)
+
+    add_buchsen(board, {t: by_tag[t].GetReference() for t in BUCHSEN})
 
     for text, x, y, size in TEXTE:
         txt = pcbnew.PCB_TEXT(board)

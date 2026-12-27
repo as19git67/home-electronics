@@ -21,6 +21,8 @@ Läuft mit dem Python von KiCad 10 (pcbnew). Vorgehen:
   * Gegenprobe mit dem KiCad-DRC (silk_overlap, silk_over_copper,
     silk_edge_clearance); bemängelte Texte werden mit gesperrtem Kandidaten
     neu gesetzt.
+  * Beginnt ein Text der Platine mit einer Referenz ("J5 24 V DC"), gilt das
+    Bauteil als beschriftet; seine eigene Referenz kommt auf die Fab-Lage.
   * Findet sich für ein Bauteil nirgends Platz, darf der Text in einer zweiten
     Stufe über dem Courtyard eines Nachbarn liegen (nicht über Pads), danach
     wird er auf die Fab-Lage verschoben (im Druck unsichtbar, im
@@ -134,6 +136,11 @@ class Placer:
         self.court = {s: Grid() for s in self.sides}     # Courtyards
         self.texts = {s: Grid() for s in self.sides}     # gesetzte Referenzen
         self.body = {}
+        # Bauteile, deren Referenz schon in einem Text der Platine steht
+        # ("J5 24 V DC"): eigene Referenz nicht zusätzlich drucken
+        self.beschriftet = {d.GetText().split()[0] for d in board.GetDrawings()
+                            if isinstance(d, pcbnew.PCB_TEXT) and d.GetText().split()
+                            and d.GetLayer() in (pcbnew.F_SilkS, pcbnew.B_SilkS)}
         self.banned = defaultdict(set)
         self.result = {}
         self._collect()
@@ -418,8 +425,9 @@ def main():
         return
     fps = [fp for fp in board.GetFootprints() if fp.GetLayer() in (pcbnew.F_Cu, pcbnew.B_Cu)]
     placer = Placer(board)
+    alle, fps = fps, [fp for fp in fps if fp.GetReference() not in placer.beschriftet]
     missing = placer.place_all(fps)
-    placer.apply(fps)
+    placer.apply(alle)
     for rnd in range(5):
         bad = drc_refs(board, src)
         if not bad:

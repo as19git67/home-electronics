@@ -118,8 +118,11 @@ Die Datenblätter liegen nicht im Repo, nur die Links:
 - **LMR16006 Ausgang:** Datenblatt rechnet mit 10 µF, hier liegen 22 µF und
   10 µF, über das Kabel zusätzlich 47 µF und 10 µF auf der Hauptplatine. Bei der
   Inbetriebnahme die 5 V bei Lastsprüngen (WLAN) einmal mit dem Oszilloskop ansehen.
-- **TCA9539:** Das TI-Datenblatt war beim Entwurf nicht abrufbar. Pinbelegung
-  und Footprint stammen vom pinkompatiblen NXP PCA9539 (KiCad-Symbol
-  `PCA9539xPW`); vor der Bestellung mit dem TI-Datenblatt gegenprüfen.
+- **TCA9539** (SCPS202C): Pinbelegung TSSOP-24, Adressen 0x74–0x77 über A1/A0
+  und `/RESET` mit Pull-up stimmen; nach dem Reset sind alle Pins Eingänge
+  (hochohmig, ohne Pull-ups). Eingänge vertragen unabhängig von VCC bis 5,5 V
+  (Endlagen höchstens 4,4 V) und gelten ab 0,7 × VCC = 2,3 V als high. Je Ausgang
+  sind bis 85 °C Sperrschicht 18 mA nach GND erlaubt, gebraucht werden ca. 6 mA. SCL und
+  SDA höchstens VCC: Die Pull-ups liegen an 3,3 V.
 - **Schraubdome:** Welche Diagonale passt, am Gehäuse prüfen; die beiden
   anderen Löcher bleiben frei.
