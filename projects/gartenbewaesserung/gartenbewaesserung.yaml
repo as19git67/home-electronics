@@ -9,7 +9,8 @@
 #   wifi_ssid, wifi_password, api_key
 #
 # Vor dem ersten Einsatz anpassen: level_range_cm (Messbereich des
-# Füllstandssensors), tank_height_cm, pump_min_level_cm, valve_max_minutes.
+# Füllstandssensors), tank_height_cm, pump_min_level_cm, ac_valve_max_minutes,
+# valve_max_minutes.
 #
 # GPIO der Hauptplatine (aus ../wetterstation/wetterstation.py): 1-Wire GPIO32
 #   (J8 Pin 2), I²C A 21/22, LED 4, Regen 35 (optional), Bewässerungsplatine an J9:
@@ -26,6 +27,9 @@ substitutions:
   # Pumpe (Relais 1) unterhalb dieser Füllhöhe abschalten (Trockenlaufschutz)
   pump_min_level_cm: "15"
   # Ventile schalten spätestens nach dieser Zeit ab (Sicherheit bei WLAN-Ausfall)
+  # AC-Ventile 1–8 (Bewässerung)
+  ac_valve_max_minutes: "120"
+  # Ventile 24 V DC (Entwässerung) und Kugelhahn
   valve_max_minutes: "60"
   # Trafo (230 V über Relais 2 und Koppelrelais) nach dem letzten AC-Ventil
   # noch so lange anlassen, damit er bei Ventilwechseln nicht taktet

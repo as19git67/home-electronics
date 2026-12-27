@@ -33,5 +33,5 @@ script:
   - id: ac_valve_${nr}_timeout
     mode: restart
     then:
-      - delay: ${valve_max_minutes}min
+      - delay: ${ac_valve_max_minutes}min
       - switch.turn_off: ac_valve_${nr}
