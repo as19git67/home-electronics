@@ -589,13 +589,15 @@ def build_windkopf():
 # ---------------------------------------------------------------------------
 def build_sensorkopf():
     """
-    Eine Platine, zwei Bestückungen (nie beide Sensoren zugleich nötig):
+    Eine Platine, drei Bestückungen:
     - Klima (Standard): SHT45-AD1F im Strahlungsschutz (Lamellengehäuse),
       mindestens 10–20 cm unter/neben dem Stationsgehäuse. Unter dem Sensor kein
       Kupfer außer den Pads, Platine schmal und ohne Kupferflächen, damit kaum
       Wärme vom Kabel zum Sensor kommt.
     - Licht: VEML7700 mit 100 nF + 10 µF (Datenblatt S. 6), Platine liegt unter
       einer klaren Kuppel auf dem Deckel des Lamellengehäuses.
+    - Komplett: beide Sensoren mit allen Kondensatoren. Ungekürzt nur als einzige
+      Platine am Bus, eine zweite hätte dieselben Adressen.
     J1 und J2 sind 1:1 parallel: Das Kabel von J6 der Hauptplatine kommt an J1 der
     ersten Platine an, von J2 geht es zu J1 der zweiten. Beide Sensoren hängen an
     I²C-Bus A (SHT45 0x44, VEML7700 0x10; der VEML7700 im Windrad ist an Bus B).
@@ -1038,8 +1040,8 @@ def ball_valve(v24, v3v3, gnd, p_ctl, p_zu, p_auf, j):
 
 # ---------------------------------------------------------------------------
 # LCSC-Teilenummern (JLCPCB-Bestückung), gesucht 2026-12-14 über lcsc.com.
-# Schlüssel: (Wert, Footprint). Ohne Eintrag: Durchsteckteile und Löcher (HANDLOETEN),
-# SHT45-AD1F (bei LCSC nicht geführt) – siehe docs/bestueckung-jlcpcb.md.
+# Schlüssel: (Wert, Footprint). Ohne Eintrag: Durchsteckteile und Löcher (HANDLOETEN)
+# – siehe docs/bestueckung-jlcpcb.md.
 # ---------------------------------------------------------------------------
 _SOT23_5 = "Package_TO_SOT_SMD:SOT-23-5"
 LCSC = {
@@ -1089,6 +1091,8 @@ LCSC = {
     **{(f"grün {n}", "LED_SMD:LED_0805_2012Metric"): "C2297"   # KT-0805G
        for n in ("DC1", "DC2", "AC1", "AC2", "AC3", "AC4", "AC5", "AC6", "AC7", "AC8", "Trafo", "Auf", "Zu")},
     ("VEML7700-TT", "esp-hardware:Vishay_VEML7700-TT"): "C1850416",
+    # SHT45-AD1F-R2 (R2 = Rollengröße)
+    ("SHT45-AD1F", "Sensor_Humidity:Sensirion_DFN-4_1.5x1.5mm_P0.8mm_SHT4x_NoCentralPad"): "C5360602",
     # Induktivitäten, Sicherungen
     ("GZ1608D601TF", "Inductor_SMD:L_0603_1608Metric"): "C1002",   # Basic, 600 Ohm
     ("6.8uH Isat>=1.6A", "Inductor_SMD:L_Changjiang_FNR5040S"): "C167965",  # FNR5040S6R8MT
@@ -1263,22 +1267,25 @@ SENSORKOPF_LAYOUT = {
 }
 SENSORKOPF_NOTES = [
     (g(14, 26)[0], g(14, 26)[1], "Sensorkopf – SHT45 (Klima) oder VEML7700 (Licht)", 2),
-    (g(30, 32)[0], g(30, 32)[1], "Bestückung Klima (Standard)", 1.27),
-    (g(60, 32)[0], g(60, 32)[1], "Bestückung Licht", 1.27),
+    (g(30, 32)[0], g(30, 32)[1], "Bestückung Klima (Standard) und Komplett", 1.27),
+    (g(60, 32)[0], g(60, 32)[1], "Bestückung Licht und Komplett", 1.27),
     (g(14, 62)[0], g(14, 62)[1],
      "Klima: im Lamellengehäuse, abgesetzt vom Stationsgehäuse (mind. 10-20 cm).\n"
      "Licht: flach unter der klaren Kuppel auf dem Deckel.\n"
+     "Komplett: beide Sensoren, ungekürzt nur als einzige Platine am Bus (Adressen).\n"
      "Unter dem SHT45 kein Kupfer außer den Pads, Platine ohne Kupferflächen.\n"
      "J1 und J2 parallel: J1 von der Hauptplatine (J6), J2 weiter zur zweiten Platine.\n"
      "Pull-ups (4,7 kΩ) auf der Hauptplatine. Kabel insgesamt bis ca. 2 m.", 1.27),
 ]
-# Bestückungsvarianten: Standard = Klima (SHT45), „Licht“ = VEML7700
+# Bestückungsvarianten: Standard = Klima (SHT45), „Licht“ = VEML7700,
+# „Komplett“ = alles
 SENSORKOPF_LICHT = ["veml", "c_veml", "c_veml2"]
 SENSORKOPF_VARIANTS = {
     "Licht": {
         **{t: {"dnp": False} for t in SENSORKOPF_LICHT},
         **{t: {"dnp": True} for t in ("sht", "c_sht")},
     },
+    "Komplett": {t: {"dnp": False} for t in SENSORKOPF_LICHT},
 }
 
 ERWEITERUNG_LAYOUT = {
