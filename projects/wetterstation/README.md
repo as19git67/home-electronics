@@ -79,8 +79,8 @@ Nacharbeiten** in KiCad.
   Pinbelegung wie der 32E, LCSC C701344.
 - Vier Löcher Ø 3,7 mm bei ±25 / ±16,2 mm von der Mitte für die Schraubdome des
   CNMB/3, für beide Diagonalen; benutzt werden zwei.
-- Die Micro-Fit-Buchsen stehen 1,3 mm über die Schmalseiten, damit sie in die
-  Klemmenkammern passen.
+- Die Micro-Fit-Buchsen schließen bündig mit den Schmalseiten ab. Ein Überstand
+  würde das Aufsetzen der Haube verhindern (`docs/gehaeuse-cnmb.md`).
 - `tools/make_board.py` – Kontur, Löcher, Sperrstreifen für Leiterbahnen am Rand
   (0,6 mm), Platzierung, Netzklassen (Versorgung 0,5 mm, sonst 0,25 mm; vom
   Regler zum ESP32 eine 3,3-V-Fläche). BMP390, ADS1115 und 74LVC2G17 hängen an
