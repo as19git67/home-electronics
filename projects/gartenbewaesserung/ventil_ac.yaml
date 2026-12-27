@@ -2,6 +2,47 @@
 # Bewässerungsplatine. Paket für gartenbewaesserung.yaml, Variablen: nr
 # (Ventilnummer) und pin (Pin am Portexpander). Der Trafo hängt über ein
 # Koppelrelais an Relais 2 und läuft nur, solange ein AC-Ventil offen ist.
+#
+# Der Timer läuft hier im ESP: Einschalten genügt, nach der eingestellten Dauer
+# (höchstens ac_valve_max_minutes) schließt das Ventil, auch wenn Home Assistant
+# oder das WLAN inzwischen weg ist. Eine geänderte Dauer gilt ab dem nächsten
+# Einschalten.
+
+number:
+  - platform: template
+    id: ac_valve_${nr}_dauer
+    name: "Ventil AC ${nr} Dauer"
+    icon: mdi:timer-outline
+    unit_of_measurement: min
+    mode: box
+    min_value: 1
+    max_value: ${ac_valve_max_minutes}
+    step: 1
+    initial_value: ${ac_valve_default_minutes}
+    optimistic: true
+    restore_value: true
+
+sensor:
+  - platform: template
+    id: ac_valve_${nr}_rest
+    name: "Ventil AC ${nr} Restzeit"
+    icon: mdi:timer-sand
+    unit_of_measurement: min
+    accuracy_decimals: 0
+    update_interval: 30s
+    lambda: |-
+      if (!id(ac_valve_${nr}).state) return 0.0f;
+      const uint32_t ms = millis() - id(ac_valve_${nr}_start);
+      const float rest = id(ac_valve_${nr}_soll) - ms / 60000.0f;
+      return rest > 0 ? ceilf(rest) : 0.0f;
+    filters:
+      - delta: 0.5
+
+globals:
+  - id: ac_valve_${nr}_start
+    type: uint32_t
+  - id: ac_valve_${nr}_soll      # Minuten
+    type: float
 
 switch:
   - platform: gpio
@@ -27,11 +68,16 @@ switch:
             - script.execute: ac_valve_${nr}_timeout
     on_turn_off:
       - script.stop: ac_valve_${nr}_timeout
+      - component.update: ac_valve_${nr}_rest
       - script.execute: trafo_off
 
 script:
   - id: ac_valve_${nr}_timeout
     mode: restart
     then:
-      - delay: ${ac_valve_max_minutes}min
+      - lambda: |-
+          id(ac_valve_${nr}_start) = millis();
+          id(ac_valve_${nr}_soll) = clamp(id(ac_valve_${nr}_dauer).state, 1.0f, (float) ${ac_valve_max_minutes});
+          id(ac_valve_${nr}_rest).update();
+      - delay: !lambda 'return (uint32_t) (id(ac_valve_${nr}_soll) * 60000.0f);'
       - switch.turn_off: ac_valve_${nr}

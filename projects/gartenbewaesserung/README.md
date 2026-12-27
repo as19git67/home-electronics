@@ -167,10 +167,28 @@ ESPHome schaltet den Trafo mit dem ersten AC-Ventil ein und
 ## ESPHome
 
 [`gartenbewaesserung.yaml`](gartenbewaesserung.yaml): Relais und Ausgänge als
-Schalter (beim Start aus), Ventile mit Sicherheitsabschaltung nach einer
-einstellbaren Höchstzeit, Füllstand in cm und Prozent, Trockenlaufschutz der
+Schalter (beim Start aus), Ventile mit eigenem Timer, Füllstand in cm und Prozent, Trockenlaufschutz der
 Pumpe (Relais 1) bei zu niedrigem Füllstand, DS18B20. Vor dem Einsatz
 `level_range_cm` (Messbereich des Sensors) und die Behälterhöhe einstellen.
+
+**Timer der Ventile.** Die Dauer läuft im ESP32, nicht in Home Assistant. Je
+AC-Ventil gibt es „Dauer“ (1 bis `ac_valve_max_minutes` = 120 min, bleibt gespeichert)
+und „Restzeit“. Eine Automation muss nur noch die Dauer setzen und das Ventil
+einschalten, zum Beispiel:
+
+```yaml
+actions:
+  - action: number.set_value
+    target: {entity_id: number.gartenbewaesserung_ventil_ac_1_dauer}
+    data: {value: 45}
+  - action: switch.turn_on
+    target: {entity_id: switch.gartenbewaesserung_ventil_ac_1}
+```
+
+Startet Home Assistant neu oder fällt das WLAN aus, läuft der Timer weiter; der ESP32
+startet ohne Verbindung nur neu, wenn nichts eingeschaltet ist. Startet der ESP32
+selbst neu, schließen alle Ventile und der Timer ist gelöscht. Die 24-V-DC-Ventile
+schließen nach `valve_max_minutes`.
 
 Pakete neben der Datei: `platine.yaml` (Portexpander, Watchdog, Füllstand),
 `ventil_ac.yaml` und `ventil_dc.yaml` (je Ventil einmal eingebunden),

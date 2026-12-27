@@ -27,7 +27,10 @@ substitutions:
   # Pumpe (Relais 1) unterhalb dieser Füllhöhe abschalten (Trockenlaufschutz)
   pump_min_level_cm: "15"
   # Ventile schalten spätestens nach dieser Zeit ab (Sicherheit bei WLAN-Ausfall)
-  # AC-Ventile 1–8 (Bewässerung) und von Hand geöffneter Kugelhahn
+  # AC-Ventile 1–8: Dauer beim ersten Start, danach je Ventil in Home Assistant
+  # einstellbar („Ventil AC 1 Dauer“)
+  ac_valve_default_minutes: "30"
+  # Obergrenze der Dauer; gilt auch für den von Hand geöffneten Kugelhahn
   ac_valve_max_minutes: "120"
   # Ventile 24 V DC (Entwässerung)
   valve_max_minutes: "60"

@@ -15,6 +15,15 @@
 # deshalb laufen die ersten Takte schon vor dem I²C-Bus. Ein OTA-Update hält
 # die Programmschleife an und kann den Watchdog ebenfalls auslösen.
 
+# Ohne Verbindung zu Home Assistant oder zum WLAN startet ESPHome sonst nach
+# 15 min neu und würde dabei alle Ventile schließen. Stattdessen startet der ESP
+# unten im 1-min-Intervall nur neu, wenn gerade nichts eingeschaltet ist.
+api:
+  reboot_timeout: 0s
+
+wifi:
+  reboot_timeout: 0s
+
 esphome:
   on_boot:
     - priority: 1100          # vor I²C (1000) und Expander
@@ -54,6 +63,27 @@ interval:
             ESP_LOGE("platine", "Watchdog hat den Portexpander zurückgesetzt, Neustart");
             App.safe_reboot();
           }
+
+  - interval: 1min
+    then:
+      - lambda: |-
+          static int getrennt = 0;
+          if (api::global_api_server->is_connected()) {
+            getrennt = 0;
+            return;
+          }
+          if (++getrennt < 15) return;
+          // Eingeschaltet = als Ausgang konfiguriert (0x06) und Ausgangsregister (0x02)
+          // aktiv; Ventile AC und Kugelhahn (Pin 0-8) sind low-aktiv
+          uint8_t aus[2], konfig[2];
+          if (!id(platine).is_failed() && id(platine).read_register(0x02, aus, 2) == i2c::ERROR_OK &&
+              id(platine).read_register(0x06, konfig, 2) == i2c::ERROR_OK) {
+            const uint16_t pegel = aus[0] | (aus[1] << 8);
+            const uint16_t eingang = konfig[0] | (konfig[1] << 8);
+            if (((pegel ^ 0x01FF) & ~eingang & 0xFFFF) != 0) return;
+          }
+          ESP_LOGW("platine", "15 min ohne Home Assistant, Neustart");
+          App.safe_reboot();
 
 i2c:
   - id: bus_erw
