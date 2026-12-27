@@ -20,7 +20,7 @@ Hutschiene, von links nach rechts:
 | Gerät | Breite | Inhalt |
 |---|---|---|
 | A2 Camdenboss CNMB/3 | 3 TE | Nav-Platine ZED-F9P (RTK-Basis), aus [`projects/minimo`](../../minimo/docs/navplatine.md) |
-| A1 Camdenboss CNMB/6/2 | 6 TE | Hauptplatine, Variante „Wetterstation“ ([`gehaeuse-cnmb6.md`](gehaeuse-cnmb6.md)) |
+| A1 Camdenboss CNMB/3 | 3 TE | Hauptplatine ([`gehaeuse-cnmb.md`](gehaeuse-cnmb.md)) |
 | G1 Hutschienen-Netzteil 5 V DC | 1 TE | z. B. Mean Well HDR-15-5 (Annahme A2) |
 
 Alle Durchführungen sitzen an der Unterseite des Verteilers: vier
@@ -57,7 +57,7 @@ Kabelstecker außen: SP1310/P5, P6, P2, P4 (siehe
 
 Diese Punkte stehen auch in der Zeichnung (A1–A14):
 
-1. **A1 RK-Verteiler:** Größe offen. Hutschiene mindestens 10 TE (3 + 6 + 1),
+1. **A1 RK-Verteiler:** Größe offen. Hutschiene mindestens 7 TE (3 + 3 + 1),
    dazu Platz für die Kabelbögen unter den Steckern; Tiefe für das CNMB
    (58 mm) plus Hutschiene.
 2. **A2 Netzteil:** 5 V, 1 TE, Typ offen, z. B. Mean Well HDR-15-5
@@ -65,12 +65,13 @@ Diese Punkte stehen auch in der Zeichnung (A1–A14):
 3. **A3 Zuleitung:** 230 V über Kabelverschraubung, im Haus abgesichert
    (Leitungsschutzschalter + FI 30 mA, Außenbereich). PE der Zuleitung auf
    PE-Klemme X1. Arbeiten an 230 V nur durch eine Elektrofachkraft.
-4. **A4 Einbaulage:** Nav – Hauptplatine – Netzteil. Das CNMB/6 sitzt um
-   180° gedreht, damit die Sensorstecker nach unten zu den Einbaubuchsen
-   zeigen und J1 oben zum Netzteil. Lage der Nav-Platine im CNMB/3 frei
-   wählbar.
-5. **A5 Gehäuse:** Terminal Covers des CNMB/6 an den Steckerstellen
-   ausklinken; im CNMB/3 Öffnungen für Antennenkabel, J1-Kabel und
+4. **A4 Einbaulage:** Nav – Hauptplatine – Netzteil. Die Hauptplatine hat
+   Stecker auf zwei Seiten: J8, J4, J5 und J6 zeigen nach unten zu den
+   Einbaubuchsen, J7, J9 und J1 nach oben. Die Litzen von B2 (SMT50) laufen
+   deshalb zwischen den Gehäusen nach oben und sind länger. Lage der
+   Nav-Platine im CNMB/3 frei wählbar.
+5. **A5 Gehäuse:** Klemmenabdeckungen der Hauptplatine an den Steckerstellen
+   ausklinken; bei der Nav-Platine Öffnungen für Antennenkabel, J1-Kabel und
    USB-C bohren/feilen.
 6. **A6 Nav-Platine:** Kabel 2×3 1:1 von J9 zu J1, Pin 1/2/4/5 (+5 V über PTC 200 mA,
    UART1 des F9P an UART2 des ESP32). J9-Ende Gold-, Nav-Ende
@@ -80,7 +81,7 @@ Diese Punkte stehen auch in der Zeichnung (A1–A14):
    Länge bis zur Unterseite vor dem Kauf prüfen. Spritzwasserschutz der
    Buchse ist nicht angegeben, mit Dichtring abdichten.
 8. **A8 Einbaubuchsen:** Litzen 0,25 mm² an die Lötkelche,
-   Schrumpfschlauch, Micro-Fit 43025-0200/-0400 mit Kontakten 43030-0008.
+   Schrumpfschlauch, Micro-Fit 43025-0200/-0400 (B2: 43645-0400) mit Kontakten 43030-0008.
 9. **A9 SMT50:** Aderfarben weichen von der Norm ab (weiß = GND), nach
    Pinnummer löten.
 10. **A10 WLAN-Antenne** innen, nicht hinter Metall, nicht neben der
@@ -93,6 +94,6 @@ Diese Punkte stehen auch in der Zeichnung (A1–A14):
     hintereinander an J6, 1:1, Kabel zusammen bis ca. 2 m (Bus A), siehe
     [`lamellengehaeuse.md`](lamellengehaeuse.md). Der VEML7700 im Windrad hat
     dieselbe Adresse, hängt aber an Bus B.
-14. **A14 Versorgung an J1 nur 5 V:** Der gleiche 1×2-Stecker führt bei der
-    Gartenbewässerung 24 V. Hauptplatine aus der Bestellung „Kombi“: vorher R1,
-    D1, R16, R17 und F1 nachlöten ([`bestueckung-jlcpcb.md`](bestueckung-jlcpcb.md)).
+14. **A14 Versorgung an J1 nur 5 V:** Der gleiche 1×2-Stecker führt an der
+    Bewässerungsplatine (J5) 24 V, siehe
+    [`verwechslungsschutz.md`](verwechslungsschutz.md).

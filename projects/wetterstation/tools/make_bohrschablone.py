@@ -1,17 +1,17 @@
 """
 Erzeugt docs/bohrschablone-leds.svg (Maßstab 1:1) aus den LED-Positionen in
-tools/make_board.py (ZLED_X0, ZLED_PITCH, ZLED_Y, BOARD_W, BOARD_H).
+tools/make_erweiterung.py (AC_X0, PITCH, LED_Y, BOARD_W, BOARD_H).
     python3 tools/make_bohrschablone.py
 """
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-src = (ROOT / "tools" / "make_board.py").read_text()
-x0, pitch, y = map(float, re.search(
-    r"ZLED_X0, ZLED_PITCH, ZLED_Y = ([-\d.]+), ([-\d.]+), ([-\d.]+)", src).groups())
+src = (ROOT / "tools" / "make_erweiterung.py").read_text()
+x0, pitch = map(float, re.search(r"AC_X0, PITCH = ([-\d.]+), ([-\d.]+)", src).groups())
+y = float(re.search(r"R_Y, LED_Y = .*?([-\d.]+)$", src, re.M).group(1))
 W, H = map(float, re.search(r"BOARD_W, BOARD_H, CORNER_R = ([\d.]+), ([\d.]+)", src).groups())
-NAMES = ["DC", "AC1", "AC2", "AC3", "AC4", "Trafo", "DC2"]
+NAMES = [*(f"AC{i}" for i in range(1, 9)), "Trafo", "DC1", "DC2", "Zu", "Auf"]
 F = 'font-family="sans-serif"'
 
 o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W + 20:g}mm" height="{H + 30:g}mm" '
@@ -20,7 +20,7 @@ o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W + 20:g}mm" height="{H +
      f'<text x="0" y="-12" font-size="3.5" {F}>Bohrschablone Zustands-LEDs (Bewässerung) – 1:1 drucken, '
      "Lichtleiter 3 mm</text>",
      f'<text x="0" y="-7" font-size="2.5" {F}>Rahmen = Platinenkontur {W:g} × {H:g} mm, Strichpunkt = '
-     "Gehäusemitte (CNMB/6), gestrichelt = Deckelbereich 45 mm. Oben = Sensor-Stecker. "
+     "Gehäusemitte (CNMB/6), gestrichelt = Deckelbereich 45 mm. Oben = Ventilstecker. "
      "Prüfmaß: Balken unten = 50 mm.</text>",
      f'<rect x="0" y="0" width="{W:g}" height="{H:g}" rx="2" fill="none" stroke="black" stroke-width="0.2"/>',
      f'<path d="M{W / 2:g} -3V{H + 3:g}M-3 {H / 2:g}H{W + 3:g}" stroke="gray" stroke-width="0.15" '

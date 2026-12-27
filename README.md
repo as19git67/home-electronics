@@ -29,7 +29,7 @@ Projekte:
 
 - [`projects/badheizkoerper-ir/`](projects/badheizkoerper-ir/README.md) – IR-Steuerung für den Badheizkörper (ESP32, SHT41, EnOcean TCM 310, BOPLA SE 420 EU)
 - [`projects/wetterstation/`](projects/wetterstation/README.md) – Wetterstation mit ESPHome (Wind, Regen, Helligkeit, Bodenfeuchte SMT50, Temperatur/Feuchte im Strahlungsschutz, Luftdruck)
-- [`projects/gartenbewaesserung/`](projects/gartenbewaesserung/README.md) – Gartenbewässerung (24 V, Relais, Ventile, Füllstand 4–20 mA, DS18B20); Bestückungsvariante der Wetterstation-Hauptplatine
+- [`projects/gartenbewaesserung/`](projects/gartenbewaesserung/README.md) – Gartenbewässerung (24 V, Relais, Ventile, Füllstand 4–20 mA, DS18B20); Hauptplatine der Wetterstation plus eigene 24-V-Platine
 - [`projects/minimo/`](projects/minimo/README.md) – Umbau eines Mähroboters Gardena SILENO minimo 250 auf OpenMower mit RTK-GNSS (STM32, drei BLDC-Motoren, 5S-Akku, Raspberry Pi); in Arbeit, zunächst Erkenntnisse und Testplatine
 - [`projects/e-paper-anzeige/`](projects/e-paper-anzeige/README.md) – E-Paper-Anzeige mit ESPHome (Uhrzeit, Wetter-Icon, Niederschlagsdiagramm); Bewertung Akkubetrieb mit XIAO nRF52840
 - [`projects/led-kerzen/`](projects/led-kerzen/README.md) – smarte LED-Kerzen in Teelichtgröße mit Akku; Recherche zu Funk (Zigbee/Thread/BLE/WLAN) und Laufzeit, noch ohne Schaltung

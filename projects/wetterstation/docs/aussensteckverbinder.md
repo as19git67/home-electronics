@@ -206,17 +206,18 @@ sitzt im CNMB/3 (Bohrungen im Domraster, siehe Nav-Platine).
 - **Nav-Platine ↔ Hauptplatine** (innen, nicht wasserdicht nötig):
   Kabel 1:1 von J9 der Hauptplatine zu J1 der Nav-Platine, beide 2×3
   (Gehäuse 43025-0600 an beiden Enden), Crimpkontakte 43030. J9 ist 2×3,
-  damit dort kein 2×2-Kabel eines 3,3-V-Sensors an die 5 V kommt. Pin 3
-  (Hall-Schalter der Haube, nur im Mäher genutzt) bleibt an J9 frei.
+  damit dort kein 2×2-Kabel eines 3,3-V-Sensors an die 5 V kommt. Die Pins 3
+  und 6 im Kabel **nicht** belegen: An J9 liegen dort Watchdog-Takt und
+  5-V-Eingang für die Bewässerungsplatine.
 
 | Signal | J9 Hauptplatine | J1 Nav-Platine |
 |---|---|---|
 | +5 V (PTC 200 mA) | 1 | 1 |
 | TX ESP32 → RXD UART1 | 2 | 2 |
-| frei (Nav: Hall-Schalter Haube) | 3 | 3 |
+| nicht belegen (Nav: Hall-Schalter Haube) | 3 | 3 |
 | GND | 4 | 4 |
 | RX ESP32 ← TXD UART1 | 5 | 5 |
-| frei | 6 | 6 |
+| nicht belegen (J9: +5 V Eingang) | 6 | 6 |
 
 ### WLAN-Antenne (ESP32-WROOM-32UE)
 

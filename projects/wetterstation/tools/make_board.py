@@ -1,9 +1,10 @@
 """
 Erzeugt die Hauptplatine kicad/wetterstation.kicad_pcb als Startpunkt fürs
-Layout: Kontur für das Hutschienengehäuse Camdenboss CNMB/6/2 (Platinenebene A
-103 × 86,5 mm), Befestigungslöcher,
-alle Bauteile platziert. Danach routet Freerouting (siehe route_board.sh) und
-finish_board.py legt die GND-Flächen an.
+Layout: Kontur 86,5 × 50 mm für das Hutschienengehäuse Camdenboss CNMB/3
+(Platine A auf dem Boden), vier Befestigungslöcher, alle Bauteile platziert.
+Danach routet Freerouting (siehe route_board.sh) und finish_board.py legt die
+GND-Flächen an. make_erweiterung.py benutzt dieselben Funktionen für die
+Bewässerungsplatine und stellt dazu die Tabellen in configure() um.
 
 Ab hier wird das Board in KiCad weiterbearbeitet – das Skript überschreibt eine
 vorhandene Datei nur mit --force.
@@ -13,13 +14,12 @@ Läuft mit dem Python von KiCad (Modul pcbnew), getestet mit KiCad 10:
 Die Netzliste vorher erzeugen:
     kicad-cli sch export netlist -o kicad/wetterstation.net kicad/wetterstation.kicad_sch
 
-Koordinaten: mm, Ursprung = Platinenmitte, +y nach unten (KiCad).
-Oben (−y) liegen die Stecker (Molex Micro-Fit 3.0) für die Sensoren, unten (+y)
-die Einspeisung (5 V bzw. 24 V) und die Stecker der Bewässerung, rechts die
-ESP32-Modul (WROOM-32UE, U.FL-Buchse zur Kante). Bestückungsvarianten (DNP) kommen aus der Netzliste.
+Koordinaten: mm, Ursprung = Platinenmitte, +y nach unten (KiCad), x quer zur
+Hutschiene. Links liegen die Stecker (Molex Micro-Fit 3.0) der 3,3-V-Sensoren,
+rechts SMT50, J9 (GNSS bzw. Bewässerungsplatine) und 5 V. Das ESP32-Modul
+(WROOM-32UE) sitzt oben in der Mitte, die U.FL-Buchse zur Kante.
 """
 import os
-import re
 import sys
 import uuid
 from pathlib import Path
@@ -34,131 +34,117 @@ PROJECT = "wetterstation"
 FP_SYS = Path(os.environ.get("KICAD_FOOTPRINT_DIR", "/usr/share/kicad/footprints"))
 OX, OY = 100.0, 100.0          # Platinenmitte auf dem Blatt
 
-# Gehäuse Camdenboss CNMB/6/2 (Zeichnung CNMB-6-2, Links in docs/gehaeuse-cnmb6.md):
-# unterste Platinenebene A 103 × 86,5 mm (103 mm entlang der Hutschiene), Dome
-# 5 mm hoch. Die Platine bleibt 98 mm lang und nutzt quer 86 mm, damit die
-# Micro-Fit-Buchsen ganz außen in den Klemmenkammern sitzen. Ecken 2 mm Radius.
-BOARD_W, BOARD_H, CORNER_R = 98.0, 86.0, 2.0
-
-# Klemmenkammern an beiden Längsseiten: Innenwand bei ±31 mm (62 mm breit),
-# Außenwand ±43,5…45 mm mit zwei Seitenfenstern je Seite (ca. 3,8…46,5 mm von
-# der Mitte), dazwischen der Mittelsteg (|x| < 3,8 mm). Die Fenster werden von
-# den Terminal Covers CNMB/3/TGS verdeckt und für die Stecker ausgeklinkt.
-# Die gesteckte Buchse 43025 muss ganz durch ein Fenster passen.
+# Camdenboss CNMB/3: Platine A 86,5 × 50 mm (Zeichnung CNMB-3-2, Link in
+# docs/gehaeuse-cnmb.md). Zwei Schraubdome diagonal, 50 mm längs × 32,4 mm quer;
+# gebohrt sind beide Diagonalen, es werden nur zwei Löcher benutzt. Bohrung
+# 3,7 mm für die Bodenschraube No.6 × 1/4" (ca. 3,5 mm).
+BOARD_W, BOARD_H, CORNER_R = 86.5, 50.0, 1.0
+HOLE_X, HOLE_Y = 25.0, 16.2
 
 # --------------------------------------------------------------------------
 # Feste Positionen: tag -> (x, y, Drehung in Grad)  (Footprint-Ursprung = Pin 1)
-# Molex Micro-Fit 3.0 rechtwinklig: bei 0° zeigt die Steckseite nach −y. Die
-# Vorderkante des Steckers steht 1,3 mm über die Platinenkante (bis ±44,3 mm,
-# also in die Ebene der Außenwand): Nur so bleibt die hintere Pinreihe
-# (Padrand bei ±31,6 mm) vor der Innenwand der Klemmenkammer (±31 mm).
+# Molex Micro-Fit 3.0 rechtwinklig: bei 90° zeigt die Steckseite nach links, bei
+# 270° nach rechts. Die Vorderkante des Steckers steht 1,3 mm über die
+# Platinenkante: Nur so bleibt die hintere Pinreihe vor der Innenwand der
+# Klemmenkammer. Alle Buchsen einer Seite liegen in einem Fenster von
+# 42,7 mm (|y| < 21,35 mm, angenommen wie beim CNMB/6, am Gehäuse nachmessen).
 # --------------------------------------------------------------------------
 MF_OVERHANG = 1.3
-MF_Y = -BOARD_H / 2 - MF_OVERHANG + 8.92   # Pin-1-Reihe der oberen Stecker
-ZLED_X0, ZLED_PITCH, ZLED_Y = -29.5, 4.5, -15.5   # Zustands-LEDs (Lichtleiter)
+MF_X = BOARD_W / 2 + MF_OVERHANG - 8.92      # Pin-1-Reihe
 PLACE = {
-    "j_wk":   (-38.3, MF_Y, 0),       # Windkopf, I²C B (2x2), Platz für Loch H3
-    "j_wind": (-27.0, MF_Y, 0),       # Windmesser (2x1)
-    "j_rain": (-18.6, MF_Y, 0),       # Regenwippe (2x1)
-    "j_th":   (-10.2, MF_Y, 0),       # Sensorkopf, I²C A (2x2), links vom Mittelsteg
-    "j_smt":  (17.0, MF_Y, 0),        # SMT50 (1x4, einreihig: nicht mit 2x2 verwechselbar)
-    "j_gnss": (34.5, MF_Y, 0),        # GNSS-Basis F9P, UART2 (2x3, nur Wetterstation)
-    "j_420":  (8.5, MF_Y, 0),         # Bewässerung: 4–20 mA (2x1), rechts vom Mittelsteg
-    "j_dc":   (-40.0, -MF_Y, 180),    # 5 V / 24 V vom Hutschienen-Netzteil, Steckseite unten
-    # Bewässerung unten, Steckseite unten (bei 180° liegt Pin 1 rechts)
-    # J13, J10, J16 dicht an dicht (Courtyards berühren sich fast), damit J16
-    # noch links vom Mittelsteg ins Fenster passt
-    "j_ow":   (-29.05, -MF_Y, 180),   # 1-Wire (2x2)
-    "j_rel":  (-14.85, -MF_Y, 180),   # Relais (2x3)
-    "j_out2": (-6.65, -MF_Y, 180),    # Ausgang 2 24 V (2x1), links vom Mittelsteg
-    "j_out1": (7.0, -MF_Y, 180),      # Ausgang 1 24 V (2x1), rechts vom Mittelsteg
-    "j_trafo": (21.3, -MF_Y, 180),    # Trafo 24 V AC (1x3, Mitte frei: nicht verwechselbar)
-    "j_ac":   (38.6, -MF_Y, 180),     # Ventile 24 V AC mit Rückleiter (2x4)
-    "esp":    (32.6, 8.0, 270),       # WROOM-32UE, U.FL-Buchse nach rechts
-    "j_prog": (23.0, 24.5, 90),       # Programmierleiste waagerecht über J14 (FT232 1:1)
-    "j_boot": (46.3, 32.0, 0),        # 5V / frei / GND / IO0, senkrecht am rechten Rand
-    # Bewässerung: Buck 24 V -> 5 V links, Beschaltung als fester Baustein nach
-    # Datenblatt Abb. 15 (buck_block.py); bei 180° zeigt VOUT zum 3,3-V-Regler
-    "buck":   (-39.2, 6.3, 180),
-    # Zustands-LEDs (Bewässerung) in einer Reihe, Raster 4,5 mm, für Lichtleiter
-    # durch den Deckel: DC, AC1–AC4, Trafo, DC2 (links nach rechts); Bohrschablone
-    # in docs/bohrschablone-leds.md. Widerstände je LED direkt darunter.
-    **{f"zled{i}": (ZLED_X0 + ZLED_PITCH * (i - 1), ZLED_Y, 90) for i in range(1, 8)},
-    **{f"r_zled{i}": (ZLED_X0 + ZLED_PITCH * (i - 1), ZLED_Y + 3.6, 90) for i in range(1, 8)},
-    # Schraubdome CNMB/6: zwei Dome diagonal, 85 mm (entlang der Schiene) ×
-    # 50 mm auseinander, symmetrisch zur Gehäusemitte -> ±42,5 / ±25 mm.
-    # Beide Diagonalen gebohrt, es werden nur zwei Löcher benutzt. Bohrung
-    # 3,7 mm für die Bodenschraube No.6 × 1/4" (ca. 3,5 mm).
-    "hole1":  (-42.5, 25.0, 0),
-    "hole2":  (42.5, -25.0, 0),
-    "hole3":  (-42.5, -25.0, 0),
-    "hole4":  (42.5, 25.0, 0),
+    # links: 3,3-V-Sensoren
+    "j_wk":   (-MF_X, -12.45, 90),    # Windkopf, I²C B (2x2) bzw. 1-Wire
+    "j_wind": (-MF_X, -4.16, 90),     # Windmesser (2x1)
+    "j_rain": (-MF_X, 4.13, 90),      # Regenwippe (2x1)
+    "j_th":   (-MF_X, 15.42, 90),     # Sensorkopf, I²C A (2x2)
+    # rechts
+    "j_smt":  (MF_X, -17.1, 270),     # SMT50 (1x4, einreihig: nicht mit 2x2 verwechselbar)
+    "j_gnss": (MF_X, -0.05, 270),     # GNSS-Basis bzw. Bewässerungsplatine (2x3)
+    "j_dc":   (MF_X, 14.0, 270),      # 5 V vom Hutschienen-Netzteil (1x2)
+    "esp":    (0.0, -14.4, 0),        # WROOM-32UE, U.FL-Buchse nach oben
+    "j_prog": (-14.0, 20.0, 90),      # Programmierleiste (FT232 1:1)
+    "j_boot": (4.6, 20.0, 90),        # 5V / frei / GND / IO0
+    # Regler links neben Pin 2 (3V3) des Moduls, dazwischen der 22-µF-Kondensator
+    "ldo_3v3": (-16.4, -18.6, 180),
+    "c_esp_bulk": (-10.85, -22.45, 90),
+    "c_esp_vdd": (-14.0, -23.4, 180),
+    "r_en":   (-11.1, -18.4, 90),
+    "c_en":   (-11.1, -14.9, 90),
+    "c_ldo_out": (-17.8, -23.3, 180),
+    "c_ldo_in": (-14.6, -13.8, 180),
+    # BMP388 weit weg von ESP32 und Regler
+    "bmp":    (-27.5, 22.6, 0),
+    "hole1":  (-HOLE_X, -HOLE_Y, 0),
+    "hole2":  (HOLE_X, HOLE_Y, 0),
+    "hole3":  (HOLE_X, -HOLE_Y, 0),
+    "hole4":  (-HOLE_X, HOLE_Y, 0),
+}
+
+# Beschriftung der Buchsen im Bestückungsdruck: tag -> (Bedeutung, x, y,
+# Ausrichtung). Davor kommt die Referenz; place_refs.py setzt sie dann nicht noch
+# einmal. Die Texte stehen auf Höhe der Buchse direkt hinter ihr, zwischen
+# Buchse und Kleinteilen, damit die Zuordnung klar ist.
+BUCHSEN = {
+    "j_wk":   ("\nWindkopf I²C\noder 1-Wire", -31.4, -11.0, "links"),
+    "j_wind": (" Wind\nReed 3,3 V", -31.4, -4.16, "links"),
+    "j_rain": (" Regen\nReed 3,3 V", -31.4, 4.13, "links"),
+    "j_th":   (" Klima\nI²C 3,3 V", -31.4, 11.6, "links"),
+    "j_smt":  (" SMT50\nBodenfeuchte\nanalog", 34.0, -10.2, "rechts"),
+    "j_gnss": (" 5 V\nGNSS oder\nBewässerung", 31.0, 6.4, "rechts"),
+    "j_dc":   ("\n5 V DC\nnie 24 V", 34.0, 17.0, "rechts"),
+    "j_prog": (" Programmieren (UART)", -7.65, 23.0, "mitte"),
+    "j_boot": (" Boot / 5 V", 8.4, 23.0, "mitte"),
 }
 
 # Kleinteile werden in diese Bereiche gepackt (x0, y0, x1, y1), der Reihe nach
 GROUPS = [
-    # Windkopf-Bus B (unter J8)
-    # (links bleibt Platz für das Loch H3)
-    (["ptc_wk", "esd_wk", "r_sda_b", "r_scl_b"], [(-38.2, -25.5, -31.2, -10.5)]),
-    # Reed-Eingänge (unter Windmesser/Regenwippe)
+    # Windkopf-Bus B (rechts neben J8)
+    (["ptc_wk", "esd_wk", "r_sda_b", "r_scl_b"], [(-20.5, -12.0, -10.2, -5.5)]),
+    # Reed-Eingänge (neben Windmesser/Regenwippe)
     (["esd_reed", "schmitt", "c_schmitt", "r_pu_wind", "r_s_wind", "c_wind",
       "r_pu_rain", "r_s_rain", "c_rain"],
-     [(-31.0, -25.5, -10.0, -18.5)]),
-    # Bus A, BMP390 (weit weg von Regler und ESP32), Sensorkopf
-    (["esd_th", "r_sda_a", "r_scl_a", "fb_3v3s", "c_3v3s", "bmp", "c_bmp", "c_bmp_io"],
-     [(-8.0, -25.5, 10.0, -16.0)]),
-    # ADS1115, SMT50
-    (["ptc_smt", "esd_smt", "ads", "c_ads", "r_ain0", "c_ain0", "r_ain1", "c_ain1",
-      "r_vmon_hi", "r_vmon_lo", "c_vmon"],
-     [(13.0, -25.5, 38.0, -12.0)]),
-    # GNSS-Basis (rechts neben J7, über dem ESP32-Modul)
-    (["ptc_gnss", "esd_gnss", "r_gnss_rx"], [(39.0, -21.0, 48.0, -10.5)]),
-    # ESP32: VDD/EN-Pins liegen oben rechts am Modul
-    (["c_esp_vdd", "c_esp_bulk", "r_en", "c_en"], [(26.0, -9.0, 41.0, -2.6)]),
-    (["r_io0", "led", "r_led"], [(16.0, 19.5, 37.5, 24.0)]),   # rechts Loch H4
-    # Einspeisung und 3,3-V-Regler unten links (über den unteren Steckern)
-    (["f_in", "tvs_in", "d_rev", "c_vin", "r_bypass", "ldo_3v3", "c_5v_bulk", "c_5v_hf",
-      "c_ldo_in", "c_ldo_out"],
-     [(-33.0, 9.0, -6.0, 26.0)]),
-    # Relaistreiber und 1-Wire in der Mitte
-    (["uln", "r_ow", "ptc_ow", "esd_ow"], [(-33.0, -9.0, -8.0, 7.0)]),
-    # Ausgang 24 V (über J11, links vom Programmieranschluss)
-    (["drv_out1", "c_drv_out1", "r_pd_out1", "r_g_out1", "r_gs_out1",
-      "q_out1", "d_out1"],
-     [(-5.0, 11.0, 21.0, 26.0)]),
-    # Ausgang 2 (über J16 und J10)
-    (["drv_out2", "c_drv_out2", "r_pd_out2", "r_g_out2", "r_gs_out2",
-      "q_out2", "d_out2"],
-     [(-18.3, 19.5, 3.0, 29.5)]),
-    # Ventile 24 V AC (Photorelais) in der Mitte über den Ausgängen
-    (["f_ac", "ssr1", "ssr2", "ssr3", "ssr4", "tvs_ac1", "tvs_ac2", "tvs_ac3", "tvs_ac4",
-      "r_ssr1", "r_ssr2", "r_ssr3", "r_ssr4"],
-     [(-8.0, -1.5, 21.0, 10.5), (-33.0, 2.5, -9.0, 8.7)]),
-    # Einzelsicherungen der Ventile (0,5 A) über J11/J15, nahe der Phase vom Trafo
-    (["f_ac1", "f_ac2", "f_ac3", "f_ac4"], [(3.0, 19.5, 15.5, 26.5)]),
-    # 4–20 mA (unter J12)
-    (["ptc_420", "r_shunt", "tvs_420", "r_ain3", "c_ain3"], [(-6.0, -9.8, 18.0, -2.0)]),
+     [(-20.5, -4.0, -0.7, 3.8)]),
+    # Bus A und Sensorkopf, BMP388
+    (["esd_th", "r_sda_a", "r_scl_a", "fb_3v3s", "c_3v3s"], [(-20.5, 5.0, -6.0, 13.0)]),
+    (["c_bmp", "c_bmp_io"], [(-25.0, 20.55, -21.0, 24.6)]),
+    # SMT50, ADS1115 (neben J7)
+    (["esd_smt"], [(29.5, -19.0, 33.95, -5.0)]),
+    (["ads", "c_ads", "r_ain0", "c_ain0", "r_ain1", "c_ain1",
+      "r_vmon_hi", "r_vmon_lo", "c_vmon", "ptc_smt"], [(11.0, -23.5, 21.0, -5.0)]),
+    # GNSS-Basis / Bewässerungsplatine (neben J9)
+    (["ptc_gnss", "esd_gnss", "r_gnss_rx", "r_wd"], [(20.5, -4.0, 31.0, 3.6)]),
+    # ESP32: VDD/EN-Pins liegen oben links am Modul
+    (["r_io0", "led", "r_led"], [(5.0, -2.8, 19.0, 1.0)]),
+    # Einspeisung und 3,3-V-Regler
+    (["f_in"], [(29.15, 11.0, 33.95, 13.6)]),
+    (["d_rev", "tvs_in"], [(4.0, 5.0, 21.8, 10.2)]),
+    (["c_5v_bulk", "c_5v_hf"], [(5.0, 11.0, 18.0, 16.0)]),
 ]
 
 # Vorverlegte GND-Anbindungen (gesperrt): (tag, Pad, dx, dy) -> kurze Leitung
 # vom Pad nach außen und Via zur GND-Fläche der Unterseite. Freerouting lässt
 # sonst beim BMP390 (LGA, 0,5 mm Raster) ein VSS-Pad offen.
 GND_VIAS = [("bmp", "3", -0.9, 0.0)]
+# Vorverlegte Leitungen auf der Oberseite (gesperrt): (Netz, Breite, Punkte)
+LEITUNGEN = []
+BUCK = False                   # Wandler-Baustein aus buck_block.py (tag "buck")
+# Kupferflächen auf der Oberseite an Dioden-Pads, siehe finish_board.py
+# (hier: 3,3 V vom Regler zum Modul)
+KUEHLFLAECHEN = {"U1": [("3", -1.0, -1.6, 5.3, 0.9)]}
+# Text auf der Unterseite: (Text, x, y, Größe)
+TEXTE = [("Wetterstation / Bewässerung Hauptplatine", 0.0, 6.0, 1.2)]
 
 # GND-Flächen auf beiden Lagen: ganze Platine, 0,5 mm vom Rand
 ZONE_INSET = 0.5
 
 # Breitere Leitungen für die Versorgung (Freerouting übernimmt die Netzklasse)
-# +5V und +3V3 0,5 mm (Espressif: Versorgung des Moduls mind. 20 mil). Die
+# +5V 0,5 mm. +3V3 zum Modul führt die Fläche aus KUEHLFLAECHEN (Espressif: mind.
+# 20 mil), der Rest von +3V3 braucht nur wenige mA. Die
 # Bausteine mit 0,5-/0,65-mm-Raster (BMP390, ADS1115, 74LVC2G17) hängen an
 # +3V3_S hinter einer Ferritperle und werden mit 0,25 mm angeschlossen.
-POWER_NETS = ["+5V", "+3V3", "/BUCK_SW", "/VAC1", "/VAC2", "/VAC3", "/VAC4",
-              "/VENTIL1", "/VENTIL2", "/VENTIL3", "/VENTIL4"]
+POWER_NETS = ["+5V", "/V_IN", "Net-(D1-A1)"]
 POWER_WIDTH = 0.5
-# Lastpfad der Bewässerung (24 V bis 3 A an J1, je Ausgang bis 1,5 A): 0,8 mm
-# (passt noch an die SOT-23-6-Pins des Buck-Wandlers, Raster 0,95 mm)
-# Gemeinsamer Pfad der Ventile 24 V AC (alle vier gleichzeitig bis gut 2 A): 0,8 mm
-LOAD_NETS = ["Net-(J1-Pin_1)", "Net-(D1-A1)", "/VIN", "/AUSGANG1", "/AUSGANG2", "/VAC_IN", "/VAC", "/VAC_RET"]
+LOAD_NETS = []
 LOAD_WIDTH = 0.8
 SIGNAL_WIDTH = 0.25
 
@@ -175,29 +161,11 @@ def sym_uuid(tag):
     return str(uuid.uuid5(uuid.NAMESPACE_URL, "/".join(["sym", PROJECT, tag])))
 
 
-def layout_tags():
-    src = (ROOT / "wetterstation.py").read_text()
-    block = src[src.index("MAIN_LAYOUT = {"):src.index("MAIN_NOTES = [")]
-    return re.findall(r'^\s*"(\w+)":\s*g\(', block, re.M)
-
-
 def parse_netlist(path):
     data = sexpdata.loads(Path(path).read_text())
     S = lambda x: x.value() if isinstance(x, sexpdata.Symbol) else x  # noqa: E731
     kid = lambda n, name: next((c for c in n if isinstance(c, list) and S(c[0]) == name), None)  # noqa: E731
     comps, nets = {}, {}
-
-    def variants(c):
-        out = {}
-        for v in (kid(c, "variants") or [])[1:]:
-            name = kid(v, "name")[1]
-            d = out.setdefault(name, {})
-            for pr in v[1:]:
-                if isinstance(pr, list) and S(pr[0]) == "property" and kid(pr, "name")[1] == "dnp":
-                    d["dnp"] = kid(pr, "value")[1] not in ("0", "no")
-            for f in (kid(v, "fields") or [])[1:]:
-                d[kid(f, "name")[1]] = f[2]
-        return out
 
     for c in kid(data, "components")[1:]:
         ref = kid(c, "ref")[1]
@@ -210,7 +178,6 @@ def parse_netlist(path):
                        and S(f[1][1]) == "LCSC"},
             "dnp": any(isinstance(x, list) and S(x[0]) == "property" and kid(x, "name")[1] == "dnp"
                        for x in c),
-            "variants": variants(c),
             "hand": any(isinstance(x, list) and S(x[0]) == "property" and kid(x, "name")[1] == "exclude_from_bom"
                         for x in c),
         }
@@ -359,6 +326,22 @@ def write_netclasses():
     pro.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
 
 
+def add_buchsen(board, refs):
+    """Referenz und Bedeutung der Buchsen auf F.SilkS (refs: tag -> Referenz)."""
+    align = {"links": pcbnew.GR_TEXT_H_ALIGN_LEFT, "mitte": pcbnew.GR_TEXT_H_ALIGN_CENTER,
+             "rechts": pcbnew.GR_TEXT_H_ALIGN_RIGHT}
+    for tag, (text, x, y, wo) in BUCHSEN.items():
+        t = pcbnew.PCB_TEXT(board)
+        t.SetText(refs[tag] + text)
+        t.SetLayer(pcbnew.F_SilkS)
+        t.SetHorizJustify(align[wo])
+        t.SetVertJustify(pcbnew.GR_TEXT_V_ALIGN_CENTER)
+        t.SetPosition(pt(x, y))
+        t.SetTextSize(pcbnew.VECTOR2I(mm(1.0), mm(1.0)))
+        t.SetTextThickness(mm(0.15))
+        board.Add(t)
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     force = "--force" in sys.argv
@@ -367,7 +350,12 @@ def main():
         raise SystemExit(f"{out} existiert schon – wird nicht überschrieben (--force).")
     comps, pin_net = parse_netlist(args[0] if args else KICAD / f"{PROJECT}.net")
 
-    tag_of = {sym_uuid(t): t for t in layout_tags()}
+    parts = {}
+    if BUCK:
+        import buck_block
+        parts = buck_block.PARTS
+    tags = [*PLACE, *parts, *(t for group, _ in GROUPS for t in group)]
+    tag_of = {sym_uuid(t): t for t in tags}
     board = pcbnew.BOARD()
     board.SetCopperLayerCount(2)
     nets = {}
@@ -380,7 +368,7 @@ def main():
     for ref, c in sorted(comps.items()):
         tag = tag_of.get(c["tstamp"].strip("/"))
         if not tag:
-            raise SystemExit(f"Kein Tag für {ref} ({c['tstamp']})")
+            raise SystemExit(f"Keine Position für {ref} ({c['value']})")
         fp = load_fp(c["footprint"])
         fp.SetReference(ref)
         fp.SetValue(c["value"])
@@ -389,47 +377,29 @@ def main():
             fp.GetField(fname).SetVisible(False)
         set_hand(fp, c["hand"])
         fp.SetPath(pcbnew.KIID_PATH(f"/{c['tstamp'].strip('/')}"))
-        # Bestückungsvarianten (KiCad 10): Standard = Wetterstation
         fp.SetDNP(c["dnp"])
-        for vname, diff in sorted(c["variants"].items()):
-            if not board.HasVariant(vname):
-                board.AddVariant(vname)
-            v = fp.AddVariant(vname)
-            # Varianten führen die Attribute selbst: Handlötteile auch hier
-            v.SetExcludedFromBOM(c["hand"])
-            v.SetExcludedFromPosFiles(c["hand"])
-            if "dnp" in diff:
-                v.SetDNP(diff["dnp"])
-            for fname, fval in diff.items():
-                if fname != "dnp":
-                    v.SetFieldValue(fname, fval)
         board.Add(fp)
         for pad in fp.Pads():
             name = pin_net.get((ref, pad.GetNumber()))
             if name:
                 pad.SetNet(nets[name])
         by_tag[tag] = fp
+    if set(tags) - set(by_tag):
+        raise SystemExit(f"Nicht in der Netzliste: {sorted(set(tags) - set(by_tag))}")
 
     for tag, (x, y, rot) in PLACE.items():
         fp = by_tag[tag]
         fp.SetPosition(pt(x, y))
         fp.SetOrientationDegrees(rot)
 
-    import buck_block
-    from layout_block import apply
-    parts = {t: by_tag[t] for t in buck_block.PARTS}
-    apply(board, by_tag["buck"], parts, buck_block.SPEC)
+    if BUCK:
+        from layout_block import apply
+        apply(board, by_tag["buck"], {t: by_tag[t] for t in parts}, buck_block.SPEC)
 
-    placed = set(PLACE) | set(parts)
-    for tags, regions in GROUPS:
-        fps = [by_tag[t] for t in tags]
-        placed |= set(tags)
-        left = pack(fps, regions)
+    for group, regions in GROUPS:
+        left = pack([by_tag[t] for t in group], regions)
         if left:
             raise SystemExit("Kein Platz für: " + ", ".join(f.GetReference() for f in left))
-    missing = set(by_tag) - placed
-    if missing:
-        raise SystemExit(f"Ohne Position: {sorted(missing)}")
 
     add_outline(board)
     add_edge_keepouts(board)
@@ -455,14 +425,28 @@ def main():
         v.SetLocked(True)
         board.Add(v)
 
-    # Text auf der Unterseite
-    txt = pcbnew.PCB_TEXT(board)
-    txt.SetText("Wetterstation / Bewässerung Hauptplatine")
-    txt.SetLayer(pcbnew.B_SilkS)
-    txt.SetMirrored(True)
-    txt.SetPosition(pt(-20.0, 0.0))
-    txt.SetTextSize(pcbnew.VECTOR2I(mm(1.5), mm(1.5)))
-    board.Add(txt)
+    for name, width, pts in LEITUNGEN:
+        for a, b in zip(pts, pts[1:]):
+            t = pcbnew.PCB_TRACK(board)
+            t.SetStart(pt(*a))
+            t.SetEnd(pt(*b))
+            t.SetWidth(mm(width))
+            t.SetLayer(pcbnew.F_Cu)
+            t.SetNet(nets[name])
+            t.SetLocked(True)
+            board.Add(t)
+
+    add_buchsen(board, {t: by_tag[t].GetReference() for t in BUCHSEN})
+
+    for text, x, y, size in TEXTE:
+        txt = pcbnew.PCB_TEXT(board)
+        txt.SetText(text)
+        txt.SetLayer(pcbnew.B_SilkS)
+        txt.SetMirrored(True)
+        txt.SetPosition(pt(x, y))
+        txt.SetTextSize(pcbnew.VECTOR2I(mm(size), mm(size)))
+        txt.SetTextThickness(mm(size * 0.15))
+        board.Add(txt)
 
     board.Save(str(out))
     write_netclasses()

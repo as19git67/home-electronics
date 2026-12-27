@@ -23,21 +23,16 @@ Vier Platinen, alle aus diesem Skript:
    - Helligkeitssensor VEML7700 (3,3 V kommen über das Kabel)
 3. Sensorkopf (kicad/sensorkopf.*) im Strahlungsschutz (SHT45) bzw. darauf (VEML7700)
    - SHT45 (Temperatur/Feuchte), abgesetzt vom Gehäuse; Variante „Licht“: VEML7700
-4. Ventilerweiterung (kicad/ventilerweiterung.*, nur Bewässerung) im eigenen
-   Hutschienengehäuse CNMB/3: vier weitere Ventile 24 V AC und ein
-   Motorkugelhahn 24 V DC über einen I²C-Portexpander TCA9554 an J9
-   (docs/ventilerweiterung.md)
+4. Bewässerungsplatine (kicad/ventilerweiterung.*, nur Bewässerung) im
+   Hutschienengehäuse CNMB/6: alles, was 24 V braucht. Acht Ventile 24 V AC,
+   Motorkugelhahn, Relaistreiber, zwei Ausgänge 24 V DC, 4–20-mA-Eingang,
+   Wandler 24 V -> 5 V (versorgt auch die Hauptplatine) und Watchdog. Hängt
+   per I²C an J9 der Hauptplatine (docs/ventilerweiterung.md).
 
-Die Hauptplatine ist zugleich die Platine der Gartenbewässerung
-(../gartenbewaesserung): Bestückungsvariante „Bewaesserung“ (KiCad 10,
-Design Variants). Standard-Stand = Wetterstation, siehe VARIANT_DNP und
-VARIANTS. Zusätzlich auf der Platine (bei der Wetterstation unbestückt):
-   - 24 V DC (LOGO!Power) an J1: Buck-Wandler LMR16006 auf 5 V
-   - vier Relaistreiber ULN2003A (oder TPL7407LA) für 24-V-Koppelrelais
-   - zwei Low-Side-Ausgänge 24 V mit MOSFET (Ventile, Pumpe)
-   - 4–20-mA-Eingang (hydrostatischer Füllstandssensor) an ADS1115 AIN3
-   - 1-Wire für DS18B20
-   - vier Ventilausgänge 24 V AC mit MOSFET-Photorelais CPC1019N
+Die Hauptplatine ist bei Wetterstation und Gartenbewässerung
+(../gartenbewaesserung) gleich bestückt und läuft immer mit 5 V. An J8 hängt
+bei der Wetterstation der Windkopf (I²C B), bei der Bewässerung der 1-Wire-Bus
+(DS18B20 an GPIO32, der 2,2k Pull-up passt für beides).
 
 GPIO-Belegung:
     I²C A (BMP390, ADS1115, Sensorkopf)  GPIO21 (SDA), GPIO22 (SCL)
@@ -46,13 +41,9 @@ GPIO-Belegung:
     Regenwippe (Reed)                    GPIO35
     Status-LED                           GPIO4
     UART2 GNSS-Basis (F9P) TX / RX       GPIO17 / GPIO16
-    Bewässerung: Relais 1–4               GPIO13, GPIO18, GPIO19, GPIO23
-                 Ausgänge 24 V 1 / 2      GPIO25, GPIO26
-                 1-Wire                   GPIO27
-                 Ventile 24 V AC 1–4      GPIO2, GPIO12, GPIO32, GPIO33
-                 (GPIO32/33 sind bei der Wetterstation I²C B)
-                 Ventilerweiterung an J9: SDA GPIO17, SCL GPIO16
-                 (bei der Wetterstation UART2 zur GNSS-Basis)
+    Bewässerung: 1-Wire (an J8)          GPIO32
+                 I²C an J9               GPIO17 (SDA), GPIO16 (SCL)
+                 Watchdog-Takt an J9.3   GPIO25
 
 Aufruf:
     uv run wetterstation.py
@@ -206,25 +197,42 @@ BMP390.sym_sides = {"left": ["4", "2", "5", "6"], "right": ["10", "1", "7"],
                     "bottom": ["3", "8", "9"]}
 
 
+# TI TCA9539 (16-bit-Portexpander mit RESET, I²C 0x74–0x77): kein KiCad-Symbol.
+# Pins laut Datenblatt SCPS202C (TSSOP-24): 1 /INT, 2 A1, 3 /RESET, 4–11 P00–P07, 12 GND,
+# 13–20 P10–P17, 21 A0, 22 SCL, 23 SDA, 24 VCC. Registergleich mit TCA9555.
+TCA9539 = Part(
+    name="TCA9539PWR", tool=SKIDL, dest=TEMPLATE, ref_prefix="U",
+    footprint="Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm",
+    pins=[Pin(num="1", name="INT", func=Pin.types.OPENCOLL),
+          Pin(num="2", name="A1", func=Pin.types.INPUT),
+          Pin(num="3", name="RESET", func=Pin.types.INPUT),
+          *[Pin(num=str(4 + i), name=f"P0{i}", func=Pin.types.BIDIR) for i in range(8)],
+          Pin(num="12", name="GND", func=Pin.types.PWRIN),
+          *[Pin(num=str(13 + i), name=f"P1{i}", func=Pin.types.BIDIR) for i in range(8)],
+          Pin(num="21", name="A0", func=Pin.types.INPUT),
+          Pin(num="22", name="SCL", func=Pin.types.INPUT),
+          Pin(num="23", name="SDA", func=Pin.types.BIDIR),
+          Pin(num="24", name="VCC", func=Pin.types.PWRIN)],
+)
+TCA9539.sym_sides = {"left": ["24", "23", "22", "21", "2", "3", "1", "12"],
+                     "right": [str(n) for n in (*range(4, 12), *range(13, 21))]}
+
+
 # ---------------------------------------------------------------------------
 # Hauptplatine
 # ---------------------------------------------------------------------------
-def power_input(vin, v5, v3v3, gnd):
+def power_input(v_raw, v5, v3v3, gnd):
     """
-    Hutschienen-Netzteil zweiadrig an J1: Wetterstation 5 V, Bewässerung 24 V.
-    Sicherung -> TVS (Spitzen vom Kabel) -> Schottky SS34 gegen Verpolung
-    (~0,35 V Abfall) = VIN.
-    Wetterstation: 0-Ω-Brücke VIN -> +5 V, Buck unbestückt.
-    Bewässerung: Buck LMR16006YQ5 (TI SNVSAC1: 4–40 V, Spitzen bis 65 V, 0,6 A,
-      fest 5 V, 2,1 MHz; bestellbar als LMR16006YQ5DDCRQ1) VIN -> +5 V,
-      Brücke unbestückt; Sicherung 3 A, TVS SMBJ28CA statt SMBJ5.0CA.
-    +5 V -> 47 µF Puffer -> AP7361C-33E (3,3 V / 1 A, Dropout ~0,36 V bei 1 A).
+    5 V DC an J1 (Hutschienen-Netzteil, Wetterstation) oder an J9 Pin 6 (von der
+    Bewässerungsplatine), beide am selben Netz V_IN; nie beides zugleich anschließen.
+    Sicherung 1 A -> TVS (Spitzen vom Kabel) -> Schottky SS34 gegen Verpolung
+    (~0,35 V Abfall) -> +5 V -> 47 µF Puffer -> AP7361C-33E (3,3 V / 1 A,
+    Dropout ~0,36 V bei 1 A).
     5-V-Kabel kurz halten bzw. >= 0,75 mm², sonst sackt die Spannung bei den
     WLAN-Stromspitzen (bis ~0,5 A) zu weit ab.
     """
-    j = microfit("j_dc", "1x2", "5V/24V DC")
-    v_raw, v_fused = Net("V_IN"), Net("V_IN_FUSED")
-    v_raw.drive = POWER
+    j = microfit("j_dc", "1x2", "5V DC")
+    v_fused = Net("V_IN_FUSED")
     j[1] += v_raw
     j[2] += gnd
     fuse = Part("Device", "Fuse", tag="f_in", value="1A", footprint=FP_1206_FUSE)
@@ -234,40 +242,7 @@ def power_input(vin, v5, v3v3, gnd):
     tvs[1, 2] += v_fused, gnd
     d = Part("Diode", "SS34", tag="d_rev", value="SS34", footprint="Diode_SMD:D_SMA")
     d["A"] += v_fused
-    d["K"] += vin
-    c_vin = cap("c_vin", "10uF 50V", FP_C1210)
-    c_vin[1, 2] += vin, gnd
-
-    # Wetterstation: Brücke
-    r_br = resistor("r_bypass", "0R", FP_R1206)
-    r_br[1, 2] += vin, v5
-
-    # Bewässerung: Buck-Wandler 24 V -> 5 V (Werte nach Datenblatt LMR16006Y-Q1,
-    # SNVSAC1: Cin 2,2 µF 50 V, CBOOT 100 nF, Spule 6,8 µH / 1,6 A, Diode 0,5–1 A
-    # mit 25 % Reserve über VIN max., SHDN über 100k an VIN)
-    buck = Part("Regulator_Switching", "LMR16006YQ5", tag="buck", value="LMR16006YQ5")
-    buck.fields["MPN"] = "LMR16006YQ5DDCRQ1"
-    sw, cb, shdn = Net("BUCK_SW"), Net("BUCK_CB"), Net("BUCK_SHDN")
-    buck["VIN"] += vin
-    buck["~{SHDN}"] += shdn      # immer an, laut Datenblatt über 100k an VIN
-    r_sh = resistor("r_buck_shdn", "100k")
-    r_sh[1, 2] += vin, shdn
-    buck["GND"] += gnd
-    buck["SW"] += sw
-    buck["CB"] += cb
-    buck["FB"] += v5             # feste 5-V-Ausführung: FB direkt an den Ausgang
-    c_bin = cap("c_buck_in", "2.2uF 50V", FP_C1206)
-    c_bin[1, 2] += vin, gnd
-    c_cb = cap("c_buck_cb", "100nF")
-    c_cb[1, 2] += cb, sw
-    d_fw = Part("Diode", "B360", tag="d_buck", value="B360", footprint="Diode_SMD:D_SMA")
-    d_fw["A"] += gnd
-    d_fw["K"] += sw
-    ind = Part("Device", "L", tag="l_buck", value="6.8uH Isat>=1.6A",
-               footprint="Inductor_SMD:L_Changjiang_FNR5040S")
-    ind[1, 2] += sw, v5
-    c_bout = cap("c_buck_out", "22uF", FP_C0805)
-    c_bout[1, 2] += v5, gnd
+    d["K"] += v5
 
     c_bulk = cap("c_5v_bulk", "47uF 10V X5R", FP_C1210)
     c_bulk[1, 2] += v5, gnd
@@ -435,7 +410,7 @@ def adc_smt50(v5, v3v3, v3s, gnd, sda, scl):
     ADS1115 (16 bit, ±4,096 V, Eingangswiderstand MΩ) belastet die 10-kΩ-
     Ausgänge nicht – der ESP32-ADC wäre dafür zu ungenau.
       AIN0 SMT50 Feuchte, AIN1 SMT50 Temperatur,
-      AIN2 Versorgung (10k/10k: 5 V -> 2,5 V), AIN3 4–20 mA (Bewässerung)
+      AIN2 Versorgung (10k/10k: 5 V -> 2,5 V), AIN3 frei (an GND)
     Stecker J7 (Micro-Fit 1x4, einreihig): 1 +5 V (über PTC), 2 Feuchte (ADC1),
     3 GND, 4 Temperatur (ADC2). Einreihig, damit kein 2x2-Kabel mit 3,3-V-
     Sensoren (Sensorkopf SHT45, Windkopf VEML7700) an die 5 V kommt.
@@ -466,9 +441,10 @@ def adc_smt50(v5, v3v3, v3s, gnd, sda, scl):
         cc = cap(f"c_{tag}", "100nF")
         cc[1, 2] += dst, gnd
 
-    ain = [Net(f"ADC_AIN{i}") for i in range(4)]
+    ain = [Net(f"ADC_AIN{i}") for i in range(3)]
     for i, a in enumerate(ain):
         ads[f"AIN{i}"] += a
+    ads["AIN3"] += gnd
     rc("ain0", moist, ain[0])
     rc("ain1", temp, ain[1])
 
@@ -478,7 +454,6 @@ def adc_smt50(v5, v3v3, v3s, gnd, sda, scl):
     r2[1, 2] += ain[2], gnd
     c_vm = cap("c_vmon", "100nF")
     c_vm[1, 2] += ain[2], gnd
-    return ain[3]                 # AIN3: 4–20 mA (Bewässerung)
 
 
 def windkopf_link(v3v3, gnd, sda, scl):
@@ -491,6 +466,8 @@ def windkopf_link(v3v3, gnd, sda, scl):
     Stecker J8 (Micro-Fit 2x2): 1 +3,3 V, 3 GND, 2 SDA, 4 SCL.
     Kabel am besten verdrillte Paare (SDA mit GND, SCL mit +3,3 V).
     Der Reed-Kontakt des Windrads hat einen eigenen Stecker (J4).
+    Bei der Bewässerung (kein Windkopf) ist J8 der 1-Wire-Anschluss: DS18B20 mit
+    VDD an 1, DQ an 2 (GPIO32), GND an 3; Pin 4 bleibt frei.
     """
     for tag, net in (("r_sda_b", sda), ("r_scl_b", scl)):
         r = resistor(tag, "2k2")
@@ -500,25 +477,27 @@ def windkopf_link(v3v3, gnd, sda, scl):
     v_wk = Net("+3V3_WK")
     ptc = Part("Device", "Polyfuse", tag="ptc_wk", value="PTC 100mA", footprint=FP_1206_FUSE)
     ptc[1, 2] += v3v3, v_wk
-    j = microfit("j_wk", "2x2", "Windkopf")
+    j = microfit("j_wk", "2x2", "Windkopf / 1-Wire")
     j[1, 2, 3, 4] += v_wk, sda, gnd, scl
 
 
-def gnss_link(v5, v3v3, gnd, tx, rx):
+def gnss_link(v_raw, v5, v3v3, gnd, tx, rx, wd):
     """
-    UART2 zu einer RTK-Basis mit u-blox ZED-F9P (eigene Platine oder fertiges
-    Modul, z. B. die Nav-Platine des Mähroboters). Der ESP32 leitet die
-    RTCM-Daten (ca. 1 kB/s bei 1 Hz) per TCP weiter (ESPHome stream_server),
-    ein NTRIP-Caster (str2str) verteilt sie.
+    J9: bei der Wetterstation UART2 zu einer RTK-Basis mit u-blox ZED-F9P (eigene
+    Platine oder fertiges Modul, z. B. die Nav-Platine des Mähroboters). Der ESP32
+    leitet die RTCM-Daten (ca. 1 kB/s bei 1 Hz) per TCP weiter, ein NTRIP-Caster
+    (str2str) verteilt sie. Bei der Bewässerung hängt hier die Bewässerungsplatine
+    (I²C, Watchdog-Takt, 5-V-Einspeisung).
     - +5 V über PTC 200 mA: F9P-Platinen haben einen eigenen 3,3-V-Regler und
       versorgen die aktive Antenne (zusammen ca. 150 mA)
     - Datenleitungen 3,3 V, PRTR5V0U2X gegen ESD vom Kabel
     - 10k Pull-up an RX: ohne gestecktes Modul kein Rauschen am Eingang
-    Stecker J9 (Micro-Fit 2x3, nur bei der Wetterstation bestückt; J10 2x3
-    nur bei der Bewässerung): 1 +5 V, 2 TX (ESP -> F9P RXD1), 4 GND,
-    5 RX (F9P TXD1 -> ESP), 3 und 6 frei. UART1 des F9P wie auf der
-    Nav-Platine. 2x3 statt 2x2, damit kein 2x2-Kabel mit 3,3-V-Sensoren an
-    die 5 V kommt. Kabel zur Nav-Platine (2x2): J9 1/2/4/5 -> J1 1/2/3/4.
+    Stecker J9 (Micro-Fit 2x3): 1 +5 V (Ausgang), 2 TX bzw. SDA, 3 Watchdog-Takt
+    (GPIO25 über 4,7k; auch 24 V an diesem Pin zerstören den ESP32 so nicht),
+    4 GND, 5 RX bzw. SCL, 6 +5 V (Eingang, vor der Sicherung F1). Kabel zur
+    Nav-Platine 1:1; dort ist Pin 3 der Hall-Schalter der Haube (Open Drain,
+    ungenutzt) und Pin 6 frei. 2x3, damit kein 2x2-Kabel mit 3,3-V-Sensoren an
+    die 5 V kommt.
     """
     v_gnss = Net("+5V_GNSS")
     ptc = Part("Device", "Polyfuse", tag="ptc_gnss", value="PTC 200mA", footprint=FP_1206_FUSE)
@@ -526,199 +505,11 @@ def gnss_link(v5, v3v3, gnd, tx, rx):
     r = resistor("r_gnss_rx", "10k")
     r[1, 2] += v3v3, rx
     esd("esd_gnss", tx, rx, v3v3, gnd)
-    j = microfit("j_gnss", "2x3", "GNSS F9P")
-    j[1, 2, 4, 5] += v_gnss, tx, gnd, rx
-    j[3, 6] += NC, NC  # noqa: F821
-
-
-def relay_driver(vin, gnd, inputs):
-    """
-    Bewässerung: vier Kanäle für 24-V-Koppelrelais (Hutschiene, Spule ca.
-    10–40 mA). ULN2003A schaltet mit 3,3 V vom ESP32 sicher bis ca. 150 mA je
-    Kanal; Freilaufdioden intern (COM an +24 V). Eingänge haben interne
-    Widerstände nach GND: ohne Ansteuerung (Boot, Reset) bleiben die Relais aus.
-    Pinkompatibel: TPL7407LA (MOSFET-Ausgänge, 40 V, kleinerer Spannungsabfall).
-    Stecker J10 (Micro-Fit 2x3): 1 und 4 +24 V, 2/3/5/6 Relais 1–4 (nach GND
-    geschaltet). Kanäle 5–7 bleiben frei.
-    """
-    u = Part("Transistor_Array", "ULN2003A", tag="uln", value="ULN2003A",
-             footprint="Package_SO:SOIC-16_3.9x9.9mm_P1.27mm")
-    u["COM"] += vin
-    u["GND"] += gnd
-    outs = [Net(f"RELAIS{i + 1}") for i in range(4)]
-    for i, (inp, out) in enumerate(zip(inputs, outs)):
-        u[f"I{i + 1}"] += inp
-        u[f"O{i + 1}"] += out
-    for i in range(5, 8):
-        u[f"I{i}"] += gnd
-        u[f"O{i}"] += NC  # noqa: F821
-    j = microfit("j_rel", "2x3", "Relais 24V")
-    j[1, 2, 3, 4, 5, 6] += vin, outs[0], outs[1], vin, outs[2], outs[3]
-
-
-def switched_output(vin, v5, gnd, i, inp, value):
-    """
-    Bewässerung: Low-Side-Ausgang i für 24 V DC (Magnetventil), bis 1,5 A
-    dauerhaft, beide Ausgänge zusammen höchstens 2 A (F1 3 A, Verpolschutz SS34).
-    Der Gate-Treiber 74AHCT1G125 an 5 V hebt die 3,3 V vom ESP32 auf
-    5 V (TTL-Schwelle), damit ein 60-V-MOSFET voll durchschaltet. 100k am
-    Treibereingang hält den Ausgang beim Booten aus. Freilaufdiode B360
-    gegen die Abschaltspitze der Spule.
-    MOSFET: DMN6075S (60 V, SOT-23, RDS(on) max. 120 mΩ bei 4,5 V,
-    RθJA 157 K/W bzw. 110 K/W mit Kupferfläche): bei 1,5 A ca. 0,27 W, ca.
-    30–40 K über Umgebung. Pinkompatibel z. B. IRLML0060.
-    Je Ausgang ein eigener Stecker J11 bzw. J16 (Micro-Fit 2x1): 1 +24 V,
-    2 Ausgang. Kein gemeinsamer 2x2: Dort passten die Kabel der 3,3-V-Sensoren
-    hinein (docs/verwechslungsschutz.md).
-    """
-    r_pd = resistor(f"r_pd_out{i}", "100k")
-    r_pd[1, 2] += inp, gnd
-    drv = Part("74xGxx", "74AHCT1G125", tag=f"drv_out{i}", value="74AHCT1G125",
-               footprint="Package_TO_SOT_SMD:SOT-23-5")
-    drv[1] += gnd             # /OE: immer aktiv
-    drv[2] += inp
-    drv[3] += gnd
-    drv[5] += v5
-    c = cap(f"c_drv_out{i}", "100nF")
-    c[1, 2] += v5, gnd
-    gate, g_drv, out = Net(f"OUT{i}_GATE"), Net(f"OUT{i}_DRV"), Net(f"AUSGANG{i}")
-    drv[4] += g_drv
-    r_g = resistor(f"r_g_out{i}", "100R")
-    r_g[1, 2] += g_drv, gate
-    r_gs = resistor(f"r_gs_out{i}", "100k")
-    r_gs[1, 2] += gate, gnd
-    q = Part("Transistor_FET", "DMN6075S", tag=f"q_out{i}", value="DMN6075S",
-             footprint="Package_TO_SOT_SMD:SOT-23")
-    q["G"] += gate
-    q["S"] += gnd
-    q["D"] += out
-    d = Part("Diode", "B360", tag=f"d_out{i}", value="B360", footprint="Diode_SMD:D_SMA")
-    d["A"] += out
-    d["K"] += vin
-    j = microfit(f"j_out{i}", "2x1", value)
-    j[1, 2] += vin, out
-
-
-def level_4_20ma(vin, gnd, ain3):
-    """
-    Bewässerung: hydrostatischer Füllstandssensor, 2-Leiter 4–20 mA,
-    versorgt aus den 24 V. Schleife: +24 V -> PTC 50 mA -> J12 Pin 1 ->
-    Sensor -> J12 Pin 2 -> Shunt 120 Ω (0,1 %) -> GND.
-    4 mA = 0,48 V, 20 mA = 2,4 V am ADS1115 AIN3 (über 4,7k + 100 nF).
-    Bei Kurzschluss im Kabel (oder falsch gestecktem Kabel) begrenzt der PTC,
-    der Shunt (2512, 1 W) hält das bis zum Auslösen aus. Die ESD-Diode sitzt
-    hinter dem 4,7k am ADC-Eingang: Direkt an der Schleife hätte sie bei einem
-    Kurzschluss bis zum Auslösen des PTC mehrere Ampere abbekommen. Der 4,7k
-    begrenzt den Strom in die Diode bzw. den ADC-Eingang auf < 5 mA (ADS1115
-    erlaubt 10 mA); Spitzen vom Kabel nimmt der niederohmige Shunt auf.
-    Der Shunt ist auch bei der Wetterstation bestückt (AIN3 liegt dann auf GND).
-    Stecker J12 (Micro-Fit 2x1): 1 Schleife + (24 V), 2 Schleife − (Signal).
-    """
-    loop_p, loop_m = Net("LOOP_PLUS"), Net("LOOP_MINUS")
-    ptc = Part("Device", "Polyfuse", tag="ptc_420", value="PTC 50mA", footprint=FP_1206_FUSE)
-    ptc[1, 2] += vin, loop_p
-    j = microfit("j_420", "2x1", "4-20mA")
-    j[1, 2] += loop_p, loop_m
-    shunt = resistor("r_shunt", "120R 0.1%", FP_R1206)
-    shunt[1, 2] += loop_m, gnd
-    tvs = Part("Device", "D_TVS", tag="tvs_420", value="H5VHD3BC",
-               footprint="Diode_SMD:D_SOD-323")
-    tvs[1, 2] += ain3, gnd
-    r = resistor("r_ain3", "4k7")
-    r[1, 2] += loop_m, ain3
-    c = cap("c_ain3", "100nF")
-    c[1, 2] += ain3, gnd
-
-
-def ac_valves(gnd, inputs):
-    """
-    Bewässerung: vier Ventile 24 V AC (eigener Trafo, z. B. Klingeltrafo),
-    geschaltet mit MOSFET-Photorelais CPC1019N (Littelfuse/IXYS, SOP-4):
-    60 V Sperrspannung (Spitze), AC bis 1 A Spitze dauerhaft, 3 A für 10 ms,
-    max. 0,6 Ω, LED-Steuerstrom max. 2 mA (über 60 °C mind. 4 mA empfohlen).
-    24 V AC +10 % = 37 V Spitze; typische Ventile 0,2–0,3 A, Einschalten bis
-    0,5 A (eff.).
-    - LED direkt am GPIO über 330 Ω (ca. 6 mA). Ohne Ansteuerung (Boot) aus.
-    - Bidirektionale TVS SMAJ40CA je Ausgang: klemmt die Abschaltspitze der
-      Ventilspule (Durchbruch ab 44 V) unter den 60 V des Photorelais.
-    - Sicherung 2 A träge in der Phase vom Trafo (gemeinsam für alle vier
-      Ventile): Vier Ventile gleichzeitig halten mit 0,8–1,2 A und ziehen beim
-      Einschalten kurz bis gut 2 A; 1 A wäre dafür zu knapp.
-    - Je Ventil zusätzlich 0,5 A flink vor dem Photorelais: Haltestrom
-      0,2–0,3 A und Einschaltstrom bis 0,6 A (1–2 Perioden) lösen sie nicht aus,
-      ein Kurzschluss im Ventilkabel (>= 10-facher Strom) trennt in ca. 1 ms,
-      weit unter den 3 A / 10 ms des CPC1019N.
-    Die AC-Seite ist von der Elektronik galvanisch getrennt (1500 V eff.).
-    Stecker J15 Trafo (Micro-Fit 1x3, einreihig): 1 Phase, 2 frei, 3 Rückleiter.
-    Eigene Bauform, weil nur aus diesem Kabel Wechselspannung kommt: Ein
-    Trafokabel in einer 2x1-Buchse (Regen, Ausgang, 4–20 mA) zerstörte
-    Schutzdioden bzw. MOSFET. Mittelpin frei: mehr Abstand, und ein 1x2-
-    Stecker erreicht nie beide Kontakte.
-    Stecker J14 Ventile (Micro-Fit 2x4): Ventil i an Pin i (geschaltet) und
-    Pin i+4 (Rückleiter), je Ventil eine Spalte, damit jedes Ventil einzeln
-    abgesteckt werden kann.
-    """
-    v_in, v_ac, v_ret = Net("VAC_IN"), Net("VAC"), Net("VAC_RET")
-    f = Part("Device", "Fuse", tag="f_ac", value="2A träge", footprint=FP_1206_FUSE)
-    f[1, 2] += v_in, v_ac
-    outs = []
-    for i, inp in enumerate(inputs, start=1):
-        r = resistor(f"r_ssr{i}", "330R")
-        led_a = Net(f"SSR{i}_LED")
-        r[1, 2] += inp, led_a
-        k = Part("Relay_SolidState", "CPC1019N", tag=f"ssr{i}", value="CPC1019N")
-        out, v_sw = Net(f"VENTIL{i}"), Net(f"VAC{i}")
-        f_i = Part("Device", "Fuse", tag=f"f_ac{i}", value="0,5A flink", footprint=FP_1206_FUSE)
-        f_i[1, 2] += v_ac, v_sw
-        k[1] += led_a
-        k[2] += gnd
-        k[3] += v_sw
-        k[4] += out
-        tvs = Part("Device", "D_TVS", tag=f"tvs_ac{i}", value="SMAJ40CA",
-                   footprint="Diode_SMD:D_SMA")
-        tvs[1, 2] += v_sw, out
-        outs.append(out)
-    j = microfit("j_ac", "2x4", "Ventile 24VAC")
-    j[1, 2, 3, 4] += outs
-    j[5, 6, 7, 8] += v_ret, v_ret, v_ret, v_ret
-    jt = microfit("j_trafo", "1x3", "Trafo 24VAC")
-    jt[1, 3] += v_in, v_ret
-    jt[2] += NC  # noqa: F821
-
-
-def state_leds(gnd, signals, start=1):
-    """
-    Bewässerung: Zustands-LEDs (Soll-Zustand, direkt am Steuer-GPIO) für die
-    DC-Ausgänge, die vier AC-Ventile und den Trafo (Relais 2). Je LED 680 Ω nach
-    GND, ca. 2 mA zusätzlich am GPIO. Die LEDs sitzen in einer Reihe im
-    Raster 4,5 mm, damit Lichtleiter (3 mm) durch Bohrungen im Gehäusedeckel
-    passen (Bohrschablone: docs/bohrschablone-leds.md).
-    GPIO2 und GPIO12 sind Strapping-Pins und müssen beim Booten low sein: Die
-    LED nach GND zieht sie nicht hoch.
-    Nicht in Reihe zur LED des Photorelais: An 3,3 V bliebe zu wenig Spannung,
-    das CPC1019N schaltete nicht mehr sicher durch.
-    """
-    for i, (name, sig) in enumerate(signals, start=start):
-        r = resistor(f"r_zled{i}", "680R")
-        led = Part("Device", "LED", tag=f"zled{i}", value=f"grün {name}",
-                   footprint="LED_SMD:LED_0805_2012Metric")
-        sig & r & led["A K"] & gnd
-
-
-def onewire(v3v3, gnd, dq):
-    """
-    Bewässerung: 1-Wire für DS18B20 (Wasser-, Boden-, Schaltschranktemperatur),
-    mehrere Fühler parallel. 4,7k Pull-up, +3,3 V über PTC, ESD am Stecker.
-    Stecker J13 (Micro-Fit 2x2): 1 +3,3 V, 2 DQ, 3 GND, 4 GND.
-    """
-    v_ow = Net("+3V3_1WIRE")
-    ptc = Part("Device", "Polyfuse", tag="ptc_ow", value="PTC 100mA", footprint=FP_1206_FUSE)
-    ptc[1, 2] += v3v3, v_ow
-    r = resistor("r_ow", "4k7")
-    r[1, 2] += v3v3, dq
-    esd("esd_ow", dq, v_ow, v3v3, gnd)
-    j = microfit("j_ow", "2x2", "1-Wire")
-    j[1, 2, 3, 4] += v_ow, dq, gnd, gnd
+    wd_j = Net("WD_J9")
+    r_wd = resistor("r_wd", "4k7")
+    r_wd[1, 2] += wd, wd_j
+    j = microfit("j_gnss", "2x3", "GNSS / Bewässerung")
+    j[1, 2, 3, 4, 5, 6] += v_gnss, tx, wd_j, gnd, rx, v_raw
 
 
 def mounting_holes():
@@ -735,47 +526,30 @@ def build_main():
     v5 = Net("+5V")
     v3v3 = Net("+3V3")
     v3s = Net("+3V3_S")
-    vin = Net("VIN")
-    for n in (gnd, v5, v3v3, v3s, vin):
+    v_raw = Net("V_IN")
+    for n in (gnd, v5, v3v3, v3s, v_raw):
         n.drive = POWER
     sda_a, scl_a = Net("IO21_SDA_A"), Net("IO22_SCL_A")
     sda_b, scl_b = Net("IO32_SDA_B"), Net("IO33_SCL_B")
     wind, rain = Net("IO34_WIND"), Net("IO35_RAIN")
     led = Net("IO4_LED")
     gnss_tx, gnss_rx = Net("IO17_GNSS_TX"), Net("IO16_GNSS_RX")
+    wd = Net("IO25_WD")
     wind_line = Net("WIND_REED")
-    relays = [Net(f"IO{n}_RELAIS{i + 1}") for i, n in enumerate((13, 18, 19, 23))]
-    outs = [Net("IO25_AUSGANG1"), Net("IO26_AUSGANG2")]
-    ow = Net("IO27_1WIRE")
-    ac = [Net("IO2_VENTIL1"), Net("IO12_VENTIL2")]
 
-    power_input(vin, v5, v3v3, gnd)
+    power_input(v_raw, v5, v3v3, gnd)
     esp32_module(v5, v3v3, gnd, {
         "IO21": sda_a, "IO22": scl_a, "IO32": sda_b, "IO33": scl_b,
         "IO34": wind, "IO35": rain, "IO4": led,
-        "IO17": gnss_tx, "IO16": gnss_rx,
-        "IO13": relays[0], "IO18": relays[1], "IO19": relays[2], "IO23": relays[3],
-        "IO25": outs[0], "IO26": outs[1], "IO27": ow,
-        "IO2": ac[0], "IO12": ac[1],
+        "IO17": gnss_tx, "IO16": gnss_rx, "IO25": wd,
     })
     sensor_supply(v3v3, v3s, gnd)
     status_led(led, gnd)
     reed_inputs(v3v3, v3s, gnd, wind_line, wind, rain)
     i2c_local(v3v3, v3s, gnd, sda_a, scl_a)
-    ain3 = adc_smt50(v5, v3v3, v3s, gnd, sda_a, scl_a)
+    adc_smt50(v5, v3v3, v3s, gnd, sda_a, scl_a)
     windkopf_link(v3v3, gnd, sda_b, scl_b)
-    gnss_link(v5, v3v3, gnd, gnss_tx, gnss_rx)
-    relay_driver(vin, gnd, relays)
-    switched_output(vin, v5, gnd, 1, outs[0], "Ausgang 24V")
-    level_4_20ma(vin, gnd, ain3)
-    onewire(v3v3, gnd, ow)
-    # Ventile 3/4 an GPIO32/33: bei der Bewässerung ist I²C B (Windkopf) unbestückt
-    ac_valves(gnd, [ac[0], ac[1], sda_b, scl_b])
-    state_leds(gnd, [("DC", outs[0]), ("AC1", ac[0]), ("AC2", ac[1]), ("AC3", sda_b),
-                     ("AC4", scl_b), ("Trafo", relays[1])])
-    # Zweiter 24-V-Ausgang zuletzt, damit die Referenzen der übrigen Teile bleiben
-    switched_output(vin, v5, gnd, 2, outs[1], "Ausgang 2 24V")
-    state_leds(gnd, [("DC2", outs[1])], start=7)
+    gnss_link(v_raw, v5, v3v3, gnd, gnss_tx, gnss_rx, wd)
     mounting_holes()
     assign_lcsc(HAND_SMD)
 
@@ -855,174 +629,383 @@ def build_sensorkopf():
 
 
 # ---------------------------------------------------------------------------
-# Ventilerweiterung (Bewässerung)
+# Bewässerungsplatine (kicad/ventilerweiterung.*)
 # ---------------------------------------------------------------------------
 def build_ventilerweiterung():
     """
-    Vier weitere Ventile 24 V AC und ein Motorkugelhahn 24 V DC für die
-    Bewässerung auf einer eigenen Platine im Hutschienengehäuse Camdenboss
-    CNMB/3 neben der Hauptplatine. Kugelhahn: siehe ball_valve().
+    Bewässerungsplatine im Hutschienengehäuse Camdenboss CNMB/6 neben der
+    Hauptplatine: alles, was 24 V braucht.
 
-    Verbindung: J1 (Micro-Fit 2x3) 1:1 an J9 der Hauptplatine. J9 ist bei der
-    Wetterstation der GNSS-Anschluss, bei der Bewässerung der
-    Erweiterungsanschluss: 1 +5 V (über PTC 200 mA auf der Hauptplatine),
-    2 SDA (GPIO17), 4 GND, 5 SCL (GPIO16), 3 und 6 frei. J6 schleift dieselben
-    Leitungen für eine weitere Platine durch. J5 (Micro-Fit 1x2 wie J1 der
-    Hauptplatine) bringt 24 V DC vom Netzteil für den Kugelhahn.
-    - Eigener 3,3-V-Regler AP7361C: J9 führt nur +5 V. Der Portexpander läuft an
-      3,3 V, damit die 3,3-V-Pegel des ESP32 sicher als High gelten (bei 5 V
-      bräuchte er 3,5 V).
-    - Portexpander TCA9554, ESPHome-Komponente pca9554. I²C-Adresse 0x20, über
-      die Lötbrücken JP1 (A0) und JP2 (A1) auch 0x21–0x23 (A2 an GND).
-      Pull-ups 4,7k hier (auf der Hauptplatine nur 10k an SCL), ESD am Stecker.
-    - Je Kanal Photorelais CPC1019N wie auf der Hauptplatine. Die LED des
-      Photorelais (330 Ω) und die Zustands-LED (680 Ω) hängen an +3,3 V und
-      werden vom Expander nach GND geschaltet (Ausgang low = an, zusammen ca.
-      7 mA, der TCA9554 senkt bis 25 mA je Pin). Nach dem Einschalten und ohne
-      I²C sind alle Pins Eingänge mit Pull-up: Ventile aus.
-    - AC-Seite wie auf der Hauptplatine: 2 A träge gemeinsam, je Ventil 0,5 A
-      flink, TVS SMAJ40CA über dem Photorelais.
-    - 330R in Reihe zu SDA/SCL zwischen Bus und Expander: Mit den Pull-ups
-      mehrerer Platinen am Bus bliebe bei 1k der Low-Pegel der Quittung über
-      den 0,8 V des ESP32 (vier Platinen mit 330R: ca. 0,6 V).
-    Stecker J3 Trafo (Micro-Fit 1x3 wie J15): 1 Phase, 2 frei, 3 Rückleiter.
-    Stecker J2 Ventile (Micro-Fit 2x4 wie J14): Ventil 5–8 an Pin 1–4,
-    Rückleiter an Pin 5–8.
+    J1 (Micro-Fit 2x3) geht 1:1 an J9 der Hauptplatine: 1 +5 V von dort (nur
+    nach J6 durchgeschleift), 2 SDA (GPIO17), 3 Watchdog-Takt (GPIO25), 4 GND,
+    5 SCL (GPIO16), 6 +5 V zur Hauptplatine. J6 schleift 1–5 für eine weitere
+    Platine durch, Pin 6 bleibt dort frei (keine zwei 5-V-Quellen).
+    - J5 24 V DC: 3 A, TVS, SS34, Buck LMR16006 auf 5 V, AP7361C auf
+      3,3 V. Die 5 V versorgen auch die Hauptplatine (zusammen Spitze ca. 0,5 A,
+      der Wandler kann 0,6 A).
+    - Portexpander TCA9539 (0x74, Lötbrücken JP1/JP2 bis 0x77) mit RESET-Eingang
+      für den Watchdog, siehe watchdog(). Nach RESET sind alle Pins Eingänge:
+      Photorelais ohne Strom, Relais und Ausgänge über Pull-downs aus.
+      P00–P07 Ventil AC 1–8 (low = an), P10 Kugelhahn (low = auf), P11/P12
+      Endlagen zu/auf, P13–P15 Relais 1–3, P16/P17 Ausgang 24 V 1/2 (high = an)
+    - 330R in Reihe zu SDA/SCL, damit der Low-Pegel mit mehreren Platinen passt
     """
-    gnd = Net("GND")
-    v5 = Net("+5V")
-    v3v3 = Net("+3V3")
-    for n in (gnd, v5, v3v3):
+    gnd, v5, v3v3 = Net("GND"), Net("+5V"), Net("+3V3")
+    v24_in, v24 = Net("24V_IN"), Net("+24V")
+    v5_bus = Net("+5V_J9")
+    for n in (gnd, v5, v3v3, v24_in, v24, v5_bus):
         n.drive = POWER
-    sda, scl = Net("SDA"), Net("SCL")
+    sda, scl, sda_j, scl_j = Net("SDA"), Net("SCL"), Net("SDA_J1"), Net("SCL_J1")
+    wd, reset = Net("WD_TAKT"), Net("RESET")
 
-    j = microfit("j_bus", "2x3", "Erweiterung")
-    sda_j, scl_j = Net("SDA_J1"), Net("SCL_J1")
-    j[1, 2, 4, 5] += v5, sda_j, gnd, scl_j
+    # Stecker zuerst, damit die Nummern J1–J11 dieser Reihenfolge folgen
+    j_bus = microfit("j_bus", "2x3", "Hauptplatine J9")
+    j_ac1 = microfit("j_ac1", "2x4", "Ventile AC 1-4")
+    j_trafo = microfit("j_trafo", "1x3", "Trafo 24VAC")
+    j_kh = microfit("j_kh", "2x3", "Kugelhahn 24VDC")
+    j_24 = microfit("j_24", "1x2", "24V DC")
+    j_bus2 = microfit("j_bus2", "2x3", "Bus weiter")
+    j_ac2 = microfit("j_ac2", "2x4", "Ventile AC 5-8")
+    j_rel = microfit("j_rel", "1x4", "Relais 24V")
+    j_out = [microfit("j_out1", "2x1", "Ausgang 1 24V"), microfit("j_out2", "2x1", "Ausgang 2 24V")]
+    j_420 = microfit("j_420", "2x1", "4-20mA")
+
+    supply_24v(j_24, v24_in, v24, v5, v3v3, gnd)
+
+    j_bus[1, 2, 3, 4, 5, 6] += v5_bus, sda_j, wd, gnd, scl_j, v5
+    j_bus2[1, 2, 3, 4, 5] += v5_bus, sda_j, wd, gnd, scl_j
+    j_bus2[6] += NC  # noqa: F821
     for tag, a, b in (("r_sda_s", sda_j, sda), ("r_scl_s", scl_j, scl)):
         r = resistor(tag, "330R")
         r[1, 2] += a, b
-    j[3, 6] += NC, NC  # noqa: F821
-    c_in = cap("c_5v", "10uF", FP_C0805)
-    c_in[1, 2] += v5, gnd
-    ldo = AP7361C(tag="ldo_3v3", value="AP7361C-33E")
-    ldo["VI"] += v5
-    ldo["VO"] += v3v3
-    ldo["GND"] += gnd
-    c_out = cap("c_3v3", "22uF", FP_C0805)
-    c_out[1, 2] += v3v3, gnd
     esd("esd_bus", sda, scl, v3v3, gnd)
     for tag, net in (("r_sda", sda), ("r_scl", scl)):
         r = resistor(tag, "4k7")
         r[1, 2] += v3v3, net
 
-    exp = Part("Interface_Expansion", "TCA9554PW", tag="exp", value="TCA9554PWR")
-    exp["VDD"] += v3v3
+    exp = TCA9539(tag="exp", value="TCA9539PWR")
+    a0, a1 = Net("A0"), Net("A1")
+    exp["VCC"] += v3v3
     exp["GND"] += gnd
     exp["SDA"] += sda
     exp["SCL"] += scl
-    # Pinnummern statt Namen (TSSOP-16: 1–3 A0–A2, 4–7 P0–P3, 9–12 P4–P7,
-    # 13 INT): SKiDL ordnet „P1“ sonst auch Pin 1 (A0) zu
-    a0, a1 = Net("A0"), Net("A1")
-    exp[1, 2, 3] += a0, a1, gnd
-    exp[13] += NC  # noqa: F821
-    p_ctl, p_zu, p_auf = Net("P4_KUGELHAHN"), Net("P5_ZU"), Net("P6_AUF")
-    exp[9, 10, 11] += p_ctl, p_zu, p_auf
-    exp[12] += NC  # noqa: F821
+    exp["RESET"] += reset
+    exp["INT"] += NC  # noqa: F821
+    exp[21] += a0
+    exp[2] += a1
     c_exp = cap("c_exp", "100nF")
     c_exp[1, 2] += v3v3, gnd
-
-    v_in, v_ac, v_ret = Net("VAC_IN"), Net("VAC"), Net("VAC_RET")
-    f = Part("Device", "Fuse", tag="f_ac", value="2A träge", footprint=FP_1206_FUSE)
-    f[1, 2] += v_in, v_ac
-    outs = []
-    for i in range(1, 5):
-        ctl = Net(f"P{i - 1}_VENTIL{i + 4}")
-        exp[3 + i] += ctl
-        r = resistor(f"r_ssr{i}", "330R")
-        led_a = Net(f"SSR{i}_LED")
-        r[1, 2] += v3v3, led_a
-        k = Part("Relay_SolidState", "CPC1019N", tag=f"ssr{i}", value="CPC1019N")
-        out, v_sw = Net(f"VENTIL{i + 4}"), Net(f"VAC{i}")
-        f_i = Part("Device", "Fuse", tag=f"f_ac{i}", value="0,5A flink", footprint=FP_1206_FUSE)
-        f_i[1, 2] += v_ac, v_sw
-        k[1] += led_a
-        k[2] += ctl
-        k[3] += v_sw
-        k[4] += out
-        tvs = Part("Device", "D_TVS", tag=f"tvs_ac{i}", value="SMAJ40CA",
-                   footprint="Diode_SMD:D_SMA")
-        tvs[1, 2] += v_sw, out
-        outs.append(out)
-        rl = resistor(f"r_zled{i}", "680R")
-        led = Part("Device", "LED", tag=f"zled{i}", value=f"grün AC{i + 4}",
-                   footprint="LED_SMD:LED_0805_2012Metric")
-        v3v3 & rl & led["A K"] & ctl
-    j_ac = microfit("j_ac", "2x4", "Ventile 24VAC")
-    j_ac[1, 2, 3, 4] += outs
-    j_ac[5, 6, 7, 8] += v_ret, v_ret, v_ret, v_ret
-    jt = microfit("j_trafo", "1x3", "Trafo 24VAC")
-    jt[1, 3] += v_in, v_ret
-    jt[2] += NC  # noqa: F821
-    for i in (1, 2):
-        Part("Mechanical", "MountingHole", tag=f"hole{i}", value="Befestigung",
-             footprint="MountingHole:MountingHole_3.7mm")
-    # zuletzt, damit die Referenzen der AC-Kanäle bleiben
-    v24_in = Net("24V_IN")
-    v24_in.drive = POWER
-    ball_valve(v24_in, v3v3, gnd, p_ctl, p_zu, p_auf)
-    j24 = microfit("j_24", "1x2", "24V DC")
-    j24[1, 2] += v24_in, gnd
-    j2 = microfit("j_bus2", "2x3", "Bus weiter")
-    j2[1, 2, 4, 5] += v5, sda_j, gnd, scl_j
-    j2[3, 6] += NC, NC  # noqa: F821
     # Adresse: Brücke 1-2 (Auslieferung) = GND, 2-3 = +3,3 V
     for i, net in enumerate((a0, a1)):
         jp = Part("Jumper", "SolderJumper_3_Bridged12", tag=f"jp_a{i}", value=f"A{i}",
                   footprint="Jumper:SolderJumper-3_P1.3mm_Bridged12_RoundedPad1.0x1.5mm")
         jp[1, 2, 3] += gnd, net, v3v3
-    for i in (3, 4):          # zweite Diagonale, siehe docs/ventilerweiterung.md
-        Part("Mechanical", "MountingHole", tag=f"hole{i}", value="Befestigung",
-             footprint="MountingHole:MountingHole_3.7mm")
-    assign_lcsc()
+    watchdog(wd, reset, v3v3, gnd)
+
+    p_ac = [Net(f"P0{i}_VENTIL{i + 1}") for i in range(8)]
+    p_ctl, p_zu, p_auf = Net("P10_KUGELHAHN"), Net("P11_ZU"), Net("P12_AUF")
+    p_rel = [Net("P13_RELAIS1"), Net("P14_RELAIS2"), Net("P15_RELAIS3")]
+    p_out = [Net("P16_AUSGANG1"), Net("P17_AUSGANG2")]
+    for num, net in zip((*range(4, 12), *range(13, 21)), (*p_ac, p_ctl, p_zu, p_auf, *p_rel, *p_out)):
+        exp[num] += net
+
+    ac_valves(v3v3, p_ac, j_trafo, (j_ac1, j_ac2))
+    ball_valve(v24, v3v3, gnd, p_ctl, p_zu, p_auf, j_kh)
+    relay_driver(v24, gnd, p_rel, j_rel)
+    for i in (1, 2):
+        switched_output(v24, v5, gnd, i, p_out[i - 1], j_out[i - 1])
+    state_leds(gnd, (("trafo", "Trafo", p_rel[1]), ("dc1", "DC1", p_out[0]), ("dc2", "DC2", p_out[1])))
+    level_4_20ma(v24, v3v3, gnd, sda, scl, j_420)
+    mounting_holes()
+    assign_lcsc(HAND_SMD_ERW)
 
 
-def ball_valve(v24_in, v3v3, gnd, p_ctl, p_zu, p_auf):
+def supply_24v(j, v24_in, v24, v5, v3v3, gnd):
+    """
+    24 V DC vom Hutschienen-Netzteil an J5 (LOGO!Power): Sicherung 3 A, TVS
+    SMBJ28CA, SS34 gegen Verpolung (~0,35 V), 10 µF -> +24 V.
+    Buck LMR16006YQ5 (TI SNVSAC1: 4–40 V, Spitzen bis 65 V, 0,6 A, fest 5 V,
+    2,1 MHz; bestellbar als LMR16006YQ5DDCRQ1), Werte nach Datenblatt: Cin
+    2,2 µF 50 V, CBOOT 100 nF, Spule 6,8 µH / 1,6 A, SHDN über 100k an VIN.
+    +5 V -> AP7361C-33E -> +3,3 V für Expander, ADC und die LEDs der Photorelais.
+    """
+    v_f = Net("24V_F")
+    j[1, 2] += v24_in, gnd
+    fuse = Part("Device", "Fuse", tag="f_in", value="3A", footprint=FP_1206_FUSE)
+    fuse[1, 2] += v24_in, v_f
+    tvs = Part("Device", "D_TVS", tag="tvs_in", value="SMBJ28CA", footprint="Diode_SMD:D_SMB")
+    tvs[1, 2] += v_f, gnd
+    d = Part("Diode", "SS34", tag="d_rev", value="SS34", footprint="Diode_SMD:D_SMA")
+    d["A"] += v_f
+    d["K"] += v24
+    c_vin = cap("c_vin", "10uF 50V", FP_C1210)
+    c_vin[1, 2] += v24, gnd
+
+    buck = Part("Regulator_Switching", "LMR16006YQ5", tag="buck", value="LMR16006YQ5")
+    buck.fields["MPN"] = "LMR16006YQ5DDCRQ1"
+    sw, cb, shdn = Net("BUCK_SW"), Net("BUCK_CB"), Net("BUCK_SHDN")
+    buck["VIN"] += v24
+    buck["~{SHDN}"] += shdn      # immer an, laut Datenblatt über 100k an VIN
+    r_sh = resistor("r_buck_shdn", "100k")
+    r_sh[1, 2] += v24, shdn
+    buck["GND"] += gnd
+    buck["SW"] += sw
+    buck["CB"] += cb
+    buck["FB"] += v5             # feste 5-V-Ausführung: FB direkt an den Ausgang
+    c_bin = cap("c_buck_in", "2.2uF 50V", FP_C1206)
+    c_bin[1, 2] += v24, gnd
+    c_cb = cap("c_buck_cb", "100nF")
+    c_cb[1, 2] += cb, sw
+    d_fw = Part("Diode", "B360", tag="d_buck", value="B360", footprint="Diode_SMD:D_SMA")
+    d_fw["A"] += gnd
+    d_fw["K"] += sw
+    ind = Part("Device", "L", tag="l_buck", value="6.8uH Isat>=1.6A",
+               footprint="Inductor_SMD:L_Changjiang_FNR5040S")
+    ind[1, 2] += sw, v5
+    c_bout = cap("c_buck_out", "22uF", FP_C0805)
+    c_bout[1, 2] += v5, gnd
+
+    ldo = AP7361C(tag="ldo_3v3", value="AP7361C-33E")
+    ldo["VI"] += v5
+    ldo["VO"] += v3v3
+    ldo["GND"] += gnd
+    c_li = cap("c_ldo_in", "10uF", FP_C0805)
+    c_li[1, 2] += v5, gnd
+    c_lo = cap("c_ldo_out", "22uF", FP_C0805)
+    c_lo[1, 2] += v3v3, gnd
+
+
+def watchdog(wd, reset, v3v3, gnd):
+    """
+    Schaltet alles ab, wenn der ESP32 stehen bleibt, neu startet oder das Kabel
+    fehlt. Der ESP32 taktet GPIO25 (10 Hz). Eine Ladungspumpe (1 µF, BAT54S)
+    hält 10 µF auf ca. 2,5 V, solange Flanken kommen; Q1 leitet dann und Q2
+    sperrt, RESET ist high. Bleibt der Takt aus (egal ob high oder low), entlädt
+    1 MΩ die 10 µF, nach etwa 5 bis 14 s (Streuung der Schwelle des AO3400A,
+    0,65–1,45 V) zieht Q2 RESET auf low und der TCA9539 gibt alle Ausgänge frei.
+    Beim Einschalten ist RESET low, bis der ESP32 etwa 1 s getaktet hat.
+    """
+    pump, hold, stop = Net("WD_PUMPE"), Net("WD_LADUNG"), Net("WD_STOP")
+    c1 = cap("c_wd1", "1uF")
+    c1[1, 2] += wd, pump
+    d = Part("Diode", "BAT54S", tag="d_wd", value="BAT54S", footprint="Package_TO_SOT_SMD:SOT-23")
+    d[1, 2, 3] += gnd, hold, pump      # 1 Anode, 2 Kathode, 3 Mitte
+    c2 = cap("c_wd2", "10uF", FP_C0805)
+    c2[1, 2] += hold, gnd
+    r = resistor("r_wd_entl", "1M")
+    r[1, 2] += hold, gnd
+    q1 = Part("Transistor_FET", "AO3400A", tag="q_wd1", value="AO3400A",
+              footprint="Package_TO_SOT_SMD:SOT-23")
+    q1["G"] += hold
+    q1["S"] += gnd
+    q1["D"] += stop
+    r1 = resistor("r_wd_stop", "100k")
+    r1[1, 2] += v3v3, stop
+    q2 = Part("Transistor_FET", "AO3400A", tag="q_wd2", value="AO3400A",
+              footprint="Package_TO_SOT_SMD:SOT-23")
+    q2["G"] += stop
+    q2["S"] += gnd
+    q2["D"] += reset
+    r2 = resistor("r_wd_reset", "10k")
+    r2[1, 2] += v3v3, reset
+
+
+def ac_valves(v3v3, ctls, jt, jacks):
+    """
+    Acht Ventile 24 V AC (eigener Trafo), geschaltet mit MOSFET-Photorelais
+    CPC1019N (Littelfuse/IXYS, SOP-4): 60 V Sperrspannung (Spitze), AC bis 1 A
+    Spitze dauerhaft, 3 A für 10 ms, max. 0,6 Ω, LED-Steuerstrom max. 2 mA (über
+    60 °C mind. 4 mA empfohlen). 24 V AC +10 % = 37 V Spitze; typische Ventile
+    0,2–0,3 A, Einschalten bis 0,5 A (eff.).
+    - LED des Photorelais (330 Ω, ca. 6 mA) und Zustands-LED (680 Ω) hängen an
+      +3,3 V, der Expander schaltet nach GND (low = an, ca. 8 mA je Pin)
+    - Bidirektionale TVS SMAJ40CA je Photorelais: klemmt die Abschaltspitze der
+      Ventilspule (Durchbruch ab 44 V) unter dessen 60 V
+    - Je vier Ventile eine Sicherung 2 A träge, je Ventil 0,5 A flink: ein
+      Kurzschluss im Ventilkabel trennt in ca. 1 ms, weit unter den 3 A / 10 ms
+    Die AC-Seite ist von der Elektronik galvanisch getrennt (1500 V eff.).
+    Stecker J3 Trafo (Micro-Fit 1x3): 1 Phase, 2 frei, 3 Rückleiter. Eigene
+    Bauform, weil nur aus diesem Kabel Wechselspannung kommt.
+    Stecker J2 (Ventil 1–4) und J7 (Ventil 5–8), Micro-Fit 2x4: Ventil an Pin
+    1–4 (geschaltet), Rückleiter an Pin 5–8, je Ventil eine Spalte.
+    """
+    v_in, v_ret = Net("VAC_IN"), Net("VAC_RET")
+    jt[1, 3] += v_in, v_ret
+    jt[2] += NC  # noqa: F821
+    for g_nr, j in enumerate(jacks, start=1):
+        v_ac = Net(f"VAC_{'AB'[g_nr - 1]}")
+        f = Part("Device", "Fuse", tag=f"f_grp{g_nr}", value="2A träge", footprint=FP_1206_FUSE)
+        f[1, 2] += v_in, v_ac
+        for pin in range(1, 5):
+            i = 4 * (g_nr - 1) + pin
+            ctl = ctls[i - 1]
+            r = resistor(f"r_ssr{i}", "330R")
+            led_a = Net(f"SSR{i}_LED")
+            r[1, 2] += v3v3, led_a
+            k = Part("Relay_SolidState", "CPC1019N", tag=f"ssr{i}", value="CPC1019N")
+            out, v_sw = Net(f"VENTIL{i}"), Net(f"VAC{i}")
+            f_i = Part("Device", "Fuse", tag=f"f_ac{i}", value="0,5A flink", footprint=FP_1206_FUSE)
+            f_i[1, 2] += v_ac, v_sw
+            k[1] += led_a
+            k[2] += ctl
+            k[3] += v_sw
+            k[4] += out
+            tvs = Part("Device", "D_TVS", tag=f"tvs_ac{i}", value="SMAJ40CA",
+                       footprint="Diode_SMD:D_SMA")
+            tvs[1, 2] += v_sw, out
+            rl = resistor(f"r_zled{i}", "680R")
+            led = Part("Device", "LED", tag=f"zled{i}", value=f"grün AC{i}",
+                       footprint="LED_SMD:LED_0805_2012Metric")
+            v3v3 & rl & led["A K"] & ctl
+            j[pin] += out
+            j[pin + 4] += v_ret
+
+
+def relay_driver(v24, gnd, inputs, j):
+    """
+    Drei Kanäle für 24-V-Koppelrelais (Hutschiene, Spule ca. 10–40 mA).
+    ULN2003A schaltet mit 3,3 V sicher bis ca. 150 mA je Kanal; Freilaufdioden
+    intern (COM an +24 V). Eingänge haben interne Widerstände nach GND: ohne
+    Ansteuerung (Start, Watchdog) bleiben die Relais aus. Pinkompatibel: TPL7407LA.
+    Relais 2 schaltet den Trafo der AC-Ventile.
+    Stecker J8 (Micro-Fit 1x4): 1 +24 V, 2–4 Relais 1–3 (nach GND geschaltet).
+    1x4 statt 2x3: Das Buskabel (2x3) passt so nicht an einen Stecker mit
+    24 V an Pin 1.
+    """
+    u = Part("Transistor_Array", "ULN2003A", tag="uln", value="ULN2003A",
+             footprint="Package_SO:SOIC-16_3.9x9.9mm_P1.27mm")
+    u["COM"] += v24
+    u["GND"] += gnd
+    j[1] += v24
+    for i, inp in enumerate(inputs, start=1):
+        out = Net(f"RELAIS{i}")
+        u[f"I{i}"] += inp
+        u[f"O{i}"] += out
+        j[i + 1] += out
+    for i in range(4, 8):
+        u[f"I{i}"] += gnd
+        u[f"O{i}"] += NC  # noqa: F821
+
+
+def switched_output(v24, v5, gnd, i, inp, j):
+    """
+    Low-Side-Ausgang i für 24 V DC (Magnetventil), bis 1,5 A dauerhaft, beide
+    Ausgänge zusammen höchstens 2 A (F1 3 A, Verpolschutz SS34).
+    Der Gate-Treiber 74AHCT1G125 an 5 V hebt die 3,3 V des Expanders auf
+    5 V (TTL-Schwelle), damit ein 60-V-MOSFET voll durchschaltet. 100k am
+    Treibereingang hält den Ausgang nach Start oder Watchdog aus. Freilaufdiode
+    B360 gegen die Abschaltspitze der Spule.
+    MOSFET: DMN6075S (60 V, SOT-23, RDS(on) max. 120 mΩ bei 4,5 V,
+    RθJA 157 K/W bzw. 110 K/W mit Kupferfläche): bei 1,5 A ca. 0,27 W, ca.
+    30–40 K über Umgebung. Pinkompatibel z. B. IRLML0060.
+    Je Ausgang ein eigener Stecker J9 bzw. J10 (Micro-Fit 2x1): 1 +24 V, 2 Ausgang.
+    """
+    r_pd = resistor(f"r_pd_out{i}", "100k")
+    r_pd[1, 2] += inp, gnd
+    drv = Part("74xGxx", "74AHCT1G125", tag=f"drv_out{i}", value="74AHCT1G125",
+               footprint="Package_TO_SOT_SMD:SOT-23-5")
+    drv[1] += gnd             # /OE: immer aktiv
+    drv[2] += inp
+    drv[3] += gnd
+    drv[5] += v5
+    c = cap(f"c_drv_out{i}", "100nF")
+    c[1, 2] += v5, gnd
+    gate, g_drv, out = Net(f"OUT{i}_GATE"), Net(f"OUT{i}_DRV"), Net(f"AUSGANG{i}")
+    drv[4] += g_drv
+    r_g = resistor(f"r_g_out{i}", "100R")
+    r_g[1, 2] += g_drv, gate
+    r_gs = resistor(f"r_gs_out{i}", "100k")
+    r_gs[1, 2] += gate, gnd
+    q = Part("Transistor_FET", "DMN6075S", tag=f"q_out{i}", value="DMN6075S",
+             footprint="Package_TO_SOT_SMD:SOT-23")
+    q["G"] += gate
+    q["S"] += gnd
+    q["D"] += out
+    d = Part("Diode", "B360", tag=f"d_out{i}", value="B360", footprint="Diode_SMD:D_SMA")
+    d["A"] += out
+    d["K"] += v24
+    j[1, 2] += v24, out
+
+
+def state_leds(gnd, signals):
+    """
+    Zustands-LEDs für die high-aktiven Ausgänge (Trafo, DC 1/2): 680 Ω nach GND.
+    Alle Zustands-LEDs sitzen in einer Reihe im Raster 4,5 mm für Lichtleiter
+    (3 mm) durch den Gehäusedeckel (Bohrschablone: docs/bohrschablone-leds.md).
+    """
+    for tag, name, sig in signals:
+        r = resistor(f"r_led_{tag}", "680R")
+        led = Part("Device", "LED", tag=f"led_{tag}", value=f"grün {name}",
+                   footprint="LED_SMD:LED_0805_2012Metric")
+        sig & r & led["A K"] & gnd
+
+
+def level_4_20ma(v24, v3v3, gnd, sda, scl, j):
+    """
+    Hydrostatischer Füllstandssensor, 2-Leiter 4–20 mA, versorgt aus den 24 V.
+    Schleife: +24 V -> PTC 50 mA -> J11 Pin 1 -> Sensor -> J11 Pin 2 ->
+    Shunt 120 Ω (0,1 %) -> GND. 4 mA = 0,48 V, 20 mA = 2,4 V am eigenen
+    ADS1115 (I²C 0x49, AIN0, über 4,7k + 100 nF).
+    Bei Kurzschluss im Kabel begrenzt der PTC. Die Diode H5VHD3BC sitzt hinter
+    dem 4,7k am ADC-Eingang: Der begrenzt den Strom in Diode und ADC auf < 5 mA
+    (ADS1115 erlaubt 10 mA); Spitzen vom Kabel nimmt der niederohmige Shunt auf.
+    Stecker J11 (Micro-Fit 2x1): 1 Schleife + (24 V), 2 Schleife − (Signal).
+    """
+    loop_p, loop_m, ain = Net("LOOP_PLUS"), Net("LOOP_MINUS"), Net("ADC_AIN0")
+    ptc = Part("Device", "Polyfuse", tag="ptc_420", value="PTC 50mA", footprint=FP_1206_FUSE)
+    ptc[1, 2] += v24, loop_p
+    j[1, 2] += loop_p, loop_m
+    shunt = resistor("r_shunt", "120R 0.1%", FP_R1206)
+    shunt[1, 2] += loop_m, gnd
+    tvs = Part("Device", "D_TVS", tag="tvs_420", value="H5VHD3BC",
+               footprint="Diode_SMD:D_SOD-323")
+    tvs[1, 2] += ain, gnd
+    r = resistor("r_ain", "4k7")
+    r[1, 2] += loop_m, ain
+    c = cap("c_ain", "100nF")
+    c[1, 2] += ain, gnd
+    ads = Part("Analog_ADC", "ADS1115IDGS", tag="ads", value="ADS1115")
+    ads["VDD"] += v3v3
+    ads["GND"] += gnd
+    ads["ADDR"] += v3v3           # Adresse 0x49
+    ads["SDA"] += sda
+    ads["SCL"] += scl
+    ads[2] += NC  # noqa: F821   ALERT/RDY
+    ads["AIN0"] += ain
+    for n in ("AIN1", "AIN2", "AIN3"):
+        ads[n] += gnd
+    c_ads = cap("c_ads", "100nF")
+    c_ads[1, 2] += v3v3, gnd
+
+
+def ball_valve(v24, v3v3, gnd, p_ctl, p_zu, p_auf, j):
     """
     Motorkugelhahn 24 V DC mit Steuereingang und Endlagenmeldung, ausgelegt für
     FSA BM-1-24LM5FS-2W (2 W, M12 5-polig): dauernd +24 V und GND, Steuersignal
     +24 V = auf, ohne Signal = zu, je Endlage ein Ausgang mit 24 V.
-    - 24 V vom Netzteil an J5: 1 A flink, TVS SMBJ28CA, SS34 gegen Verpolung
+    - +24 V über 1 A flink
     - Steuersignal: Photorelais CPC1019N (wie die AC-Kanäle, low-aktiv am
       Expander), davor 0,5 A flink, darüber SMAJ40CA; 10k nach GND, damit das
       Signal ausgeschaltet sicher 0 V hat
-    - Endlagen: Teiler 10k/1,8k (24 V -> 3,7 V, 28,8 V -> 4,4 V; der TCA9554
+    - Endlagen: Teiler 10k/1,8k (24 V -> 3,7 V, 28,8 V -> 4,4 V; der TCA9539
       verträgt 5,5 V und erkennt High ab 2,31 V = 15 V am Kabel), 100 nF und
-      H5VHD3BC gegen Störungen. Kabel ab: beide low (Pull-up 100k im Expander
-      gegen 1,8k ergibt 0,06 V).
+      H5VHD3BC gegen Störungen. Kabel ab: beide low.
     - LEDs Auf/Zu direkt am 24-V-Signal der Endlage (10k, ca. 2 mA)
     Stecker J4 (Micro-Fit 2x3): 1 Meldung zu, 2 Meldung auf, 3 +24 V, 4 GND,
-    5 Steuersignal, 6 frei. Belegung so gewählt, dass die Kabel von J1/J6 und
-    J4 vertauscht nichts zerstören (docs/ventilerweiterung.md).
+    5 Steuersignal, 6 frei. Buskabel versehentlich in J4: Die 24 V an Pin 3
+    treffen auf den Watchdog-Takt, dessen 4,7k auf der Hauptplatine den Strom
+    auf ca. 4 mA begrenzt (docs/ventilerweiterung.md).
     """
-    v_f, v24 = Net("24V_F"), Net("+24V")
-    v24.drive = POWER
+    v_kh = Net("24V_KH")
     f = Part("Device", "Fuse", tag="f_dc", value="1A", footprint=FP_1206_FUSE)
-    f[1, 2] += v24_in, v_f
-    tvs = Part("Device", "D_TVS", tag="tvs_dc", value="SMBJ28CA", footprint="Diode_SMD:D_SMB")
-    tvs[1, 2] += v_f, gnd
-    d = Part("Diode", "SS34", tag="d_dc", value="SS34", footprint="Diode_SMD:D_SMA")
-    d["A"] += v_f
-    d["K"] += v24
-    c = cap("c_dc", "10uF 50V", FP_C1210)
-    c[1, 2] += v24, gnd
+    f[1, 2] += v24, v_kh
 
-    ctl, v_sw, led_a = Net("KH_STEUER"), Net("24V_STEUER"), Net("SSR5_LED")
+    ctl, v_sw, led_a = Net("KH_STEUER"), Net("24V_STEUER"), Net("SSR9_LED")
     f_c = Part("Device", "Fuse", tag="f_ctl", value="0,5A flink", footprint=FP_1206_FUSE)
-    f_c[1, 2] += v24, v_sw
-    r = resistor("r_ssr5", "330R")
+    f_c[1, 2] += v_kh, v_sw
+    r = resistor("r_ssr9", "330R")
     r[1, 2] += v3v3, led_a
-    k = Part("Relay_SolidState", "CPC1019N", tag="ssr5", value="CPC1019N")
+    k = Part("Relay_SolidState", "CPC1019N", tag="ssr9", value="CPC1019N")
     k[1] += led_a
     k[2] += p_ctl
     k[3] += v_sw
@@ -1049,8 +1032,7 @@ def ball_valve(v24_in, v3v3, gnd, p_ctl, p_zu, p_auf):
         led = Part("Device", "LED", tag=f"led_{name}", value=f"grün {name.capitalize()}",
                    footprint="LED_SMD:LED_0805_2012Metric")
         fb & rl & led["A K"] & gnd
-    j = microfit("j_kh", "2x3", "Kugelhahn 24VDC")
-    j[1, 2, 3, 4, 5] += fbs[0], fbs[1], v24, gnd, ctl
+    j[1, 2, 3, 4, 5] += fbs[0], fbs[1], v_kh, gnd, ctl
     j[6] += NC  # noqa: F821
 
 
@@ -1058,7 +1040,6 @@ def ball_valve(v24_in, v3v3, gnd, p_ctl, p_zu, p_auf):
 # LCSC-Teilenummern (JLCPCB-Bestückung), gesucht 2026-12-14 über lcsc.com.
 # Schlüssel: (Wert, Footprint). Ohne Eintrag: Durchsteckteile und Löcher (HANDLOETEN),
 # SHT45-AD1F (bei LCSC nicht geführt) – siehe docs/bestueckung-jlcpcb.md.
-# Werte der Variante „Bewaesserung“ (3 A, SMBJ28CA) stehen bei VARIANTS.
 # ---------------------------------------------------------------------------
 _SOT23_5 = "Package_TO_SOT_SMD:SOT-23-5"
 LCSC = {
@@ -1073,6 +1054,7 @@ LCSC = {
     ("10k", FP_R0603): "C25804",
     ("120R 0.1%", FP_R1206): "C870389",                   # RT1206BRD07120RL, 250 mW
     ("100k", FP_R0603): "C25803",
+    ("1M", FP_R0603): "C22935",
     ("0R", FP_R1206): "C17888",
     # Kondensatoren
     ("100nF", FP_C0603): "C14663",
@@ -1087,7 +1069,9 @@ LCSC = {
     ("AP7361C-33E", "Package_TO_SOT_SMD:SOT-223-3_TabPin2"): "C500795",
     ("LMR16006YQ5", "Package_TO_SOT_SMD:SOT-23-6"): "C962072",   # LMR16006YQ5DDCRQ1
     ("ADS1115", "Package_SO:TSSOP-10_3x3mm_P0.5mm"): "C37593",
-    ("TCA9554PWR", "Package_SO:TSSOP-16_4.4x5mm_P0.65mm"): "C477924",
+    ("TCA9539PWR", "Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm"): "C131972",
+    ("AO3400A", "Package_TO_SOT_SMD:SOT-23"): "C20917",         # Basic
+    ("BAT54S", "Package_TO_SOT_SMD:SOT-23"): "C47546",          # BAT54S,215
     ("BMP388", "esp-hardware:Bosch_BMP390_LGA-10_2x2mm"): "C779278",
     ("74LVC2G17", "Package_TO_SOT_SMD:SOT-363_SC-70-6"): "C80500",  # 74LVC2G17GW,125
     ("74AHCT1G125", _SOT23_5): "C12494",                      # 74AHCT1G125GV,125
@@ -1103,7 +1087,7 @@ LCSC = {
     ("SMBJ28CA", "Diode_SMD:D_SMB"): "C19077583",     # Preferred
     ("grün", "LED_SMD:LED_0805_2012Metric"): "C2297",      # KT-0805G, Basic
     **{(f"grün {n}", "LED_SMD:LED_0805_2012Metric"): "C2297"   # KT-0805G
-       for n in ("DC", "DC2", "AC1", "AC2", "AC3", "AC4", "AC5", "AC6", "AC7", "AC8", "Trafo", "Auf", "Zu")},
+       for n in ("DC1", "DC2", "AC1", "AC2", "AC3", "AC4", "AC5", "AC6", "AC7", "AC8", "Trafo", "Auf", "Zu")},
     ("VEML7700-TT", "esp-hardware:Vishay_VEML7700-TT"): "C1850416",
     # Induktivitäten, Sicherungen
     ("GZ1608D601TF", "Inductor_SMD:L_0603_1608Metric"): "C1002",   # Basic, 600 Ohm
@@ -1124,11 +1108,11 @@ HANDLOETEN = ("Connector_Molex:", "Connector_PinHeader", "TerminalBlock", "Mount
               "Jumper:")
 
 
-# SMD-Teile der Hauptplatine, die je Platine nur einmal vorkommen, bei JLCPCB
-# Extended wären und sich gut von Hand löten lassen (Tags aus build_main):
-# F1, F4, F5, F7, R22, U2. Behandlung wie die Durchsteckteile;
+# SMD-Teile, die je Platine nur einmal vorkommen, bei JLCPCB Extended wären und
+# sich gut von Hand löten lassen (Tags). Behandlung wie die Durchsteckteile;
 # Bestellnummern in docs/bestueckung-jlcpcb.md.
-HAND_SMD = ("f_in", "ptc_gnss", "ptc_420", "f_ac", "r_shunt", "ldo_3v3")
+HAND_SMD = ("f_in", "ptc_gnss", "ldo_3v3")                                # Hauptplatine
+HAND_SMD_ERW = ("f_in", "f_dc", "ptc_420", "r_shunt", "ldo_3v3")         # Bewässerungsplatine
 
 
 def assign_lcsc(hand_tags=()):
@@ -1169,10 +1153,10 @@ MAIN_LAYOUT = {
     "c_ldo_out": g(76, 21, 0),
     "fb_3v3s":   g(84, 18, 90, "A"),
     "c_3v3s":    g(90, 21, 0),
-    "hole1":     g(206, 152, 0, "R"),
-    "hole2":     g(212, 152, 0, "R"),
-    "hole3":     g(218, 152, 0, "R"),
-    "hole4":     g(224, 152, 0, "R"),
+    "hole1":     g(112, 104, 0, "R"),
+    "hole2":     g(118, 104, 0, "R"),
+    "hole3":     g(124, 104, 0, "R"),
+    "hole4":     g(130, 104, 0, "R"),
     # Reed-Eingänge (links Mitte)
     "j_wind":     g(8, 41, 0, True, "A"),
     "j_rain":     g(8, 47, 0, True, "A"),
@@ -1228,134 +1212,11 @@ MAIN_LAYOUT = {
     "esd_gnss":   g(130, 15, 0, "A"),
     "ptc_gnss":   g(142, 10, 90, "A"),
     "j_gnss":     g(156, 14, 0, False, "R"),
-    # ---- Bewässerung (rechte Spalte) ----
-    # 24 V -> 5 V
-    "c_vin":      g(172, 22, 0),
-    "c_buck_in":  g(177, 22, 0),
-    "r_bypass":   g(186, 11, 90, "A"),
-    "buck":       g(192, 22, 0, "A"),
-    "c_buck_cb":  g(203, 17, 0),
-    "d_buck":     g(206, 27, 90, "A"),
-    "l_buck":     g(213, 20, 90, "A"),
-    "r_buck_shdn": g(184, 28, 0),
-    "c_buck_out": g(221, 24, 0),
-    # Relais
-    "uln":        g(192, 52, 0, "A"),
-    "j_rel":      g(222, 50, 0, False, "R"),
-    # Ausgänge 24 V
-    "r_pd_out1":  g(172, 76, 0),
-    "drv_out1":   g(180, 72, 0, "A"),
-    "c_drv_out1": g(186, 66, 0),
-    "r_g_out1":   g(191, 72, 90, "A"),
-    "r_gs_out1":  g(196, 76, 0),
-    "q_out1":     g(202, 72, 0, "A"),
-    "d_out1":     g(209, 67, 90, "A"),
-    "j_out1":     g(222, 80, 0, False, "R"),
-    "r_pd_out2":  g(172, 94, 0),
-    "drv_out2":   g(180, 90, 0, "A"),
-    "c_drv_out2": g(186, 84, 0),
-    "r_g_out2":   g(191, 90, 90, "A"),
-    "r_gs_out2":  g(196, 94, 0),
-    "q_out2":     g(202, 90, 0, "A"),
-    "d_out2":     g(209, 85, 90, "A"),
-    "j_out2":     g(222, 96, 0, False, "R"),
-    # 4-20 mA
-    "ptc_420":    g(180, 112, 90, "A"),
-    "j_420":      g(222, 112, 0, False, "R"),
-    "r_shunt":    g(206, 120, 0),
-    "tvs_420":    g(212, 120, 0),
-    "r_ain3":     g(194, 117, 90, "A"),
-    "c_ain3":     g(188, 122, 0),
-    # 1-Wire
-    "ptc_ow":     g(180, 134, 90, "A"),
-    "r_ow":       g(190, 138, 0),
-    "esd_ow":     g(202, 144, 0, "A"),
-    "j_ow":       g(222, 136, 0, False, "R"),
-    # Ventile 24 V AC (unten links)
-    "f_ac":       g(92, 118, 90, "A"),
-    "r_ssr1":     g(14, 124, 90, "A"),
-    "ssr1":       g(24, 124, 0, "A"),
-    "tvs_ac1":    g(36, 124, 0),
-    "f_ac1":      g(30, 120, 90, "A"),
-    "r_ssr2":     g(14, 136, 90, "A"),
-    "ssr2":       g(24, 136, 0, "A"),
-    "tvs_ac2":    g(36, 136, 0),
-    "f_ac2":      g(30, 132, 90, "A"),
-    "r_ssr3":     g(50, 124, 90, "A"),
-    "ssr3":       g(60, 124, 0, "A"),
-    "tvs_ac3":    g(72, 124, 0),
-    "f_ac3":      g(66, 120, 90, "A"),
-    "r_ssr4":     g(50, 136, 90, "A"),
-    "ssr4":       g(60, 136, 0, "A"),
-    "tvs_ac4":    g(72, 136, 0),
-    "f_ac4":      g(66, 132, 90, "A"),
-    "j_trafo":    g(104, 112, 0, False, "R"),
-    "j_ac":       g(104, 130, 0, False, "R"),
-    # Zustands-LEDs (unter den Ventilen)
-    "r_zled1":    g(14, 150, 90, "A"),
-    "zled1":      g(20, 150, 180),
-    "r_zled2":    g(31, 150, 90, "A"),
-    "zled2":      g(37, 150, 180),
-    "r_zled3":    g(48, 150, 90, "A"),
-    "zled3":      g(54, 150, 180),
-    "r_zled4":    g(65, 150, 90, "A"),
-    "zled4":      g(71, 150, 180),
-    "r_zled5":    g(82, 150, 90, "A"),
-    "zled5":      g(88, 150, 180),
-    "r_zled6":    g(99, 150, 90, "A"),
-    "zled6":      g(105, 150, 180),
-    "r_zled7":    g(116, 150, 90, "A"),
-    "zled7":      g(122, 150, 180),
-}
-
-# ---------------------------------------------------------------------------
-# Bestückungsvarianten (KiCad 10). Standard = Wetterstation; die Variante
-# „Bewaesserung“ nennt nur die Abweichungen.
-# ---------------------------------------------------------------------------
-IRRIGATION_ONLY = [
-    "buck", "c_buck_in", "c_buck_cb", "d_buck", "l_buck", "c_buck_out", "r_buck_shdn",
-    "uln", "j_rel",
-    *[f"{p}{i}" for i in (1, 2)
-      for p in ("r_pd_out", "drv_out", "c_drv_out", "r_g_out", "r_gs_out", "q_out", "d_out", "j_out")],
-    "ptc_420", "j_420", "tvs_420",
-    "ptc_ow", "r_ow", "esd_ow", "j_ow",
-    "f_ac", "j_trafo", "j_ac", *[f"{p}{i}" for i in range(1, 5) for p in ("r_ssr", "ssr", "tvs_ac", "f_ac")],
-    *[f"{p}{i}" for i in range(1, 8) for p in ("r_zled", "zled")],
-]
-# Bei der Bewässerung weggelassen: Brücke statt Buck, Windmesser, Windkopf.
-# J9 (GNSS) bleibt bestückt: bei der Bewässerung Anschluss der Ventilerweiterung
-# (I²C auf GPIO17 = SDA, GPIO16 = SCL, +5 V über PTC), siehe build_ventilerweiterung.
-# Regenwippe, SMT50, BMP390 und Sensorkopf können bleiben (sinnvoll fürs Gießen).
-WEATHER_ONLY = [
-    "r_bypass",
-    "j_wind",
-    "j_wk", "ptc_wk", "esd_wk", "r_sda_b", "r_scl_b",
-]
-VARIANT_DNP = IRRIGATION_ONLY
-# Variante „Kombi“: nur zum Bestellen. Eine Bestellung bei JLCPCB bestückt je eine
-# Platine für Wetterstation und Bewässerung gleich; bestückt wird alles außer dem,
-# was auf der jeweils anderen Platine stören würde. Das Fehlende wird von Hand
-# gelötet, entlötet wird nichts (Liste: docs/bestueckung-jlcpcb.md).
-KOMBI_OFFEN = [
-    "buck", "tvs_in", "r_bypass",       # U1, D1, R1: Versorgung 5 V bzw. 24 V
-    "r_sda_b", "r_scl_b",               # R16, R17: würden Ventil 3/4 beim Booten ansteuern
-    "r_ssr3", "r_ssr4", "r_zled4", "r_zled5",  # R27, R28, R32, R33: belasten I²C B
-]
-VARIANTS = {
-    "Kombi": {
-        **{t: {"dnp": False} for t in IRRIGATION_ONLY if t not in KOMBI_OFFEN},
-        **{t: {"dnp": True} for t in KOMBI_OFFEN},
-    },
-    "Bewaesserung": {
-        **{t: {"dnp": False} for t in IRRIGATION_ONLY},
-        **{t: {"dnp": True} for t in WEATHER_ONLY},
-        "f_in": {"Value": "3A"},                             # Handlötteil, 0466003.NRHF
-        "tvs_in": {"Value": "SMBJ28CA", "LCSC": "C19077583"},
-    },
+    "r_wd":       g(146, 18, 90, "A"),
 }
 
 MAIN_NOTES = [
-    (g(4, 9)[0], g(4, 9)[1], "Versorgung 5 V DC (Hutschienen-Netzteil) -> 3,3 V", 2),
+    (g(4, 9)[0], g(4, 9)[1], "Versorgung 5 V DC (J1 Hutschienen-Netzteil oder J9 Pin 6) -> 3,3 V", 2),
     (g(4, 31)[0], g(4, 31)[1], "Kabel vom Hutschienen-Netzteil: >= 0,75 mm², Ausgang ggf. auf 5,2-5,3 V stellen.\nTVS fängt Spitzen ab, "
                                "SS34 schützt gegen Verpolung.", 1.27),
     (g(4, 35)[0], g(4, 35)[1], "Reed-Eingänge: Windmesser und Regenwippe", 2),
@@ -1363,21 +1224,11 @@ MAIN_NOTES = [
     (g(40, 102)[0], g(40, 102)[1],
      "SMT50: braun +V (1), gelb Feuchte (2), weiß GND (3), grün Temperatur (4).\n"
      "Feuchte = U x 50/3 %, Temperatur = (U - 0,5) x 100 °C.\n"
-     "AIN2 = +5V/2, AIN3 = 4-20 mA (Bewässerung).", 1.27),
+     "AIN2 = +5V/2, AIN3 frei.", 1.27),
     (g(60, 35)[0], g(60, 35)[1], "ESP32-WROOM-32UE (externe Antenne) mit Programmierleiste", 2),
-    (g(112, 6)[0], g(112, 6)[1], "UART2: RTK-Basis u-blox ZED-F9P (RTCM -> NTRIP)", 2),
+    (g(112, 6)[0], g(112, 6)[1], "J9: RTK-Basis u-blox ZED-F9P (UART2) oder Bewässerungsplatine (I²C, Watchdog, 5 V an Pin 6)", 2),
     (g(112, 24)[0], g(112, 24)[1], "I²C A: Luftdruck BMP390 (0x76) + Sensorkopf SHT45 (0x44)", 2),
-    (g(112, 55)[0], g(112, 55)[1], "I²C B: direkt zum Windkopf mit VEML7700 (0x10), Kabel bis 2-3 m", 2),
-    (g(168, 4)[0], g(168, 4)[1], "Bewässerung (Variante „Bewaesserung“, bei der Wetterstation unbestückt)", 2),
-    (g(168, 8)[0], g(168, 8)[1], "24 V (LOGO!Power) -> 5 V: Buck LMR16006YQ5. Wetterstation: 0-Ohm-Brücke R statt Buck.", 1.27),
-    (g(168, 40)[0], g(168, 40)[1], "Relais 1-4: ULN2003A (oder TPL7407LA), COM an +24 V, J10 Pin 1/4 +24 V", 1.27),
-    (g(168, 62)[0], g(168, 62)[1], "Ausgänge 24 V low-side (J11, J16), je bis 1,5 A, zusammen bis 2 A: Treiber 74AHCT1G125 an 5 V, MOSFET 60 V", 1.27),
-    (g(168, 104)[0], g(168, 104)[1], "Füllstand 4-20 mA: 120 Ohm -> 0,48-2,4 V an ADS1115 AIN3", 1.27),
-    (g(168, 130)[0], g(168, 130)[1], "1-Wire DS18B20: 4,7k Pull-up, J13 1 +3,3 V, 2 DQ, 3/4 GND", 1.27),
-    (g(6, 112)[0], g(6, 112)[1], "Ventile 24 V AC (Bewässerung): Photorelais CPC1019N, GPIO 2/12/32/33 (32/33 = I²C B der Wetterstation)", 1.27),
-    (g(6, 144)[0], g(6, 144)[1],
-     "Zustands-LEDs (Bewässerung, Soll-Zustand am GPIO) für Lichtleiter im Deckel, Raster 4,5 mm: "
-     "DC, AC1-AC4, Trafo (Relais 2), DC2", 1.27),
+    (g(112, 55)[0], g(112, 55)[1], "I²C B: direkt zum Windkopf mit VEML7700 (0x10), Kabel bis 2-3 m. Bewässerung: 1-Wire (DQ an Pin 2)", 2),
     (g(112, 96)[0], g(112, 96)[1],
      "Kabel bis 2-3 m, verdrillte Paare SDA/GND und SCL/+3,3 V.\n"
      "2,2k Pull-ups nur hier, Bus B mit 50 kHz.\n"
@@ -1431,73 +1282,113 @@ SENSORKOPF_VARIANTS = {
 }
 
 ERWEITERUNG_LAYOUT = {
-    # Bus und Versorgung (links)
-    "j_bus":     g(8, 20, 0, True, "A"),
-    "c_5v":      g(22, 24, 0),
-    "ldo_3v3":   g(32, 20, 0, "A"),
-    "c_3v3":     g(42, 24, 0),
-    "esd_bus":   g(22, 42, 0, "A"),
-    "r_sda_s":   g(16, 30, 0),
-    "r_scl_s":   g(12, 30, 0),
-    "r_sda":     g(38, 36, 0),
-    "r_scl":     g(42, 36, 0),
-    "exp":       g(60, 52, 0, "A"),
-    "c_exp":     g(56, 36, 0),
-    # Kanäle 5–8 (Mitte), je Zeile Photorelais, Sicherung, TVS, Zustands-LED
-    **{k: v for i in range(1, 5) for k, v in (
-        (f"r_ssr{i}", g(84, 16 + 18 * (i - 1), 90, "A")),
-        (f"ssr{i}", g(96, 18 + 18 * (i - 1), 0, "A")),
-        (f"f_ac{i}", g(110, 12 + 18 * (i - 1), 90, "A")),
-        (f"tvs_ac{i}", g(118, 18 + 18 * (i - 1), 0)),
-        (f"r_zled{i}", g(130, 16 + 18 * (i - 1), 90, "A")),
-        (f"zled{i}", g(136, 22 + 18 * (i - 1), 90)),
+    # 24 V -> 5 V -> 3,3 V (oben links)
+    "j_24":      g(8, 18, 0, True, "A"),
+    "f_in":      g(18, 18, 90, "A"),
+    "tvs_in":    g(25, 23, 270),
+    "d_rev":     g(32, 18, 180, "A"),
+    "c_vin":     g(39, 22, 0),
+    "c_buck_in": g(44, 22, 0),
+    "r_buck_shdn": g(50, 28, 0),
+    "buck":      g(58, 22, 0, "A"),
+    "c_buck_cb": g(69, 17, 0),
+    "d_buck":    g(72, 27, 90, "A"),
+    "l_buck":    g(79, 20, 90, "A"),
+    "c_buck_out": g(87, 24, 0),
+    "c_ldo_in":  g(93, 24, 0),
+    "ldo_3v3":   g(102, 20, 0, "A"),
+    "c_ldo_out": g(112, 24, 0),
+    # Bus, Expander, Watchdog (links Mitte)
+    "j_bus":     g(8, 42, 0, True, "A"),
+    "j_bus2":    g(8, 60, 0, True, "A"),
+    "r_sda_s":   g(20, 40, 90, "A"),
+    "r_scl_s":   g(20, 46, 90, "A"),
+    "r_sda":     g(30, 38, 0),
+    "r_scl":     g(34, 38, 0),
+    "esd_bus":   g(30, 52, 0, "A"),
+    "exp":       g(56, 52, 0, "A"),
+    "c_exp":     g(44, 40, 0),
+    "jp_a0":     g(38, 62, 0, "A"),
+    "jp_a1":     g(38, 70, 0, "A"),
+    "c_wd1":     g(14, 78, 0),
+    "d_wd":      g(24, 80, 0, "A"),
+    "c_wd2":     g(33, 82, 0),
+    "r_wd_entl": g(38, 82, 0),
+    "q_wd1":     g(48, 82, 0, "A"),
+    "r_wd_stop": g(56, 78, 0),
+    "q_wd2":     g(64, 82, 0, "A"),
+    "r_wd_reset": g(72, 78, 0),
+    # Ventile AC 1–8 (rechts), je Zeile Photorelais, Sicherung, TVS, Zustands-LED
+    **{k: v for i in range(1, 9) for k, v in (
+        (f"r_ssr{i}", g(128, 14 + 17 * (i - 1), 90, "A")),
+        (f"ssr{i}", g(140, 16 + 17 * (i - 1), 0, "A")),
+        (f"f_ac{i}", g(154, 10 + 17 * (i - 1), 90, "A")),
+        (f"tvs_ac{i}", g(162, 16 + 17 * (i - 1), 0)),
+        (f"r_zled{i}", g(174, 14 + 17 * (i - 1), 90, "A")),
+        (f"zled{i}", g(180, 20 + 17 * (i - 1), 90)),
     )},
-    # AC-Anschlüsse (rechts)
-    "j_trafo":   g(160, 14, 0, False, "R"),
-    "f_ac":      g(150, 10, 90, "A"),
-    "j_ac":      g(160, 44, 0, False, "R"),
-    "hole1":     g(150, 80, 0, "R"),
-    "hole2":     g(156, 80, 0, "R"),
+    "f_grp1":    g(194, 10, 90, "A"),
+    "f_grp2":    g(194, 18, 90, "A"),
+    "j_trafo":   g(212, 14, 0, False, "R"),
+    "j_ac1":     g(212, 40, 0, False, "R"),
+    "j_ac2":     g(212, 108, 0, False, "R"),
+    # Relais, Ausgänge (Mitte)
+    "uln":       g(92, 48, 0, "A"),
+    "j_rel":     g(112, 46, 0, False, "R"),
+    **{k: v for i in (1, 2) for k, v in (
+        (f"r_pd_out{i}", g(12, 80 + 18 * i, 0)),
+        (f"drv_out{i}", g(20, 76 + 18 * i, 0, "A")),
+        (f"c_drv_out{i}", g(28, 70 + 18 * i, 0)),
+        (f"r_g_out{i}", g(33, 76 + 18 * i, 90, "A")),
+        (f"r_gs_out{i}", g(38, 80 + 18 * i, 0)),
+        (f"q_out{i}", g(44, 76 + 18 * i, 0, "A")),
+        (f"d_out{i}", g(52, 71 + 18 * i, 90, "A")),
+        (f"j_out{i}", g(64, 78 + 18 * i, 0, False, "R")),
+    )},
+    # 4–20 mA
+    "ptc_420":   g(82, 76, 90, "A"),
+    "j_420":     g(114, 76, 0, False, "R"),
+    "r_shunt":   g(106, 86, 0),
+    "r_ain":     g(98, 84, 90, "A"),
+    "tvs_420":   g(92, 90, 0),
+    "c_ain":     g(88, 90, 0),
+    "ads":       g(84, 100, 0, "A"),
+    "c_ads":     g(96, 100, 0),
     # Motorkugelhahn (unten)
-    "f_dc":      g(14, 100, 90, "A"),
-    "tvs_dc":    g(22, 104, 0),
-    "d_dc":      g(30, 100, 180, "A"),
-    "c_dc":      g(38, 104, 0),
-    "f_ctl":     g(50, 96, 90, "A"),
-    "r_ssr5":    g(48, 106, 90, "A"),
-    "ssr5":      g(60, 108, 0, "A"),
-    "tvs_ctl":   g(74, 104, 0),
-    "r_pd_ctl":  g(82, 114, 0),
+    "f_dc":      g(14, 132, 90, "A"),
+    "f_ctl":     g(24, 132, 90, "A"),
+    "r_ssr9":    g(22, 142, 90, "A"),
+    "ssr9":      g(34, 144, 0, "A"),
+    "tvs_ctl":   g(46, 140, 0),
+    "r_pd_ctl":  g(52, 150, 0),
     **{k: v for i, n in enumerate(("zu", "auf")) for k, v in (
-        (f"r_{n}_hi", g(94, 98 + 20 * i, 90, "A")),
-        (f"r_{n}_lo", g(102, 102 + 20 * i, 0)),
-        (f"c_{n}", g(108, 102 + 20 * i, 0)),
-        (f"tvs_{n}", g(114, 102 + 20 * i, 0)),
-        (f"r_led_{n}", g(126, 98 + 20 * i, 90, "A")),
-        (f"led_{n}", g(132, 103 + 20 * i, 90)),
+        (f"r_{n}_hi", g(62, 132 + 16 * i, 90, "A")),
+        (f"r_{n}_lo", g(70, 136 + 16 * i, 0)),
+        (f"c_{n}", g(76, 136 + 16 * i, 0)),
+        (f"tvs_{n}", g(82, 136 + 16 * i, 0)),
+        (f"r_led_{n}", g(92, 132 + 16 * i, 90, "A")),
+        (f"led_{n}", g(98, 137 + 16 * i, 90)),
     )},
-    "j_kh":      g(152, 106, 0, False, "R"),
-    "j_24":      g(6, 100, 0, True, "A"),
-    "j_bus2":    g(8, 46, 0, True, "A"),
-    "jp_a0":     g(60, 26, 0, "A"),
-    "jp_a1":     g(60, 34, 0, "A"),
-    "hole3":     g(162, 80, 0, "R"),
-    "hole4":     g(168, 80, 0, "R"),
+    "j_kh":      g(114, 138, 0, False, "R"),
+    # Zustands-LEDs Trafo, DC 1/2
+    **{k: v for i, n in enumerate(("trafo", "dc1", "dc2")) for k, v in (
+        (f"r_led_{n}", g(82 + 12 * i, 114, 90, "A")),
+        (f"led_{n}", g(87 + 12 * i, 119, 90)),
+    )},
+    "hole1":     g(196, 140, 0, "R"),
+    "hole2":     g(202, 140, 0, "R"),
+    "hole3":     g(208, 140, 0, "R"),
+    "hole4":     g(214, 140, 0, "R"),
 }
 ERWEITERUNG_NOTES = [
-    (g(4, 8)[0], g(4, 8)[1], "Ventilerweiterung: 4 Ventile 24 V AC und 1 Motorkugelhahn 24 V DC über I²C (Bewässerung)", 2),
-    (g(4, 70)[0], g(4, 70)[1],
-     "J1 1:1 an J9 der Hauptplatine (Micro-Fit 2x3): 1 +5 V, 2 SDA (GPIO17), 4 GND, 5 SCL (GPIO16), 3/6 frei.\n"
-     "J6 schleift den Bus durch. JP1/JP2: Adresse 0x20 (Auslieferung) bis 0x23 für weitere Platinen.\n"
-     "Eigener 3,3-V-Regler: J9 führt nur +5 V. TCA9554 (ESPHome pca9554),\n"
-     "Ausgang low = Ventil an; ohne I²C oder nach dem Einschalten alle Ventile aus.\n"
-     "J3 Trafo 1x3 (1 Phase, 3 Rückleiter), J2 Ventile 2x4 (Ventil 5-8 an 1-4, Rückleiter 5-8).", 1.27),
-    (g(4, 90)[0], g(4, 90)[1], "Motorkugelhahn 24 V DC (FSA BM-1-24LM5FS-2W)", 2),
-    (g(4, 126)[0], g(4, 126)[1],
-     "J5: 24 V DC vom Netzteil (1 +24 V, 2 GND) wie J1 der Hauptplatine.\n"
-     "J4: 1 Meldung zu (M12 Pin 4), 2 Meldung auf (Pin 5), 3 +24 V (Pin 1), 4 GND (Pin 3),\n"
-     "5 Steuersignal (Pin 2), 6 frei. P4 low = Steuersignal +24 V = auf.\n"
-     "Endlagen 24 V über 10k/1,8k an P5 (zu) und P6 (auf), high = Endlage erreicht.", 1.27),
+    (g(4, 8)[0], g(4, 8)[1], "Bewässerungsplatine: 24 V DC (J5) -> 5 V (auch für die Hauptplatine) -> 3,3 V", 2),
+    (g(4, 33)[0], g(4, 33)[1], "J1 1:1 an J9 der Hauptplatine: 1 +5 V, 2 SDA, 3 Watchdog-Takt, 4 GND, 5 SCL, 6 +5 V zur Hauptplatine", 1.27),
+    (g(4, 73)[0], g(4, 73)[1], "Watchdog: ohne Takt an J1 Pin 3 geht RESET nach 5-14 s auf low, alles schaltet ab", 1.27),
+    (g(4, 86)[0], g(4, 86)[1], "Ausgänge 24 V DC low-side, je bis 1,5 A, zusammen bis 2 A", 1.27),
+    (g(80, 36)[0], g(80, 36)[1], "Relais 1-3 (Relais 2 = Trafo), J8 Pin 1 +24 V", 1.27),
+    (g(76, 70)[0], g(76, 70)[1], "Füllstand 4-20 mA, ADS1115 an 0x49", 1.27),
+    (g(4, 126)[0], g(4, 126)[1], "Motorkugelhahn FSA BM-1-24LM5FS-2W: J4 1 zu, 2 auf, 3 +24 V, 4 GND, 5 Steuersignal", 1.27),
+    (g(120, 6)[0], g(120, 6)[1], "Ventile 24 V AC 1-8 (P00-P07 low = an), Photorelais CPC1019N", 2),
 ]
 
 BOARDS = [
@@ -1508,12 +1399,11 @@ BOARDS = [
     ("sensorkopf", build_sensorkopf, SENSORKOPF_LAYOUT, SENSORKOPF_NOTES,
      "Wetterstation – Sensorkopf", "A4"),
     ("ventilerweiterung", build_ventilerweiterung, ERWEITERUNG_LAYOUT, ERWEITERUNG_NOTES,
-     "Gartenbewässerung – Ventilerweiterung (4 × 24 V AC, Kugelhahn)", "A2"),
+     "Gartenbewässerung – Bewässerungsplatine 24 V", "A2"),
 ]
 
 # Platinen mit Bestückungsvarianten (KiCad 10)
 BOARD_VARIANTS = {
-    "wetterstation": {"dnp": VARIANT_DNP, "variants": VARIANTS},
     "sensorkopf": {"dnp": SENSORKOPF_LICHT, "variants": SENSORKOPF_VARIANTS},
 }
 

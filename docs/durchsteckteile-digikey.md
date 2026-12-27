@@ -1,39 +1,39 @@
-# Durchsteckteile Wetterstation, Gartenbewässerung, Ventilerweiterung und Nav-Platine (DigiKey)
+# Durchsteckteile Wetterstation, Gartenbewässerung und Nav-Platine (DigiKey)
 
 Alle THT-Teile dieser Platinen, zum Selbstlöten, mit DigiKey-Bestellnummer.
-Grundlage sind die Schaltpläne `projects/wetterstation/kicad/wetterstation.kicad_sch`
-(Varianten „Wetterstation“ und „Bewaesserung“), `ventilerweiterung.kicad_sch`
-und `projects/minimo/kicad/navplatine.kicad_sch` (Stand nach PR #64, ergänzt um J16, 25.12.2026, und J4, J5, J6 der Ventilerweiterung und Nav J1 als 2×3, 26.12.2026).
+Grundlage sind die Schaltpläne `wetterstation.kicad_sch` (Hauptplatine) und
+`ventilerweiterung.kicad_sch` (Bewässerungsplatine) in `projects/wetterstation/kicad/`
+und `projects/minimo/kicad/navplatine.kicad_sch`. Neu gerechnet am 26.12.2026 nach
+der Aufteilung auf Haupt- und Bewässerungsplatine.
 Nummern am 19.12.2026 auf den DigiKey-Produktseiten geprüft; sie gelten in allen
 DigiKey-Ländershops, also auch auf digikey.de. Bestand und Preise ändern sich.
 
-Stückzahlen: **2 Wetterstation, 2 Gartenbewässerung, 2 Ventilerweiterungen
-(eine je Bewässerung), 3 Nav-Platinen.** Menge = je Platine × Anzahl plus
+Stückzahlen: **4 Hauptplatinen (2 Wetterstation, 2 Bewässerung), 2
+Bewässerungsplatinen, 3 Nav-Platinen.** Menge = je Platine × Anzahl plus
 kleine Reserve.
 
 Die Minimo-Hauptplatine steht in
 [projects/minimo/docs/bestellung-digikey.md](../projects/minimo/docs/bestellung-digikey.md),
-dort auch BT1 (MS621FE) der Nav-Platine. Die Annahmen der älteren
-[steckverbinder-molex.md](steckverbinder-molex.md) (je 1 Platine, keine
-Ventilerweiterung) gelten für diese Liste nicht; die Spalte „+ zur Molex-Liste“
-nennt, was zusätzlich nötig ist, wenn dort schon bestellt wurde.
+dort auch BT1 (MS621FE) der Nav-Platine.
+[steckverbinder-molex.md](steckverbinder-molex.md) rechnet mit je einem Gerät.
 
 ## Printbuchsen (Micro-Fit 3.0, Raster 3 mm, liegend)
 
-| Molex-Nr. | Typ | Wetterstation (×2) | Bewässerung (×2) | Ventilerw. (×2) | Nav (×3) | Bedarf | Menge | DigiKey-Nr. | + zur Molex-Liste |
-|---|---|---|---|---|---|---|---|---|---|
-| 0436500202 | 1×2, Gold | J1 | J1 | J5 | – | 6 | 7 | WM3264-ND | +5 |
-| 0436500302 | 1×3, Gold | – | J15 | J3 | – | 4 | 5 | WM14585-ND | +4 |
-| 0436500402 | 1×4, Gold | J7 | J7 | – | – | 4 | 5 | WM11252-ND | +3 |
-| 0430450202 | 2×1, Gold | J4, J5 | J5, J11, J12, J16 | – | – | 12 | 14 | WM1819-ND | +9 |
-| 0430450402 | 2×2, Gold | J6, J8 | J6, J13 | – | – | 8 | 10 | WM1820-ND | +6 |
-| 0430450602 | 2×3, Gold | J9 | J9, J10 | J1, J4, J6 | – | 12 | 14 | WM1821-ND | +12 |
-| 0430450802 | 2×4, Gold | – | J14 | J2 | – | 4 | 5 | WM1822-ND | +4 |
-| 0430450612 | 2×3 stehend, Zinn | – | – | – | J1 | 3 | 4 | WM1791-ND | +2 |
+| Molex-Nr. | Typ | Hauptplatine Wetterstation (×2) | Hauptplatine Bewässerung (×2) | Bewässerungsplatine (×2) | Nav (×3) | Bedarf | Menge | DigiKey-Nr. |
+|---|---|---|---|---|---|---|---|---|
+| 0436500202 | 1×2, Gold | J1 | – | J5 | – | 4 | 5 | WM3264-ND |
+| 0436500302 | 1×3, Gold | – | – | J3 | – | 2 | 3 | WM14585-ND |
+| 0436500402 | 1×4, Gold | J7 | J7 | J8 | – | 6 | 7 | WM11252-ND |
+| 0430450202 | 2×1, Gold | J4, J5 | J5 | J9, J10, J11 | – | 12 | 14 | WM1819-ND |
+| 0430450402 | 2×2, Gold | J6, J8 | J6, J8 | – | – | 8 | 10 | WM1820-ND |
+| 0430450602 | 2×3, Gold | J9 | J9 | J1, J4, J6 | – | 10 | 12 | WM1821-ND |
+| 0430450802 | 2×4, Gold | – | – | J2, J7 | – | 4 | 5 | WM1822-ND |
+| 0430450612 | 2×3 stehend, Zinn | – | – | – | J1 | 3 | 4 | WM1791-ND |
 
 - WM1822-ND (2×4) hatte am 19.12.2026 nur 39 Stück auf Lager.
-- Bewässerung: J4 und J8 bleiben unbestückt; J9 ist der Anschluss der
-  Ventilerweiterung.
+- Hauptplatine der Bewässerung: J1 **nicht** bestücken (Verwechslung mit 24 V), J4
+  entfällt; J5 bis J7 nur für die optionalen Sensoren.
+- J6 der Bewässerungsplatine nur für eine weitere Platine.
 - Nav J1 kann alternativ JLCPCB bestücken (LCSC C234188).
 
 ## Stiftleisten (Programmierung, bei Bedarf)
@@ -46,22 +46,22 @@ Nav J4 (UART2) bleibt unbestückt.
 
 ## Kabelgehäuse
 
-| Molex-Nr. | passt auf | Bedarf | Menge | DigiKey-Nr. | + zur Molex-Liste |
-|---|---|---|---|---|---|
-| 0436450200 | 1×2 | 6 | 7 | WM1845-ND | +4 |
-| 0436450300 | 1×3 | 4 | 5 | WM1846-ND | +3 |
-| 0436450400 | 1×4 | 4 | 5 | WM1847-ND | +2 |
-| 0430250200 | 2×1 | 12 | 14 | WM1783-ND | +7 |
-| 0430250400 | 2×2 | 8 | 10 | WM1784-ND | +4 |
-| 0430250600 | 2×3 (12 Gold + 3 Nav-Ende) | 15 | 17 | WM1785-ND | +10 |
-| 0430250800 | 2×4 | 4 | 5 | WM1786-ND | +3 |
+| Molex-Nr. | passt auf | Bedarf | Menge | DigiKey-Nr. |
+|---|---|---|---|---|
+| 0436450200 | 1×2 | 4 | 5 | WM1845-ND |
+| 0436450300 | 1×3 | 2 | 3 | WM1846-ND |
+| 0436450400 | 1×4 | 6 | 7 | WM1847-ND |
+| 0430250200 | 2×1 | 12 | 14 | WM1783-ND |
+| 0430250400 | 2×2 | 8 | 10 | WM1784-ND |
+| 0430250600 | 2×3 (8 Gold ohne J6 der Bewässerungsplatine, 3 Nav-Ende) | 11 | 13 | WM1785-ND |
+| 0430250800 | 2×4 | 4 | 5 | WM1786-ND |
 
 ## Crimpkontakte (20–24 AWG)
 
-| Molex-Nr. | Oberfläche | Bedarf | Menge | DigiKey-Nr. | + zur Molex-Liste |
-|---|---|---|---|---|---|
-| 0430300008 | Gold | 194 | 220 | WM2773-ND | +120 |
-| 0430300007 | Zinn (Nav-Ende) | 12 | 25 | WM1837-ND | 0 (25 reichen auch mit Minimo J10) |
+| Molex-Nr. | Oberfläche | Bedarf | Menge | DigiKey-Nr. |
+|---|---|---|---|---|
+| 0430300008 | Gold | ca. 170 | 200 | WM2773-ND |
+| 0430300007 | Zinn (Nav-Ende) | 12 | 25 | WM1837-ND |
 
 Gold auf Gold, Zinn auf Zinn: Das Kabel Wetterstation J9 → Nav J1 bekommt am
 J9-Ende Gold-, am Nav-Ende Zinnkontakte.

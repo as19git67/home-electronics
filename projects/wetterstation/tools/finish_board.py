@@ -3,14 +3,15 @@ Nach dem Autorouting: offene Leitungsenden entfernen, GND-Flächen auf beiden
 Lagen über die ganze Platine anlegen und füllen, GND-Inseln auf der
 Oberseite mit Vias anbinden. (Nach projects/badheizkoerper-ir/tools/finish_main_board.py)
 
-    python3 tools/finish_board.py routed.kicad_pcb out.kicad_pcb
+    python3 tools/finish_board.py routed.kicad_pcb out.kicad_pcb [ventilerweiterung]
 """
 import sys
 
 import pcbnew
 
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
-from make_board import OX, OY, PLACE, ZONE_INSET, outline_points  # noqa: E402
+import make_board as mb  # noqa: E402
+from make_board import OX, OY, ZONE_INSET, outline_points  # noqa: E402
 import buck_block  # noqa: E402
 
 
@@ -104,7 +105,7 @@ def prepare_buck(board):
                for z in helper):
             board.Remove(t)
             _removed.append(t)
-    x0, y0, _ = PLACE["buck"]          # Drehung 180°
+    x0, y0, _ = mb.PLACE["buck"]          # Drehung 180°
 
     def poly(pts):
         ps = pcbnew.SHAPE_POLY_SET()
@@ -123,16 +124,11 @@ def prepare_buck(board):
     return poly(buck_block.NOTCH)
 
 
-# Kupferflächen auf der Oberseite an den Pads des Verpolschutzes D2 (SS34): Mit
-# beiden 24-V-Ausgängen fließen gut 2 A, das sind rund 1 W in der Diode. Die
-# Flächen führen die Wärme ab und verstärken den Lastpfad. (Pad, x0, y0, x1, y1)
-# in mm ab Padmitte.
-KUEHLFLAECHEN = {"D2": [("1", -2.4, -1.8, 1.4, 4.0), ("2", -1.4, -1.8, 2.4, 4.0)]}
-
-
 def add_kuehlflaechen(board):
+    """Kupferflächen auf der Oberseite laut KUEHLFLAECHEN der Platine:
+    Referenz -> [(Pad, x0, y0, x1, y1)] in mm ab Padmitte."""
     fps = {f.GetReference(): f for f in board.GetFootprints()}
-    for ref, flaechen in KUEHLFLAECHEN.items():
+    for ref, flaechen in mb.KUEHLFLAECHEN.items():
         for num, x0, y0, x1, y1 in flaechen:
             pad = next(p for p in fps[ref].Pads() if p.GetNumber() == num)
             c = pad.GetPosition()
@@ -154,6 +150,9 @@ def add_kuehlflaechen(board):
 
 def main():
     src, out = sys.argv[1:3]
+    if "ventilerweiterung" in sys.argv[3:]:
+        import make_erweiterung
+        make_erweiterung.configure()
     board = pcbnew.LoadBoard(src)
     print("offene Leitungsenden entfernt:", remove_dangling(board))
     gnd = board.FindNet("GND")
