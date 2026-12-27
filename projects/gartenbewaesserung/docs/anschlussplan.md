@@ -75,7 +75,7 @@ Bewässerungsplatine A2 (Micro-Fit, 0,5 mm²):
 | J5 | 1 / 2 | G1 + / − |
 | J1 | 1–6 | A1 J9 |
 | J8 | 1 / 3 | K1 A1 / A2 (Relais 2 schaltet nach GND) |
-| J3 | 1 / 3 | T1 sekundär 24 V AC (Pin 2 frei) |
+| J3 | 1 / 3 | T1 sekundär 24 V AC: 1 Phase, 3 Rückleiter (Pin 2 frei) |
 | J2 | 1–8 | X3.1–8 |
 | J7 | 1–8 | X6.1–8 |
 | J4 | 1–5 | X5 (siehe Klemmenplan), Pin 6 frei |

@@ -143,11 +143,11 @@ def conn(name, pins, note=None, y=R2Y, below=False):
         text(x + 0.6, y - 12.2 if below else y + 5, sig, 1.5, "start", rot=90)
 
 
-conn("J5", [(24, 1, "+24 V"), (30, 2, "GND")], "1×2, von G1")
-conn("J8", [(42, 1, "+24 V"), (48, 2, "Rel. 1"), (54, 3, "Rel. 2"), (60, 4, "Rel. 3")], "Rel. 1, 3 frei (A8)")
-conn("J3", [(84, 1, "24 V~"), (90, 3, "Rückl.")], "1×3, Pin 2 frei")
-conn("J9", [(105, 1, "+24 V"), (110, 2, "Ausg. 1")], "frei (A9)")
-conn("J10", [(125, 1, "+24 V"), (130, 2, "Ausg. 2")], "frei (A9)")
+conn("J5", [(24, 1, "+24 V"), (30, 2, "GND")], "24 V DC von G1")
+conn("J8", [(42, 1, "+24 V"), (48, 2, "Rel. 1"), (54, 3, "Rel. 2"), (60, 4, "Rel. 3")], "Relais 24 V DC, 1 und 3 frei (A8)")
+conn("J3", [(84, 1, "Phase"), (87, 2, "frei"), (90, 3, "Rückl.")], "Trafo 24 V AC")
+conn("J9", [(105, 1, "+24 V"), (110, 2, "Ausg. 1")], "24 V DC, frei (A9)")
+conn("J10", [(125, 1, "+24 V"), (130, 2, "Ausg. 2")], "24 V DC, frei (A9)")
 J2X = [210 - 6 * k for k in range(8)]           # Pin 1 rechts
 J2S = ["V1", "V2", "V3", "V4", "R1", "R2", "R3", "R4"]
 conn("J2", [(J2X[k], k + 1, J2S[k]) for k in range(8)], "Ventile 24 V AC")
