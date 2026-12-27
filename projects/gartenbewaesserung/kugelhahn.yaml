@@ -6,28 +6,19 @@
 # packages auskommentieren.
 #
 # Steuersignal an = auf, aus = zu; der Antrieb fährt selbst in die Endlage und
-# schaltet dort ab. Der Hahn bleibt die ganze Saison offen (im Frühjahr auf, im
-# Herbst zu), ohne Höchstzeit. Bei einem Neustart des ESP ist das Signal kurz aus,
-# danach gilt wieder die letzte Stellung.
+# schaltet dort ab. Beim Start des ESP ist das Signal aus, der Hahn schließt also.
 # Zustand in Home Assistant kommt von den Endlagen, nicht vom Schaltbefehl.
-# Damit die Kugel nicht festsitzt, fährt er in der Saison einmal im Monat kurz zu
-# und wieder auf, wenn kein AC-Ventil offen ist. Im Winter bleibt er zu.
+#
+# Die Leitung davor steht dauernd unter Druck, der Hahn ist deshalb die zweite
+# Absperrung zu den AC-Ventilen: Er öffnet mit dem ersten AC-Ventil und schließt,
+# wenn der Trafo nach dem letzten ausgeht (trafo_off_delay). So bewegt sich auch die
+# Kugel regelmäßig. Schalter „Kugelhahn Automatik“ aus (Winter): Er bleibt zu, auch
+# wenn AC-Ventile zum Entleeren geöffnet werden. Von Hand geöffnet, schließt er
+# spätestens nach ac_valve_max_minutes, außer die Bewässerung läuft noch.
 
 substitutions:
   # Laufzeit laut Datenblatt 7 s; danach gilt eine fehlende Endlage als Störung
   kugelhahn_laufzeit: "15s"
-
-# Uhrzeit für die monatliche Bewegung
-time:
-  - platform: homeassistant
-    id: kugelhahn_uhr
-    on_time:
-      - seconds: 0
-        minutes: 0
-        hours: 12
-        days_of_month: 1
-        then:
-          - script.execute: kugelhahn_bewegen
 
 switch:
   - platform: gpio
@@ -37,9 +28,26 @@ switch:
       pca9554: platine
       number: 8
       inverted: true
-    restore_mode: RESTORE_DEFAULT_OFF
+    restore_mode: ALWAYS_OFF
+  - platform: template
+    id: kugelhahn_automatik
+    name: "Kugelhahn Automatik"
+    icon: mdi:valve
+    optimistic: true
+    restore_mode: RESTORE_DEFAULT_ON
+    on_turn_off:
+      - valve.close: kugelhahn
 
 binary_sensor:
+  # Trafo an = mindestens ein AC-Ventil offen (oder gerade geschlossen)
+  - platform: template
+    id: kugelhahn_bedarf
+    internal: true
+    lambda: 'return id(relay_2).state && id(kugelhahn_automatik).state;'
+    on_press:
+      - valve.open: kugelhahn
+    on_release:
+      - valve.close: kugelhahn
   - platform: gpio
     id: kugelhahn_zu
     name: "Kugelhahn Endlage zu"
@@ -93,32 +101,20 @@ valve:
                 level: WARN
                 format: "Bewässerungsplatine nicht erkannt: Kugelhahn bleibt zu"
           else:
-            - script.stop: kugelhahn_bewegen
             - switch.turn_on: kugelhahn_signal
+            - script.execute: kugelhahn_timeout
     close_action:
-      - script.stop: kugelhahn_bewegen
+      - script.stop: kugelhahn_timeout
       - switch.turn_off: kugelhahn_signal
 
 script:
-  - id: kugelhahn_bewegen
-    mode: single
+  - id: kugelhahn_timeout
+    mode: restart
     then:
-      # Trafo aus = kein AC-Ventil offen; läuft die Bewässerung, bis zu 6 h warten
-      - wait_until:
-          condition:
-            switch.is_off: relay_2
-          timeout: 6h
+      - delay: ${ac_valve_max_minutes}min
+      # läuft die Bewässerung noch, schließt kugelhahn_bedarf danach
       - if:
           condition:
-            and:
-              - switch.is_off: relay_2
-              - switch.is_on: kugelhahn_signal
-              - binary_sensor.is_on: kugelhahn_auf
+            binary_sensor.is_off: kugelhahn_bedarf
           then:
-            - switch.turn_off: kugelhahn_signal
-            - wait_until:
-                condition:
-                  binary_sensor.is_on: kugelhahn_zu
-                timeout: ${kugelhahn_laufzeit}
-            - delay: 1s
-            - switch.turn_on: kugelhahn_signal
+            - valve.close: kugelhahn
