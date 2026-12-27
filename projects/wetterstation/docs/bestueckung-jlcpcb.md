@@ -53,11 +53,12 @@ lassen, bestückt JLCPCB nicht (`HAND_SMD` und `HAND_SMD_ERW` in
 | --- | --- | --- | --- |
 | Sensorkopf | U1 | SHT45-AD1F | bei LCSC nicht geführt (Sensirion-Distributor) |
 
-## Sensorkopf: Klima und Licht
+## Sensorkopf: Klima, Licht und Komplett
 
 Standard ist „Klima“ (U1, C1), die Variante „Licht“ bestückt stattdessen U2
-VEML7700 (C1850416), C2 100 nF (C14663) und C3 10 µF (C15850). Die CI legt beide
-Listen unter `sensorkopf/varianten/` ab. Für eine einzelne Lichtplatine lohnt keine
+VEML7700 (C1850416), C2 100 nF (C14663) und C3 10 µF (C15850), „Komplett“ bestückt
+alle fünf Teile. Den SHT45 kann JLCPCB nicht aus dem LCSC-Lager bestücken, er bleibt
+auch dort zum Selbstlöten. Die CI legt alle Listen unter `sensorkopf/varianten/` ab. Für eine einzelne Lichtplatine lohnt keine
 eigene Bestellung: eine unbestückt gelieferte Platine nehmen und U2, C2, C3 von
 Hand löten (alle Pads liegen offen). Punkt neben U2 = Pin 1 (SCL). Vorher
 an der aufgedruckten Linie kürzen (docs/lamellengehaeuse.md).

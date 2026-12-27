@@ -589,13 +589,15 @@ def build_windkopf():
 # ---------------------------------------------------------------------------
 def build_sensorkopf():
     """
-    Eine Platine, zwei Bestückungen (nie beide Sensoren zugleich nötig):
+    Eine Platine, drei Bestückungen:
     - Klima (Standard): SHT45-AD1F im Strahlungsschutz (Lamellengehäuse),
       mindestens 10–20 cm unter/neben dem Stationsgehäuse. Unter dem Sensor kein
       Kupfer außer den Pads, Platine schmal und ohne Kupferflächen, damit kaum
       Wärme vom Kabel zum Sensor kommt.
     - Licht: VEML7700 mit 100 nF + 10 µF (Datenblatt S. 6), Platine liegt unter
       einer klaren Kuppel auf dem Deckel des Lamellengehäuses.
+    - Komplett: beide Sensoren mit allen Kondensatoren. Ungekürzt nur als einzige
+      Platine am Bus, eine zweite hätte dieselben Adressen.
     J1 und J2 sind 1:1 parallel: Das Kabel von J6 der Hauptplatine kommt an J1 der
     ersten Platine an, von J2 geht es zu J1 der zweiten. Beide Sensoren hängen an
     I²C-Bus A (SHT45 0x44, VEML7700 0x10; der VEML7700 im Windrad ist an Bus B).
@@ -1263,22 +1265,25 @@ SENSORKOPF_LAYOUT = {
 }
 SENSORKOPF_NOTES = [
     (g(14, 26)[0], g(14, 26)[1], "Sensorkopf – SHT45 (Klima) oder VEML7700 (Licht)", 2),
-    (g(30, 32)[0], g(30, 32)[1], "Bestückung Klima (Standard)", 1.27),
-    (g(60, 32)[0], g(60, 32)[1], "Bestückung Licht", 1.27),
+    (g(30, 32)[0], g(30, 32)[1], "Bestückung Klima (Standard) und Komplett", 1.27),
+    (g(60, 32)[0], g(60, 32)[1], "Bestückung Licht und Komplett", 1.27),
     (g(14, 62)[0], g(14, 62)[1],
      "Klima: im Lamellengehäuse, abgesetzt vom Stationsgehäuse (mind. 10-20 cm).\n"
      "Licht: flach unter der klaren Kuppel auf dem Deckel.\n"
+     "Komplett: beide Sensoren, ungekürzt nur als einzige Platine am Bus (Adressen).\n"
      "Unter dem SHT45 kein Kupfer außer den Pads, Platine ohne Kupferflächen.\n"
      "J1 und J2 parallel: J1 von der Hauptplatine (J6), J2 weiter zur zweiten Platine.\n"
      "Pull-ups (4,7 kΩ) auf der Hauptplatine. Kabel insgesamt bis ca. 2 m.", 1.27),
 ]
-# Bestückungsvarianten: Standard = Klima (SHT45), „Licht“ = VEML7700
+# Bestückungsvarianten: Standard = Klima (SHT45), „Licht“ = VEML7700,
+# „Komplett“ = alles
 SENSORKOPF_LICHT = ["veml", "c_veml", "c_veml2"]
 SENSORKOPF_VARIANTS = {
     "Licht": {
         **{t: {"dnp": False} for t in SENSORKOPF_LICHT},
         **{t: {"dnp": True} for t in ("sht", "c_sht")},
     },
+    "Komplett": {t: {"dnp": False} for t in SENSORKOPF_LICHT},
 }
 
 ERWEITERUNG_LAYOUT = {

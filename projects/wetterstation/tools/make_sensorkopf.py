@@ -1,9 +1,10 @@
 """
 Erzeugt das fertig geroutete Layout des Sensorkopfs (kicad/sensorkopf.kicad_pcb).
 
-Schmaler Streifen 12 × 49,5 mm ohne Kupferflächen für zwei Bestückungen:
+Schmaler Streifen 12 × 49,5 mm ohne Kupferflächen für drei Bestückungen:
 - Klima (Standard): SHT45 an der Spitze, 100 nF daneben
 - Licht: VEML7700 hinter den Schlitzen, 100 nF und 10 µF daneben
+- Komplett: beides
 Hinter dem SHT45 zwei Längsschlitze (wenig FR4 zwischen Kabelende und Sensor, die
 vier Leitungen laufen auf dem Mittelsteg), am Ende zwei parallele Reihen mit
 vier Lötaugen (1 +3,3 V, 2 SDA, 3 GND, 4 SCL – 1:1 wie J6 der Hauptplatine; eine
@@ -172,7 +173,7 @@ def main():
             fp.GetField(fname).SetVisible(False)
         fp.SetPath(pcbnew.KIID_PATH(f"/{c['tstamp'].strip('/')}"))
         set_hand(fp, c["hand"])
-        # Bestückungsvarianten (KiCad 10): Standard = Klima, „Licht“ = VEML7700
+        # Bestückungsvarianten (KiCad 10): Standard = Klima, dazu „Licht“ und „Komplett“
         fp.SetDNP(c["dnp"])
         for vname, diff in sorted(c["variants"].items()):
             if not board.HasVariant(vname):

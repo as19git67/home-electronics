@@ -167,6 +167,15 @@ def parse_netlist(path):
     kid = lambda n, name: next((c for c in n if isinstance(c, list) and S(c[0]) == name), None)  # noqa: E731
     comps, nets = {}, {}
 
+    def variants(c):                        # für make_sensorkopf.py
+        out = {}
+        for v in (kid(c, "variants") or [])[1:]:
+            d = out.setdefault(kid(v, "name")[1], {})
+            for pr in v[1:]:
+                if isinstance(pr, list) and S(pr[0]) == "property" and kid(pr, "name")[1] == "dnp":
+                    d["dnp"] = kid(pr, "value")[1] not in ("0", "no")
+        return out
+
     for c in kid(data, "components")[1:]:
         ref = kid(c, "ref")[1]
         comps[ref] = {
@@ -178,6 +187,7 @@ def parse_netlist(path):
                        and S(f[1][1]) == "LCSC"},
             "dnp": any(isinstance(x, list) and S(x[0]) == "property" and kid(x, "name")[1] == "dnp"
                        for x in c),
+            "variants": variants(c),
             "hand": any(isinstance(x, list) and S(x[0]) == "property" and kid(x, "name")[1] == "exclude_from_bom"
                         for x in c),
         }

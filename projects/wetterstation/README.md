@@ -104,13 +104,20 @@ Vor der Bestellung am echten Gehäuse nachmessen
 ## Platine (Sensorkopf)
 
 12 × 49,5 mm, komplett aus Code (`tools/make_sensorkopf.py`, Python von KiCad 10)
-– dort ändern und neu erzeugen, nicht in KiCad. Eine Platine, zwei Bestückungen
+– dort ändern und neu erzeugen, nicht in KiCad. Eine Platine, drei Bestückungen
 (KiCad 10 Design Variants):
 
 | Variante | Bestückt | Einbau |
 |---|---|---|
 | Klima (Standard) | U1 SHT45, C1 100 nF | senkrecht in der Mitte des Lamellengehäuses, Sensor unten |
 | Licht | U2 VEML7700, C2 100 nF, C3 10 µF | auf 24,5 mm gekürzt (Trennlinie) auf dem Sockel unter der klaren Kuppel |
+| Komplett | alles: U1, U2, C1, C2, C3 | nur als einzige Platine am Bus, siehe unten |
+
+„Komplett“ misst Klima und Licht auf einer Platine. Für das Lamellengehäuse ist das
+nichts: Der SHT45 braucht Schatten und Luft, der VEML7700 freien Himmel. Zwei
+Platinen am selben Bus dürfen nicht denselben Sensor tragen (SHT45 0x44, VEML7700
+0x10 sind fest). Eine komplette Platine lässt sich an der Trennlinie zur Lichtplatine
+kürzen, der SHT45 fällt dabei weg.
 
 - SHT45 an der Spitze, 100 nF daneben, keine Kupferflächen.
 - Zwei gefräste Längsschlitze (1,2 × 18 mm) hinter dem SHT45: Die vier

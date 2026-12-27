@@ -956,7 +956,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "Bestückung Klima (Standard)"
+	(text "Bestückung Klima (Standard) und Komplett"
 		(exclude_from_sim no)
 		(at 76.2 81.28 0)
 		(effects
@@ -965,7 +965,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "1e0ae2ae-2a3a-5db2-b282-34ec5533e0f3")
+		(uuid "3aa95067-2142-51bc-9a94-7409f5b7700a")
 	)
 	(text "Sensorkopf – SHT45 (Klima) oder VEML7700 (Licht)"
 		(exclude_from_sim no)
@@ -979,18 +979,7 @@
 		)
 		(uuid "833960fe-4cb4-5339-88a5-b717733f0ed3")
 	)
-	(text "Bestückung Licht"
-		(exclude_from_sim no)
-		(at 152.4 81.28 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "94d5e82a-a087-5ec3-90eb-f61b9f89b769")
-	)
-	(text "Klima: im Lamellengehäuse, abgesetzt vom Stationsgehäuse (mind. 10-20 cm).\nLicht: flach unter der klaren Kuppel auf dem Deckel.\nUnter dem SHT45 kein Kupfer außer den Pads, Platine ohne Kupferflächen.\nJ1 und J2 parallel: J1 von der Hauptplatine (J6), J2 weiter zur zweiten Platine.\nPull-ups (4,7 kΩ) auf der Hauptplatine. Kabel insgesamt bis ca. 2 m."
+	(text "Klima: im Lamellengehäuse, abgesetzt vom Stationsgehäuse (mind. 10-20 cm).\nLicht: flach unter der klaren Kuppel auf dem Deckel.\nKomplett: beide Sensoren, ungekürzt nur als einzige Platine am Bus (Adressen).\nUnter dem SHT45 kein Kupfer außer den Pads, Platine ohne Kupferflächen.\nJ1 und J2 parallel: J1 von der Hauptplatine (J6), J2 weiter zur zweiten Platine.\nPull-ups (4,7 kΩ) auf der Hauptplatine. Kabel insgesamt bis ca. 2 m."
 		(exclude_from_sim no)
 		(at 35.56 157.48 0)
 		(effects
@@ -999,7 +988,18 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "befc4cd7-f08b-5edc-9fb1-3c925831796f")
+		(uuid "acf2c25b-9fef-523d-ad59-46a89a90c3f0")
+	)
+	(text "Bestückung Licht und Komplett"
+		(exclude_from_sim no)
+		(at 152.4 81.28 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "cda47928-3779-5ef8-b680-dd0137c675a6")
 	)
 	(wire
 		(pts
@@ -1389,6 +1389,10 @@
 					(reference "C2")
 					(unit 1)
 					(variant
+						(name "Komplett")
+						(dnp no)
+					)
+					(variant
 						(name "Licht")
 						(dnp no)
 					)
@@ -1487,6 +1491,10 @@
 				(path "/dd2bf2db-74d8-5fda-9c3c-8ba5e64391d6"
 					(reference "U2")
 					(unit 1)
+					(variant
+						(name "Komplett")
+						(dnp no)
+					)
 					(variant
 						(name "Licht")
 						(dnp no)
@@ -2042,6 +2050,10 @@
 				(path "/dd2bf2db-74d8-5fda-9c3c-8ba5e64391d6"
 					(reference "C3")
 					(unit 1)
+					(variant
+						(name "Komplett")
+						(dnp no)
+					)
 					(variant
 						(name "Licht")
 						(dnp no)
