@@ -45,9 +45,14 @@ Wanne ist am CNMB/6 nachgemessen.
   Nur die Ausführung „W“ (extended walls) reicht bis zur Platine und passt
   deshalb nicht.
 - Zwischen Dom und Platine bleiben 3,8 mm Luft. Dort gehört je Schraube
-  eine **Distanzhülse** hin (3,8 mm hoch, innen 4 mm, außen 6 mm; Druckteil
-  `gehaeuse/stl/cnmb_distanzhuelse.stl`). Ohne Hülse biegt die Schraube die Platine durch.
-- Schrauben mit Hülse: Blechschraube **3,5 × 9,5 mm** (DIN 7981 / ISO 7049), zwei
+  ein **Abstandsring** hin, der über den Dom (Ø 4,7 mm, 5 mm hoch, gemessen)
+  gesteckt wird: Druckteil `gehaeuse/stl/cnmb_abstandsring.stl`, Ø 8,8 mm,
+  8,3 mm hoch, davon 3,8 mm über dem Dom. Ohne Ring biegt die Schraube die
+  Platine durch.
+- Der Ring erfüllt die Mindestgröße von JLC3DP für Resin und Nylon
+  (5 × 5 × 5 mm). Resin ist mit ±0,2 mm genauer als Nylon mit ±0,3 mm. Steht der
+  Ring über den Wannenrand, die Auflage nachschleifen.
+- Schrauben mit Ring: Blechschraube **3,5 × 9,5 mm** (DIN 7981 / ISO 7049), zwei
   Stück je Platine. Davon stecken ca. 4,1 mm in der 5 mm tiefen Bohrung (gemessen). Der Katalog nennt
   No.6 × 1/4" (6,4 mm); die griffe bei einer Platine auf dem Rand nur 1 mm.
 - Bei der Hauptplatine halten zusätzlich die Rippen der Haube (bei ±31 mm an den
