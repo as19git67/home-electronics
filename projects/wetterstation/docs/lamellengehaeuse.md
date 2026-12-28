@@ -21,8 +21,8 @@ Kollisionen geprüft, noch nicht gedruckt.**
 | Datei | Stück | Zweck |
 |---|---|---|
 | `deckel.stl` | 1 | Ø 147 mm, Löcher für Ring und Sockel, drei Abläufe Ø 3 mm |
-| `ring.stl` | 1 | Ø 118 mm, deckt die Krempe der Kuppel ab und klemmt sie |
-| `sockel.stl` | 1 | hebt die Lichtplatine 8 mm über den Deckel, geschlossener Kabelschacht |
+| `ring.stl` | 1 | Ø 118 mm, 10,2 mm hoch, deckt die Krempe der Kuppel ab und klemmt sie |
+| `sockel.stl` | 1 | hebt die Lichtplatine 8,6 mm über den Deckel, geschlossener Kabelschacht |
 | `aufhaenger.stl` | 1 | geschlossener Teller, daran hängt die Klimaplatine |
 | `teller.stl` | 5 | Ø 110 mm, Mittelloch 40 mm |
 | `boden.stl` | 1 | geschlossen mit Ablauflöchern, gegen Rückstrahlung vom Boden |
@@ -35,6 +35,8 @@ Kollisionen geprüft, noch nicht gedruckt.**
 - Schichthöhe 0,2 mm, 4 Wände, 30 % Füllung, Arm 50 %.
 - Keine Stützen: Die STL-Dateien liegen schon richtig (Teller mit der Oberseite
   auf dem Druckbett, der Ring auch).
+- Beim Druckdienst JLC3DP ist für ASA eine Mindestgröße von 30 × 30 × 10 mm nötig, alle Teile
+  hier halten sie ein.
 - Zuerst zwei Teller als Probe drucken, bohren und zusammenschrauben.
 
 ### Löcher nachbohren
@@ -45,7 +47,7 @@ treffen. Nach dem Druck langsam und ohne Hitze auf Maß bohren:
 | Löcher | gedruckt | bohren auf |
 |---|---|---|
 | Kernlöcher in den Hülsen von Deckel, Aufhänger, Tellern, Boden | 2,0 mm | ca. 2,4 mm, höchstens 8,5 mm tief |
-| Kernlöcher in Ring und Sockel | 2,0 mm | ca. 2,4 mm, höchstens **6 mm** tief (über dem Loch im Ring bleiben nur 0,7 mm) |
+| Kernlöcher in Ring und Sockel | 2,0 mm | ca. 2,4 mm, höchstens 6 mm tief |
 | Durchgangslöcher in Tellern, Aufhänger, Boden, Deckel und Arm | 2,8 mm | 3,2 mm (für M3 im Deckel 3,4 mm) |
 
 Löcher für die Dachlatte sind 4,5 mm groß und werden auf 5 mm gebohrt. Tiefe am Bohrer mit Klebeband markieren. Das Kernloch zuerst an einem Teller mit der
@@ -176,7 +178,7 @@ Am Giebel auf zwei Dinge achten:
 Silikonfuge und Dichtband halten Wasser ab. Kommt trotzdem etwas unter die
 Krempe, läuft es über den Deckel zu den drei Abläufen, tropft auf den
 geschlossenen Aufhänger und dort über den Rand nach außen. Die Lichtplatine steht
-8 mm höher, ihr Kabelschacht ist ringsum geschlossen. Durch die Abläufe trocknet auch
+8,6 mm höher, ihr Kabelschacht ist ringsum geschlossen. Durch die Abläufe trocknet auch
 Kondenswasser unter der Kuppel ab.
 
 ## Standort

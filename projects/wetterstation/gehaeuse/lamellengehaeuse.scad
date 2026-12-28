@@ -51,7 +51,7 @@ deckel_dicke  = 5;
 
 /* [Abdeckring] */
 ring_fuge     = 3.5;    // Abstand zur Kuppel: Platz für die Rundung am Übergang
-ring_auflage  = 3;      // Dicke über der Krempe
+ring_auflage  = 6.5;    // Dicke über der Krempe; Ring damit 10,2 mm hoch (Mindestmaß 10 mm bei JLC3DP)
 ring_vorspann = 0.3;    // so weit drückt der Ring die Dichtung zusätzlich
 ring_schrauben = 6;     // von unten, M3 × 10 oder Blechschraube 2,9 × 9,5
 einsatz_d     = 4.0;    // Loch für M3-Einschmelzmutter
@@ -67,7 +67,9 @@ pl_spiel  = 0.4;
 pl_trenn  = 25;         // Trennlinie zum Kürzen der Lichtplatine, ab der Spitze
 
 /* [Sockel der Lichtplatine] */
-sockel_h  = 8;          // Unterseite der Platine über dem Deckel
+sockel_h  = 8.6;        // Unterseite der Platine über dem Deckel; Sockel damit 10,2 mm hoch
+sockel_fuss_b = 30.4;   // Fuß: Mindestmaß 30 × 30 × 10 mm für ASA bei JLC3DP
+sockel_fuss_h = 3;
 sockel_schrauben = [-3, 21];    // x-Lage, von unten
 sockel_versatz = 4.5;   // y-Lage; über Kreuz je 2 Löcher für M3 und für Blechschrauben
 ablauf_r  = 33;
@@ -126,6 +128,7 @@ w_tell  = function(i) 60 * (i % 2);
 
 assert(norm([pl_veml, pl_b / 2, sockel_h + pl_d - dichtung]) < kuppel_d / 2 - kuppel_wand - 0.5,
        "Lichtplatine passt nicht in die Kuppel");
+assert(norm([25, sockel_fuss_b / 2]) < ablauf_r - 1.5 - 1, "Sockelfuß verdeckt die Abläufe");
 assert(einsatz_t < ring_h - 0.6, "Einschmelzmutter durchstößt den Ring");
 assert(huelse_r - huelse_d / 2 > mittelloch_d / 2, "Hülsen ragen ins Mittelloch");
 assert(kern_t < luft && kern_t >= 9.5 - wand, "Kernloch passt nicht zur Schraube 2,9 × 9,5");
@@ -200,7 +203,10 @@ sockel_x0 = pl_trenn - pl_veml - 1;
 sockel_x1 = 25;
 module sockel() difference() {
     b = pl_b + 2 * pl_spiel + 4;
-    translate([sockel_x0, -b / 2, 0]) cube([sockel_x1 - sockel_x0, b, sockel_h + pl_d]);
+    union() {
+        translate([sockel_x0, -b / 2, 0]) cube([sockel_x1 - sockel_x0, b, sockel_h + pl_d]);
+        translate([sockel_x0, -sockel_fuss_b / 2, 0]) cube([sockel_x1 - sockel_x0, sockel_fuss_b, sockel_fuss_h]);
+    }
     translate([sockel_x0 - 1, -pl_b / 2 - pl_spiel, sockel_h])
         cube([pl_l - pl_veml + pl_spiel - sockel_x0 + 1, pl_b + 2 * pl_spiel, pl_d + 1]);
     kabelschacht(-1, sockel_h + 2);
