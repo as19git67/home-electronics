@@ -70,7 +70,7 @@ bemaßt.
 | Gehäuse außen | 106,2 × 90 × 58 mm |
 | Platinenebene A (unten) | 103 × 86,5 mm, Unterseite 10 mm über dem Boden, liegt auf dem Wannenrand |
 | Schraubdome | 2 Stück diagonal, 5 mm hoch, Ø 3 mm, 85 × 50 mm auseinander → (±42,5 / ±25) |
-| Schraube | selbstschneidend 3,5 mm (No.6), Länge und Hülse siehe oben |
+| Schraube | selbstschneidend 3,5 mm (No.6), Länge und Abstandsring siehe oben |
 | Klemmenkammer | 26,4 mm hoch (ab Boden), Innenwand bei ±31 mm (62 mm breit, endet auf dieser Höhe), Außenwand ca. ±43,66…45 mm |
 | Seitenfenster | je Seite zwei, ca. 3,8 … 46,5 mm von der Mitte |
 | Mittelsteg zwischen den Fenstern | ca. ±3,8 mm (dort rasten die Terminal Covers) |
