@@ -1,6 +1,6 @@
-"""LCSC-Felder und Werte aus der Netzliste in eine fertig geroutete Platine übernehmen.
+"""LCSC-Felder, Werte und Handlöt-Attribute aus der Netzliste in eine fertig geroutete Platine übernehmen.
 
-Ändert nur die Felder der Footprints (keine Lage, kein Routing), damit neue
+Ändert nur Felder und Attribute der Footprints (keine Lage, kein Routing), damit neue
 oder geänderte LCSC-Nummern im Schaltplan nicht ein neues Routing erfordern.
 make_board.py setzt die Felder beim Neuaufbau ohnehin.
 
@@ -36,6 +36,11 @@ def main(net, pcb):
             changed += 1
         elif not want and have is not None:
             fp.RemoveField("LCSC")
+            changed += 1
+        # Handgelötetes: nicht in Stückliste, nicht in Positionsdateien
+        if (fp.IsExcludedFromBOM(), fp.IsExcludedFromPosFiles()) != (c["hand"], c["hand"]):
+            fp.SetExcludedFromBOM(c["hand"])
+            fp.SetExcludedFromPosFiles(c["hand"])
             changed += 1
     board.Save(pcb)
     print(f"{changed} Footprints geändert")

@@ -319,6 +319,9 @@ def parse_netlist(path):
             "fields": {S(f[1][1]): f[2] for f in (kid(c, "fields") or [])[1:]
                        if isinstance(f, list) and S(f[0]) == "field" and len(f) > 2
                        and S(f[1][1]) == "LCSC"},
+            # „nicht in Stückliste“ (HANDLOETEN in hauptplatine.py)
+            "hand": any(isinstance(x, list) and S(x[0]) == "property"
+                        and kid(x, "name")[1] == "exclude_from_bom" for x in c),
         }
     for n in kid(data, "nets")[1:]:
         name = kid(n, "name")[1]
@@ -653,6 +656,9 @@ def main():
         for fname, fval in ft_korrektur(tag).items():
             fp.SetField(fname, fval)          # Drehung/Versatz für JLCPCB (Fabrication Toolkit)
             fp.GetField(fname).SetVisible(False)
+        # Handgelötetes weder in Stückliste noch in Positionsdateien
+        fp.SetExcludedFromBOM(c["hand"])
+        fp.SetExcludedFromPosFiles(c["hand"])
         fp.SetPath(pcbnew.KIID_PATH(f"/{c['tstamp'].strip('/')}"))
         board.Add(fp)
         for pad in fp.Pads():

@@ -931,8 +931,18 @@ LCSC = {
 }
 
 
+# Bestückt JLCPCB nicht: Durchsteckteile, Sicherung F2, Ladekontakte und Lötbrücken.
+# Im Schaltplan „nicht in Stückliste“, auf der Platine auch „nicht in
+# Positionsdateien“ (make_board.py, sync_fields.py).
+HANDLOETEN = ("Connector_Molex:", "Connector_JST:", "Connector_PinHeader", "Connector_PinSocket",
+              "esp-hardware:Molex_52807", "esp-hardware:Minimo_Ladekontakt", "Buzzer_Beeper:",
+              "Capacitor_THT:", "Fuse:", "Jumper:")
+
+
 def assign_lcsc():
     for part in builtins.default_circuit.parts:
+        if str(part.footprint).startswith(HANDLOETEN):
+            part.handloeten = True
         nr = LCSC.get((part.value, part.footprint))
         if nr:
             part.fields["LCSC"] = nr

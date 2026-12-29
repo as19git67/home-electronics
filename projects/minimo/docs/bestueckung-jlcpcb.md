@@ -26,6 +26,10 @@ auch für die Economic-Bestückung zugelassen.
 | C1, C12 | Elko 470 µF 35 V, 10 mm, RM 5 (THT) | von Hand gelötet, spart die Extended-Gebühr (Rubycon 35PX470MEFC10X12.5, DigiKey 1189-1280-ND) |
 | BZ1 | Magnetsummer 3,6 V, 12 × 9,5 mm, RM 7,6 | kein passender 3,6-V-Typ gefunden (nur 3 V/5 V) |
 
+Seit 29.12.2026 stehen diese Teile weder in der JLCPCB-Stückliste noch in den
+Bestückdaten (`HANDLOETEN` in `hauptplatine.py`). Die CI listet sie in
+`hauptplatine_mp2759-handloeten.csv`.
+
 DigiKey-Bestellnummern für alle selbst bestückten Teile: [bestellung-digikey.md](bestellung-digikey.md).
 
 ## Änderungen vom 18.12.2026 (Economic-Bestückung)
@@ -209,7 +213,8 @@ Nach einer Änderung der Tabelle:
     kicad-cli sch upgrade --force kicad/hauptplatine_mp2759.kicad_sch
     python3 tools/sync_fields.py out/hauptplatine_mp2759.net kicad/hauptplatine_mp2759.kicad_pcb
 
-`sync_fields.py` (KiCad-Python) ändert nur die LCSC-Felder der Footprints.
+`sync_fields.py` (KiCad-Python) ändert nur Werte, LCSC-Felder und die Attribute „nicht in
+Stückliste“/„nicht in Positionsdateien“ der Footprints.
 `make_board.py` übernimmt sie bei einem Neuaufbau ohnehin.
 
 ## Nav-Platine
