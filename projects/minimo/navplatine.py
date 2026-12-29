@@ -91,8 +91,12 @@ LCSC = {
     ("U.FL (Antenne)", "Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical"): "C88374",
     ("DRV5033FAQDBZR", "Package_TO_SOT_SMD:SOT-23"): "C2869057",
     ("1nF", FP_C): "C1588",
-    ("Host (J10/J9)", "Connector_Molex:Molex_Micro-Fit_3.0_43045-0612_2x03_P3.00mm_Vertical"): "C234188",
 }
+
+# Bestückt JLCPCB nicht (Tags): Host-Buchse J1 und Pufferzelle BT1 werden von Hand
+# gelötet, die Bohrungen sind keine Bauteile. Im Schaltplan „nicht in Stückliste“,
+# auf der Platine auch „nicht in Positionsdateien“. U1 (ZED-F9P) bleibt drin.
+HANDLOETEN = ("j_host", "bt", "hole1", "hole2")
 
 
 def part(lib, name, tag, value, footprint):
@@ -384,6 +388,8 @@ if __name__ == "__main__":
         _nr = LCSC.get((_p.value, _p.footprint))
         if _nr:
             _p.fields["LCSC"] = _nr
+        if _p.tag in HANDLOETEN:
+            _p.handloeten = True
     ERC()
     out = HERE / "out"
     out.mkdir(exist_ok=True)

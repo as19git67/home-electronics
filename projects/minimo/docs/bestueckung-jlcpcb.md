@@ -218,11 +218,16 @@ Tabelle `LCSC` in `navplatine.py`, ergänzt am 14.12.2026: alle Teile außer
 
 | Ref | Teil | Grund |
 | --- | --- | --- |
-| BT1 | Pufferzelle Seiko MS621FE (mit Lötfahnen) | bei LCSC nicht gefunden |
+| J1 | Host-Buchse Molex 43045-0612 (2×3) | von Hand gelötet, DigiKey WM1791-ND |
+| BT1 | Pufferzelle Seiko MS621FE (mit Lötfahnen) | bei LCSC nicht gefunden, optional, von Hand |
 | J4 | Lötpunkte UART2 | nur Pads |
-| H1, H2 | Bohrungen M3 | kein Bauteil |
+| H1, H2 | Bohrungen 3,7 mm | kein Bauteil |
 
-U1 ZED-F9P steht mit C5120257 (ZED-F9P-04B) in der Stückliste. Wer ein eigenes Modul
+Seit 29.12.2026 stehen diese Teile weder in der JLCPCB-Stückliste noch in den
+Bestückdaten (`HANDLOETEN` in `navplatine.py`, J4 über DNP). J1 und BT1 listet die CI in
+`navplatine-handloeten.csv`. Gebohrt werden H1 und H2 trotzdem.
+
+U1 ZED-F9P bleibt mit C5120257 (ZED-F9P-04B) in der Stückliste. Wer ein eigenes Modul
 einlötet, wählt U1 in der JLCPCB-Vorschau ab.
 
-Die übrigen Teile haben eine Nummer, darunter die U.FL-Buchse Hirose U.FL-R-SMT-1 (C88374), der Hall-Schalter DRV5033FAQDBZR (C2869057, Extended), J1 Molex 43045-0612 (C234188) und die Drossel LQG15HS47NJ02D (C97998).
+Die übrigen Teile haben eine Nummer, darunter die U.FL-Buchse Hirose U.FL-R-SMT-1 (C88374), der Hall-Schalter DRV5033FAQDBZR (C2869057, Extended), die USB-C-Buchse J2 (C165948) und die Drossel LQG15HS47NJ02D (C97998).
