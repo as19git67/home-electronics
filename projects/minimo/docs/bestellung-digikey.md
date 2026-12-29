@@ -40,12 +40,12 @@ des Mähers. J3/J4 (Ladekontakte) und JP1–JP3 sind nur Kupfer.
 
 | Ref | Teil | Hersteller-Nr. | DigiKey-Nr. | je Platine | Menge |
 | --- | --- | --- | --- | --- | --- |
+| J1 | Micro-Fit 3.0 2x3 stehend, Zinn (Host-Kabel) | Molex 0430450612 | WM1791-ND | 1 | 4 |
 | BT1 | Pufferzelle 3 V, 5,5 mAh, aufladbar, Lötfahnen | Seiko MS621FE-FL11E | 728-1057-ND | 1 | 4 |
 
 U1 (ZED-F9P-04B) bestückt JLCPCB (C5120257, am 14.12.2026 783 Stück auf Lager);
-nur falls nicht: DigiKey 672-ZED-F9P-04BCT-ND. J1 der Nav-Platine
-(43045-0612 stehend, C234188) bestückt ebenfalls JLCPCB; J10 der Hauptplatine wird
-seit 18.12.2026 von Hand gelötet (Tabelle oben). Gehäuse und
+nur falls nicht: DigiKey 672-ZED-F9P-04BCT-ND. J1 wird
+seit 29.12.2026 wie J10 der Hauptplatine von Hand gelötet. Gehäuse und
 Crimpkontakte fürs Verbindungskabel stehen in
 [docs/steckverbinder-molex.md](../../../docs/steckverbinder-molex.md).
 

@@ -17,7 +17,7 @@ Datenblätter (nur Links, nicht im Repo):
 
 ## Stecker J1 zum Host
 
-Molex Micro-Fit 3.0 2×3, **stehend** (43045-0612, Zinn, LCSC C234188, DigiKey
+Molex Micro-Fit 3.0 2×3, **stehend** (43045-0612, Zinn, von Hand gelötet, DigiKey
 WM1791-ND): Im Mäher steckt die Platine in einer Führung, das Kabel kommt von
 der Bauteilseite. Belegung wie J10 der Hauptplatine und J9 der Wetterstation,
 das Kabel ist an beiden Enden gleich (Gehäuse 43025-0600, 1:1).

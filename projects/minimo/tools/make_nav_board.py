@@ -150,6 +150,9 @@ def parse_netlist(path):
                        and S(f[1][1]) == "LCSC"},
             "dnp": any(isinstance(x, list) and S(x[0]) == "property" and kid(x, "name")[1] == "dnp"
                        for x in c),
+            # „nicht in Stückliste“ (HANDLOETEN in navplatine.py)
+            "hand": any(isinstance(x, list) and S(x[0]) == "property"
+                        and kid(x, "name")[1] == "exclude_from_bom" for x in c),
         }
     for n in kid(data, "nets")[1:]:
         name = kid(n, "name")[1]
@@ -425,7 +428,9 @@ def main():
         for fname, fval in c["fields"].items():
             fp.SetField(fname, fval)
             fp.GetField(fname).SetVisible(False)
-        fp.SetAttributes(fp.GetAttributes() & ~pcbnew.FP_EXCLUDE_FROM_BOM)
+        # Handgelötetes und Bohrungen weder in Stückliste noch in Positionsdateien
+        fp.SetExcludedFromBOM(c["hand"])
+        fp.SetExcludedFromPosFiles(c["hand"])
         fp.SetPath(pcbnew.KIID_PATH(f"/{c['tstamp'].strip('/')}"))
         fp.SetDNP(c["dnp"])
         board.Add(fp)
