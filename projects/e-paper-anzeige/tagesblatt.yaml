@@ -409,7 +409,9 @@ display:
         const auto b = split(id(bewaesserung).state, '|');
         heading(577, "BEWÄSSERUNG", b[0]);
         icon(62, 598, "\U000F1060", INK);
-        text(84, 605, id(font_text), fit(id(font_text), at(b, 1), R - 84), INK, LEFT);
+        // kleinere Schrift, wenn viele Bereiche an der Reihe sind
+        font::Font *f = width(id(font_text), at(b, 1)) <= R - 84 ? id(font_text) : id(font_klein);
+        text(84, 605, f, fit(f, at(b, 1), R - 84), INK, LEFT);
       }
       line(618);
 
@@ -427,7 +429,7 @@ display:
           const auto e = split(rows[i + 1], '|');
           const int y = 669 + i * 27;
           const Color c = at(e, 2) == "1" ? RED : INK;
-          const bool battery = at(e, 0).rfind("Batterie ", 0) == 0;
+          const bool battery = at(e, 0).find("atterie") != std::string::npos;
           icon(62, y - 7, battery ? "\U000F0083" : "\U000F05B7", c);
           text(R, y, id(font_text), at(e, 1), c, RIGHT);
           text(84, y, id(font_text), fit(id(font_text), at(e, 0), R - 84 - width(id(font_text), at(e, 1)) - 12), c, LEFT);

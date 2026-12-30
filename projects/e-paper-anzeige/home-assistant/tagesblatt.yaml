@@ -48,16 +48,17 @@ template:
       wartung_liste: todo.wartung
       # Aufgaben so viele Tage vor dem Termin schon anzeigen
       wartung_vorlauf_tage: 14
-      # Batterien ab diesem Ladestand in Prozent melden
-      batterie_grenze: 15
+      # Batterien ab diesem Ladestand in Prozent zusätzlich melden. 0 = aus, wenn
+      # schon eine Automation schwache Batterien in die Aufgabenliste einträgt;
+      # sonst stünden sie doppelt da.
+      batterie_grenze: 0
       # Batterien, die nicht gemeldet werden (Auto, Hausspeicher, Tablet ...).
       # Handys aus der Home-Assistant-App fallen von selbst weg.
       batterie_ausnahmen:
         - sensor.auto_akkustand
-      # Bewässerung: Name auf der Anzeige und Zeitplan-Helfer (schedule)
-      bewaesserung_plaene:
-        Rasen: schedule.bewaesserung_rasen
-        Beete: schedule.bewaesserung_beete
+      # Sensor mit den heutigen Läufen als Text, zum Beispiel
+      # "Beete 04:12 + 22:26, Hecke 04:12 + 22:26, Rasen 03:42" oder "keine"
+      bewaesserung_sensor: sensor.bewaesserung_geplant
 
     triggers:
       - trigger: time_pattern
@@ -221,26 +222,27 @@ template:
               {% set ns.monat = ns.monat + [kwh(m, state_attr(m, 'last_period') if erster else states(m), 0) | trim] %}
             {% endfor %}
             {{ ns.tag | join('|') }};{{ ns.monat | join('|') }}
-          # Tag|Text: die Läufe des nächsten Tages, an dem bewässert wird
+          # Tag|Text. Bereiche mit gleichen Zeiten stehen zusammen:
+          # "Beete, Hecke 04:12 + 22:26 · Rasen 03:42"
           bewaesserung: >-
-            {% set tage = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'] %}
-            {% set ns = namespace(starts=[], texte=[]) %}
-            {% for name, id in bewaesserung_plaene.items() %}
-              {% set start = state_attr(id, 'next_event') %}
-              {% if is_state(id, 'off') and start is not none %}
-                {% set ns.starts = ns.starts + [{'t': start | as_datetime | as_local, 'name': name}] %}
-              {% endif %}
-            {% endfor %}
-            {% if not ns.starts %}|Nichts geplant
+            {% set plan = states(bewaesserung_sensor) %}
+            {% if not has_value(bewaesserung_sensor) %}|–
+            {% elif plan | lower in ['keine', ''] %}|Nichts geplant
             {% else %}
-              {% set plan = ns.starts | sort(attribute='t') %}
-              {% set tag = plan[0].t.date() %}
-              {% for p in plan if p.t.date() == tag %}
-                {% set ns.texte = ns.texte + [p.name ~ ' ' ~ p.t.strftime('%H:%M')] %}
+              {% set ns = namespace(zeiten=[], texte=[]) %}
+              {% set laeufe = plan.split(', ') %}
+              {% for l in laeufe %}
+                {% set zeit = l | regex_replace('^\D*', '') %}
+                {% if zeit not in ns.zeiten %}{% set ns.zeiten = ns.zeiten + [zeit] %}{% endif %}
               {% endfor %}
-              {% set in_tagen = (tag - now().date()).days %}
-              {{ ['heute', 'morgen'][in_tagen] if in_tagen < 2 else tage[tag.weekday()] ~ ' ' ~ tag.day ~ '.' ~ tag.month ~ '.'
-              }}|{{ ns.texte | join(' · ') | replace('|', '/') }}
+              {% for zeit in ns.zeiten %}
+                {% set bereiche = namespace(namen=[]) %}
+                {% for l in laeufe if l | regex_replace('^\D*', '') == zeit %}
+                  {% set bereiche.namen = bereiche.namen + [l | regex_replace('\d.*$', '') | trim] %}
+                {% endfor %}
+                {% set ns.texte = ns.texte + [(bereiche.namen | join(', ') ~ ' ' ~ zeit) | trim] %}
+              {% endfor %}
+              heute|{{ ns.texte | join(' · ') | replace('|', '/') }}
             {% endif %}
           # Anzahl aller Einträge, dann je Eintrag ;Text|Termin|1 wenn dringend.
           # Aufgaben nach Fälligkeit, leere Batterien zählen wie heute fällig.
@@ -260,12 +262,12 @@ template:
             {% endfor %}
             {% set ausnahmen = batterie_ausnahmen + integration_entities('mobile_app') | list %}
             {% for s in states.sensor | selectattr('attributes.device_class', 'eq', 'battery')
-                 | rejectattr('entity_id', 'in', ausnahmen) if is_number(s.state) and s.state | float <= batterie_grenze %}
+                 | rejectattr('entity_id', 'in', ausnahmen) if batterie_grenze > 0 and is_number(s.state) and s.state | float <= batterie_grenze %}
               {% set ns.liste = ns.liste + [{'rang': s.state | float / 1000, 'text': s.name,
                    'wann': s.state | float | round(0) | int ~ ' %', 'rot': 1 if s.state | float <= 5 else 0, 'batt': true}] %}
             {% endfor %}
             {% for s in states.binary_sensor | selectattr('attributes.device_class', 'eq', 'battery')
-                 | rejectattr('entity_id', 'in', ausnahmen) | selectattr('state', 'eq', 'on') %}
+                 | rejectattr('entity_id', 'in', ausnahmen) | selectattr('state', 'eq', 'on') if batterie_grenze > 0 %}
               {% set ns.liste = ns.liste + [{'rang': 0, 'text': s.name, 'wann': 'leer', 'rot': 1, 'batt': true}] %}
             {% endfor %}
             {{ ns.liste | count }}{% for e in (ns.liste | sort(attribute='rang'))[:3] %};{{

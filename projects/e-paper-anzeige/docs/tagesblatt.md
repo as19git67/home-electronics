@@ -36,19 +36,28 @@ Das Bild oben hat ESPHome auf dem PC aus der echten Zeichenroutine erzeugt.
 | Wetter | Tages- und Stundenvorhersage | `wetter` |
 | Müllabfuhr | Kalender, Suche nach „rest“, „bio“, „gelb“, „papier“ im Titel | `muell_kalender`, `muell_suchworte` |
 | Energie | vier laufende Zähler in kWh oder Wh | `source` unter `utility_meter` |
-| Batterien | alle Entities der Geräteklasse „Batterie“ | `batterie_grenze`, `batterie_ausnahmen` |
+| Batterien | Aufgabenliste oder alle Entities der Geräteklasse „Batterie“, siehe unten | `batterie_grenze`, `batterie_ausnahmen` |
 | Wartung | Aufgabenliste mit Fälligkeitsdatum | `wartung_liste`, `wartung_vorlauf_tage` |
-| Bewässerung | Zeitplan-Helfer (Annahme, Quelle steht noch nicht fest) | `bewaesserung_plaene` |
+| Bewässerung | Textsensor mit den heutigen Läufen, siehe unten | `bewaesserung_sensor` |
 
-Die Aufgabenliste entsteht unter Einstellungen → Geräte & Dienste → „Lokale
-To-do-Liste“ mit dem Namen „Wartung“. Aufgaben erscheinen 14 Tage vor dem Termin,
-zum Beispiel „Enthärter: Salz nachfüllen“. Fehlt die Liste noch, zeigt der
-Bereich nur schwache Batterien.
+**Wartung:** Jede vorhandene To-do-Liste geht. Aufgaben mit Termin erscheinen 14
+Tage vorher, zum Beispiel „Enthärter: Salz nachfüllen“, Aufgaben ohne Termin
+sofort mit dem Vermerk „offen“.
+
+**Batterien:** Trägt eine Automation schwache Batterien schon in die
+Aufgabenliste ein, bleibt `batterie_grenze` auf 0. Sonst dort zum Beispiel 15
+eintragen, dann sucht das Paket selbst nach Batterien bis 15 %.
+
+**Bewässerung:** Der Sensor liefert einen Text wie
+`Beete 04:12 + 22:26, Hecke 04:12 + 22:26, Rasen 03:42` oder `keine`. Bereiche mit
+gleichen Zeiten fasst das Paket zusammen. Steckt die Planung in Automationen,
+bildet ein Template-Sensor deren Bedingungen kurz nach Mitternacht nach. Er
+enthält hausspezifische Entities und bleibt deshalb in Home Assistant.
 
 ## Verhalten
 
-- **Rot:** Müllabfuhr heute oder morgen, fällige Aufgaben, Batterien bis 5 % oder
-  mit Meldung „leer“, Höchstwert unter 3 °C, gefährliche Wetterlage.
+- **Rot:** Müllabfuhr heute oder morgen, fällige Aufgaben, selbst gesuchte
+  Batterien bis 5 % oder mit Meldung „leer“, Höchstwert unter 3 °C, gefährliche Wetterlage.
 - **Energie:** „Gestern“ stimmt erst nach dem ersten vollen Tag, der Monat erst ab
   dem nächsten Monatsersten, weil die Zähler bei 0 beginnen. Am Monatsersten
   steht der ganze Vormonat da.
