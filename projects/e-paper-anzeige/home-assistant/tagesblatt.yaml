@@ -1,0 +1,273 @@
+# Home-Assistant-Paket für das Tagesblatt (../tagesblatt.yaml).
+#
+# Ablegen als config/packages/tagesblatt.yaml; in configuration.yaml einmalig:
+#   homeassistant:
+#     packages: !include_dir_named packages
+#
+# Anpassen: die vier Zähler unter utility_meter und die Liste unter variables.
+# Alle Entity-IDs hier sind Platzhalter. Fehlt eine Quelle, bleibt nur ihr
+# Bereich auf der Anzeige leer. Beschreibung: ../docs/tagesblatt.md
+
+# --- Energie: Tages- und Monatszähler ---
+# source ist jeweils ein laufender Zähler in kWh oder Wh. Er darf auch täglich
+# auf 0 zurückspringen. Der Tageszähler merkt sich den Vortag (last_period).
+utility_meter:
+  tagesblatt_erzeugung_tag:
+    source: &erzeugung sensor.pv_erzeugung_gesamt
+    cycle: daily
+  tagesblatt_erzeugung_monat:
+    source: *erzeugung
+    cycle: monthly
+  tagesblatt_verbrauch_tag:
+    source: &verbrauch sensor.haus_verbrauch_gesamt
+    cycle: daily
+  tagesblatt_verbrauch_monat:
+    source: *verbrauch
+    cycle: monthly
+  tagesblatt_bezug_tag:
+    source: &bezug sensor.netz_bezug_gesamt
+    cycle: daily
+  tagesblatt_bezug_monat:
+    source: *bezug
+    cycle: monthly
+  tagesblatt_einspeisung_tag:
+    source: &einspeisung sensor.netz_einspeisung_gesamt
+    cycle: daily
+  tagesblatt_einspeisung_monat:
+    source: *einspeisung
+    cycle: monthly
+
+template:
+  - variables:
+      wetter: weather.home
+      muell_kalender: calendar.muellabfuhr
+      # Suchwort im Titel des Kalendereintrags (klein geschrieben), Reihenfolge
+      # wie auf der Anzeige: Restmüll, Bio, Gelbe, Papier
+      muell_suchworte: [rest, bio, gelb, papier]
+      # Aufgabenliste für Wartungen mit Fälligkeitsdatum
+      wartung_liste: todo.wartung
+      # Aufgaben so viele Tage vor dem Termin schon anzeigen
+      wartung_vorlauf_tage: 14
+      # Batterien ab diesem Ladestand in Prozent melden
+      batterie_grenze: 15
+      # Batterien, die nicht gemeldet werden (Auto, Hausspeicher, Tablet ...).
+      # Handys aus der Home-Assistant-App fallen von selbst weg.
+      batterie_ausnahmen:
+        - sensor.auto_akkustand
+      # Bewässerung: Name auf der Anzeige und Zeitplan-Helfer (schedule)
+      bewaesserung_plaene:
+        Rasen: schedule.bewaesserung_rasen
+        Beete: schedule.bewaesserung_beete
+
+    triggers:
+      - trigger: time_pattern
+        minutes: "/15"
+      - trigger: homeassistant
+        event: start
+      - trigger: event
+        event_type: event_template_reloaded
+
+    # Jede Abfrage darf scheitern oder ihre Quelle fehlen, ohne die übrigen
+    # Bereiche mitzureißen
+    actions:
+      - variables:
+          wetter_tage: {}
+          wetter_stunden: {}
+          muell_termine: {}
+          wartung_aufgaben: {}
+      - if: "{{ has_value(wetter) }}"
+        then:
+          - action: weather.get_forecasts
+            continue_on_error: true
+            target:
+              entity_id: "{{ wetter }}"
+            data:
+              type: daily
+            response_variable: wetter_tage
+      - if: "{{ has_value(wetter) }}"
+        then:
+          - action: weather.get_forecasts
+            continue_on_error: true
+            target:
+              entity_id: "{{ wetter }}"
+            data:
+              type: hourly
+            response_variable: wetter_stunden
+      - if: "{{ has_value(muell_kalender) }}"
+        then:
+          - action: calendar.get_events
+            continue_on_error: true
+            target:
+              entity_id: "{{ muell_kalender }}"
+            data:
+              start_date_time: "{{ today_at('00:00').isoformat() }}"
+              duration:
+                days: 60
+            response_variable: muell_termine
+      - if: "{{ has_value(wartung_liste) }}"
+        then:
+          - action: todo.get_items
+            continue_on_error: true
+            target:
+              entity_id: "{{ wartung_liste }}"
+            data:
+              status: needs_action
+            response_variable: wartung_aufgaben
+
+    sensor:
+      # Zustand = Datum, zu dem die Daten gehören. Die Attribute sind fertige
+      # Texte: Felder mit | getrennt, Einträge mit ;
+      - name: Tagesblatt
+        unique_id: tagesblatt
+        icon: mdi:newspaper
+        state: "{{ now().date().isoformat() }}"
+        attributes:
+          # Wochentag|Datum|Kalenderwoche|Sonnenaufgang|Sonnenuntergang
+          kopf: >-
+            {% set tage = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'] %}
+            {% set monate = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August',
+                             'September', 'Oktober', 'November', 'Dezember'] %}
+            {% set n = now() %}
+            {% macro uhr(id) %}{% if has_value(id) %}{{ (states(id) | as_datetime | as_local).strftime('%H:%M') }}{% else %}–{% endif %}{% endmacro %}
+            {{ tage[n.weekday()] }}|{{ n.day }}. {{ monate[n.month - 1] }} {{ n.year }}|KW {{ n.isocalendar()[1]
+            }}|{{ uhr('sensor.sun_next_rising') }}|{{ uhr('sensor.sun_next_setting') }}
+          # Wetterlage|Höchstwert|Tiefstwert|Regen|Satz
+          wetter_heute: >-
+            {% set nass = {'rainy': 'Regen', 'pouring': 'Starkregen', 'snowy': 'Schnee', 'snowy-rainy': 'Schneeregen',
+                           'lightning': 'Gewitter', 'lightning-rainy': 'Gewitter', 'hail': 'Hagel'} %}
+            {% set lage = {'sunny': 'Sonnig', 'clear-night': 'Klar', 'partlycloudy': 'Teils bewölkt',
+                           'cloudy': 'Bewölkt', 'fog': 'Nebel', 'windy': 'Windig', 'windy-variant': 'Windig, wolkig',
+                           'exceptional': 'Unwetter'} %}
+            {% set ns = namespace(tag=none, ab=none, was='') %}
+            {% for f in ((wetter_tage | default({}, true)).get(wetter) or {}).get('forecast') or [] %}
+              {% if ns.tag is none and (f.datetime | as_datetime | as_local).date() == now().date() %}
+                {% set ns.tag = f %}
+              {% endif %}
+            {% endfor %}
+            {% for f in ((wetter_stunden | default({}, true)).get(wetter) or {}).get('forecast') or [] %}
+              {% set t = f.datetime | as_datetime | as_local %}
+              {% if ns.ab is none and t.date() == now().date() and t + timedelta(hours=1) > now()
+                    and (f.condition in nass or (f.precipitation_probability | default(0, true)) >= 50) %}
+                {% set ns.ab = t %}
+                {% set ns.was = nass.get(f.condition, 'Regen möglich') %}
+              {% endif %}
+            {% endfor %}
+            {% if ns.tag is none %}|–|–|–|Keine Vorhersage
+            {% else %}
+              {% set f = ns.tag %}
+              {% set satz = nass.get(f.condition) or lage.get(f.condition, '') %}
+              {% if ns.ab is not none and ns.ab > now() %}{% set satz = 'Ab ' ~ ns.ab.hour ~ ' Uhr ' ~ ns.was %}
+              {% elif ns.ab is not none %}{% set satz = ns.was ~ ' schon am Morgen' if now().hour < 9 else ns.was %}{% endif %}
+              {% macro grad(w) %}{% if w is number %}{{ w | round(0) | int }}{% else %}–{% endif %}{% endmacro %}
+              {{ f.condition }}|{{ grad(f.temperature | default(none)) }}|{{ grad(f.templow | default(none)) }}|{%
+              if f.precipitation_probability | default(none) is number %}{{ f.precipitation_probability | round(0) | int }} %{%
+              elif f.precipitation | default(none) is number %}{{ f.precipitation | round(0) | int }} mm{% else %}–{% endif
+              %}|{{ satz }}
+            {% endif %}
+          # je Folgetag: Wochentag|Wetterlage|Höchstwert|Tiefstwert|Regen
+          wetter_folgetage: >-
+            {% set tage = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'] %}
+            {% macro grad(w) %}{% if w is number %}{{ w | round(0) | int }}{% else %}–{% endif %}{% endmacro %}
+            {% set ns = namespace(liste=[], letzter=now().date()) %}
+            {% for f in ((wetter_tage | default({}, true)).get(wetter) or {}).get('forecast') or [] %}
+              {% set t = (f.datetime | as_datetime | as_local).date() %}
+              {% if t > ns.letzter and ns.liste | count < 3 %}
+                {% set ns.letzter = t %}
+                {% set regen %}{% if f.precipitation_probability | default(none) is number
+                %}{{ f.precipitation_probability | round(0) | int }} %{% elif f.precipitation | default(none) is number
+                %}{{ f.precipitation | round(0) | int }} mm{% else %}–{% endif %}{% endset %}
+                {% set ns.liste = ns.liste + [[tage[t.weekday()], f.condition, grad(f.temperature | default(none)),
+                                               grad(f.templow | default(none)), regen] | join('|')] %}
+              {% endif %}
+            {% endfor %}
+            {{ ns.liste | join(';') }}
+          # je Tonne: Termin|1 wenn heute oder morgen
+          muell: >-
+            {% set tage = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'] %}
+            {% set ns = namespace(liste=[]) %}
+            {% set termine = ((muell_termine | default({}, true)).get(muell_kalender) or {}).get('events') or [] %}
+            {% for wort in muell_suchworte %}
+              {% set tonne = namespace(tag=none) %}
+              {% for e in termine if wort in e.summary | lower %}
+                {% set t = (e.start | as_datetime | as_local).date() if 'T' in e.start else strptime(e.start, '%Y-%m-%d').date() %}
+                {% if t >= now().date() and (tonne.tag is none or t < tonne.tag) %}{% set tonne.tag = t %}{% endif %}
+              {% endfor %}
+              {% if tonne.tag is none %}{% set ns.liste = ns.liste + ['–|0'] %}
+              {% else %}
+                {% set in_tagen = (tonne.tag - now().date()).days %}
+                {% set text = ['heute', 'morgen'][in_tagen] if in_tagen < 2
+                              else tage[tonne.tag.weekday()] ~ ' ' ~ tonne.tag.day ~ '.' ~ tonne.tag.month ~ '.' %}
+                {% set ns.liste = ns.liste + [text ~ '|' ~ (1 if in_tagen < 2 else 0)] %}
+              {% endif %}
+            {% endfor %}
+            {{ ns.liste | join(';') }}
+          # je Zeile: Beschriftung|Erzeugung|Verbrauch|Bezug|Einspeisung in kWh.
+          # Am Monatsersten steht der ganze Vormonat da.
+          energie: >-
+            {% set monate = ['Jan.', 'Feb.', 'März', 'April', 'Mai', 'Juni', 'Juli', 'Aug.', 'Sept.', 'Okt.', 'Nov.', 'Dez.'] %}
+            {% macro kwh(id, wert, stellen) %}
+              {%- if has_value(id) and is_number(wert) %}
+                {%- set w = wert | float / (1000 if state_attr(id, 'unit_of_measurement') == 'Wh' else 1) -%}
+                {{ (('%.' ~ stellen ~ 'f') % w) | replace('.', ',') }}
+              {%- else %}–{% endif -%}
+            {% endmacro %}
+            {% set ns = namespace(tag=['Gestern'], monat=[]) %}
+            {% set erster = now().day == 1 %}
+            {% set ns.monat = [monate[now().month - 2] ~ ' gesamt' if erster else monate[now().month - 1] ~ ' bisher'] %}
+            {% for q in ['erzeugung', 'verbrauch', 'bezug', 'einspeisung'] %}
+              {% set t = 'sensor.tagesblatt_' ~ q ~ '_tag' %}
+              {% set m = 'sensor.tagesblatt_' ~ q ~ '_monat' %}
+              {% set ns.tag = ns.tag + [kwh(t, state_attr(t, 'last_period'), 1) | trim] %}
+              {% set ns.monat = ns.monat + [kwh(m, state_attr(m, 'last_period') if erster else states(m), 0) | trim] %}
+            {% endfor %}
+            {{ ns.tag | join('|') }};{{ ns.monat | join('|') }}
+          # Tag|Text: die Läufe des nächsten Tages, an dem bewässert wird
+          bewaesserung: >-
+            {% set tage = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'] %}
+            {% set ns = namespace(starts=[], texte=[]) %}
+            {% for name, id in bewaesserung_plaene.items() %}
+              {% set start = state_attr(id, 'next_event') %}
+              {% if is_state(id, 'off') and start is not none %}
+                {% set ns.starts = ns.starts + [{'t': start | as_datetime | as_local, 'name': name}] %}
+              {% endif %}
+            {% endfor %}
+            {% if not ns.starts %}|Nichts geplant
+            {% else %}
+              {% set plan = ns.starts | sort(attribute='t') %}
+              {% set tag = plan[0].t.date() %}
+              {% for p in plan if p.t.date() == tag %}
+                {% set ns.texte = ns.texte + [p.name ~ ' ' ~ p.t.strftime('%H:%M')] %}
+              {% endfor %}
+              {% set in_tagen = (tag - now().date()).days %}
+              {{ ['heute', 'morgen'][in_tagen] if in_tagen < 2 else tage[tag.weekday()] ~ ' ' ~ tag.day ~ '.' ~ tag.month ~ '.'
+              }}|{{ ns.texte | join(' · ') | replace('|', '/') }}
+            {% endif %}
+          # Anzahl aller Einträge, dann je Eintrag ;Text|Termin|1 wenn dringend.
+          # Aufgaben nach Fälligkeit, leere Batterien zählen wie heute fällig.
+          wartung: >-
+            {% set ns = namespace(liste=[]) %}
+            {% for a in ((wartung_aufgaben | default({}, true)).get(wartung_liste) or {}).get('items') or [] %}
+              {% if a.due | default(none) is none %}
+                {% set ns.liste = ns.liste + [{'rang': 0.5, 'text': a.summary, 'wann': 'offen', 'rot': 0}] %}
+              {% else %}
+                {% set d = (strptime(a.due[:10], '%Y-%m-%d').date() - now().date()).days %}
+                {% if d <= wartung_vorlauf_tage %}
+                  {% set wann = 'heute' if d == 0 else 'morgen' if d == 1 else 'in ' ~ d ~ ' Tagen' if d > 1
+                                else 'seit gestern' if d == -1 else 'seit ' ~ -d ~ ' Tagen' %}
+                  {% set ns.liste = ns.liste + [{'rang': d, 'text': a.summary, 'wann': wann, 'rot': 1 if d <= 0 else 0}] %}
+                {% endif %}
+              {% endif %}
+            {% endfor %}
+            {% set ausnahmen = batterie_ausnahmen + integration_entities('mobile_app') | list %}
+            {% for s in states.sensor | selectattr('attributes.device_class', 'eq', 'battery')
+                 | rejectattr('entity_id', 'in', ausnahmen) if is_number(s.state) and s.state | float <= batterie_grenze %}
+              {% set ns.liste = ns.liste + [{'rang': s.state | float / 1000, 'text': s.name,
+                   'wann': s.state | float | round(0) | int ~ ' %', 'rot': 1 if s.state | float <= 5 else 0, 'batt': true}] %}
+            {% endfor %}
+            {% for s in states.binary_sensor | selectattr('attributes.device_class', 'eq', 'battery')
+                 | rejectattr('entity_id', 'in', ausnahmen) | selectattr('state', 'eq', 'on') %}
+              {% set ns.liste = ns.liste + [{'rang': 0, 'text': s.name, 'wann': 'leer', 'rot': 1, 'batt': true}] %}
+            {% endfor %}
+            {{ ns.liste | count }}{% for e in (ns.liste | sort(attribute='rang'))[:3] %};{{
+              ('Batterie ' ~ e.text | regex_replace('(?i)[ :-]*(batteriestand|batterieladung|batterie|battery level|battery|akku)$', '')
+               if e.batt is defined else e.text) | replace('|', '/') | replace(';', ',') | truncate(45, true, '...') }}|{{ e.wann }}|{{ e.rot }}{% endfor %}

@@ -48,6 +48,7 @@ jobs:
           - projects/gartenbewaesserung/gartenbewaesserung.yaml
           - projects/badheizkoerper-ir/badheizkoerper-ir.yaml
           - projects/e-paper-anzeige/paper-1.yaml
+          - projects/e-paper-anzeige/tagesblatt.yaml
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
