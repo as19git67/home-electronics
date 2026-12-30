@@ -48,6 +48,13 @@ sofort mit dem Vermerk „offen“.
 Aufgabenliste ein, bleibt `batterie_grenze` auf 0. Sonst dort zum Beispiel 15
 eintragen, dann sucht das Paket selbst nach Batterien bis 15 %.
 
+Unabhängig davon meldet das Paket Batteriesensoren, die seit 12 Stunden
+„unavailable“ oder „unknown“ sind, in einer gemeinsamen Zeile mit „kein Signal“.
+Manche Geräte fallen bei leerer Batterie ohne Warnung aus. Ein Neustart von Home
+Assistant lässt die 12 Stunden neu beginnen. Verwaiste Entities ohne Integration
+zählen nicht, stillgelegte Geräte gehören in `batterie_ausnahmen`. Dauer oder
+Abschalten über `batterie_stumm_stunden`.
+
 **Bewässerung:** Der Sensor liefert einen Text wie
 `Beete 04:12 + 22:26, Hecke 04:12 + 22:26, Rasen 03:42` oder `keine`. Bereiche mit
 gleichen Zeiten fasst das Paket zusammen. Steckt die Planung in Automationen,

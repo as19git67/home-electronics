@@ -52,6 +52,9 @@ template:
       # schon eine Automation schwache Batterien in die Aufgabenliste einträgt;
       # sonst stünden sie doppelt da.
       batterie_grenze: 0
+      # Batteriesensoren melden, die so viele Stunden "unavailable" oder "unknown"
+      # sind: manche Geräte fallen bei leerer Batterie ohne Warnung aus. 0 = aus
+      batterie_stumm_stunden: 12
       # Batterien, die nicht gemeldet werden (Auto, Hausspeicher, Tablet ...).
       # Handys aus der Home-Assistant-App fallen von selbst weg.
       batterie_ausnahmen:
@@ -272,6 +275,16 @@ template:
                  | rejectattr('entity_id', 'in', ausnahmen) | selectattr('state', 'eq', 'on') if batterie_grenze > 0 %}
               {% set ns.liste = ns.liste + [{'rang': 0, 'text': s.name, 'wann': 'leer', 'rot': 1, 'batt': true}] %}
             {% endfor %}
+            {% set stumm = namespace(namen=[]) %}
+            {% for s in (states.sensor | list + states.binary_sensor | list)
+                 | selectattr('attributes.device_class', 'eq', 'battery') | rejectattr('entity_id', 'in', ausnahmen)
+                 if batterie_stumm_stunden > 0 and s.state in ['unavailable', 'unknown']
+                 and not s.attributes.get('restored') and now() - s.last_changed >= timedelta(hours=batterie_stumm_stunden) %}
+              {% set stumm.namen = stumm.namen + [s.name | regex_replace('(?i)^batterie[ :-]+|[ :-]*(batteriestand|batterieladung|batterie|battery level|battery|akku)$', '')] %}
+            {% endfor %}
+            {% if stumm.namen %}
+              {% set ns.liste = ns.liste + [{'rang': 0.2, 'text': 'Batterie: ' ~ stumm.namen | unique | join(', '), 'wann': 'kein Signal', 'rot': 0}] %}
+            {% endif %}
             {{ ns.liste | count }}{% for e in (ns.liste | sort(attribute='rang'))[:3] %};{{
               ('Batterie ' ~ e.text | regex_replace('(?i)[ :-]*(batteriestand|batterieladung|batterie|battery level|battery|akku)$', '')
                if e.batt is defined else e.text) | replace('|', '/') | replace(';', ',') | truncate(45, true, '...') }}|{{ e.wann }}|{{ e.rot }}{% endfor %}
