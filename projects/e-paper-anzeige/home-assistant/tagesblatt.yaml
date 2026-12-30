@@ -266,17 +266,20 @@ template:
               {% endif %}
             {% endfor %}
             {% set ausnahmen = batterie_ausnahmen + integration_entities('mobile_app') | list %}
-            {% for s in states.sensor | selectattr('attributes.device_class', 'eq', 'battery')
+            {% for s in states.sensor | selectattr('attributes.device_class', 'defined')
+                 | selectattr('attributes.device_class', 'eq', 'battery')
                  | rejectattr('entity_id', 'in', ausnahmen) if batterie_grenze > 0 and is_number(s.state) and s.state | float <= batterie_grenze %}
               {% set ns.liste = ns.liste + [{'rang': s.state | float / 1000, 'text': s.name,
                    'wann': s.state | float | round(0) | int ~ ' %', 'rot': 1 if s.state | float <= 5 else 0, 'batt': true}] %}
             {% endfor %}
-            {% for s in states.binary_sensor | selectattr('attributes.device_class', 'eq', 'battery')
+            {% for s in states.binary_sensor | selectattr('attributes.device_class', 'defined')
+                 | selectattr('attributes.device_class', 'eq', 'battery')
                  | rejectattr('entity_id', 'in', ausnahmen) | selectattr('state', 'eq', 'on') if batterie_grenze > 0 %}
               {% set ns.liste = ns.liste + [{'rang': 0, 'text': s.name, 'wann': 'leer', 'rot': 1, 'batt': true}] %}
             {% endfor %}
             {% set stumm = namespace(namen=[]) %}
             {% for s in (states.sensor | list + states.binary_sensor | list)
+                 | selectattr('attributes.device_class', 'defined')
                  | selectattr('attributes.device_class', 'eq', 'battery') | rejectattr('entity_id', 'in', ausnahmen)
                  if batterie_stumm_stunden > 0 and s.state in ['unavailable', 'unknown']
                  and not s.attributes.get('restored') and now() - s.last_changed >= timedelta(hours=batterie_stumm_stunden) %}
