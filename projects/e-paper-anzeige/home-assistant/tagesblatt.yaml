@@ -133,6 +133,7 @@ template:
             {{ tage[n.weekday()] }}|{{ n.day }}. {{ monate[n.month - 1] }} {{ n.year }}|KW {{ n.isocalendar()[1]
             }}|{{ uhr('sensor.sun_next_rising') }}|{{ uhr('sensor.sun_next_setting') }}
           # Wetterlage|Höchstwert|Tiefstwert|Regen|Satz
+          # Regen zählt ab 50 % oder 0,3 mm je Stunde, je nachdem, was der Dienst liefert
           wetter_heute: >-
             {% set nass = {'rainy': 'Regen', 'pouring': 'Starkregen', 'snowy': 'Schnee', 'snowy-rainy': 'Schneeregen',
                            'lightning': 'Gewitter', 'lightning-rainy': 'Gewitter', 'hail': 'Hagel'} %}
@@ -148,7 +149,8 @@ template:
             {% for f in ((wetter_stunden | default({}, true)).get(wetter) or {}).get('forecast') or [] %}
               {% set t = f.datetime | as_datetime | as_local %}
               {% if ns.ab is none and t.date() == now().date() and t + timedelta(hours=1) > now()
-                    and (f.condition in nass or (f.precipitation_probability | default(0, true)) >= 50) %}
+                    and (f.condition in nass or (f.precipitation_probability | default(0, true)) >= 50
+                         or (f.precipitation | default(0, true)) >= 0.3) %}
                 {% set ns.ab = t %}
                 {% set ns.was = nass.get(f.condition, 'Regen möglich') %}
               {% endif %}
