@@ -7,9 +7,9 @@ gleichen Platine `kicad/sensorkopf.*`, nur anders bestückt.
 ![Zusammenbau, Schnitt und Detail der Kuppelbefestigung](lamellengehaeuse.png)
 
 Unten im Bild die Kuppel im Schnitt: Der Ring (blau) deckt die Krempe ab und drückt
-sie auf die Dichtung (schwarz). Die Schrauben kommen von unten durch den Deckel
-in den Ring. Von oben ist keine Schraube zu sehen, und die Kuppel wird nicht gebohrt
-(Acryl reißt an Bohrungen leicht).
+sie auf die Dichtung (schwarz). Die Schrauben kommen von unten durch den Deckel und
+die sechs vorhandenen Löcher der Krempe in den Ring. Von oben ist keine Schraube zu
+sehen, und die Kuppel wird nicht gebohrt (Acryl reißt an Bohrungen leicht).
 
 Modell: [`gehaeuse/lamellengehaeuse.scad`](../gehaeuse/lamellengehaeuse.scad)
 (OpenSCAD, alle Maße als Parameter), STL-Dateien in `gehaeuse/stl/`, neu
@@ -47,7 +47,7 @@ treffen. Nach dem Druck langsam und ohne Hitze auf Maß bohren:
 | Löcher | gedruckt | bohren auf |
 |---|---|---|
 | Kernlöcher in den Hülsen von Deckel, Aufhänger, Tellern, Boden | 2,0 mm | ca. 2,4 mm, höchstens 8,5 mm tief |
-| Kernlöcher in Ring und Sockel | 2,0 mm | ca. 2,4 mm, höchstens 6 mm tief |
+| Kernlöcher in Ring und Sockel | 2,0 mm | ca. 2,4 mm, höchstens so tief wie gedruckt (Ring 5,5 mm, Sockel 6 mm) |
 | Durchgangslöcher in Tellern, Aufhänger, Boden, Deckel und Arm | 2,8 mm | 3,2 mm (für M3 im Deckel 3,4 mm) |
 
 Löcher für die Dachlatte sind 4,5 mm groß und werden auf 5 mm gebohrt. Tiefe am Bohrer mit Klebeband markieren. Das Kernloch zuerst an einem Teller mit der
@@ -58,11 +58,12 @@ liegt über der Senkung eine 0,3 mm dünne Haut, die beim Bohren wegfällt.
 
 | Teil | Stück | Hinweis |
 |---|---|---|
-| Halbkugel Acryl oder Polycarbonat klar, Ø 76 mm, 38 mm hoch, Krempe 12,7 mm ringsum (außen 101,6 mm), 3 mm dick | 1 | vor dem Druck nachmessen: `kuppel_d`, `kuppel_wand`, `krempe_b`, `krempe_dicke` |
+| Halbkugel Acryl oder Polycarbonat klar, Ø innen 76,5 mm, außen 81,5 mm, Krempe außen 107,6 mm und 2,8 mm dick, sechs Löcher 4,2 mm auf Lochkreis 94,7 mm | 1 | geliefert und gemessen; andere Kuppel: Parameter `kuppel_…` und `krempe_…` |
 | Dichtband EPDM, selbstklebend, 10 mm breit, 2 mm dick | ca. 32 cm | unter die Krempe |
-| Blechschraube 2,9 × 9,5 A2, Linsenkopf (ISO 7049 / DIN 7981) | 32 | 24 für den Stapel, 6 Ring, 2 Sockel, ohne Scheiben. Nicht länger |
-| *Alternativ für Ring und Sockel:* Schraube M3 × 10 A2 mit Scheibe | 8 | mit Einschmelzmuttern, dann nur 24 Blechschrauben |
-| Einschmelzmutter M3, Außen-Ø für 4,0-mm-Loch, höchstens 5,7 mm lang | 8 | in Ring und Sockel, nur für M3 |
+| Blechschraube 2,9 × 9,5 A2, Linsenkopf (ISO 7049 / DIN 7981) | 26 | 24 für den Stapel, 2 Sockel, ohne Scheiben. Nicht länger |
+| Blechschraube 2,9 × 13 A2, Linsenkopf | 6 | Ring, ohne Scheiben. Nicht länger |
+| *Alternativ für Ring und Sockel:* Schraube M3 A2 mit Scheibe | 6 + 2 | Ring M3 × 14, Sockel M3 × 10, mit Einschmelzmuttern |
+| Einschmelzmutter M3, Außen-Ø für 4,0-mm-Loch, höchstens 5,2 mm lang | 8 | in Ring und Sockel, nur für M3 |
 | Holzschraube 4,5 × 30 A2 mit Scheibe | 6 | nur Dachlatte: 3 je Halter, bei 24 mm dicker Latte nicht länger |
 | Schraube M4 A2 mit 2 Scheiben und Stoppmutter | 2 | Regenwippe; Länge = Höhe der Lasche an der Schraube + 16 mm |
 | Schlauchschelle, Band höchstens 12 mm, passend zum Mast | 2 | nur runder Mast |
@@ -119,12 +120,18 @@ Hülsen der Lage darüber liegen.
    Platine lackieren (U2 abdecken) und mit etwas Silikon in den Sockel setzen. Erst mit
    der Hauptplatine testen, dann den Schacht von unten mit Silikon verschließen.
 5. Dichtband auf den Deckel kleben, wo die Krempe aufliegt, bündig mit ihrem Außenrand,
-   Stoß dicht an dicht. Vorgebohrte Löcher in der Krempe werden nicht gebraucht: mit
-   Silikon verschließen, der Ring deckt sie ab. Silikon der Lichtplatine ganz
-   aushärten lassen, Kuppel auflegen, Ring darüber und die sechs Schrauben von unten
-   über Kreuz anziehen, nur bis der Ring auf dem Deckel aufliegt. Die Fuge zwischen
-   Kuppel und Ring mit Silikon füllen, damit dort kein Wasser steht. Die sechs Rinnen
-   unten am Ring und die drei Abläufe im Deckel frei lassen.
+   Stoß dicht an dicht, und über den sechs Löchern durchstechen. Silikon der Lichtplatine
+   ganz aushärten lassen. Kuppel so auflegen, dass ihre Löcher über denen im Deckel
+   liegen, je einen Tupfer Silikon in die Löcher, Ring darüber und die sechs Schrauben
+   (2,9 × 13) von unten über Kreuz anziehen, nur bis der Ring auf dem Deckel aufliegt.
+   Die Schrauben dürfen am Rand der Krempenlöcher nicht klemmen. Die Fuge zwischen Kuppel
+   und Ring mit Silikon füllen, damit dort kein Wasser steht. Die sechs Rinnen unten am
+   Ring und die drei Abläufe im Deckel frei lassen.
+
+   **Deckel aus der Fassung vor Silvester 2026:** Er ist weiter brauchbar, nur sitzen seine
+   sechs Löcher weiter außen (Lochkreis 110,6 mm). Kuppel mittig auflegen, die sechs Löcher durch die
+   Krempe anzeichnen (Lochkreis 94,7 mm), Kuppel abnehmen und mit 3,2 mm bohren. Dabei die
+   Hülsen und Abläufe aussparen. Die alten Löcher mit Silikon verschließen.
 6. Aufhänger mit drei Schrauben an den Deckel schrauben, dann nacheinander die fünf
    Teller, den Boden und zuletzt den Arm (Schraubenköpfe in den Senkungen). Schrauben
    nur mäßig anziehen.
@@ -190,7 +197,7 @@ gelegentlich abwischen.
 
 ## Annahmen
 
-Kuppelmaße, Mastdurchmesser, Lattenmaße und Lage des Arms sind Vorschläge. Deckel und
-Ring wachsen mit Kuppel und Krempe mit. Reihenfolge beim Anpassen: Kuppel kaufen und messen, Parameter eintragen, `export.sh`, drucken.
+Mastdurchmesser, Lattenmaße und Lage des Arms sind Vorschläge. Deckel und
+Ring wachsen mit Kuppel und Krempe mit. Reihenfolge bei einer anderen Kuppel: messen, Parameter eintragen, `export.sh`, drucken.
 Passt etwas nicht zusammen (zum Beispiel Kuppel zu klein für die Lichtplatine), bricht das Modell
 mit einer Meldung ab.

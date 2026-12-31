@@ -2,7 +2,7 @@
 //
 // Aufbau von oben nach unten, Lage für Lage verschraubt:
 //   Ring     deckt die Krempe der klaren Kuppel ab und klemmt sie fest; von unten
-//            durch den Deckel verschraubt, die Kuppel wird nicht gebohrt
+//            durch Deckel und vorhandene Krempenlöcher verschraubt
 //   Sockel   hebt die Sensorplatine „Licht“ (VEML7700) unter der Kuppel aus dem Wasser
 //   Deckel   mit Abläufen
 //   Aufhaenger  geschlossener Teller, trägt die hängende Platine „Klima“ (SHT45)
@@ -40,24 +40,27 @@ kern_t        = 8.5;    // Tiefe des Kernlochs in den Hülsen
 schraube_loch = 2.8;    // Durchgangsloch: aufbohren auf 3,2 (bei M3 auf 3,4)
 kopf_d        = 7;      // Senkung für den Schraubenkopf im Arm
 
-/* [Kuppel mit Krempe (Acryl/PC klar), alle Maße nachmessen!] */
-kuppel_d      = 76.2;   // Außendurchmesser der Halbkugel ohne Krempe
-kuppel_wand   = 3;
-krempe_b      = 12.7;   // Breite der Krempe ringsum (gesamt 101,6 mm)
-krempe_dicke  = 3;
+/* [Kuppel mit Krempe (Acryl/PC klar), gemessen am gelieferten Teil] */
+kuppel_d      = 81.5;   // Außendurchmesser der Halbkugel ohne Krempe
+kuppel_wand   = 2.5;
+krempe_d      = 107.6;  // Außendurchmesser der Krempe
+krempe_dicke  = 2.8;
+krempe_loch   = 4.2;    // sechs Löcher, gleichmäßig verteilt
+krempe_lochkreis = 94.7;
 krempe_spiel  = 1.0;    // je Seite
 dichtung      = 1.0;    // Dichtung unter der Krempe, zusammengedrückt (Band 2 mm)
 deckel_dicke  = 5;
 
 /* [Abdeckring] */
-ring_fuge     = 3.5;    // Abstand zur Kuppel: Platz für die Rundung am Übergang
-ring_auflage  = 6.5;    // Dicke über der Krempe; Ring damit 10,2 mm hoch (Mindestmaß 10 mm bei JLC3DP)
+ring_fuge     = 2.5;    // Abstand zur Kuppel: Platz für die Rundung am Übergang
+ring_auflage  = 6.7;    // Dicke über der Krempe; Ring damit 10,2 mm hoch (Mindestmaß 10 mm bei JLC3DP)
 ring_vorspann = 0.3;    // so weit drückt der Ring die Dichtung zusätzlich
-ring_schrauben = 6;     // von unten, M3 × 10 oder Blechschraube 2,9 × 9,5
+ring_schrauben = 6;     // durch Deckel und Krempe: Blechschraube 2,9 × 13 oder M3 × 14
 einsatz_d     = 4.0;    // Loch für M3-Einschmelzmutter
 blech_winkel  = 15;     // Ring so weit drehen, dann passen die Kernlöcher
-einsatz_t     = 6;
-ring_wand     = 1.5;    // Material neben den Schraubenlöchern
+einsatz_t     = 6;      // Lochtiefe im Sockel
+ring_loch_t   = 5.5;    // Lochtiefe im Ring, ab Oberseite der Krempe
+ring_wand     = 4;      // Wand außen um die Krempe
 
 /* [Platine Sensorkopf (tools/make_sensorkopf.py)] */
 pl_b = 12; pl_l = 49.5; pl_d = 1.6;
@@ -110,10 +113,10 @@ wv = wand * sqrt(2);                    // senkrechte Dicke des 45°-Rands
 raster = wand + luft;
 huelse_boden = rand - wand + 2;         // Arm sitzt 2 mm unter dem Rand des Bodens
 lochwinkel = [0, 120, 240];
-krempe_r   = kuppel_d / 2 + krempe_b;
+krempe_r   = krempe_d / 2;
 tasche_r   = krempe_r + krempe_spiel;               // Aussparung im Ring
-schraube_r = tasche_r + ring_wand + einsatz_d / 2;
-ring_r     = schraube_r + einsatz_d / 2 + ring_wand;
+schraube_r = krempe_lochkreis / 2;                  // durch die Löcher der Krempe
+ring_r     = tasche_r + ring_wand;
 ring_h     = krempe_dicke + dichtung - ring_vorspann + ring_auflage;
 deckel_d   = 2 * (ring_r + 0.5 + rand);
 
@@ -129,13 +132,14 @@ w_tell  = function(i) 60 * (i % 2);
 assert(norm([pl_veml, pl_b / 2, sockel_h + pl_d - dichtung]) < kuppel_d / 2 - kuppel_wand - 0.5,
        "Lichtplatine passt nicht in die Kuppel");
 assert(norm([25, sockel_fuss_b / 2]) < ablauf_r - 1.5 - 1, "Sockelfuß verdeckt die Abläufe");
-assert(einsatz_t < ring_h - 0.6, "Einschmelzmutter durchstößt den Ring");
+assert(ring_loch_t < ring_auflage - 0.6, "Schraubenloch durchstößt den Ring");
+assert(schraube_r - einsatz_d / 2 - 1.2 > kuppel_d / 2 + ring_fuge, "Ring zu schmal neben den Schraubenlöchern");
 assert(huelse_r - huelse_d / 2 > mittelloch_d / 2, "Hülsen ragen ins Mittelloch");
 assert(kern_t < luft && kern_t >= 9.5 - wand, "Kernloch passt nicht zur Schraube 2,9 × 9,5");
 assert(rand > raster, "Rand kürzer als das Raster: seitlicher Lichteinfall");
 assert(4 + pl_l < (anzahl_teller + 1) * raster - wand - 5, "Platine stößt am Boden an");
 echo(deckel_d = deckel_d, ring_d = 2 * ring_r, ring_h = ring_h);
-echo(schrauben_2_9x9_5 = 3 * (anzahl_teller + 3) + ring_schrauben + 2, hoehe_ohne_kuppel = -z_arm + arm_dicke);
+echo(schrauben_2_9x9_5 = 3 * (anzahl_teller + 3) + 2, schrauben_2_9x13 = ring_schrauben, hoehe_ohne_kuppel = -z_arm + arm_dicke);
 
 module huelsen(w = 0) for (a = lochwinkel) rotate(a + w) translate([huelse_r, 0, 0]) children();
 
@@ -222,8 +226,8 @@ module ring() difference() {
     th = ring_h - ring_auflage;
     rotate_extrude() polygon([[tasche_r, 0], [ring_r, 0], [ring_r, ring_h - 2], [ring_r - 2, ring_h],
                               [innen + 1.5, ring_h], [innen, ring_h - 1.5], [innen, th], [tasche_r, th]]);
-    ringschrauben() translate([0, 0, -1]) cylinder(d = einsatz_d, h = einsatz_t + 1, $fn = 32);
-    rotate(blech_winkel) ringschrauben() translate([0, 0, -1]) cylinder(d = blech_d, h = einsatz_t + 1, $fn = 32);
+    ringschrauben() translate([0, 0, th - 1]) cylinder(d = einsatz_d, h = ring_loch_t + 1, $fn = 32);
+    rotate(blech_winkel) ringschrauben() translate([0, 0, th - 1]) cylinder(d = blech_d, h = ring_loch_t + 1, $fn = 32);
     // Ablaufrinnen: Wasser, das doch unter den Ring kommt, läuft nach außen
     for (i = [0 : ring_schrauben - 1]) rotate(i * 360 / ring_schrauben)
         translate([tasche_r - 1, -1.5, -1]) cube([ring_r - tasche_r + 2, 3, 2]);
@@ -341,7 +345,7 @@ module zusammenbau() {
         translate([0, 0, -1]) cylinder(r = krempe_r - 10, h = dichtung + 2);
     }
     f("silver") ringschrauben() translate([0, 0, -deckel_dicke - 3]) {
-        cylinder(d = 5.5, h = 3, $fn = 32); cylinder(d = 3, h = 13, $fn = 32); }
+        cylinder(d = 5.5, h = 3, $fn = 32); cylinder(d = 3, h = 16, $fn = 32); }
     f("lightsteelblue") translate([0, 0, z_aufh]) aufhaenger();
     for (i = [0 : anzahl_teller - 1]) f(i % 2 ? "gainsboro" : "white") translate([0, 0, z_tell(i)]) rotate(w_tell(i)) teller();
     f("lightsteelblue") translate([0, 0, z_boden]) rotate(w_tell(anzahl_teller)) boden();
@@ -352,6 +356,7 @@ module zusammenbau() {
             sphere(d = kuppel_d);
             cylinder(r = krempe_r, h = krempe_dicke);
         }
+        ringschrauben() translate([0, 0, -1]) cylinder(d = krempe_loch, h = krempe_dicke + 2, $fn = 32);
         sphere(d = kuppel_d - 2 * kuppel_wand);
         translate([-100, -100, -200]) cube(200);
     }
