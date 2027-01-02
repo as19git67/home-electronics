@@ -20,6 +20,8 @@ Regen, zeigt das Diagramm die nächsten 60 Minuten, sonst die nächsten
 | Datei | Inhalt |
 |---|---|
 | [`paper-1.yaml`](paper-1.yaml) | ESPHome-Konfiguration des Geräts `paper-1` |
+| [`tagesblatt.yaml`](tagesblatt.yaml) | Alternative Anzeige für dasselbe Gerät: Tagesblatt mit nur einer Aktualisierung pro Nacht, siehe [`docs/tagesblatt.md`](docs/tagesblatt.md) |
+| [`home-assistant/tagesblatt.yaml`](home-assistant/tagesblatt.yaml) | Paket für Home Assistant, das die Inhalte des Tagesblatts liefert |
 | [`testbild.yaml`](testbild.yaml) | Skalen an den Rändern, um den vom Passepartout verdeckten Bereich abzulesen |
 | [`docs/entities.md`](docs/entities.md) | Liste der nötigen Entity-IDs und Template-Sensor für offene Türen und Fenster |
 | [`docs/home-assistant-regen-diagramm.md`](docs/home-assistant-regen-diagramm.md) | Template-Sensor `sensor.regen_diagramm` für Home Assistant |

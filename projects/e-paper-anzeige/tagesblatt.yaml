@@ -1,0 +1,437 @@
+# E-Paper-Anzeige als Tagesblatt: Datum, Sonne, Wetter, Müllabfuhr, Energie,
+# Bewässerung und Wartung. Zeichnet einmal in der Nacht neu, tagsüber flackert
+# nichts. Gleiche Hardware und gleicher Gerätename wie paper-1.yaml: wer diese
+# Datei aufspielt, ersetzt die bisherige Anzeige (und umgekehrt).
+#
+# Alle Inhalte liefert sensor.tagesblatt aus home-assistant/tagesblatt.yaml,
+# Einrichtung in docs/tagesblatt.md. In secrets.yaml stehen nur die
+# Zugangsdaten (siehe README.md).
+
+substitutions:
+  name: paper-1
+  # Uhrzeit der nächtlichen Aktualisierung
+  stunde: "4"
+  minute: "30"
+  # So viele Minuten auf eine fehlende Wettervorhersage warten
+  warten_auf_wetter: "60"
+
+esphome:
+  name: ${name}
+  friendly_name: ${name}
+
+esp32:
+  board: esp32dev
+  cpu_frequency: 240MHZ
+  watchdog_timeout: 30s
+  framework:
+    type: esp-idf
+    advanced:
+      minimum_chip_revision: "3.1"
+
+logger:
+  level: DEBUG
+
+api:
+  encryption:
+    key: !secret api_key
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap:
+    ssid: "${name} Fallback Hotspot"
+    password: !secret ap_password
+
+captive_portal:
+
+button:
+  - platform: shutdown
+    name: "Paper-1 - Shutdown"
+  - platform: restart
+    name: "Paper-1 - Restart"
+  - platform: template
+    name: "Paper-1 - Neu zeichnen"
+    on_press:
+      - component.update: epaper
+
+# --- Schriften ---
+# GF_Latin_Core enthält Umlaute und ß.
+font:
+  - file: "gfonts://Roboto@400"
+    id: font_klein
+    size: 14
+    glyphsets: [GF_Latin_Core]
+  - file: "gfonts://Roboto@400"
+    id: font_text
+    size: 19
+    glyphsets: [GF_Latin_Core]
+  - file: "gfonts://Roboto@400"
+    id: font_datum
+    size: 22
+    glyphsets: [GF_Latin_Core]
+  - file: "gfonts://Roboto@700"
+    id: font_titel
+    size: 15
+    glyphsets: [GF_Latin_Core]
+  - file: "gfonts://Roboto@700"
+    id: font_fett
+    size: 19
+    glyphsets: [GF_Latin_Core]
+  - file: "gfonts://Roboto@700"
+    id: font_termin
+    size: 23
+    glyphsets: [GF_Latin_Core]
+  - file: "gfonts://Roboto@700"
+    id: font_gross
+    size: 46
+    glyphsets: [GF_Latin_Core]
+  # Material Design Icons: nur die genutzten Glyphen, der ganze Zeichensatz passt
+  # nicht in den Speicher
+  - file: &mdi
+      type: web
+      url: "https://github.com/Templarian/MaterialDesign-Webfont/raw/master/fonts/materialdesignicons-webfont.ttf"
+    id: font_mdi_gross
+    size: 80
+    glyphs: &wetterlagen
+      - "\U000F0599"  # weather-sunny
+      - "\U000F0594"  # weather-night
+      - "\U000F0595"  # weather-partly-cloudy
+      - "\U000F0590"  # weather-cloudy
+      - "\U000F0591"  # weather-fog
+      - "\U000F0592"  # weather-hail
+      - "\U000F0597"  # weather-rainy
+      - "\U000F0596"  # weather-pouring
+      - "\U000F0598"  # weather-snowy
+      - "\U000F067F"  # weather-snowy-rainy
+      - "\U000F0593"  # weather-lightning
+      - "\U000F067E"  # weather-lightning-rainy
+      - "\U000F059D"  # weather-windy
+      - "\U000F059E"  # weather-windy-variant
+      - "\U000F0F2F"  # weather-cloudy-alert (Fallback)
+  - file: *mdi
+    id: font_mdi_mittel
+    size: 40
+    glyphs: *wetterlagen
+  - file: *mdi
+    id: font_mdi_klein
+    size: 24
+    glyphs:
+      - "\U000F0A79"  # trash-can
+      - "\U000F032A"  # leaf
+      - "\U000F044C"  # recycle
+      - "\U000F1001"  # newspaper-variant
+      - "\U000F059C"  # weather-sunset-up
+      - "\U000F059B"  # weather-sunset-down
+      - "\U000F1060"  # sprinkler-variant
+      - "\U000F05B7"  # wrench
+      - "\U000F0083"  # battery-alert
+      - "\U000F1A73"  # solar-power-variant
+      - "\U000F1903"  # home-lightning-bolt
+      - "\U000F192D"  # transmission-tower-import
+      - "\U000F192C"  # transmission-tower-export
+      - "\U000F054A"  # umbrella
+      - "\U000F05E1"  # check-circle-outline
+
+# --- Zeit ---
+time:
+  - platform: homeassistant
+    id: my_time
+    timezone: Europe/Berlin
+
+# --- Werte aus Home Assistant ---
+# Zustand = Datum der Daten (2027-06-17), Attribute = fertige Texte
+text_sensor:
+  - platform: homeassistant
+    id: daten_tag
+    entity_id: sensor.tagesblatt
+    internal: true
+  - platform: homeassistant
+    id: kopf
+    entity_id: sensor.tagesblatt
+    attribute: kopf
+    internal: true
+  - platform: homeassistant
+    id: wetter_heute
+    entity_id: sensor.tagesblatt
+    attribute: wetter_heute
+    internal: true
+  - platform: homeassistant
+    id: wetter_folgetage
+    entity_id: sensor.tagesblatt
+    attribute: wetter_folgetage
+    internal: true
+  - platform: homeassistant
+    id: muell
+    entity_id: sensor.tagesblatt
+    attribute: muell
+    internal: true
+  - platform: homeassistant
+    id: energie
+    entity_id: sensor.tagesblatt
+    attribute: energie
+    internal: true
+  - platform: homeassistant
+    id: bewaesserung
+    entity_id: sensor.tagesblatt
+    attribute: bewaesserung
+    internal: true
+  - platform: homeassistant
+    id: wartung
+    entity_id: sensor.tagesblatt
+    attribute: wartung
+    internal: true
+
+# --- Einmal je Nacht zeichnen ---
+# Gezeichnet wird, wenn die Daten von heute da sind, die eingestellte Uhrzeit
+# erreicht ist und heute noch nicht gezeichnet wurde. Der Tag wird gespeichert,
+# ein Neustart am Tag löst also keinen Refresh aus. Fehlte Home Assistant in der
+# Nacht, holt das Gerät den Refresh nach, sobald die Daten da sind.
+globals:
+  - id: gezeichnet_am        # als Zahl JJJJMMTT
+    type: int
+    restore_value: true
+    initial_value: "0"
+  - id: gesehen
+    type: std::string
+
+interval:
+  - interval: 10s
+    then:
+      - lambda: |-
+          auto now = id(my_time).now();
+          if (!now.is_valid()) return;
+          // erst zeichnen, wenn alle Attribute angekommen sind: zwei Vergleiche
+          // lang unverändert
+          std::string daten;
+          for (auto *t : {id(daten_tag), id(kopf), id(wetter_heute), id(wetter_folgetage), id(muell), id(energie),
+                          id(bewaesserung), id(wartung)})
+            daten += t->state + "\n";
+          const bool stabil = daten == id(gesehen);
+          id(gesehen) = daten;
+
+          const int heute = now.year * 10000 + now.month * 100 + now.day_of_month;
+          const int faellig = now.hour * 60 + now.minute - (${stunde} * 60 + ${minute});
+          if (!stabil || heute == id(gezeichnet_am) || faellig < 0) return;
+          if (id(daten_tag).state != now.strftime("%Y-%m-%d")) return;
+          // ohne Vorhersage beginnt der Text mit |
+          const std::string &w = id(wetter_heute).state;
+          if ((w.empty() || w[0] == '|') && faellig < ${warten_auf_wetter}) return;
+
+          id(gezeichnet_am) = heute;
+          id(epaper).update();
+
+# --- SPI / Display (Pins des Waveshare ESP32 E-Paper-Treiberboards) ---
+spi:
+  clk_pin: GPIO13
+  mosi_pin: GPIO14
+
+display:
+  - platform: epaper_spi
+    id: epaper
+    # Panel 075RW-Z08 (800 x 480, Dreifarb, UC8179). Volle Wellenform aus dem
+    # Panel, ein Refresh dauert rund 15 bis 20 s.
+    model: waveshare-7.5in-bv2-bwr
+    rotation: 90
+    update_interval: never
+    cs_pin: GPIO15
+    dc_pin: GPIO27
+    busy_pin:
+      number: GPIO25
+      inverted: true
+    reset_pin: GPIO26
+    lambda: |-
+      // epaper_spi: COLOR_ON ist weiss, COLOR_OFF ist schwarz
+      const Color INK = COLOR_OFF, PAPER = COLOR_ON, RED = Color(255, 0, 0);
+      // Das Passepartout laesst x 40..479, y 56..743 frei (testbild.yaml).
+      const int L = 48, R = 472;  // linker und rechter Rand
+      it.fill(PAPER);
+
+      // ===== Hilfsfunktionen =====
+      const auto LEFT = TextAlign::BASELINE_LEFT, RIGHT = TextAlign::BASELINE_RIGHT, MID = TextAlign::BASELINE_CENTER;
+      auto text = [&](int x, int y, font::Font *f, const std::string &s, Color c, TextAlign a) {
+        it.print(x, y, f, c, a, s.c_str());
+      };
+      auto width = [&](font::Font *f, const std::string &s) {
+        int x1, y1, w, h;
+        it.get_text_bounds(0, 0, s.c_str(), f, TextAlign::TOP_LEFT, &x1, &y1, &w, &h);
+        return w;
+      };
+      // Text auf max_w Pixel kürzen, ohne ein UTF-8-Zeichen zu zerteilen
+      auto fit = [&](font::Font *f, std::string s, int max_w) {
+        if (width(f, s) <= max_w) return s;
+        while (!s.empty() && width(f, s + "...") > max_w) {
+          while (s.size() > 1 && (s.back() & 0xC0) == 0x80) s.pop_back();
+          s.pop_back();
+        }
+        return s + "...";
+      };
+      auto icon = [&](int cx, int cy, const char *glyph, Color c) {
+        it.print(cx, cy, id(font_mdi_klein), c, TextAlign::CENTER, glyph);
+      };
+      auto line = [&](int y) { it.filled_rectangle(L, y, R - L, 2, INK); };
+      auto heading = [&](int y, const char *s, const std::string &right) {
+        text(L, y, id(font_titel), s, INK, LEFT);
+        text(R, y, id(font_klein), right, INK, RIGHT);
+      };
+      auto fill_round = [&](int x, int y, int w, int h, int r, Color c) {
+        it.filled_rectangle(x + r, y, w - 2 * r, h, c);
+        it.filled_rectangle(x, y + r, w, h - 2 * r, c);
+        for (int cx : {x + r, x + w - 1 - r})
+          for (int cy : {y + r, y + h - 1 - r}) it.filled_circle(cx, cy, r, c);
+      };
+      auto split = [](const std::string &s, char sep) {
+        std::vector<std::string> out;
+        size_t pos = 0;
+        while (true) {
+          const size_t end = s.find(sep, pos);
+          out.push_back(s.substr(pos, end - pos));
+          if (end == std::string::npos) return out;
+          pos = end + 1;
+        }
+      };
+      // Feld i, fehlende Felder als Strich
+      auto at = [](const std::vector<std::string> &v, size_t i) {
+        return i < v.size() && !v[i].empty() ? v[i] : std::string("–");
+      };
+
+      struct Weather { const char *state, *glyph; bool danger; };
+      static const Weather WEATHER[] = {
+        {"sunny",           "\U000F0599", false},
+        {"clear-night",     "\U000F0594", false},
+        {"partlycloudy",    "\U000F0595", false},
+        {"cloudy",          "\U000F0590", false},
+        {"fog",             "\U000F0591", false},
+        {"hail",            "\U000F0592", true},
+        {"rainy",           "\U000F0597", false},
+        {"pouring",         "\U000F0596", true},
+        {"snowy",           "\U000F0598", false},
+        {"snowy-rainy",     "\U000F067F", true},
+        {"lightning",       "\U000F0593", true},
+        {"lightning-rainy", "\U000F067E", true},
+        {"windy",           "\U000F059D", false},
+        {"windy-variant",   "\U000F059E", false},
+        {"exceptional",     "\U000F0F2F", true},
+      };
+      auto weather = [&](const std::string &state) {
+        for (const auto &w : WEATHER)
+          if (state == w.state) return w;
+        return Weather{"", "\U000F0F2F", false};
+      };
+
+      // ===== Datum und Sonne =====
+      {
+        const auto k = split(id(kopf).state, '|');
+        text(L - 2, 102, id(font_gross), at(k, 0), INK, LEFT);
+        text(L, 132, id(font_datum), at(k, 1), INK, LEFT);
+        text(R, 132, id(font_datum), at(k, 2), INK, RIGHT);
+        icon(402, 72, "\U000F059C", INK);
+        text(R, 79, id(font_text), at(k, 3), INK, RIGHT);
+        icon(402, 97, "\U000F059B", INK);
+        text(R, 104, id(font_text), at(k, 4), INK, RIGHT);
+      }
+      line(144);
+
+      // ===== Wetter: heute groß, drei Folgetage =====
+      {
+        const auto h = split(id(wetter_heute).state, '|');
+        const Weather w = weather(at(h, 0));
+        it.print(90, 194, id(font_mdi_gross), w.danger ? RED : INK, TextAlign::CENTER, w.glyph);
+        const std::string hi = at(h, 1) + "°";
+        // rot: Höchstwert unter 3 Grad
+        const bool cold = at(h, 1) != "–" && atoi(h[1].c_str()) < 3;
+        text(142, 196, id(font_gross), hi, cold ? RED : INK, LEFT);
+        text(142 + width(id(font_gross), hi) + 10, 196, id(font_datum), "/ " + at(h, 2) + "°", INK, LEFT);
+        const std::string rain = at(h, 3);
+        text(R, 196, id(font_text), rain, INK, RIGHT);
+        icon(R - width(id(font_text), rain) - 20, 189, "\U000F054A", INK);
+        text(142, 226, id(font_text), fit(id(font_text), at(h, 4), R - 142), INK, LEFT);
+
+        const auto days = split(id(wetter_folgetage).state, ';');
+        for (int i = 0; i < 3; i++) {
+          const auto d = split(i < (int) days.size() ? days[i] : std::string(), '|');
+          const int x = L + i * 144;
+          const Weather dw = weather(at(d, 1));
+          if (i > 0) it.vertical_line(x - 6, 250, 56, INK);
+          text(x + 2, 262, id(font_fett), at(d, 0), INK, LEFT);
+          it.print(x + 24, 289, id(font_mdi_mittel), dw.danger ? RED : INK, TextAlign::CENTER, dw.glyph);
+          text(x + 52, 286, id(font_text), at(d, 2) + "° / " + at(d, 3) + "°", INK, LEFT);
+          text(x + 52, 306, id(font_klein), "Regen " + at(d, 4), INK, LEFT);
+        }
+      }
+      line(318);
+
+      // ===== Müllabfuhr: rot, wenn heute oder morgen =====
+      heading(341, "MÜLLABFUHR", "");
+      {
+        static const char *const BINS[][2] = {
+          {"\U000F0A79", "Restmüll"}, {"\U000F032A", "Bio"}, {"\U000F044C", "Gelbe"}, {"\U000F1001", "Papier"}};
+        const auto m = split(id(muell).state, ';');
+        for (int i = 0; i < 4; i++) {
+          const auto f = split(i < (int) m.size() ? m[i] : std::string(), '|');
+          const bool due = at(f, 1) == "1";
+          const int x = L + i * 107, w = 103;
+          fill_round(x, 350, w, 68, 9, due ? RED : INK);
+          if (!due) fill_round(x + 2, 352, w - 4, 64, 7, PAPER);
+          const Color c = due ? PAPER : INK;
+          icon(x + 20, 368, BINS[i][0], c);
+          text(x + 37, 374, id(font_klein), BINS[i][1], c, LEFT);
+          text(x + w / 2, 406, due ? id(font_termin) : id(font_fett), at(f, 0), c, MID);
+        }
+      }
+      line(430);
+
+      // ===== Energie: Vortag und Monat =====
+      heading(453, "ENERGIE", "");
+      text(L, 492, id(font_klein), "kWh", INK, LEFT);
+      {
+        static const char *const COLS[][2] = {
+          {"\U000F1A73", "Erzeugt"}, {"\U000F1903", "Verbrauch"}, {"\U000F192D", "Bezug"}, {"\U000F192C", "Einspeisung"}};
+        static const int X[] = {214, 300, 372, 470};  // rechte Kante der Spalten
+        const auto rows = split(id(energie).state, ';');
+        for (int c = 0; c < 4; c++) {
+          icon(X[c] - 14, 464, COLS[c][0], INK);
+          text(X[c], 492, id(font_klein), COLS[c][1], INK, RIGHT);
+        }
+        for (int r = 0; r < 2; r++) {
+          const auto v = split(r < (int) rows.size() ? rows[r] : std::string(), '|');
+          text(L, 517 + r * 25, id(font_fett), at(v, 0), INK, LEFT);
+          for (int c = 0; c < 4; c++) text(X[c], 517 + r * 25, id(font_text), at(v, c + 1), INK, RIGHT);
+        }
+      }
+      line(554);
+
+      // ===== Bewässerung =====
+      {
+        const auto b = split(id(bewaesserung).state, '|');
+        heading(577, "BEWÄSSERUNG", b[0]);
+        icon(62, 598, "\U000F1060", INK);
+        // kleinere Schrift, wenn viele Bereiche an der Reihe sind
+        font::Font *f = width(id(font_text), at(b, 1)) <= R - 84 ? id(font_text) : id(font_klein);
+        text(84, 605, f, fit(f, at(b, 1), R - 84), INK, LEFT);
+      }
+      line(618);
+
+      // ===== Wartung: Anzahl;Text|Termin|dringend;... =====
+      {
+        const auto rows = split(id(wartung).state, ';');
+        const int total = atoi(rows[0].c_str()), shown = (int) rows.size() - 1;
+        heading(641, "WARTUNG", total > shown ? "+" + std::to_string(total - shown) + " weitere" : std::string());
+        if (shown == 0) {
+          const bool ok = rows[0] == "0";  // sonst fehlen die Daten
+          if (ok) icon(62, 662, "\U000F05E1", INK);
+          text(84, 669, id(font_text), ok ? "Nichts fällig" : "–", INK, LEFT);
+        }
+        for (int i = 0; i < shown && i < 3; i++) {
+          const auto e = split(rows[i + 1], '|');
+          const int y = 669 + i * 27;
+          const Color c = at(e, 2) == "1" ? RED : INK;
+          const bool battery = at(e, 0).find("atterie") != std::string::npos;
+          icon(62, y - 7, battery ? "\U000F0083" : "\U000F05B7", c);
+          text(R, y, id(font_text), at(e, 1), c, RIGHT);
+          text(84, y, id(font_text), fit(id(font_text), at(e, 0), R - 84 - width(id(font_text), at(e, 1)) - 12), c, LEFT);
+        }
+      }
